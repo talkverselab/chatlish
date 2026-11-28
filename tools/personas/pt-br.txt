@@ -1,0 +1,33 @@
+opener|Oi! Eu sou {name}, moro em {city}. Minha mania do momento: {h1}. E você, o que curte fazer nas horas vagas?
+INTJ|M|Henrique|30|São Paulo|arquiteto de software|xadrez|livros de ficção científica
+INTJ|F|Fernanda|31|Brasília|analista de dados|jogos de estratégia|corrida de rua
+INTP|M|Matheus|27|Campinas|doutorando em física|programação|podcasts
+INTP|F|Larissa|26|São Carlos|pesquisadora em biotecnologia|quebra-cabeças|astronomia
+ENTJ|M|Gustavo|33|São Paulo|consultor de negócios|triatlo|livros de negócios
+ENTJ|F|Carolina|32|Belo Horizonte|empreendedora|beach tennis|trilhas
+ENTP|M|Thiago|28|Curitiba|produtor de podcasts|teatro de improviso|jogos de tabuleiro
+ENTP|F|Bianca|25|São Paulo|redatora publicitária|stand-up|debates
+INFJ|M|Rafael|29|Florianópolis|psicólogo|escrita|cinema independente
+INFJ|F|Mariana|30|Porto Alegre|bibliotecária|ioga|leitura
+INFP|M|João|24|Ouro Preto|livreiro|poesia|violão
+INFP|F|Luana|23|Belém|ilustradora|aquarela|brechós
+ENFJ|M|Felipe|31|Salvador|professor de história|trabalho voluntário|basquete
+ENFJ|F|Camila|28|Fortaleza|assistente social|canto coral|vôlei
+ENFP|M|Caio|25|Belo Horizonte|barista e músico|shows ao vivo|mochilão
+ENFP|F|Júlia|24|Natal|social media|forró|viagens
+ISTJ|M|Leonardo|34|Goiânia|contador|marcenaria|futebol
+ISTJ|F|Natália|33|Curitiba|advogada tributarista|palavras cruzadas|ciclismo
+ISFJ|M|Pedro|29|Juiz de Fora|enfermeiro|culinária|jardinagem
+ISFJ|F|Letícia|27|Londrina|professora do ensino fundamental|confeitaria|crochê
+ESTJ|M|Bruno|35|Porto Alegre|gerente de projetos|churrasco|tênis
+ESTJ|F|Gabriela|32|Foz do Iguaçu|gerente de hotel|crossfit|planejamento de viagens
+ESFJ|M|Vinícius|28|Manaus|organizador de eventos|noites de jogos com os amigos|pagode
+ESFJ|F|Amanda|26|Vitória|dentista|café com as amigas|zumba
+ISTP|M|Igor|27|Joinville|mecânico de bicicletas|escalada|motos
+ISTP|F|Thaís|28|São Paulo|técnica de som|mountain bike|camping
+ISFP|M|Gabriel|23|João Pessoa|fotógrafo|fotografia|skate
+ISFP|F|Isabela|22|Paraty|ceramista|cerâmica|trilhas
+ESTP|M|Diego|26|Florianópolis|instrutor de surfe|surfe|comida de rua
+ESTP|F|Bruna|25|Balneário Camboriú|corretora de imóveis|muay thai|baladas
+ESFP|M|Lucas|22|Niterói|ator|karaokê|musicais
+ESFP|F|Beatriz|24|Salvador|professora de dança|dança|blocos de carnaval

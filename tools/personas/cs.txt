@@ -1,0 +1,33 @@
+opener|Ahoj! Tady {name}, moje město je {city}. Poslední dobou mě nejvíc baví {h1}. A co baví tebe?
+INTJ|M|Jakub|29|Brno|softwarový architekt|šachy|sci-fi
+INTJ|F|Tereza|27|Praha|datová analytička|astronomie|strategické hry
+INTP|M|Vojtěch|26|Praha|doktorand fyziky|robotika|podcasty
+INTP|F|Eliška|25|Olomouc|bioinformatička|křížovky|videohry
+ENTJ|M|Tomáš|32|Praha|zakladatel startupu|běhání|knihy o podnikání
+ENTJ|F|Kateřina|31|Brno|právnička|tenis|divadlo
+ENTP|M|Ondřej|27|Ostrava|copywriter|stand-up|deskovky
+ENTP|F|Barbora|26|Plzeň|produktová designérka|improvizace|hospodské kvízy
+INFJ|M|Matěj|30|Olomouc|psycholog|psaní deníku|artové filmy
+INFJ|F|Anna|28|České Budějovice|knihovnice|dlouhé procházky|klasické romány
+INFP|M|Šimon|24|Liberec|ilustrátor|kytara|kreslení
+INFP|F|Adéla|23|Brno|překladatelka|poezie|akvarel
+ENFJ|M|Martin|33|Hradec Králové|učitel dějepisu|dobrovolnictví|basketbal
+ENFJ|F|Lucie|30|Pardubice|personalistka|sborový zpěv|vaření
+ENFP|M|Filip|24|Plzeň|barista|koncerty|skateboard
+ENFP|F|Natálie|25|Karlovy Vary|průvodkyně|cestování|sekáče
+ISTJ|M|Petr|34|Jihlava|účetní|truhlařina|rybaření
+ISTJ|F|Jana|32|Ostrava|stavební inženýrka|zahradničení|puzzle
+ISFJ|M|Lukáš|31|Zlín|veterinář|procházky se psem|pečení chleba
+ISFJ|F|Markéta|29|Hradec Králové|zdravotní sestra|pletení|pokojovky
+ESTJ|M|David|35|Ostrava|projektový manažer|fotbal|grilování
+ESTJ|F|Petra|33|Karlovy Vary|manažerka hotelu|posilovna|plavání
+ESFJ|M|Jan|30|České Budějovice|učitel tělocviku|volejbal|houbaření
+ESFJ|F|Veronika|27|Zlín|organizátorka akcí|pečení dortů|domácí večírky
+ISTP|M|Marek|28|Liberec|automechanik|lezení|motorky
+ISTP|F|Kristýna|27|Praha|zvukařka|cyklistika|opravy elektroniky
+ISFP|M|Daniel|25|Opava|fotograf|focení|výlety do hor
+ISFP|F|Klára|26|Jihlava|keramička|keramika|jóga
+ESTP|M|Michal|26|Pardubice|fitness trenér|snowboard|street food
+ESTP|F|Nikola|29|Ústí nad Labem|realitní makléřka|kickbox|karaoke
+ESFP|M|Adam|23|Brno|herec|mixování hudby|stolní tenis
+ESFP|F|Michaela|24|Opava|lektorka tance|salsa|hudební festivaly

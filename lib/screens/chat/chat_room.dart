@@ -1,0 +1,2064 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
+
+import '../../data/bot_repository.dart';
+import '../../data/ladder_repository.dart';
+import '../../data/nuance_data.dart';
+import '../../data/testprep_repository.dart';
+import '../../models/models.dart';
+import '../../services/ladder_service.dart';
+import '../../services/translation_service.dart';
+import '../../services/chat_service.dart';
+import '../../services/chatlish_api.dart';
+import '../../services/flashcard_service.dart';
+import '../../services/memory_service.dart';
+import '../../services/pron_service.dart';
+import '../../state/app_state.dart';
+import '../../state/progress_state.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_typography.dart';
+import '../../widgets/lang_flag.dart';
+import '../../widgets/bot_avatar.dart';
+import '../../widgets/smart_image.dart';
+import '../../widgets/ui_kit.dart';
+import '../paywall/upgrade_sheet.dart';
+import 'exam_sheet.dart';
+import 'mbti_sheet.dart';
+import 'suggestion_panel.dart';
+import 'translate_sheet.dart';
+
+class ChatRoom extends StatefulWidget {
+  const ChatRoom({
+    super.key,
+    required this.title,
+    required this.photoSeed,
+    required this.isPersona,
+    required this.partnerNative,
+    required this.myTarget,
+    this.online = false,
+    this.bot,
+  });
+
+  /// 매칭된 AI 봇의 방이면 그 봇 — 첫 인사·성격·언어가 봇을 따른다.
+  final Bot? bot;
+  final String title;
+  final String photoSeed;
+  final bool isPersona;
+  final String partnerNative;
+  final String myTarget;
+  final bool online;
+
+  @override
+  State<ChatRoom> createState() => _ChatRoomState();
+}
+
+class _ChatRoomState extends State<ChatRoom> {
+  final _scroll = ScrollController();
+  final _input = TextEditingController();
+  final _focus = FocusNode();
+  final List<ChatMessage> _messages = [];
+
+  bool _learningMode = true;
+  bool _suggestionOpen = true; // subtly present by default, just above composer
+  bool _typing = false; // partner/AI is composing a reply
+  LadderMeaning? _meaning; // the meaning the retrieval service mapped the draft to
+  // AI 문장 추천(2026-11-26): AI 친구 방에서는 미리 만든 사다리 대신 서버(Gemma 4)가 대화 흐름에 맞춰 만든다.
+  LadderSuggestion? _aiSuggestion;
+  bool _aiLoading = false;
+  int _aiSeq = 0; // 늦게 도착한 옛 응답을 버리기 위한 번호
+  bool get _aiLadder =>
+      (widget.bot != null || widget.isPersona) && Chat.active.engineLabel == 'Claude' && _examMode == null;
+  String _register = 'casual'; // 반말/casual ↔ 존댓말/polite (ko·ja targets)
+  String? _pendingLevel;
+  List<String> _pendingDeltas = const [];
+  NuanceEntry? _nuance; // 채택한 표현의 위험도/문화 함의 (메모 10-G·J)
+
+  // 시험모드 (TOEIC S Q11 / OPIc vertical) — 페르소나 챗방에서만.
+  String? _examMode; // 'TOEIC_S' | 'OPIc' | null
+  ExamItem? _examItem;
+  bool _examAnswered = false;
+
+  // 온디바이스 음성 입력(speech_to_text) — 마이크 버튼. 발음 채점은 별도(Azure, 미연결).
+  final _stt = stt.SpeechToText();
+  bool _sttReady = false;
+  bool _listening = false;
+
+  // 음성 메시지(2026-11-26) — 마이크를 누르면 녹음(최대 30초) → 보내면 서버(GB10 Whisper)가 받아쓴다.
+  // 받아쓰기만 하려면 마이크를 길게 누른다(온디바이스, 글이 입력창에 들어감). 시험 모드는 누르면 받아쓰기.
+  final _rec = AudioRecorder();
+  bool _recording = false;
+  int _recSec = 0;
+  String? _recPath;
+  Timer? _recTimer;
+  static const _maxVoiceSec = 30;
+
+  // 플래시카드 자동 추출 — 방을 나갈 때 이 인덱스 이후 턴만 보낸다(중복 추출 방지).
+  int _extractedUpTo = 0;
+  bool _extracting = false;
+
+  // 기억(2026-11-22) — 방별 이력을 폰에 저장하고, 이 인덱스 이후 턴으로 기억 메모를 갱신한다.
+  int _memorizedUpTo = 0;
+  bool _memorizing = false;
+
+  /// 저장 키 — AI 봇 방·기본 페르소나 방만 저장한다('' = 저장 안 함).
+  String get _roomKey => widget.bot != null
+      ? 'bot:${widget.bot!.id}'
+      : widget.isPersona
+          ? 'persona:${appState.persona.id}'
+          : '';
+
+  void _persist() => chatMemory.saveRoom(_roomKey, _messages, cardUpTo: _extractedUpTo, memUpTo: _memorizedUpTo);
+
+  @override
+  void initState() {
+    super.initState();
+    _seed();
+    _extractedUpTo = _messages.length;
+    // 지난 대화가 저장돼 있으면 첫 인사 대신 그 이력으로 이어 간다.
+    final saved = _roomKey.isEmpty ? null : chatMemory.loadRoom(_roomKey);
+    if (saved != null && saved.messages.isNotEmpty) {
+      _messages
+        ..clear()
+        ..addAll(saved.messages);
+      _extractedUpTo = saved.cardUpTo;
+      _memorizedUpTo = saved.memUpTo;
+      _scrollToBottom();
+    }
+    if (_aiLadder) {
+      _suggestionOpen = false; // AI 친구 방: ✦ 를 누를 때 만든다
+    } else {
+      _refreshLadder();
+    }
+    // Only update the send/mic button as the user types — the ladder stays put
+    // while composing (it refreshes on a new turn or manual ↻, not per keystroke).
+    _input.addListener(() => setState(() {}));
+  }
+
+  /// First message per persona — each friend opens in their own language so
+  /// the room immediately demonstrates that language's register/ladder.
+  static const _personaSeeds = <String, (String, String)>{
+    'coach': (
+      '안녕! 난 시험 코치 Kai야. 목표 시험에 맞춰서 질문할게 — 상단 🎯시험모드를 켜면 실전 문제도 풀 수 있어.',
+      "Hi! I'm Kai, your exam coach. I'll ask questions tuned to your target test.",
+    ),
+    'yuna': (
+      '안녕! 나 유나야 ㅎㅎ 오늘 연남동에서 진짜 맛있는 커피 마셨는데, 너는 오늘 뭐 했어?',
+      'Hi! I\'m Yuna ㅎㅎ I had a really good coffee in Yeonnam-dong today — what did you do?',
+    ),
+    'sophie': (
+      "Hey! I'm Sophie. Just back from the best brunch ever — so, what's a typical weekend like for you?",
+      '안녕! 나 소피야. 방금 인생 브런치 먹고 왔어 — 너는 주말을 보통 어떻게 보내?',
+    ),
+    'ren': (
+      'はじめまして、レンです。昨日すごくいい映画を見たんですが、最近何か見ましたか？',
+      '처음 뵙겠습니다, 렌이에요. 어제 정말 좋은 영화를 봤는데, 최근에 뭐 본 거 있어요?',
+    ),
+    'wei': (
+      '你好！我是小薇。今天我发现了一家超好吃的面馆，你吃饭了吗？',
+      '안녕! 나 샤오웨이야. 오늘 진짜 맛있는 국수집을 발견했어. 너 밥 먹었어?',
+    ),
+  };
+
+  void _seed() {
+    final name = widget.title.split(' · ').first;
+    if (widget.bot != null) {
+      _messages.add(ChatMessage(text: widget.bot!.opener, mine: false, time: _now(), fromPersona: true));
+    } else if (widget.isPersona) {
+      final seed = _personaSeeds[appState.persona.id] ?? _personaSeeds['coach']!;
+      _messages.addAll([
+        ChatMessage(
+            text: seed.$1,
+            mine: false,
+            time: '14:00',
+            fromPersona: true,
+            translation: seed.$2),
+      ]);
+    } else {
+      _messages.addAll([
+        ChatMessage(
+            text: 'Hi! 반가워요 😊 한국어 연습 같이 해요',
+            mine: false,
+            time: '13:58',
+            translation: 'Hi! Nice to meet you, let’s practice Korean together.'),
+        ChatMessage(text: 'Sure! Where are you from, $name?', mine: true, time: '13:59'),
+      ]);
+    }
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(_scroll.position.maxScrollExtent + 240,
+            duration: const Duration(milliseconds: 320), curve: Curves.easeOut);
+      }
+    });
+  }
+
+  void _openSuggestion() {
+    setState(() => _suggestionOpen = true);
+    if (_aiLadder && _aiSuggestion == null && !_aiLoading) _fetchAiSuggestion();
+  }
+
+  /// 서버에 문장 추천을 요청한다. 입력창에 쓰다 만 글이 있으면(모국어여도) 그 뜻으로 만든다.
+  Future<void> _fetchAiSuggestion({bool fresh = false}) async {
+    if (_aiLoading) return; // 만드는 중에 ↻ 를 또 누르면 두 건이 겹쳐 더 느려진다
+    final seq = ++_aiSeq;
+    setState(() {
+      _aiLoading = true;
+      _aiSuggestion = null;
+      _suggestionOpen = true;
+    });
+    LadderSuggestion? out;
+    var why = '답이 비어 있음';
+    try {
+      final recent = _messages.length > 8 ? _messages.sublist(_messages.length - 8) : _messages;
+      final d = await ChatlishApi.post('/suggest', {
+        'targetLang': widget.myTarget,
+        'nativeLang': appState.nativeLang,
+        'level': appState.level,
+        'draft': _input.text.trim(),
+        'history': [for (final m in recent) {'mine': m.mine, 'text': m.text}],
+        if (fresh) 'fresh': true,
+      }, timeout: const Duration(seconds: 60));
+      const order = ['A2', 'B1', 'B2'];
+      final lv = appState.level.length >= 2 ? appState.level.substring(0, 2) : 'A2';
+      final next = order[(order.indexOf(lv) + 1).clamp(0, 2)]; // A1→A2, A2→B1, B1 이상→B2
+      final rungs = <LadderRung>[
+        for (final r in (d['rungs'] as List? ?? const []))
+          if (r is Map && '${r['text'] ?? ''}'.trim().isNotEmpty)
+            LadderRung('${r['band'] ?? 'B1'}', '${r['text']}'.trim(), '', isNext: r['band'] == next),
+      ];
+      if (rungs.isNotEmpty) out = LadderSuggestion('AI 추천 · ${d['intent'] ?? ''}', rungs);
+    } on TimeoutException {
+      why = '60초 안에 답이 없음';
+    } catch (e) {
+      // 원인을 화면에서 알 수 있게 짧게 남긴다(서버 코드·연결 오류)
+      final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
+      why = m != null ? '서버 ${m.group(1)}' : '연결 오류';
+      out = null;
+    }
+    if (!mounted || seq != _aiSeq) return;
+    setState(() {
+      _aiLoading = false;
+      _aiSuggestion = out ?? LadderSuggestion('추천을 만들지 못했어요($why) — ↻ 로 다시 시도', const []);
+    });
+  }
+
+  void _closeSuggestion() => setState(() => _suggestionOpen = false);
+
+  /// Resolve the current draft → a meaning via the (swappable) retrieval
+  /// service, then surface that meaning's ladder. Mock rotates; Http calls
+  /// /ladder/match. A miss (out-of-cluster) hides the ladder for this turn.
+  Future<void> _refreshLadder() async {
+    if (_aiLadder) return _fetchAiSuggestion(fresh: true);
+    final repo = LadderRepository.instance;
+    if (repo.length == 0) return;
+    try {
+      final m = await Ladder.active.match(_input.text.trim(), targetLang: widget.myTarget);
+      if (!mounted) return;
+      if (!m.hit) {
+        setState(() => _suggestionOpen = false);
+        return;
+      }
+      final meaning = repo.meanings.firstWhere(
+        (x) => x.meaningId == m.meaningId,
+        orElse: () => repo.meaningAt(0),
+      );
+      setState(() {
+        _meaning = meaning;
+        _suggestionOpen = true;
+      });
+    } catch (_) {
+      // backend unreachable → keep the last meaning visible.
+    }
+  }
+
+  void _toggleRegister() {
+    setState(() => _register = _register == 'casual' ? 'polite' : 'casual');
+  }
+
+  // ---- 시험모드 ----------------------------------------------------------
+
+  /// Exams the user can run here (persona rooms only, gated by onboarding goals).
+  List<String> get _availableExams => widget.isPersona
+      ? TestPrepRepository.instance.examsForGoals(appState.goals, widget.myTarget)
+      : const [];
+
+  String _examLabel(String exam) => exam == 'TOEIC_S' ? 'TOEIC S' : 'OPIc';
+
+  void _startExam(String exam) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _examMode = exam;
+      _suggestionOpen = false;
+    });
+    _askExamItem();
+  }
+
+  void _exitExam() {
+    setState(() {
+      _examMode = null;
+      _examItem = null;
+      _examAnswered = false;
+    });
+  }
+
+  /// Persona asks the next item: short framing line + the prompt itself
+  /// (prompt ships in 4 languages — native rides along as the translation).
+  Future<void> _askExamItem() async {
+    final exam = _examMode;
+    if (exam == null) return;
+    final item = TestPrepRepository.instance.nextItem(exam);
+    if (item == null) return;
+    setState(() {
+      _examItem = item;
+      _examAnswered = false;
+      _typing = true;
+    });
+    _scrollToBottom();
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (!mounted || _examMode != exam) return;
+    setState(() {
+      _typing = false;
+      _messages.add(ChatMessage(
+        text: item.promptIn(widget.myTarget),
+        mine: false,
+        time: _now(),
+        fromPersona: true,
+        translation: item.promptIn(appState.nativeLang),
+      ));
+    });
+    _scrollToBottom();
+  }
+
+  /// Exam turn: skip the chat backend, acknowledge deterministically and light
+  /// up the 모범답안 button instead.
+  Future<void> _examAcknowledge() async {
+    setState(() => _typing = true);
+    _scrollToBottom();
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    if (!mounted) return;
+    setState(() {
+      _typing = false;
+      _examAnswered = true;
+      _messages.add(ChatMessage(
+        text: '잘했어! 위의 모범답안 버튼으로 레벨별 답안과 비교해봐. 핵심 표현은 사다리로 이어져 🎯',
+        mine: false,
+        time: _now(),
+        fromPersona: true,
+      ));
+    });
+    _scrollToBottom();
+  }
+
+  Future<void> _openExamSheet() async {
+    final item = _examItem;
+    final exam = _examMode;
+    if (item == null || exam == null) return;
+    final repo = TestPrepRepository.instance;
+    final result = await showModalBottomSheet<ExamSheetResult>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => ExamSheet(
+        item: item,
+        answers: repo.answersFor(item.itemId),
+        templates: exam == 'TOEIC_S' ? repo.templatesFor(item.part) : const [],
+        targetLang: widget.myTarget,
+        nativeLang: appState.nativeLang,
+        userLevel: appState.level,
+      ),
+    );
+    if (!mounted || result == null) return;
+    if (result.meaningId != null) {
+      final m = LadderRepository.instance.meaningById(result.meaningId!);
+      if (m != null) {
+        setState(() {
+          _meaning = m;
+          _suggestionOpen = true;
+        });
+      }
+    } else if (result.insertText != null) {
+      _input.text = result.insertText!;
+      _input.selection = TextSelection.collapsed(offset: _input.text.length);
+      _focus.requestFocus();
+    }
+  }
+
+  /// Build the live ladder for the current turn from the matched meaning.
+  LadderSuggestion _currentSuggestion() {
+    if (_aiLadder) {
+      return _aiSuggestion ??
+          LadderSuggestion(_aiLoading ? 'AI 추천 · 문장을 만드는 중…' : 'AI 추천 · ↻ 를 누르면 만들어요', const []);
+    }
+    final repo = LadderRepository.instance;
+    final meaning = _meaning ?? repo.meaningAt(0);
+    return repo.suggestionFor(
+      meaning,
+      targetLang: widget.myTarget,
+      nativeLang: appState.nativeLang,
+      register: _register,
+      userLevel: appState.level,
+    );
+  }
+
+  /// Tapping a ladder rung fills the composer (user stays in control), tags the
+  /// chosen register, and collapses the panel. Free 티어의 B1 이상 룽은
+  /// 업그레이드 트리거로 연결 (메모 09 Trigger 4).
+  void _useRung(LadderRung rung) {
+    if (progress.rungLocked(rung.level)) {
+      showUpgradeSheet(context,
+          trigger: '${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제');
+      return;
+    }
+    HapticFeedback.selectionClick();
+    progress.awardLearn(); // 학습 행위 → 학습 점수 (닫힌 루프의 앞 절반)
+    _input.text = rung.text;
+    _input.selection = TextSelection.collapsed(offset: rung.text.length);
+    _pendingLevel = rung.level;
+    _pendingDeltas = rung.delta;
+    setState(() => _nuance = NuanceData.match(rung.text, widget.myTarget));
+    _closeSuggestion();
+    _focus.requestFocus();
+  }
+
+  void _send() {
+    final text = _input.text.trim();
+    if (text.isEmpty) return;
+    final level = _pendingLevel;
+    final deltas = _pendingDeltas;
+    setState(() {
+      _messages.add(ChatMessage(text: text, mine: true, time: _now(), usedLevel: level));
+      _input.clear();
+      _pendingLevel = null;
+      _pendingDeltas = const [];
+      _nuance = null;
+      _suggestionOpen = false;
+      _aiSuggestion = null;
+      _aiSeq++;
+      _aiLoading = false;
+    });
+    // 사다리 표현으로 실제 발화 = 실전 점수 (닫힌 루프의 뒤 절반, 메모 01).
+    if (level != null && _learningMode) {
+      final pts = progress.awardUse(level, deltas: deltas);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.ink,
+        duration: const Duration(milliseconds: 1400),
+        content: Row(
+          children: [
+            const Icon(Icons.auto_awesome_rounded, size: 15, color: Colors.amber),
+            const SizedBox(width: 8),
+            Text('실전 점수 +$pts · 총 ${progress.usePoints}점',
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+          ],
+        ),
+      ));
+    }
+    _scrollToBottom();
+    // 시험모드의 답변 턴은 결정론적으로 처리 (모범답안 비교가 다음 행동).
+    if (_examMode != null && _examItem != null && !_examAnswered) {
+      _examAcknowledge();
+      return;
+    }
+    _simulateReply();
+  }
+
+  /// Ask the (swappable) chat backend for the next turn. Mock returns a canned
+  /// coach line; Gemini stays in persona + coaches toward the next level.
+  /// On any error we fall back to a canned line so the flow never breaks.
+  Future<void> _simulateReply() async {
+    setState(() => _typing = true);
+    _scrollToBottom();
+    String text;
+    final ctx = ChatContext(
+          botId: widget.bot?.id ?? '',
+          personaId: widget.isPersona ? appState.persona.id : '',
+          personaName: widget.title.split(' · ').first,
+          personaTone:
+              widget.isPersona ? appState.persona.tone : 'a friendly language exchange partner',
+          isPersona: widget.isPersona,
+          targetLang: widget.myTarget,
+          nativeLang: appState.nativeLang,
+          level: appState.level,
+          goals: appState.goals.toList(),
+          mbti: widget.bot?.mbti ?? appState.mbti,
+          memory: _roomKey.isEmpty ? null : chatMemory.forRoom(_roomKey),
+        );
+    final turns = _messages.where((m) => m.text.isNotEmpty).map((m) => ChatTurn(m.mine, m.text)).toList();
+    // 스트리밍(2026-11-28): 글자가 오는 대로 말풍선에 써 넣는다. 스트림이 안 되면 아래 일반 요청으로.
+    final svc = Chat.active;
+    if (svc is ProxyChatService) {
+      ChatMessage? live;
+      final at = _now();
+      try {
+        await for (final sofar in svc.replyStream(ctx, turns)) {
+          if (!mounted) return;
+          final next = ChatMessage(text: sofar, mine: false, time: at, fromPersona: widget.isPersona);
+          setState(() {
+            _typing = false;
+            final i = live == null ? -1 : _messages.indexOf(live!);
+            if (i >= 0) {
+              _messages[i] = next;
+            } else {
+              _messages.add(next);
+            }
+            live = next;
+          });
+          _scrollToBottom();
+        }
+      } catch (_) {
+        // 일부만 받고 끊겼으면 받은 데까지 둔다. 하나도 못 받았으면 일반 요청으로 다시.
+      }
+      if (!mounted) return;
+      if (live != null) {
+        _afterReply();
+        return;
+      }
+    }
+    try {
+      text = await Chat.active.reply(ctx, turns);
+    } catch (e) {
+      // 실서버 백엔드면 실패를 숨기지 않는다(테스터가 알아야 함). mock 만 캔드 라인.
+      text = Chat.active.engineLabel != 'mock'
+          ? '(AI 친구 연결에 실패했어요 — 잠시 후 다시 보내 주세요. ${e.runtimeType})'
+          : widget.isPersona
+              ? '좋아! 한 칸 더 자연스럽게 말해볼 수 있어. 아래 제안 볼래? ✨'
+              : 'Ah nice! 저는 서울에 살아요 🙂';
+    }
+    if (!mounted) return;
+    setState(() {
+      _typing = false;
+      _messages.add(ChatMessage(
+        text: text,
+        mine: false,
+        time: _now(),
+        fromPersona: widget.isPersona,
+      ));
+    });
+    _afterReply();
+  }
+
+  void _afterReply() {
+    _scrollToBottom();
+    _persist();
+    // 대화가 길어지면 서버가 보는 최근 24턴 밖으로 밀려나기 전에 기억 메모로 옮겨 둔다.
+    if (_messages.length - _memorizedUpTo >= 20) _memorize();
+    // Re-run retrieval for the new turn (stays subtly present on a hit).
+    // AI 친구 방은 자동으로 만들지 않는다 — ✦ 를 누를 때만 서버에 요청(GB10 부하·응답 7초).
+    if (!_aiLadder) _refreshLadder();
+  }
+
+  String _now() {
+    final t = TimeOfDay.now();
+    final h = t.hour.toString().padLeft(2, '0');
+    final m = t.minute.toString().padLeft(2, '0');
+    return '$h:$m';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      // 뒤로 가기(버튼·제스처 모두) → 이번 세션 턴으로 플래시카드 추출을 백그라운드에 맡긴다.
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop && widget.isPersona && !_extracting) _extractCards(manual: false);
+        if (didPop) _memorize();
+      },
+      child: Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: _appBar(context),
+      body: Column(
+        children: [
+          _learningBanner(),
+          if (_examMode != null) _examStrip(),
+          Expanded(
+            child: GestureDetector(
+              onTap: () => _focus.unfocus(),
+              child: ListView.builder(
+                controller: _scroll,
+                // 아이폰 관용: 리스트를 끌어내리면 키보드가 따라 내려간다 (안드로이드도 무해).
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                itemCount: _messages.length + 1 + (_typing ? 1 : 0),
+                itemBuilder: (context, i) {
+                  if (i == 0) return _dayDivider();
+                  if (_typing && i == _messages.length + 1) {
+                    return const _TypingBubble();
+                  }
+                  final m = _messages[i - 1];
+                  final ai = (widget.bot != null || widget.isPersona) && !m.mine && m.text.isNotEmpty;
+                  return _MessageBubble(
+                      msg: m,
+                      onReport: ai ? () => _reportAi(i - 1) : null,
+                      onPickCandidate: m.candidates.isEmpty ? null : (c) => _pickCandidate(m, c));
+                },
+              ),
+            ),
+          ),
+          // Suggestion panel (rises above the composer, 떴다 사라졌다).
+          SuggestionPanel(
+            open: _suggestionOpen,
+            suggestion: _currentSuggestion(),
+            myTarget: widget.myTarget,
+            registerSupported: LadderRepository.instance.supportsRegister(widget.myTarget),
+            register: _register,
+            onToggleRegister: _toggleRegister,
+            onUse: _useRung,
+            onClose: _closeSuggestion,
+            onCycle: _refreshLadder,
+            isLocked: (r) => progress.rungLocked(r.level),
+          ),
+          if (_nuance != null) _nuanceStrip(_nuance!),
+          if (_showSurvivalChips) _survivalChips(),
+          _composer(),
+        ],
+      ),
+      ),
+    );
+  }
+
+  PreferredSizeWidget _appBar(BuildContext context) {
+    return AppBar(
+      titleSpacing: 0,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
+        onPressed: _leave,
+      ),
+      title: Row(
+        children: [
+          _headerAvatar(),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(widget.title.split(' · ').first,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                GestureDetector(
+                  onTap: widget.isPersona && widget.bot == null ? _changeMbti : null,
+                  child: Text(
+                    widget.bot != null
+                        ? widget.bot!.subtitle
+                        : widget.isPersona
+                        ? 'AI 친구 · ${appState.mbti} · 성격 바꾸기'
+                        : (widget.online ? '● 온라인' : '오프라인'),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: widget.isPersona
+                          ? AppColors.teal
+                          : (widget.online ? AppColors.online : AppColors.inkFaint),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        if (widget.isPersona)
+          IconButton(
+            tooltip: '지금까지 대화에서 카드 만들기',
+            onPressed: _extracting ? null : () => _extractCards(manual: true),
+            icon: _extracting
+                ? const SizedBox(
+                    width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.teal))
+                : const Icon(Icons.style_rounded, size: 21, color: AppColors.inkSoft),
+          )
+        else
+          IconButton(onPressed: () {}, icon: const Icon(Icons.flag_outlined, size: 20, color: AppColors.inkSoft)),
+        IconButton(onPressed: () {}, icon: const Icon(Icons.more_vert_rounded, size: 22)),
+      ],
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Container(height: 1, color: AppColors.line),
+      ),
+    );
+  }
+
+  Widget _headerAvatar() {
+    if (widget.isPersona) {
+      return Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: AppColors.brandSunset),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 18),
+      );
+    }
+    if (widget.bot != null) return BotAvatar(botId: widget.bot!.id, size: 36, radius: 12);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SmartImage(
+        url: Img.person(widget.photoSeed, w: 120, h: 120),
+        seed: widget.photoSeed,
+        width: 36,
+        height: 36,
+      ),
+    );
+  }
+
+  /// Per memo 16 — explicit learning-language indicator + small toggle.
+  /// Slim, low-key strip so it informs without competing with the conversation.
+  Widget _learningBanner() {
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(bottom: BorderSide(color: AppColors.line)),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 7, 10, 7),
+      child: Row(
+        children: [
+          LangFlag(lang: widget.partnerNative, size: 15, ring: false),
+          const SizedBox(width: 3),
+          Icon(Icons.arrow_right_alt_rounded, size: 14, color: AppColors.inkFaint),
+          const SizedBox(width: 3),
+          LangFlag(lang: widget.myTarget, size: 15, ring: false),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              _learningMode
+                  ? '${Language.byCode(widget.myTarget).native} 학습 모드 — 이 언어 발화만 평가'
+                  : '일반 대화 — 평가하지 않음',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                letterSpacing: -0.1,
+                color: _learningMode ? AppColors.tealDeep : AppColors.inkFaint,
+              ),
+            ),
+          ),
+          if (_examMode == null && _availableExams.isNotEmpty) _examEntryChip(),
+          Transform.scale(
+            scale: 0.66,
+            child: Switch(
+              value: _learningMode,
+              activeThumbColor: Colors.white,
+              activeTrackColor: AppColors.teal,
+              onChanged: (v) => setState(() => _learningMode = v),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 🎯 entry — one goal starts straight away, two goals open a tiny picker.
+  Widget _examEntryChip() {
+    final exams = _availableExams;
+    return Padding(
+      padding: const EdgeInsets.only(right: 4),
+      child: Tappable(
+        onTap: () async {
+          if (exams.length == 1) {
+            _startExam(exams.first);
+            return;
+          }
+          final box = context.findRenderObject() as RenderBox?;
+          final picked = await showMenu<String>(
+            context: context,
+            position: RelativeRect.fromLTRB(
+              (box?.size.width ?? 300) - 160, 140, 12, 0),
+            items: [
+              for (final e in exams)
+                PopupMenuItem(value: e, height: 40, child: Text(_examLabel(e))),
+            ],
+          );
+          if (picked != null) _startExam(picked);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: AppColors.coral.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: AppColors.coral.withValues(alpha: 0.4)),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.track_changes_rounded, size: 12, color: AppColors.coral),
+              SizedBox(width: 4),
+              Text('시험모드',
+                  style: TextStyle(
+                      fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.coral)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Active-exam strip — current topic + 모범답안/다음 문제/종료.
+  Widget _examStrip() {
+    final item = _examItem;
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.coral.withValues(alpha: 0.06),
+        border: const Border(bottom: BorderSide(color: AppColors.line)),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
+      child: Row(
+        children: [
+          const Icon(Icons.track_changes_rounded, size: 13, color: AppColors.coral),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              item == null
+                  ? _examLabel(_examMode!)
+                  : '${_examLabel(_examMode!)} · ${item.topicKo.isNotEmpty ? item.topicKo : item.topic}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.coral),
+            ),
+          ),
+          _examAction(
+            label: '모범답안',
+            icon: Icons.menu_book_rounded,
+            emphasized: _examAnswered,
+            onTap: _openExamSheet,
+          ),
+          const SizedBox(width: 6),
+          _examAction(
+            label: '다음 문제',
+            icon: Icons.skip_next_rounded,
+            onTap: _askExamItem,
+          ),
+          IconButton(
+            onPressed: _exitExam,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.close_rounded, size: 16, color: AppColors.inkFaint),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _examAction({
+    required String label,
+    required IconData icon,
+    required VoidCallback onTap,
+    bool emphasized = false,
+  }) {
+    return Tappable(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: emphasized ? AppColors.coral : Colors.transparent,
+          borderRadius: BorderRadius.circular(99),
+          border: Border.all(
+              color: emphasized ? AppColors.coral : AppColors.line),
+          boxShadow: emphasized
+              ? [BoxShadow(color: AppColors.coral.withValues(alpha: 0.35), blurRadius: 8)]
+              : null,
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 12, color: emphasized ? Colors.white : AppColors.inkSoft),
+            const SizedBox(width: 3),
+            Text(label,
+                style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    color: emphasized ? Colors.white : AppColors.inkSoft)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 채택한 표현의 위험도/문화 함의 경고 (메모 10-G·J) — 컴포저 바로 위 한 줄.
+  Widget _nuanceStrip(NuanceEntry n) {
+    return Container(
+      width: double.infinity,
+      color: n.riskColor.withValues(alpha: 0.09),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      child: Row(
+        children: [
+          Icon(n.risk >= 3 ? Icons.warning_amber_rounded : Icons.info_outline_rounded,
+              size: 14, color: n.riskColor),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              '${n.riskLabel} · ${n.tip}',
+              maxLines: 2,
+              style: TextStyle(
+                  fontSize: 11,
+                  height: 1.3,
+                  fontWeight: FontWeight.w600,
+                  color: n.riskColor),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 메타학습 퀵칩 (메모 10-T) — A1·A2 학습자, 빈 컴포저에서만 노출.
+  /// "이거 ○○어로 뭐예요?" 같은 생존 표현은 앱 밖 학습을 스스로 이어가게 한다.
+  bool get _showSurvivalChips {
+    final band = appState.level.split('-').first;
+    return _learningMode &&
+        _examMode == null &&
+        _input.text.isEmpty &&
+        (band == 'A1' || band == 'A2');
+  }
+
+  Widget _survivalChips() {
+    final phrases = survivalFor(widget.myTarget);
+    return Container(
+      color: AppColors.surface,
+      padding: const EdgeInsets.only(top: 6),
+      child: SizedBox(
+        height: 32,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
+            for (final p in phrases)
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: Tappable(
+                  scale: 0.95,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    progress.awardLearn(1);
+                    _input.text = p;
+                    _input.selection =
+                        TextSelection.collapsed(offset: p.length);
+                    _focus.requestFocus();
+                  },
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.tealSoft,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Text(p,
+                        style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.tealDeep)),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dayDivider() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceAlt,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Text('오늘', style: AppType.micro),
+        ),
+      ),
+    );
+  }
+
+  Widget _composer() {
+    final hasText = _input.text.trim().isNotEmpty;
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.line)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+          child: _recording ? _recordingBar() : Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _composerIcon(Icons.add_rounded, () {}),
+              _composerIcon(Icons.translate_rounded, _openTranslator),
+              Expanded(
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 42, maxHeight: 120),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceAlt,
+                    borderRadius: BorderRadius.circular(22),
+                    border: _pendingLevel != null
+                        ? Border.all(color: AppColors.teal.withValues(alpha: 0.6), width: 1.4)
+                        : null,
+                  ),
+                  child: Row(
+                    children: [
+                      if (_pendingLevel != null)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: Tag(text: _pendingLevel!, color: AppColors.teal, filled: true),
+                        ),
+                      Expanded(
+                        child: TextField(
+                          controller: _input,
+                          focusNode: _focus,
+                          minLines: 1,
+                          maxLines: 5,
+                          style: const TextStyle(fontSize: 14, height: 1.35, color: AppColors.ink),
+                          decoration: const InputDecoration(
+                            isDense: true,
+                            border: InputBorder.none,
+                            hintText: '메시지 입력…',
+                            hintStyle: TextStyle(fontSize: 14, color: AppColors.inkFaint),
+                          ),
+                          onSubmitted: (_) => _send(),
+                        ),
+                      ),
+                      // The "✦" suggestion trigger — pulses to invite the ladder.
+                      _SparkleButton(
+                        active: _suggestionOpen,
+                        onTap: () => _suggestionOpen ? _closeSuggestion() : _openSuggestion(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              _sendOrMic(hasText),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 번역 도구 — 입력 중인 문장을 들고 열고, "입력창에 넣기"면 번역문으로 교체.
+  Future<void> _openTranslator() async {
+    _focus.unfocus();
+    final inserted = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => TranslateSheet(
+        nativeLang: appState.nativeLang,
+        targetLang: widget.myTarget,
+        initialText: _input.text,
+      ),
+    );
+    if (inserted == null || !mounted) return;
+    _input.text = inserted;
+    _input.selection = TextSelection.collapsed(offset: inserted.length);
+    _focus.requestFocus();
+  }
+
+  Widget _composerIcon(IconData icon, VoidCallback onTap) => IconButton(
+        onPressed: onTap,
+        icon: Icon(icon, color: AppColors.inkSoft, size: 24),
+        visualDensity: VisualDensity.compact,
+      );
+
+  /// 듣는 중 = 빨간 정지 버튼(탭하면 멈추고 받아쓴 글이 입력창에 남음) /
+  /// 글이 있으면 보내기 / 비어 있으면 마이크.
+  Widget _sendOrMic(bool hasText) {
+    final send = hasText && !_listening;
+    return GestureDetector(
+      onLongPress: (!hasText && !_listening) ? _startListening : null,
+      child: Tappable(
+      onTap: _listening
+          ? _stopListening
+          : (hasText ? _send : (_examMode != null ? _startListening : _startRecording)),
+      scale: 0.9,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          gradient: send ? const LinearGradient(colors: AppColors.brandSunset) : null,
+          color: send ? null : (_listening ? AppColors.coral : AppColors.surfaceAlt),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          _listening ? Icons.stop_rounded : (hasText ? Icons.arrow_upward_rounded : Icons.mic_none_rounded),
+          color: (send || _listening) ? Colors.white : AppColors.inkSoft,
+          size: 21,
+        ),
+      ),
+      ),
+    );
+  }
+
+  // ---- 음성 메시지 ----------------------------------------------------------
+
+  String _mmss(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
+
+  void _voiceSnack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(behavior: SnackBarBehavior.floating, content: Text(msg)));
+  }
+
+  Future<void> _startRecording() async {
+    if (_recording) return;
+    try {
+      if (!await _rec.hasPermission()) {
+        _voiceSnack('마이크 권한이 필요해요');
+        return;
+      }
+      final dir = await getApplicationDocumentsDirectory();
+      final vdir = Directory('${dir.path}/voice');
+      await vdir.create(recursive: true);
+      final path = '${vdir.path}/v_${DateTime.now().millisecondsSinceEpoch}.m4a';
+      await _rec.start(
+        const RecordConfig(encoder: AudioEncoder.aacLc, sampleRate: 16000, numChannels: 1, bitRate: 32000),
+        path: path,
+      );
+      if (!mounted) return;
+      _focus.unfocus();
+      setState(() {
+        _recording = true;
+        _recSec = 0;
+        _recPath = path;
+      });
+      _recTimer?.cancel();
+      _recTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted || !_recording) return;
+        setState(() => _recSec++);
+        if (_recSec >= _maxVoiceSec) _finishRecording(send: true);
+      });
+    } catch (_) {
+      _voiceSnack('녹음을 시작하지 못했어요');
+    }
+  }
+
+  Future<void> _finishRecording({required bool send}) async {
+    if (!_recording) return;
+    _recTimer?.cancel();
+    final sec = _recSec;
+    String? path;
+    try {
+      path = await _rec.stop();
+    } catch (_) {}
+    path ??= _recPath;
+    if (!mounted) return;
+    setState(() => _recording = false);
+    if (path == null) return;
+    if (!send || sec < 1) {
+      try {
+        File(path).deleteSync();
+      } catch (_) {}
+      if (send) _voiceSnack('너무 짧아요 — 1초 이상 말해 주세요');
+      return;
+    }
+    final msg = ChatMessage(text: '', mine: true, time: _now(), audioPath: path, audioSec: sec, pending: true);
+    setState(() {
+      _messages.add(msg);
+      _aiSuggestion = null;
+      _aiSeq++;
+      _aiLoading = false;
+      _suggestionOpen = false;
+    });
+    _scrollToBottom();
+    var text = '';
+    var pronScore = 0; // 학습 언어로 말했을 때만 서버가 준다(1~5)
+    var cands = <String>[];
+    String? original; // 모국어로 말했으면 서버가 학습 언어로 옮겨 준다 — 받아쓴 원문은 작게 같이 보여 준다
+    try {
+      final bytes = await File(path).readAsBytes();
+      final r = await ChatlishApi.post(
+        '/transcribe',
+        {
+          'audio': base64Encode(bytes),
+          'targetLang': widget.myTarget,
+          'nativeLang': appState.nativeLang,
+          'level': appState.level,
+          'prev': _messages.lastWhere((m) => !m.mine && m.text.isNotEmpty, orElse: () => ChatMessage(text: '', mine: false, time: '')).text,
+        },
+        timeout: const Duration(seconds: 45),
+      );
+      text = ((r['text'] as String?) ?? '').trim();
+      final o = ((r['original'] as String?) ?? '').trim();
+      if (o.isNotEmpty && o != text) original = o;
+      pronScore = (r['pron'] as num?)?.toInt() ?? 0;
+      cands = [for (final c in (r['candidates'] as List?) ?? const []) '$c'.trim()].where((c) => c.isNotEmpty).toList();
+    } catch (_) {}
+    if (!mounted) return;
+    final i = _messages.indexOf(msg);
+    if (i < 0) return;
+    setState(() => _messages[i] =
+        ChatMessage(text: text, mine: true, time: msg.time, audioPath: path, audioSec: sec, translation: original, pron: pronScore, candidates: cands));
+    _persist();
+    if (text.isEmpty) return; // 말풍선에 "받아쓰지 못했어요" 가 보인다 — 답은 청하지 않는다
+    _simulateReply();
+  }
+
+  /// 녹음 중 입력줄: 취소 · 경과 시간 · 보내기.
+  Widget _recordingBar() {
+    return Row(
+      children: [
+        IconButton(
+          onPressed: () => _finishRecording(send: false),
+          icon: const Icon(Icons.delete_outline_rounded, color: AppColors.inkSoft, size: 24),
+          tooltip: '취소',
+        ),
+        Expanded(
+          child: Container(
+            height: 42,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(22)),
+            child: Row(
+              children: [
+                Container(
+                  width: 9,
+                  height: 9,
+                  decoration: const BoxDecoration(color: AppColors.coral, shape: BoxShape.circle),
+                ),
+                const SizedBox(width: 9),
+                Text('녹음 중 ${_mmss(_recSec)}',
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                const Spacer(),
+                Text('최대 ${_mmss(_maxVoiceSec)}', style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Tappable(
+          onTap: () => _finishRecording(send: true),
+          scale: 0.9,
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: AppColors.brandSunset),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 21),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---- 음성 입력 ------------------------------------------------------------
+
+  static String _localeFor(String lang) => switch (lang) {
+        'ko' => 'ko_KR',
+        'ja' => 'ja_JP',
+        'zh' => 'zh_CN',
+        'tw' => 'zh_TW',
+        'vi' => 'vi_VN',
+        'id' => 'id_ID',
+        'th' => 'th_TH',
+        'fil' => 'fil_PH',
+        'hi' => 'hi_IN',
+        'bn' => 'bn_BD',
+        'gu' => 'gu_IN',
+        'kn' => 'kn_IN',
+        'ml' => 'ml_IN',
+        'mr' => 'mr_IN',
+        'pa' => 'pa_IN',
+        'ta' => 'ta_IN',
+        'te' => 'te_IN',
+        'ur' => 'ur_PK',
+        'ar-eg' => 'ar_EG',
+        'ar-sa' => 'ar_SA',
+        'fa' => 'fa_IR',
+        'he' => 'he_IL',
+        'tr' => 'tr_TR',
+        'sw-ke' => 'sw_KE',
+        'sw-tz' => 'sw_TZ',
+        'zu' => 'zu_ZA',
+        'de' => 'de_DE',
+        'fr-fr' => 'fr_FR',
+        'fr-ca' => 'fr_CA',
+        'es-mx' => 'es_MX',
+        'it' => 'it_IT',
+        'pt-br' => 'pt_BR',
+        'pt-pt' => 'pt_PT',
+        'nl' => 'nl_NL',
+        'ca-es' => 'ca_ES',
+        'da' => 'da_DK',
+        'sv' => 'sv_SE',
+        'no' => 'nb_NO',
+        'fi' => 'fi_FI',
+        'is' => 'is_IS',
+        'et' => 'et_EE',
+        'lv' => 'lv_LV',
+        'lt' => 'lt_LT',
+        'ru' => 'ru_RU',
+        'uk' => 'uk_UA',
+        'pl' => 'pl_PL',
+        'cs' => 'cs_CZ',
+        'sk' => 'sk_SK',
+        'sl' => 'sl_SI',
+        'hr' => 'hr_HR',
+        'sr' => 'sr_RS',
+        'bg' => 'bg_BG',
+        'ro' => 'ro_RO',
+        'hu' => 'hu_HU',
+        'el' => 'el_GR',
+        _ => 'en_US',
+      };
+
+  Future<void> _startListening() async {
+    if (!_sttReady) {
+      _sttReady = await _stt.initialize(
+        onStatus: (st) {
+          if (!mounted) return;
+          if (st == 'done' || st == 'notListening') setState(() => _listening = false);
+        },
+        onError: (_) {
+          if (mounted) setState(() => _listening = false);
+        },
+      );
+      if (!_sttReady) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('이 기기에서 음성 인식을 쓸 수 없어요 (마이크 권한을 확인해 주세요)'),
+        ));
+        return;
+      }
+    }
+    _focus.unfocus();
+    setState(() => _listening = true);
+    await _stt.listen(
+      listenOptions: stt.SpeechListenOptions(
+        localeId: _localeFor(widget.myTarget),
+        partialResults: true,
+        listenMode: stt.ListenMode.dictation,
+        cancelOnError: true,
+        pauseFor: const Duration(seconds: 4),
+        listenFor: const Duration(seconds: 60),
+      ),
+      onResult: (r) {
+        if (!mounted) return;
+        _input.text = r.recognizedWords;
+        _input.selection = TextSelection.collapsed(offset: _input.text.length);
+      },
+    );
+  }
+
+  Future<void> _stopListening() async {
+    await _stt.stop();
+    if (mounted) setState(() => _listening = false);
+  }
+
+  // ---- 성격(MBTI) ------------------------------------------------------------
+
+  Future<void> _changeMbti() async {
+    final picked = await showMbtiSheet(context, current: appState.mbti);
+    if (picked == null || picked == appState.mbti || !mounted) return;
+    appState.setMbti(picked);
+    setState(() {});
+  }
+
+  // ---- 플래시카드 추출 --------------------------------------------------------
+
+  List<ChatTurn> get _unextractedTurns =>
+      _messages.skip(_extractedUpTo).map((m) => ChatTurn(m.mine, m.text)).toList();
+
+  /// 수동(앱바 카드 버튼) 또는 자동(방을 나갈 때). 학습자 발화 2턴 미만이면 건너뛴다.
+  Future<void> _extractCards({required bool manual}) async {
+    if (!widget.isPersona || _extracting) return;
+    final turns = _unextractedTurns;
+    if (turns.where((t) => t.mine).length < 2) {
+      if (manual && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('조금 더 대화한 뒤에 카드를 만들 수 있어요 (내 메시지 2개 이상)'),
+        ));
+      }
+      return;
+    }
+    final upTo = _messages.length;
+    if (mounted) setState(() => _extracting = true);
+    try {
+      final added = await FlashcardExtractor.extract(
+        history: turns,
+        targetLang: widget.myTarget,
+        nativeLang: appState.nativeLang,
+        level: appState.level,
+        source: widget.title.split(' · ').first,
+      );
+      _extractedUpTo = upTo;
+      _persist();
+      if (manual && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: AppColors.ink,
+          content: Text(added > 0 ? '표현 $added개를 플래시카드로 저장했어요 ✨' : '새로 저장할 표현이 없었어요'),
+        ));
+      }
+    } catch (e) {
+      if (manual && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('카드 만들기에 실패했어요 (${e.runtimeType})'),
+        ));
+      }
+    } finally {
+      if (mounted) setState(() => _extracting = false);
+    }
+  }
+
+  /// 기억 메모 갱신 — 아직 반영 안 된 턴에 학습자 발화가 2개 이상일 때만. 실패하면 조용히 다음 기회에.
+  Future<void> _memorize() async {
+    if (_roomKey.isEmpty || _memorizing || Chat.active.engineLabel == 'mock') return;
+    final turns = _messages.skip(_memorizedUpTo).map((m) => ChatTurn(m.mine, m.text)).toList();
+    if (turns.where((t) => t.mine).length < 2) return;
+    final upTo = _messages.length;
+    _memorizing = true;
+    try {
+      await chatMemory.extract(roomKey: _roomKey, turns: turns, targetLang: widget.myTarget);
+      _memorizedUpTo = upTo;
+      _persist();
+    } catch (_) {
+      // 네트워크·모델 실패 — 인덱스를 그대로 둬서 다음에 다시 시도한다.
+    } finally {
+      _memorizing = false;
+    }
+  }
+
+  /// 뒤로 가기 — 추출은 PopScope 콜백이 백그라운드로 보낸다(결과는 플래시카드 화면·배너에).
+  void _leave() => Navigator.pop(context);
+
+  /// "이 문장을 말하신 건가요?"에서 고른 문장을 발음 연습 목록(학습 리포트)에 넣는다.
+  void _pickCandidate(ChatMessage m, String? chosen) {
+    final i = _messages.indexOf(m);
+    if (i < 0) return;
+    if (chosen != null) {
+      pron.add(PronItem(widget.myTarget, chosen, m.text, m.pron, DateTime.now().millisecondsSinceEpoch));
+    }
+    setState(() => _messages[i] = ChatMessage(
+        text: m.text, mine: true, time: m.time, audioPath: m.audioPath, audioSec: m.audioSec, translation: m.translation, pron: m.pron));
+    _persist();
+    if (chosen != null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(milliseconds: 1800),
+          content: Text('학습 리포트의 발음 연습에 넣었어요')));
+    }
+  }
+
+  /// AI 답변 신고: 신고한 답과 바로 앞 내 말만 서버로 보낸다.
+  Future<void> _reportAi(int idx) async {
+    const reasons = [
+      ('offensive', '불쾌하거나 혐오스러운 말'),
+      ('sexual', '성적인 내용'),
+      ('dangerous', '위험하거나 해로운 안내'),
+      ('wrong', '틀린 설명·잘못된 교정'),
+      ('other', '그 밖의 문제'),
+    ];
+    final reason = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(22, 20, 22, 4),
+              child: Text('AI 답변 신고', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 0, 22, 8),
+              child: Text('이 답과 바로 앞의 내 말만 전송돼요. 검토해서 서비스에 반영합니다.',
+                  style: Theme.of(c).textTheme.bodySmall),
+            ),
+            for (final r in reasons)
+              ListTile(
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 22),
+                title: Text(r.$2, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.ink)),
+                onTap: () => Navigator.pop(c, r.$1),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (reason == null || !mounted || idx >= _messages.length) return;
+    String prev = '';
+    for (var j = idx - 1; j >= 0; j--) {
+      if (_messages[j].mine && _messages[j].text.isNotEmpty) {
+        prev = _messages[j].text;
+        break;
+      }
+    }
+    var ok = true;
+    try {
+      await ChatlishApi.post('/ai-report', {
+        'bot': widget.bot?.id ?? 'persona',
+        'lang': appState.targetLang,
+        'reason': reason,
+        'text': _messages[idx].text,
+        'prev': prev,
+        'tz': DateTime.now().timeZoneOffset.inMinutes,
+      }, timeout: const Duration(seconds: 15));
+    } catch (_) {
+      ok = false;
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      behavior: SnackBarBehavior.floating,
+      content: Text(ok ? '신고가 접수됐어요. 고맙습니다.' : '신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'),
+    ));
+  }
+
+  @override
+  void dispose() {
+    _persist();
+    _stt.stop();
+    _recTimer?.cancel();
+    _rec.dispose();
+    _scroll.dispose();
+    _input.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+}
+
+class _SparkleButton extends StatefulWidget {
+  const _SparkleButton({required this.active, required this.onTap});
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  State<_SparkleButton> createState() => _SparkleButtonState();
+}
+
+class _SparkleButtonState extends State<_SparkleButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1600))..repeat(reverse: true);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: widget.onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 6),
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final glow = 0.5 + 0.5 * _c.value;
+            return Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: widget.active
+                      ? AppColors.brandSunset
+                      : [AppColors.teal, AppColors.coral],
+                ),
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.coral.withValues(alpha: 0.35 * glow),
+                    blurRadius: 10 * glow,
+                  ),
+                ],
+              ),
+              child: Icon(
+                widget.active ? Icons.keyboard_arrow_down_rounded : Icons.auto_awesome_rounded,
+                color: Colors.white,
+                size: 17,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+}
+
+class _MessageBubble extends StatefulWidget {
+  const _MessageBubble({required this.msg, this.onReport, this.onPickCandidate});
+
+  /// 발음 후보 고르기(null = 둘 다 아님).
+  final void Function(String?)? onPickCandidate;
+  final ChatMessage msg;
+
+  /// AI 답변 신고(스토어의 AI 생성 콘텐츠 정책). AI 방의 상대 말풍선에만 준다.
+  final VoidCallback? onReport;
+
+  @override
+  State<_MessageBubble> createState() => _MessageBubbleState();
+}
+
+class _MessageBubbleState extends State<_MessageBubble> {
+  bool _showTranslation = false;
+  bool _loading = false;
+  String? _translated;
+  String? _trNote; // 어떤 번역인지 · 정확한 번역 남은 수
+
+  Future<void> _toggleTranslation() async {
+    setState(() => _showTranslation = !_showTranslation);
+    if (_showTranslation && _translated == null && !_loading) {
+      setState(() => _loading = true);
+      try {
+        final res = await Translation.active.translate(
+          widget.msg.text,
+          from: 'auto',
+          to: Language.byCode(appState.nativeLang).name,
+        );
+        if (!mounted) return;
+        setState(() {
+          _translated = res.text;
+          _trNote = res.engine;
+          _loading = false;
+        });
+      } catch (e) {
+        if (!mounted) return;
+        setState(() {
+          _translated = widget.msg.translation ?? '번역을 불러오지 못했어요';
+          _loading = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final m = widget.msg;
+    final mine = m.mine;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOut,
+      builder: (context, v, child) => Opacity(
+        opacity: v,
+        child: Transform.translate(offset: Offset(0, (1 - v) * 8), child: child),
+      ),
+      child: Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (!mine) const SizedBox(width: 2),
+              Flexible(
+                child: GestureDetector(
+                onLongPress: widget.onReport,
+                child: Container(
+                  constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.74),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  decoration: BoxDecoration(
+                    gradient: mine ? const LinearGradient(colors: AppColors.brandSunset) : null,
+                    color: mine ? null : AppColors.surface,
+                    borderRadius: BorderRadius.only(
+                      topLeft: const Radius.circular(18),
+                      topRight: const Radius.circular(18),
+                      bottomLeft: Radius.circular(mine ? 18 : 5),
+                      bottomRight: Radius.circular(mine ? 5 : 18),
+                    ),
+                    border: mine ? null : Border.all(color: AppColors.line),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (m.usedLevel != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 5),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.auto_awesome_rounded, size: 11, color: Colors.white70),
+                              const SizedBox(width: 4),
+                              Text('사다리 ${m.usedLevel} 표현 사용',
+                                  style: const TextStyle(
+                                      fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white70)),
+                            ],
+                          ),
+                        ),
+                      if (m.audioPath != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: _VoicePlayer(path: m.audioPath!, sec: m.audioSec, onDark: mine),
+                        ),
+                      Text(
+                        m.audioPath != null && m.text.isEmpty
+                            ? (m.pending ? '받아쓰는 중…' : '(받아쓰지 못했어요)')
+                            : m.text,
+                        style: TextStyle(
+                          fontSize: m.audioPath != null && m.text.isEmpty ? 12.5 : 14,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                          color: mine
+                              ? (m.audioPath != null && m.text.isEmpty ? Colors.white70 : Colors.white)
+                              : AppColors.ink,
+                        ),
+                      ),
+                      if (m.audioPath != null && mine && m.translation != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(m.translation!,
+                              style: const TextStyle(fontSize: 11.5, height: 1.35, color: Colors.white70)),
+                        ),
+                    ],
+                  ),
+                ),
+                ),
+              ),
+            ],
+          ),
+          // Time + translation toggle for partner messages.
+          Padding(
+            padding: EdgeInsets.only(top: 4, left: mine ? 0 : 4, right: mine ? 4 : 0),
+            child: Row(
+              mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
+              children: [
+                Text(m.time, style: AppType.micro.copyWith(fontSize: 10)),
+                if (!mine) ...[
+                  const SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: _toggleTranslation,
+                    behavior: HitTestBehavior.opaque,
+                    child: Row(
+                      children: [
+                        Icon(_showTranslation ? Icons.translate_rounded : Icons.translate_outlined,
+                            size: 12, color: AppColors.teal),
+                        const SizedBox(width: 3),
+                        Text(_showTranslation ? '번역 숨기기' : '번역 보기',
+                            style: const TextStyle(
+                                fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                      ],
+                    ),
+                  ),
+                  if (widget.onReport != null) ...[
+                    const SizedBox(width: 12),
+                    GestureDetector(
+                      onTap: widget.onReport,
+                      behavior: HitTestBehavior.opaque,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 2),
+                        child: Icon(Icons.flag_outlined, size: 13, color: AppColors.inkFaint, semanticLabel: 'AI 답변 신고'),
+                      ),
+                    ),
+                  ],
+                ],
+              ],
+            ),
+          ),
+          if (mine && m.pron > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 3, right: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  for (var k = 1; k <= 5; k++)
+                    Icon(k <= m.pron ? Icons.star_rounded : Icons.star_outline_rounded,
+                        size: 13, color: m.pron >= 4 ? AppColors.teal : AppColors.coral),
+                  const SizedBox(width: 4),
+                  Text('발음 ${m.pron}/5',
+                      style: TextStyle(
+                          fontSize: 10.5, fontWeight: FontWeight.w700, color: m.pron >= 4 ? AppColors.teal : AppColors.coral)),
+                ],
+              ),
+            ),
+          if (mine && widget.onPickCandidate != null && m.candidates.isNotEmpty)
+            Container(
+              margin: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+              constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.8),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.line),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('이 문장을 말하신 건가요?',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                  for (final c in m.candidates)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => widget.onPickCandidate!(c),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 7),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(top: 2),
+                              child: Icon(Icons.radio_button_unchecked_rounded, size: 15, color: AppColors.teal),
+                            ),
+                            const SizedBox(width: 7),
+                            Expanded(
+                                child: Text(c,
+                                    style: const TextStyle(fontSize: 13.5, height: 1.35, fontWeight: FontWeight.w600, color: AppColors.ink))),
+                          ],
+                        ),
+                      ),
+                    ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => widget.onPickCandidate!(null),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Text('둘 다 아니에요', style: AppType.micro.copyWith(color: AppColors.inkFaint)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (!mine)
+            AnimatedSize(
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOut,
+              child: _showTranslation ? _translationCard(context) : const SizedBox(width: double.infinity),
+            ),
+        ],
+      ),
+      ),
+    );
+  }
+
+  Future<void> _copyBoth() async {
+    await Clipboard.setData(ClipboardData(text: bilingualClipboard(widget.msg.text, _translated ?? '')));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      behavior: SnackBarBehavior.floating,
+      duration: Duration(milliseconds: 1400),
+      content: Text('원문과 번역을 복사했어요'),
+    ));
+  }
+
+  Widget _translationCard(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
+      decoration: BoxDecoration(
+        color: AppColors.tealSoft,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: _loading
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 12, height: 12,
+                  child: CircularProgressIndicator(strokeWidth: 1.8, color: AppColors.tealDeep),
+                ),
+                const SizedBox(width: 8),
+                Text('번역 중…', style: TextStyle(fontSize: 12, color: AppColors.tealDeep, fontWeight: FontWeight.w600)),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_translated ?? '',
+                    style: const TextStyle(
+                        fontSize: 12.5, height: 1.4, color: AppColors.tealDeep, fontWeight: FontWeight.w500)),
+                if (_trNote != null && _trNote!.contains('번역'))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(_trNote!, style: AppType.micro.copyWith(fontSize: 10, color: AppColors.inkFaint)),
+                  ),
+                const SizedBox(height: 5),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      onTap: _copyBoth,
+                      behavior: HitTestBehavior.opaque,
+                      child: const Row(
+                        children: [
+                          Icon(Icons.copy_all_rounded, size: 12, color: AppColors.tealDeep),
+                          SizedBox(width: 3),
+                          Text('원문+번역 복사',
+                              style: TextStyle(
+                                  fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.tealDeep)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// Animated three-dot "typing…" bubble shown while the AI / partner replies.
+/// 음성 메시지 재생 줄(▶ · 진행 막대 · 길이). 파일이 폰에서 지워졌으면 눌러도 아무 일도 없다.
+class _VoicePlayer extends StatefulWidget {
+  const _VoicePlayer({required this.path, required this.sec, required this.onDark});
+  final String path;
+  final int sec;
+  final bool onDark;
+
+  @override
+  State<_VoicePlayer> createState() => _VoicePlayerState();
+}
+
+class _VoicePlayerState extends State<_VoicePlayer> {
+  final _player = AudioPlayer();
+  final _subs = <StreamSubscription<dynamic>>[];
+  bool _playing = false;
+  double _progress = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _subs.add(_player.onPlayerComplete.listen((_) {
+      if (mounted) setState(() { _playing = false; _progress = 0; });
+    }));
+    _subs.add(_player.onPositionChanged.listen((p) {
+      if (!mounted || widget.sec <= 0) return;
+      setState(() => _progress = (p.inMilliseconds / (widget.sec * 1000)).clamp(0.0, 1.0));
+    }));
+  }
+
+  Future<void> _toggle() async {
+    try {
+      if (_playing) {
+        await _player.pause();
+        if (mounted) setState(() => _playing = false);
+        return;
+      }
+      if (!File(widget.path).existsSync()) return;
+      await _player.play(DeviceFileSource(widget.path));
+      if (mounted) setState(() => _playing = true);
+    } catch (_) {
+      if (mounted) setState(() => _playing = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final s in _subs) {
+      s.cancel();
+    }
+    _player.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = widget.onDark ? Colors.white : AppColors.ink;
+    return GestureDetector(
+      onTap: _toggle,
+      behavior: HitTestBehavior.opaque,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(_playing ? Icons.pause_circle_filled_rounded : Icons.play_circle_fill_rounded, color: fg, size: 30),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 110,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(3),
+              child: LinearProgressIndicator(
+                value: _progress,
+                minHeight: 4,
+                backgroundColor: fg.withValues(alpha: 0.28),
+                valueColor: AlwaysStoppedAnimation<Color>(fg),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text('${widget.sec ~/ 60}:${(widget.sec % 60).toString().padLeft(2, '0')}',
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: fg.withValues(alpha: 0.85))),
+        ],
+      ),
+    );
+  }
+}
+
+class _TypingBubble extends StatefulWidget {
+  const _TypingBubble();
+
+  @override
+  State<_TypingBubble> createState() => _TypingBubbleState();
+}
+
+class _TypingBubbleState extends State<_TypingBubble> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))..repeat();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(18),
+              topRight: Radius.circular(18),
+              bottomLeft: Radius.circular(5),
+              bottomRight: Radius.circular(18),
+            ),
+            border: Border.all(color: AppColors.line),
+          ),
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) => Row(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(3, (i) {
+                final phase = (_c.value + i * 0.22) % 1.0;
+                final dy = -3 * (phase < 0.5 ? phase * 2 : (1 - phase) * 2);
+                return Padding(
+                  padding: EdgeInsets.only(right: i == 2 ? 0 : 5),
+                  child: Transform.translate(
+                    offset: Offset(0, dy),
+                    child: Container(
+                      width: 6.5, height: 6.5,
+                      decoration: BoxDecoration(
+                        color: AppColors.inkFaint.withValues(alpha: 0.4 + 0.6 * (1 - (dy / -3))),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+}

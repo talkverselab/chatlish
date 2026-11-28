@@ -1,0 +1,33 @@
+opener|Ei! Em dic {name} i visc a {city}. La meva afició del moment: {h1}. I tu, què t'agrada fer en el temps lliure?
+INTJ|M|Oriol|30|Barcelona|arquitecte de programari|els escacs|les novel·les de ciència-ficció
+INTJ|F|Núria|31|Barcelona|analista financera|els jocs d'estratègia|córrer
+INTP|M|Guillem|27|Girona|doctorand en física|la programació|els pòdcasts
+INTP|F|Mireia|26|València|investigadora en lingüística|els trencaclosques|l'astronomia
+ENTJ|M|Albert|33|Sant Cugat del Vallès|consultor d'empreses|el triatló|la vela
+ENTJ|F|Clàudia|32|Sabadell|emprenedora|el pàdel|els llibres d'empresa
+ENTP|M|Pol|28|Barcelona|productor de pòdcasts|el teatre d'improvisació|els jocs de taula
+ENTP|F|Berta|25|Terrassa|redactora publicitària|els monòlegs d'humor|els debats
+INFJ|M|Bernat|29|Vic|psicòleg|l'escriptura|el senderisme
+INFJ|F|Anna|30|Girona|bibliotecària|el ioga|el cinema d'autor
+INFP|M|Biel|24|Palma|llibreter|la poesia|la guitarra
+INFP|F|Ona|23|Cadaqués|il·lustradora|l'aquarel·la|els mercats de segona mà
+ENFJ|M|Jordi|31|Lleida|professor de secundària|el voluntariat|el bàsquet
+ENFJ|F|Laia|28|Manresa|educadora social|el cant coral|el voleibol
+ENFP|M|Jan|25|València|barista i músic|els concerts|viatjar amb motxilla
+ENFP|F|Júlia|24|Barcelona|gestora de xarxes socials|el swing|els viatges
+ISTJ|M|Ferran|34|Reus|comptable|el bricolatge|el futbol
+ISTJ|F|Marta|33|Castelló de la Plana|auditora|els mots encreuats|el ciclisme
+ISFJ|M|Sergi|29|Tarragona|infermer|la cuina|l'hort urbà
+ISFJ|F|Neus|27|Alcoi|mestra de primària|la rebosteria|fer mitja
+ESTJ|M|Gerard|35|Mataró|cap de projectes|el tennis|les calçotades
+ESTJ|F|Carla|32|Sitges|directora d'hotel|el crossfit|organitzar viatges
+ESFJ|M|Marc|28|Valls|organitzador d'esdeveniments|els castells|els sopars amb amics
+ESFJ|F|Judit|26|Figueres|llevadora|la zumba|fer el vermut
+ISTP|M|Arnau|27|Berga|mecànic de bicicletes|l'escalada|les motos
+ISTP|F|Queralt|28|Olot|tècnica de so|la bicicleta de muntanya|el caiac
+ISFP|M|Aleix|23|Maó|fotògraf|la fotografia|el monopatí
+ISFP|F|Aina|22|Sóller|ceramista|la ceràmica|el senderisme
+ESTP|M|Adrià|26|Castelldefels|entrenador personal|el surf de rem|el menjar de carrer
+ESTP|F|Paula|25|València|agent immobiliària|el kickboxing|sortir de festa
+ESFP|M|Nil|22|Barcelona|actor|el karaoke|els musicals
+ESFP|F|Mar|24|Eivissa|professora de dansa|la dansa|els festivals de música

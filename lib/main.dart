@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'data/bot_repository.dart';
+import 'data/ladder_repository.dart';
+import 'data/testprep_repository.dart';
+import 'services/account_service.dart';
+import 'services/flashcard_service.dart';
+import 'services/memory_service.dart';
+import 'services/people_service.dart';
+import 'services/photo_verify_service.dart';
+import 'services/pron_service.dart';
+import 'services/purchase_service.dart';
+import 'state/app_state.dart';
+import 'state/progress_state.dart';
+import 'theme/app_theme.dart';
+import 'screens/home/main_shell.dart';
+import 'screens/onboarding/welcome_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.dark, // Android(갤럭시)
+    statusBarBrightness: Brightness.light, // iOS(아이폰) — 밝은 배경 = 어두운 아이콘
+  ));
+  // Bundled content DBs + 영속 상태(온보딩·점수·티어) 복원.
+  await Future.wait([
+    LadderRepository.load(),
+    TestPrepRepository.load(),
+    appState.load(),
+    progress.load(),
+    flashcards.load(),
+    BotRepository.load(),
+    chatMemory.load(),
+    account.init(),
+    photoVerify.init(),
+    pron.load(),
+  ]);
+  // 계정 만들기·등급 맞추기·지난 구매 확인은 화면을 막지 않고 뒤에서.
+  account.refresh().then((_) {
+    purchases.init();
+    if (account.peopleEnabled) people.init(); // 언어 친구(사람) 프로필·방 목록 — 서버에서 열려 있을 때만
+  });
+  runApp(const TalkverseApp());
+}
+
+class TalkverseApp extends StatelessWidget {
+  const TalkverseApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Chatlish',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      // 온보딩은 1회 — 이후 실행은 저장된 설정으로 메인 셸 직행.
+      home: appState.onboarded ? const MainShell() : const WelcomeScreen(),
+    );
+  }
+}

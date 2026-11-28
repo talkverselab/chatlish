@@ -1,0 +1,33 @@
+opener|Živjo! Tukaj {name}, moj kraj je {city}. Moj glavni hobi zadnje čase: {h1}. Kaj pa ti počneš v prostem času?
+INTJ|M|Luka|29|Ljubljana|programski arhitekt|šah|znanstvena fantastika
+INTJ|F|Nika|27|Maribor|podatkovna analitičarka|astronomija|strateške igre
+INTP|M|Žiga|26|Ljubljana|doktorski študent fizike|robotika|podkasti
+INTP|F|Eva|25|Ljubljana|bioinformatičarka|križanke|videoigre
+ENTJ|M|Rok|32|Ljubljana|ustanovitelj startupa|tek|poslovne knjige
+ENTJ|F|Sara|31|Celje|pravnica|tenis|gledališče
+ENTP|M|Nejc|27|Maribor|tekstopisec|stand-up|družabne igre
+ENTP|F|Tjaša|26|Kranj|produktna oblikovalka|improvizacija|pub kvizi
+INFJ|M|Matic|30|Novo mesto|psiholog|pisanje dnevnika|art filmi
+INFJ|F|Ana|28|Škofja Loka|knjižničarka|dolgi sprehodi|klasični romani
+INFP|M|Jaka|24|Nova Gorica|ilustrator|kitara|risanje
+INFP|F|Zala|23|Maribor|prevajalka|poezija|akvarel
+ENFJ|M|Miha|33|Ptuj|učitelj zgodovine|prostovoljstvo|košarka
+ENFJ|F|Maja|30|Celje|kadrovnica|zborovsko petje|kuhanje
+ENFP|M|Tilen|24|Koper|barista|koncerti|rolkanje
+ENFP|F|Lara|25|Piran|turistična vodnica|potovanja|trgovine iz druge roke
+ISTJ|M|Gašper|34|Velenje|računovodja|mizarstvo|ribolov
+ISTJ|F|Urška|32|Murska Sobota|gradbena inženirka|vrtnarjenje|sestavljanke
+ISFJ|M|Blaž|31|Kamnik|veterinar|sprehodi s psom|peka kruha
+ISFJ|F|Katja|29|Novo mesto|medicinska sestra|pletenje|sobne rastline
+ESTJ|M|Klemen|35|Maribor|projektni vodja|nogomet|žar
+ESTJ|F|Petra|33|Bled|vodja hotela|fitnes|plavanje
+ESFJ|M|Anže|30|Kranj|učitelj športne vzgoje|odbojka|gobarjenje
+ESFJ|F|Špela|27|Ptuj|organizatorka dogodkov|peka tort|hišne zabave
+ISTP|M|Aljaž|28|Kamnik|avtomehanik|plezanje|motorji
+ISTP|F|Neža|27|Ljubljana|tonska mojstrica|kolesarjenje|popravljanje elektronike
+ISFP|M|Urban|25|Bled|fotograf|fotografija|pohodništvo
+ISFP|F|Manca|26|Škofja Loka|keramičarka|keramika|joga
+ESTP|M|David|26|Nova Gorica|fitnes trener|deskanje na snegu|ulična hrana
+ESTP|F|Nina|29|Koper|nepremičninska posrednica|kikboks|karaoke
+ESFP|M|Jan|23|Celje|igralec|vrtenje glasbe|namizni tenis
+ESFP|F|Anja|24|Velenje|učiteljica plesa|salsa|glasbeni festivali

@@ -1,0 +1,140 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/mock_data.dart';
+import '../models/models.dart';
+
+/// Lightweight global store for prototype state (onboarding choices, etc.).
+///
+/// SharedPreferences로 영속화 — 온보딩은 1회만 통과하고, 이후 실행은 저장된
+/// 언어·목표·레벨·페르소나로 곧장 메인 셸에 진입한다.
+class AppState extends ChangeNotifier {
+  static const _prefsKey = 'app_state_v1';
+  SharedPreferences? _prefs;
+
+  String nativeLang = 'ko';
+  String targetLang = 'en';
+  final Set<String> goals = {};
+  String level = 'B1';
+  Persona persona = Mock.personaForLang('en');
+  String mbti = 'ENFP'; // AI 친구 성격(콜드스타트 한시 기능)
+  final List<String> matchedBots = []; // 매칭된 AI 봇 id — 최근 매칭이 앞
+  String displayName = '나';
+  bool onboarded = false;
+
+  /// 번역 속도(2026-11-28): true = 빠르게(12B), false = 정확하게(27B — 무료는 하루 10개, 그 뒤로는 빠른 번역).
+  bool translateFast = false;
+
+  Future<void> load() async {
+    _prefs = await SharedPreferences.getInstance();
+    final raw = _prefs?.getString(_prefsKey);
+    if (raw == null) return;
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      nativeLang = (m['native'] as String?) ?? nativeLang;
+      targetLang = (m['target'] as String?) ?? targetLang;
+      goals
+        ..clear()
+        ..addAll(((m['goals'] as List?) ?? const []).cast<String>());
+      level = (m['level'] as String?) ?? level;
+      displayName = (m['name'] as String?) ?? displayName;
+      mbti = (m['mbti'] as String?) ?? mbti;
+      matchedBots
+        ..clear()
+        ..addAll(((m['matchedBots'] as List?) ?? const []).cast<String>());
+      onboarded = (m['onboarded'] as bool?) ?? false;
+      translateFast = (m['trFast2'] as bool?) ?? false;
+      final pid = m['personaId'] as String?;
+      persona = Mock.personas.firstWhere(
+        (p) => p.id == pid,
+        orElse: () => Mock.personaForLang(targetLang),
+      );
+      notifyListeners();
+    } catch (_) {
+      // 포맷이 깨졌으면 온보딩부터 다시.
+    }
+  }
+
+  void _save() {
+    _prefs?.setString(
+        _prefsKey,
+        jsonEncode({
+          'native': nativeLang,
+          'target': targetLang,
+          'goals': goals.toList(),
+          'level': level,
+          'name': displayName,
+          'onboarded': onboarded,
+          'personaId': persona.id,
+          'mbti': mbti,
+          'matchedBots': matchedBots,
+          'trFast2': translateFast,
+        }));
+  }
+
+  void setTranslateFast(bool v) {
+    translateFast = v;
+    _save();
+    notifyListeners();
+  }
+
+  void setNative(String c) {
+    nativeLang = c;
+    _save();
+    notifyListeners();
+  }
+
+  void setTarget(String c) {
+    targetLang = c;
+    // 시험 메뉴는 학습언어를 따른다 — 언어를 바꾸면 안 맞는 시험 목표는 정리하고
+    // 그 언어를 쓰는 일상대화 친구를 기본 추천으로 바꿔준다.
+    final valid = Mock.goalsFor(c).map((g) => g.$1).toSet();
+    goals.removeWhere((g) => !valid.contains(g));
+    if (persona.id != 'coach') persona = Mock.personaForLang(c);
+    _save();
+    notifyListeners();
+  }
+
+  void toggleGoal(String g) {
+    goals.contains(g) ? goals.remove(g) : goals.add(g);
+    _save();
+    notifyListeners();
+  }
+
+  void setLevel(String l) {
+    level = l;
+    _save();
+    notifyListeners();
+  }
+
+  void addMatchedBot(String id) {
+    matchedBots
+      ..remove(id)
+      ..insert(0, id);
+    _save();
+    notifyListeners();
+  }
+
+  void setMbti(String t) {
+    mbti = t;
+    _save();
+    notifyListeners();
+  }
+
+  void setPersona(Persona p) {
+    persona = p;
+    _save();
+    notifyListeners();
+  }
+
+  /// 온보딩 마지막 단계에서 호출 — 다음 실행부터 메인 셸로 직행.
+  void completeOnboarding() {
+    onboarded = true;
+    _save();
+    notifyListeners();
+  }
+}
+
+final appState = AppState();

@@ -1,0 +1,33 @@
+opener|Sawubona! Igama lami ngu{name}, ngihlala {city}. Kulezi zinsuku ngithanda kakhulu {h1}. Wena uthanda ukwenzani ngesikhathi sokuphumula?
+INTJ|M|Lwazi|30|eSandton|unjiniyela wesofthiwe|ushesi|izincwadi zesayensi eqanjiwe
+INTJ|F|Nqobile|27|ePitoli|umhlaziyi wedatha|ukuxazulula izindida|ukubuka amadokhumentari
+INTP|M|Sandile|26|eGoli|umcwaningi wefiziksi|ukubhala amakhodi|ukulalela ama-podcast
+INTP|F|Khwezi|24|eThekwini|umakhi wemidlalo yevidiyo|imidlalo yevidiyo|ukubuka izinkanyezi
+ENTJ|M|Sibusiso|32|eGoli|umsunguli webhizinisi|ukugijima|izincwadi zebhizinisi
+ENTJ|F|Thandeka|31|eThekwini|umeluleki wezamabhizinisi|ithenisi|ukuvakashela izindawo ezintsha
+ENTP|M|Mthokozisi|27|eSoweto|umbhali wezikhangiso|imibukiso yamahlaya|izinkulumompikiswano
+ENTP|F|Zinhle|25|eGoli|umklami wamawebhusayithi|imidlalo yebhodi|ukunambitha ikhofi
+INFJ|M|Themba|29|eMgungundlovu|isazi sokusebenza kwengqondo|ukubhala|ukuqwala izintaba
+INFJ|F|Nokuthula|28|eShowe|umhleli wezincwadi|ukufunda amanoveli|ukuhamba ngezinyawo ekuseni
+INFP|M|Luyanda|24|eMgungundlovu|umdwebi wezincwadi zezingane|ukudweba|umculo kamaskandi
+INFP|F|Mbali|23|ePinetown|umhumushi|izinkondlo|ukupenda
+ENFJ|M|Bongani|31|eNewcastle|uthisha wasesekondari|umsebenzi wokuzithandela|ibhola lebhasikidi
+ENFJ|F|Lindiwe|30|eMlazi|umphathi wezabasebenzi|ukupheka|ukucula ekhwayeni
+ENFP|M|Sizwe|25|oLundi|umqondisi wezivakashi|ukuthatha izithombe|amakhonsathi omculo
+ENFP|F|Nandi|24|eGoli|umsakazi|ukucula|izitolo zezimpahla ezindala
+ISTJ|M|Mandla|34|eVryheid|umgcinimabhuku|ukubaza|ibhola likanobhutshuzwayo
+ISTJ|F|Busisiwe|30|eMnambithi|usokhemisi|ukwenza ubuhlalu|amagama aphambanayo
+ISFJ|M|Nhlanhla|28|eMpangeni|unesi|ukulima ingadi|ukudoba
+ISFJ|F|Nosipho|27|KwaMashu|isazi sokudla okunomsoco|ukubhaka|imidlalo kamabonakude yakudala
+ESTJ|M|Thulani|33|eRichards Bay|unjiniyela wezokwakha|ukubhukuda|ukosa inyama
+ESTJ|F|Phumzile|32|ePitoli|ummeli|ibhola lomnqakiswano|ukuhlela uhambo
+ESFJ|M|Siyabonga|29|eThekwini|umphathi wehhotela|ukutshuza|ukuhlangana nabangani
+ESFJ|F|Londiwe|26|eThembisa|umhleli wemicimbi|ukuhlobisa ikhaya|izindawo zokudlela ezintsha
+ISTP|M|Sanele|27|KwaDukuza|umakhenikha|izithuthuthu|ukuqwala amadwala
+ISTP|F|Zama|26|eRichards Bay|unjiniyela kagesi|ukugibela ibhayisikili|ukulungisa imisakazo emidala
+ISFP|M|Njabulo|25|ePort Shepstone|umthwebuli wezithombe|ukukhempa|ukudlala isiginci
+ISFP|F|Minenhle|23|eHowick|umbumbi wezitsha zobumba|ukubumba|ukuhamba emvelweni
+ESTP|M|Philani|28|eThekwini|umqeqeshi wokuzivocavoca|isibhakela|ukudla kwasemgwaqweni
+ESTP|F|Nokwanda|26|eSandton|umthengisi wezindlu|ukugibela amahhashi|umjaho wezimoto
+ESFP|M|Musa|24|eMlazi|umpheki|umculo we-amapiano|i-karaoke
+ESFP|F|Snenhlanhla|23|eSoweto|uthisha womdanso|ukudansa|i-karaoke

@@ -1,0 +1,33 @@
+opener|Salut! Sunt {name} din {city}. În ultima vreme m-am apucat serios de {h1}. Tu ce faci în timpul liber?
+INTJ|M|Andrei|29|Cluj-Napoca|arhitect software|șah|literatură SF
+INTJ|F|Ioana|27|București|analistă de date|astronomie|jocuri de strategie
+INTP|M|Tudor|26|București|doctorand în fizică|robotică|podcasturi
+INTP|F|Teodora|25|Iași|bioinformaticiană|rebus|jocuri video
+ENTJ|M|Alexandru|32|București|fondator de startup|alergat|cărți de business
+ENTJ|F|Andreea|31|Timișoara|avocată|tenis|teatru
+ENTP|M|Vlad|27|Cluj-Napoca|copywriter|stand-up|jocuri de societate
+ENTP|F|Diana|26|București|specialistă în marketing|improvizație|seri de trivia
+INFJ|M|Mihai|30|Sibiu|psiholog|scris în jurnal|filme de artă
+INFJ|F|Elena|28|Brașov|bibliotecară|caligrafie|plimbări lungi
+INFP|M|Matei|24|Timișoara|ilustrator|chitară|desen
+INFP|F|Ana|23|Sibiu|traducătoare|poezie|acuarelă
+ENFJ|M|Ștefan|33|Iași|profesor de istorie|voluntariat|baschet
+ENFJ|F|Cristina|30|Oradea|specialistă în resurse umane|cântat în cor|gătit
+ENFP|M|Darius|24|Oradea|barista|tobe|skateboarding
+ENFP|F|Bianca|25|Constanța|reporteră|ukulele|călătorii
+ISTJ|M|Bogdan|34|Craiova|contabil|tâmplărie|pescuit
+ISTJ|F|Raluca|32|Arad|ingineră constructoare|grădinărit|puzzle-uri
+ISFJ|M|Cristian|31|Târgu Mureș|medic veterinar|făcut pâine|plimbări cu câinele
+ISFJ|F|Maria|29|Suceava|asistentă medicală|tricotat|plante de apartament
+ESTJ|M|Răzvan|35|Timișoara|manager de proiect|fotbal|grătare
+ESTJ|F|Gabriela|33|Brașov|directoare de hotel|fitness|înot
+ESFJ|M|Ionuț|30|Galați|profesor de sport|volei|table
+ESFJ|F|Mădălina|27|Craiova|organizatoare de evenimente|făcut prăjituri|petreceri acasă
+ISTP|M|Cosmin|28|Brașov|mecanic auto|escaladă|motociclete
+ISTP|F|Irina|27|Cluj-Napoca|ingineră de sunet|ciclism|reparat electronice
+ISFP|M|George|25|Alba Iulia|fotograf|fotografie|drumeții
+ISFP|F|Larisa|26|Suceava|ceramistă|ceramică|yoga
+ESTP|M|Florin|26|Constanța|antrenor de fitness|snowboard|street food
+ESTP|F|Alexandra|29|Galați|agentă imobiliară|kickboxing|karaoke
+ESFP|M|Denis|23|Arad|actor|mixat muzică|tenis de masă
+ESFP|F|Denisa|24|Târgu Mureș|instructoare de dans|salsa|festivaluri de muzică

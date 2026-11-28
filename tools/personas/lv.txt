@@ -1,0 +1,33 @@
+opener|Čau! Mani sauc {name}, un mana pilsēta ir {city}. Mana jaunākā aizraušanās ir {h1}. Ko tev patīk darīt brīvajā laikā?
+INTJ|M|Artūrs|30|Rīga|programmatūras arhitekts|šahs|zinātniskā fantastika
+INTJ|F|Līga|29|Rīga|datu analītiķe|stratēģijas spēles|arhitektūra
+INTP|M|Kristaps|27|Jelgava|fizikas doktorants|galda spēles|podkāsti
+INTP|F|Elīna|25|Valmiera|spēļu izstrādātāja|krustvārdu mīklas|astronomija
+ENTJ|M|Roberts|33|Rīga|biznesa konsultants|triatlons|burāšana
+ENTJ|F|Kristīne|32|Jūrmala|juriste|padels|kalnu slēpošana
+ENTP|M|Mārtiņš|26|Liepāja|jaunuzņēmuma dibinātājs|stendaps|debates
+ENTP|F|Laura|25|Rīga|reklāmas tekstu autore|improvizācijas teātris|prāta spēles
+INFJ|M|Emīls|29|Cēsis|psihologs|rakstīšana|dokumentālās filmas
+INFJ|F|Marta|28|Kuldīga|bibliotekāre|pastaigas mežā|klasiskā literatūra
+INFP|M|Reinis|24|Liepāja|ilustrators|zīmēšana|tautas mūzika
+INFP|F|Paula|23|Cēsis|grāmatnīcas pārdevēja|dzeja|akvareļu gleznošana
+ENFJ|M|Edgars|31|Valmiera|vidusskolas skolotājs|brīvprātīgais darbs|basketbols
+ENFJ|F|Ieva|29|Daugavpils|sociālā darbiniece|kora dziedāšana|vakariņas ar draugiem
+ENFP|M|Rihards|24|Rīga|barista|koncerti|vintāžas veikali
+ENFP|F|Zane|25|Sigulda|žurnāliste|ceļošana ar mugursomu|mūzikas festivāli
+ISTJ|M|Kaspars|34|Jelgava|revidents|kokapstrāde|makšķerēšana
+ISTJ|F|Agnese|31|Ogre|farmaceite|puzles|dzimtas pētniecība
+ISFJ|M|Toms|30|Rēzekne|fizioterapeits|dārzkopība|ēst gatavošana
+ISFJ|F|Madara|27|Kuldīga|pirmsskolas skolotāja|cepšana|adīšana
+ESTJ|M|Jānis|33|Ventspils|projektu vadītājs|disku golfs|grilēšana
+ESTJ|F|Evelīna|32|Daugavpils|veikala vadītāja|teniss|ceļojumu plānošana
+ESFJ|M|Dāvis|28|Ogre|sporta skolotājs|futbols|spēļu vakari
+ESFJ|F|Sabīne|26|Jūrmala|pasākumu organizatore|vēlās brokastis|sēņošana
+ISTP|M|Matīss|28|Rēzekne|automehāniķis|kalnu riteņbraukšana|motocikli
+ISTP|F|Elza|27|Sigulda|skaņu režisore|klinšu kāpšana|elektronika
+ISFP|M|Gustavs|24|Ventspils|keramiķis|keramika|pārgājieni
+ISFP|F|Katrīna|23|Rīga|floriste|analogā fotogrāfija|ziemas peldēšana
+ESTP|M|Ralfs|26|Jūrmala|nekustamo īpašumu mākleris|kaitbords|ielu ēdiens
+ESTP|F|Annija|25|Liepāja|fitnesa trenere|krosfits|naktsdzīve
+ESFP|M|Niks|23|Daugavpils|bārmenis|skeitbords|karaoke
+ESFP|F|Anna|22|Valmiera|deju skolotāja|salsa|šūšana

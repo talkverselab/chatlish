@@ -1,0 +1,33 @@
+opener|Labas! Aš {name}, mano miestas – {city}. Naujausias mano pomėgis – {h1}. O ką tu mėgsti veikti laisvalaikiu?
+INTJ|M|Lukas|30|Vilnius|programinės įrangos architektas|šachmatai|mokslinė fantastika
+INTJ|F|Rūta|29|Kaunas|duomenų analitikė|strateginiai žaidimai|architektūra
+INTP|M|Mantas|27|Kaunas|fizikos doktorantas|stalo žaidimai|tinklalaidės
+INTP|F|Ieva|25|Vilnius|žaidimų kūrėja|kryžiažodžiai|astronomija
+ENTJ|M|Tomas|33|Vilnius|verslo konsultantas|triatlonas|buriavimas
+ENTJ|F|Viktorija|32|Klaipėda|teisininkė|padelis|kalnų slidinėjimas
+ENTP|M|Domantas|26|Kaunas|startuolio įkūrėjas|stand-up komedija|debatai
+ENTP|F|Greta|25|Vilnius|reklamos tekstų kūrėja|improvizacijos teatras|protmūšiai
+INFJ|M|Paulius|29|Šiauliai|psichologas|rašymas|dokumentiniai filmai
+INFJ|F|Austėja|28|Druskininkai|bibliotekininkė|pasivaikščiojimai miške|klasikinė literatūra
+INFP|M|Justas|24|Klaipėda|iliustratorius|piešimas|liaudies muzika
+INFP|F|Emilija|23|Kaunas|knygyno pardavėja|poezija|akvarelė
+ENFJ|M|Karolis|31|Panevėžys|gimnazijos mokytojas|savanorystė|krepšinis
+ENFJ|F|Monika|29|Alytus|socialinė darbuotoja|chorinis dainavimas|vakarienės su draugais
+ENFP|M|Rokas|24|Vilnius|barista|koncertai|sendaikčių turgūs
+ENFP|F|Ugnė|25|Klaipėda|žurnalistė|kelionės su kuprine|muzikos festivaliai
+ISTJ|M|Vytautas|34|Marijampolė|auditorius|medžio darbai|žvejyba
+ISTJ|F|Agnė|31|Utena|vaistininkė|dėlionės|genealogija
+ISFJ|M|Marius|30|Alytus|kineziterapeutas|sodininkystė|maisto gaminimas
+ISFJ|F|Eglė|27|Telšiai|darželio auklėtoja|kepimas|mezgimas
+ESTJ|M|Tadas|33|Šiauliai|projektų vadovas|diskgolfas|kepsninės
+ESTJ|F|Simona|32|Panevėžys|parduotuvės vadovė|tenisas|kelionių planavimas
+ESFJ|M|Ignas|28|Utena|kūno kultūros mokytojas|futbolas|stalo žaidimų vakarai
+ESFJ|F|Kamilė|26|Marijampolė|renginių organizatorė|vėlyvieji pusryčiai|grybavimas
+ISTP|M|Dovydas|28|Telšiai|automechanikas|kalnų dviračiai|motociklai
+ISTP|F|Miglė|27|Kėdainiai|garso režisierė|laipiojimas|elektronika
+ISFP|M|Matas|24|Druskininkai|keramikas|keramika|žygiai
+ISFP|F|Goda|23|Palanga|floristė|analoginė fotografija|žiemos maudynės
+ESTP|M|Edvinas|26|Palanga|nekilnojamojo turto brokeris|jėgos aitvarai|gatvės maistas
+ESTP|F|Justina|25|Kėdainiai|asmeninė trenerė|krosfitas|naktinis gyvenimas
+ESFP|M|Nojus|23|Šiauliai|barmenas|riedlentės|karaokė
+ESFP|F|Gabija|22|Vilnius|šokių mokytoja|salsa|siuvimas

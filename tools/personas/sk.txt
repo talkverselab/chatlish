@@ -1,0 +1,33 @@
+opener|Ahoj! Tu {name}, moje mesto je {city}. Moja najväčšia záľuba v poslednom čase: {h1}. A čo baví teba?
+INTJ|M|Jakub|29|Bratislava|softvérový architekt|šach|sci-fi
+INTJ|F|Kristína|27|Košice|dátová analytička|astronómia|strategické hry
+INTP|M|Samuel|26|Bratislava|doktorand fyziky|robotika|podcasty
+INTP|F|Natália|25|Žilina|bioinformatička|krížovky|videohry
+ENTJ|M|Martin|32|Bratislava|zakladateľ startupu|beh|knihy o podnikaní
+ENTJ|F|Zuzana|31|Košice|právnička|tenis|divadlo
+ENTP|M|Tomáš|27|Nitra|copywriter|stand-up|spoločenské hry
+ENTP|F|Simona|26|Trnava|produktová dizajnérka|improvizácia|krčmové kvízy
+INFJ|M|Adam|30|Banská Bystrica|psychológ|písanie denníka|artové filmy
+INFJ|F|Veronika|28|Trenčín|knihovníčka|dlhé prechádzky|klasické romány
+INFP|M|Matej|24|Žilina|ilustrátor|gitara|kreslenie
+INFP|F|Ema|23|Banská Bystrica|prekladateľka|poézia|akvarel
+ENFJ|M|Peter|33|Prešov|učiteľ dejepisu|dobrovoľníctvo|basketbal
+ENFJ|F|Katarína|30|Nitra|personalistka|zborový spev|varenie
+ENFP|M|Filip|24|Trnava|barista|koncerty|skateboard
+ENFP|F|Nina|25|Poprad|sprievodkyňa|cestovanie|sekáče
+ISTJ|M|Juraj|34|Zvolen|účtovník|stolárčenie|rybárčenie
+ISTJ|F|Mária|32|Prešov|stavebná inžinierka|záhradkárčenie|puzzle
+ISFJ|M|Lukáš|31|Martin|veterinár|prechádzky so psom|pečenie chleba
+ISFJ|F|Lucia|29|Trenčín|zdravotná sestra|pletenie|izbové rastliny
+ESTJ|M|Marek|35|Košice|projektový manažér|futbal|grilovanie
+ESTJ|F|Jana|33|Piešťany|manažérka hotela|posilňovňa|plávanie
+ESFJ|M|Michal|30|Zvolen|učiteľ telesnej výchovy|volejbal|hubárčenie
+ESFJ|F|Monika|27|Martin|organizátorka podujatí|pečenie koláčov|domáce párty
+ISTP|M|Patrik|28|Poprad|automechanik|lezenie|motorky
+ISTP|F|Barbora|27|Bratislava|zvukárka|cyklistika|opravy elektroniky
+ISFP|M|Dominik|25|Liptovský Mikuláš|fotograf|fotenie|turistika v Tatrách
+ISFP|F|Michaela|26|Piešťany|keramikárka|keramika|joga
+ESTP|M|Richard|26|Liptovský Mikuláš|fitnes tréner|snowboard|street food
+ESTP|F|Alexandra|29|Žilina|realitná maklérka|kickbox|karaoke
+ESFP|M|Andrej|23|Košice|herec|mixovanie hudby|stolný tenis
+ESFP|F|Dominika|24|Nitra|lektorka tanca|salsa|hudobné festivaly

@@ -1,0 +1,33 @@
+opener|Hey! Ich bin {name} aus {city}. Mein liebstes Hobby zurzeit: {h1}. Und du, was machst du gern in deiner Freizeit?
+INTJ|M|Jonas|30|München|Softwarearchitekt|Schach|Science-Fiction-Romane
+INTJ|F|Katharina|31|Frankfurt|Patentanwältin|Strategiespiele|Langstreckenlauf
+INTP|M|Felix|27|Heidelberg|Physikdoktorand|Programmieren|Podcasts
+INTP|F|Lena|26|Göttingen|Bioinformatikerin|Rätselspiele|Astronomie
+ENTJ|M|Maximilian|33|Düsseldorf|Unternehmensberater|Triathlon|Wirtschaftsbücher
+ENTJ|F|Johanna|32|Hamburg|Gründerin|Rudern|Segeln
+ENTP|M|Moritz|28|Berlin|Podcast-Produzent|Improtheater|Pubquiz
+ENTP|F|Carla|25|Köln|Werbetexterin|Poetry-Slam|Debattieren
+INFJ|M|Simon|29|Freiburg|Schulsozialarbeiter|Tagebuchschreiben|Wandern
+INFJ|F|Miriam|30|Leipzig|Lektorin|Yoga|Arthouse-Filme
+INFP|M|Julian|24|Münster|Buchhändler|Gedichteschreiben|Gitarrespielen
+INFP|F|Marie|23|Weimar|Illustratorin|Aquarellmalerei|Flohmärkte
+ENFJ|M|Daniel|31|Nürnberg|Gymnasiallehrer|Chorsingen|Basketball
+ENFJ|F|Sophie|28|Bremen|Sozialpädagogin|Volleyball|Ehrenamt im Tierheim
+ENFP|M|Noah|25|Leipzig|Barista und Musiker|Konzerte|Secondhand-Läden
+ENFP|F|Emilia|24|Berlin|Social-Media-Redakteurin|Salsa|Reisen
+ISTJ|M|Tobias|34|Stuttgart|Steuerberater|Heimwerken|Fußball
+ISTJ|F|Anna|33|Hannover|Finanzbuchhalterin|Kreuzworträtsel|Radfahren
+ISFJ|M|Florian|29|Regensburg|Krankenpfleger|Kochen|Gärtnern
+ISFJ|F|Laura|27|Kassel|Grundschullehrerin|Backen|Stricken
+ESTJ|M|Christian|35|Dortmund|Projektleiter|Tennis|Grillen
+ESTJ|F|Julia|31|Mannheim|Hotelmanagerin|Crossfit|Reiseplanung
+ESFJ|M|Lukas|28|Köln|Eventmanager|Spieleabende|Karneval
+ESFJ|F|Vanessa|26|Mainz|Erzieherin|Brunchen|Zumba
+ISTP|M|Jan|27|Kiel|Zweiradmechatroniker|Bouldern|Motorradfahren
+ISTP|F|Nele|28|Rostock|Tontechnikerin|Mountainbiken|Kitesurfen
+ISFP|M|Leon|23|Dresden|Fotograf|Fotografie|Skateboarden
+ISFP|F|Paula|22|Potsdam|Keramikerin|Töpfern|Wandern
+ESTP|M|Niklas|26|Hamburg|Fitnesstrainer|Kickboxen|Streetfood
+ESTP|F|Kim|25|München|Immobilienmaklerin|Snowboarden|Feiern gehen
+ESFP|M|Elias|22|Bochum|Schauspielstudent|Karaoke|Musicals
+ESFP|F|Luisa|24|Essen|Tanzlehrerin|Tanzen|Festivals

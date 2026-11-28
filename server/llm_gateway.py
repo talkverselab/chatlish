@@ -1,0 +1,1073 @@
+#!/usr/bin/env python3
+"""Chatlish 로컬 LLM 게이트웨이 (2026-11-22, M6 에서 상시 실행).
+
+인터넷(talkverse.uk Worker) → [터널] → 이 게이트웨이(127.0.0.1) → [Tailscale] → PC 2060 Ollama.
+PC 의 Ollama 는 무인증이라 직접 내놓지 않는다. 이 게이트웨이가 유일한 문이다:
+  - `Authorization: Bearer <CHATLISH_LLM_KEY>` 가 맞아야 통과 (키는 Doppler keys/prd, Worker 시크릿 LLM_KEY 와 같은 값)
+  - `POST /v1/chat`(대화)·`/v1/flashcards`(카드, 3090)·`/v1/memory`(기억 메모, 2060)만 받는다. 모델·토큰 상한은 여기서 고정 — 호출자가 다른 모델·긴 생성을 시킬 수 없다.
+  - 동시 처리 상한(초과분은 503 → Worker 가 Claude 로 폴백), 본문 64KB 상한.
+환경변수: CHATLISH_LLM_KEY(필수) · LLM_UPSTREAM(주력 GB10) · LLM_BACKUP_UPSTREAM(보조 2060) · LLM_MODEL · LLM_BACKUP_MODEL
+          · TR_MODEL · TR_BACKUP_MODEL · LLM_PORT(기본 8791) · LLM_MAX_CONCURRENCY(기본 6)
+"""
+import hmac, json, os, re, sys, threading, time, urllib.request
+import lookup
+import teach  # 파서 라우팅·룩업 수집(같은 폴더 lookup.py)
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+KEY = os.environ.get("CHATLISH_LLM_KEY", "")
+# 2026-11-25 사용자 지시: GB10(ASUS GX10, Ollama 100.84.94.23:11434)이 대화·번역 주력, PC 2060 은 보조(백업).
+# 모델 핸들 = (서버 주소, 모델 이름). Qwen 계열은 쓰지 않는다(사용자 지시 2026-11-22).
+UPSTREAM = os.environ.get("LLM_UPSTREAM", "http://100.84.94.23:11434")
+BACKUP_UPSTREAM = os.environ.get("LLM_BACKUP_UPSTREAM", "http://100.127.143.37:11434")
+# 2026-11-25 GB10 실측(새 친구 프롬프트, 9개 언어 20턴): gemma4:31b-it-qat 중앙값 2.6초·최대 4.2초·12.6 tok/s·질문 하나 20/20,
+# llama3.3:70b 는 중앙값 7.2초·8초 초과 8/20·5.0 tok/s·칸나다어 잘림 → 대화는 Gemma 4 31B.
+CHAT = (UPSTREAM, os.environ.get("LLM_MODEL", "gemma4:31b-it-qat"))              # 주력 대화
+CHAT_BACKUP = (BACKUP_UPSTREAM, os.environ.get("LLM_BACKUP_MODEL", "gemma3:4b"))  # 보조 대화(전 언어)
+TR = (UPSTREAM, os.environ.get("TR_MODEL", "translategemma:27b"))                 # 주력 번역·플래시카드
+TR_BACKUP = (BACKUP_UPSTREAM, os.environ.get("TR_BACKUP_MODEL", "translategemma:4b"))
+# 빠른 번역(2026-11-28 3종 비교): GB10 12B — 2060 4B 와 속도가 같고(평균 1.0초) 품질은 더 낫다. 27B 는 평균 2.1초.
+TR_FAST = (UPSTREAM, os.environ.get("TR_FAST_MODEL", "translategemma:12b"))
+CJK = {"ko", "ja", "zh", "tw"}
+GB10_CTX = int(os.environ.get("LLM_CTX", "8192"))  # GB10 Ollama 의 OLLAMA_CONTEXT_LENGTH 와 같아야 한다
+
+
+def ctx(url, backup=4096):
+    """컨텍스트 크기. Ollama 는 요청의 num_ctx 가 올라와 있는 것과 다르면 모델을 통째로 다시 올린다(2026-11-25 GB10 하루 22회).
+    GB10 은 앱 번역·TaxQA 가 서버 기본값(8192)으로 부르므로 게이트웨이도 전부 그 값에 맞춘다. 2060 은 메모리가 작아 예전 값 유지."""
+    return GB10_CTX if url == UPSTREAM else backup
+
+
+PORT = int(os.environ.get("LLM_PORT", "8791"))
+SLOTS = threading.BoundedSemaphore(int(os.environ.get("LLM_MAX_CONCURRENCY", "6")))
+MAX_BODY = 64 * 1024
+MAX_AUDIO_BODY = 1024 * 1024   # 음성 메시지(30초 AAC ≈ 150KB, base64) — 넉넉히 1MB
+TILES_GB10 = os.environ.get("TILES_GB10", "http://100.84.94.23:8796")   # GB10 사용자 서비스 chatlish-tiles(pmtiles serve, ~/chatlish-tiles/data/planet.pmtiles)
+FACE_URL = os.environ.get("FACE_URL", "http://100.84.94.23:8795")   # GB10 컨테이너 chatlish-face(YuNet + SFace), server/face/
+MAX_PHOTO_BODY = 3 * 1024 * 1024   # 사진 세 장(각 1024px JPEG ≈ 200KB, base64)
+STT_URL = os.environ.get("STT_URL", "http://100.84.94.23:8793")   # GB10 컨테이너 chatlish-stt(Whisper large-v3), server/stt/
+MAX_TOKENS = 120
+CARD_SLOTS = threading.BoundedSemaphore(2)
+CARD_USED = [TR[1]]
+LANG = {"en": "English", "ko": "Korean", "ja": "Japanese", "zh": "Chinese (Simplified)", "tw": "Chinese (Traditional)",
+        "vi": "Vietnamese", "id": "Indonesian", "th": "Thai"}
+CARD_PROMPT = ("From this {target} practice chat, pick at most {n} expressions a CEFR {lv} {native}-speaking learner should memorise.\n"
+  "Prefer short reusable chunks (2-6 words) over whole sentences. Take natural phrases the PARTNER used. "
+  "If the LEARNER said something wrong, give the corrected natural {target} as the front. Skip trivial words.\n"
+  "For each: \"front\" = the {target} chunk; \"back\" = its meaning in {native}, written like a dictionary entry "
+  "(short noun phrase or plain dictionary form, no polite endings, no imperatives); \"example\" = one new short {target} sentence using it.\n"
+  "Return only JSON: {{\"cards\":[{{\"front\":\"\",\"back\":\"\",\"example\":\"\"}}]}}\n\nCHAT:\n{chat}")
+
+
+def card_extract(body):
+    target = LANG.get(str(body.get("targetLang") or "en"), "English")
+    native = LANG.get(str(body.get("nativeLang") or "ko"), "Korean")
+    lv = str(body.get("level") or "B1")[:4]
+    n = max(1, min(int(body.get("max") or 6), 10))
+    turns = [t for t in (body.get("history") or [])[-60:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
+    chat = "\n".join(("LEARNER: " if t.get("mine") else "PARTNER: ") + str(t["text"]).strip()[:600] for t in turns)
+    d, err = None, None
+    for url, mdl in (TR, TR_BACKUP):  # GB10 27B 가 안 되면 2060 4B
+        req = json.dumps({"model": mdl, "stream": False, "format": "json", "keep_alive": -1,
+                          "options": {"temperature": 0.2, "num_predict": 800, "num_ctx": ctx(url, 6144)},
+                          "messages": [{"role": "user", "content": CARD_PROMPT.format(target=target, native=native, lv=lv, n=n, chat=chat)}]}).encode()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=60) as r:
+                d = json.load(r)
+            CARD_USED[0] = mdl
+            break
+        except Exception as e:
+            err = e
+    if d is None:
+        raise err
+    raw = json.loads((d.get("message") or {}).get("content") or "{}")
+    cards = raw.get("cards", []) if isinstance(raw, dict) else raw
+    out = []
+    for c in cards if isinstance(cards, list) else []:
+        if not isinstance(c, dict): continue
+        front, back = str(c.get("front") or "").strip()[:200], str(c.get("back") or "").strip()[:200]
+        if front and back:
+            out.append({"front": front, "back": back, "note": "", "example": str(c.get("example") or "").strip()[:300]})
+    return out[:n]
+MAX_MESSAGES = 30
+
+# 기억 메모(2026-11-22) — 방을 나갈 때 2060 대화 모델이 "학습자에 대해 알게 된 것"을 짧게 정리한다.
+# 메모는 앱(폰)에 저장되고 다음 대화 때 Worker 가 시스템 프롬프트에 넣는다. 서버에는 남지 않는다.
+# 우선 기억(2026-11-22 사용자 지시 "중요사건은 메모해두고 항상 우선 메모리로") — 칸이 정해져 있어 새 내용이 옛 내용을 덮어쓴다.
+PRIORITY_SLOTS = ("name", "work", "home", "goal", "people", "avoid")
+MAX_EVENTS, MAX_FACTS = 3, 6
+MEMORY_PROMPT = ("You keep a friend's memory notes about a language LEARNER, based on a chat between the LEARNER and their chat PARTNER. Today is {today}.\n"
+  "EXISTING NOTES:\n{old}\n\nNEW CHAT:\n{chat}\n\n"
+  "Write ALL notes in English, even when the chat is in another language (translate; write names in Latin letters). Use ONLY things the LEARNER said about themselves. Never include facts about the PARTNER. "
+  "Never guess, and never write what they do NOT have or did NOT say. Turn \"next month\", \"last week\" into a month and year.\n"
+  "\"priority\": the most important things, CURRENT situation only, each under 15 words, \"\" if unknown or unchanged:\n"
+  "  \"name\": what to call them\n"
+  "  \"work\": current job or school. If it changed, write the NEW situation, e.g. \"quit bank job in Nov 2026, preparing to open a cafe\"\n"
+  "  \"home\": city or country they live in NOW (not a place they only plan to go)\n"
+  "  \"goal\": exam or big goal they are preparing for, with its date\n"
+  "  \"people\": partner, family, close friends, pets - with names\n"
+  "  \"avoid\": topics they asked not to talk about, or health / diet limits\n"
+  "\"events\": at most 3 BIG life events, past or upcoming, each with month and year: new job, quitting, starting a business, moving, wedding, breakup, "
+  "a baby, illness or injury, a death in the family, graduation, exam day, job interview, a trip abroad. "
+  "Meals, weekend outings, bike rides, movies and tired days are NOT events - never list them. "
+  "Most serious and most recent first. Add new big events from the new chat; if there are more than 3, drop the least important.\n"
+  "\"facts\": at most 6 small facts (likes, dislikes, hobbies, habits), each under 12 words and understandable on its own. Do not repeat priority items or events. Delete facts the new chat made untrue.\n"
+  "\"summary\": REQUIRED, never empty: one sentence under 30 words about what the two talked about in the new chat and anything left open.\n"
+  "Return only JSON: {{\"priority\":{{\"name\":\"\",\"work\":\"\",\"home\":\"\",\"goal\":\"\",\"people\":\"\",\"avoid\":\"\"}},\"events\":[\"\"],\"facts\":[\"\"],\"summary\":\"\"}}")
+EMPTY = {"", "unknown", "none", "n/a", "unchanged", "not mentioned", "null"}
+
+
+def _clean(x, n):
+    return " ".join(str(x or "").split())[:n]
+
+
+def _lines(xs, n, cap):
+    out, seen = [], set()
+    for x in xs if isinstance(xs, list) else []:
+        x = _clean(x, cap).strip("-• ")
+        if x and x.lower() not in EMPTY and x.lower() not in seen:
+            seen.add(x.lower()); out.append(x)
+    return out[:n]
+
+
+def memory_extract(body):
+    turns = [t for t in (body.get("history") or [])[-30:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
+    chat = "\n".join(("LEARNER: " if t.get("mine") else "PARTNER: ") + _clean(t["text"], 240) for t in turns)
+    old_key = body.get("key") if isinstance(body.get("key"), dict) else {}
+    old_key = {k: _clean(old_key.get(k), 120) for k in PRIORITY_SLOTS if _clean(old_key.get(k), 120)}
+    old_events = _lines(body.get("events"), MAX_EVENTS, 120)
+    old_facts = _lines(body.get("facts"), 8, 100)
+    old = ("priority: " + (json.dumps(old_key, ensure_ascii=False) if old_key else "(none)") +
+           "\nevents: " + ("; ".join(old_events) or "(none)") + "\nfacts: " + ("; ".join(old_facts) or "(none)"))
+    model = pick(body.get("lang"))
+    if model is None:
+        raise RuntimeError("warming up")
+    req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                      "options": {"temperature": 0.2, "num_predict": 380, "num_ctx": ctx(model[0])},
+                      "messages": [{"role": "user", "content": MEMORY_PROMPT.format(today=time.strftime("%B %Y"), old=old, chat=chat)}]})).encode()
+    with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=40) as r:
+        d = json.load(r)
+    raw = json.loads((d.get("message") or {}).get("content") or "{}")
+    if not isinstance(raw, dict):
+        raw = {}
+    pr = raw.get("priority") if isinstance(raw.get("priority"), dict) else {}
+    key = dict(old_key)  # 새 값이 있으면 덮어쓰고, 비어 있으면 옛 값을 지킨다(모델이 빠뜨려도 중요한 건 안 사라진다)
+    for k in PRIORITY_SLOTS:
+        v = _clean(pr.get(k), 120)
+        if v and v.lower() not in EMPTY:
+            key[k] = v
+    trivial = ("weekend", "outing", "lunch", "dinner", "bike", "bicycle", "movie", "ramen")  # 작은 모델이 일상을 사건으로 올리는 것 걸러내기
+    events = [e for e in (_lines(raw.get("events"), MAX_EVENTS + 3, 120) or old_events)
+              if not any(w in e.lower() for w in trivial)][:MAX_EVENTS]
+    taken = {v.lower() for v in key.values()}
+    # 칸에 들어갈 내용(직장·사는 곳·이름)이 작은 사실로 또 남으면 바뀐 뒤에도 옛 내용이 살아남는다 — 사실 목록에서는 뺀다.
+    slotty = ("works at", "works as", "works in", "work at", "lives in", "live in", "name is", "is from", "has a girlfriend", "has a boyfriend")
+    facts = [f for f in (_lines(raw.get("facts"), MAX_FACTS + 4, 100) or old_facts)
+             if f.lower() not in taken and not f.lower().startswith(slotty)][:MAX_FACTS]
+    return {"key": key, "events": events, "facts": facts, "summary": _clean(raw.get("summary"), 220), "model": model[1]}
+
+
+# ---- 번역 표시(2026-11-25 프롬프트 초안) -------------------------------------
+# 학습자가 모국어로 쓴 메시지는 TranslateGemma 로 학습 언어로 옮기고 앞에 [translated from Korean] 을 붙여 봇에게 준다.
+# 언어 판별은 문자 체계로만 한다 — 모국어와 학습 언어의 문자가 같으면(예: 영어↔독일어) 불확실하므로 번역하지 않고 원문 그대로.
+SUGGEST_PROMPT = """You help a language learner decide what to say next in a chat with a friend.
+
+- The learner is practising {target} at CEFR {level}. Their native language is {native}.
+- Recent chat:
+{chat}
+{draft}
+Write ONE natural reply the LEARNER could send next, as a ladder of the SAME meaning at three difficulty steps:
+- A2: very simple words, one short clause.
+- B1: everyday natural phrasing.
+- B2: how a native speaker would text it, with one idiomatic or nuanced touch.
+Each step is at most 15 words, in {target} only, casual texting tone, and fits the last message of the chat.
+"intent" is the meaning of the reply in {native}, under 12 words.
+
+Reply with JSON only:
+{{"intent": "...", "rungs": [{{"band": "A2", "text": "..."}}, {{"band": "B1", "text": "..."}}, {{"band": "B2", "text": "..."}}]}}"""
+
+
+def verify_photo(body):
+    """사진인증: 프로필 사진 + 정면 셀카 + 고개 돌린 셀카 → GB10 얼굴 대조. 사진은 어디에도 저장하지 않는다."""
+    req = json.dumps({"profile": body.get("profile"), "front": body.get("front"), "pose": body.get("pose"), "challenge": "turn"}).encode()
+    with urllib.request.urlopen(urllib.request.Request(FACE_URL + "/verify", req, {"Content-Type": "application/json"}), timeout=20) as r:
+        d = json.loads(r.read())
+    return {k: d.get(k) for k in ("result", "reason", "score", "ms")}
+
+
+def face_detect(body):
+    """프로필 사진에 얼굴이 보이는지(2026-11-27, 올린 사진 자동 검사). 사진은 저장하지 않는다."""
+    req = json.dumps({"image": body.get("image")}).encode()
+    with urllib.request.urlopen(urllib.request.Request(FACE_URL + "/detect", req, {"Content-Type": "application/json"}), timeout=15) as r:
+        d = json.loads(r.read())
+    return {"faces": int(d.get("faces") or 0), "ratio": float(d.get("ratio") or 0)}
+
+
+def transcribe(body):
+    """음성 메시지 받아쓰기(2026-11-26): GB10 Whisper large-v3. 음성은 어디에도 저장하지 않는다."""
+    req = json.dumps({"audio": body.get("audio", ""), "target": str(body.get("targetLang", ""))[:12],
+                      "native": str(body.get("nativeLang", ""))[:12]}).encode()
+    with urllib.request.urlopen(urllib.request.Request(STT_URL + "/transcribe", req, {"Content-Type": "application/json"}), timeout=25) as r:
+        d = json.loads(r.read())
+    text, lang = str(d.get("text", ""))[:1200], str(d.get("lang", ""))
+    out = {"text": text, "lang": lang, "sec": d.get("sec", 0), "model": "whisper-large-v3"}
+    conf = d.get("conf")
+    # 학습 언어가 아닌 말(모국어)로 말했으면 학습 언어로 옮겨서 올린다(사용자 지시 2026-11-26). 원문은 original 로 같이 준다.
+    base = lambda c: {"tw": "zh"}.get(str(c or "").lower().split("-")[0], str(c or "").lower().split("-")[0])
+    tcode = str(body.get("targetLang", ""))
+    # 억양이 강하면 받아쓰기 모델이 "모국어로 말했다"고 잘못 고르는데 글은 학습 언어 글자로 나온다(2026-11-28 확인).
+    # 글자가 학습 언어 것이고 모국어 글자와 다르면 학습 언어로 말한 것으로 본다 — 번역하지 않고, 발음 점수는 2점을 넘기지 않는다.
+    accent = bool(text and lang and base(lang) != base(tcode) and SCRIPT.get(base(tcode)) and text_script(text) == SCRIPT.get(base(tcode))
+                  and SCRIPT.get(base(str(body.get("nativeLang", "")))) not in (None, SCRIPT.get(base(tcode))))
+    if accent:
+        lang = out["lang"] = tcode
+        conf = min(float(conf), 0.7) if isinstance(conf, (int, float)) else 0.7
+        d["low"] = max(float(d.get("low") or 0), 0.3)
+    if text and lang and base(lang) != base(tcode):
+        try:
+            name = LANG.get(tcode.lower(), LANG.get(base(tcode), ""))
+            if name:
+                out["text"] = translate_to_target(text, lang, name, limits=(12, 8))
+                out["original"], out["translated"] = text, True
+        except Exception:
+            pass   # 번역 실패 — 받아쓴 글 그대로 올린다
+    elif text and isinstance(conf, (int, float)) and len(text.split()) + len(text) // 12 >= 2:
+        # 학습 언어로 말했다 → 발음 점수(5점 만점). 받아쓰기 모델의 인식 신뢰도로 어림한 값이다(음소 단위 채점이 아님).
+        score = pron_score(conf, d.get("low") or 0)
+        out["pron"], out["conf"] = score, conf
+        if score <= 3:   # 잘 안 들린 문장 → "이 문장을 말하신 건가요?" 후보 2개
+            try:
+                name = LANG.get(tcode.lower(), LANG.get(base(tcode), "")) or "the target language"
+                out["candidates"] = pron_candidates(text, name, str(body.get("prev") or "")[:300], str(body.get("level") or "B1")[:4])
+            except Exception as e:
+                sys.stderr.write("%s pron candidates failed: %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), type(e).__name__))
+    return out
+
+
+SCRIPT = {"en": "latin", "es": "latin", "fr": "latin", "de": "latin", "it": "latin", "pt": "latin", "nl": "latin", "sv": "latin", "pl": "latin",
+          "cs": "latin", "hr": "latin", "ro": "latin", "tr": "latin", "vi": "latin", "id": "latin", "fil": "latin", "ms": "latin",
+          "ko": "hangul", "ja": "kana", "zh": "han", "ru": "cyrillic", "bg": "cyrillic", "uk": "cyrillic", "ar": "arabic", "fa": "arabic",
+          "ur": "arabic", "he": "hebrew", "th": "thai", "hi": "devanagari", "el": "greek"}
+
+
+def text_script(text):
+    """글의 주된 글자 종류. 일본어는 가나가 하나라도 있으면 kana, 한자만 있으면 han."""
+    n = {}
+    for ch in text:
+        o = ord(ch)
+        k = ("hangul" if 0xAC00 <= o <= 0xD7A3 or 0x1100 <= o <= 0x11FF else "kana" if 0x3040 <= o <= 0x30FF else
+             "han" if 0x4E00 <= o <= 0x9FFF else "cyrillic" if 0x0400 <= o <= 0x04FF else "arabic" if 0x0600 <= o <= 0x06FF else
+             "hebrew" if 0x0590 <= o <= 0x05FF else "thai" if 0x0E00 <= o <= 0x0E7F else "devanagari" if 0x0900 <= o <= 0x097F else
+             "greek" if 0x0370 <= o <= 0x03FF else "latin" if ch.isalpha() and o < 0x250 else None)
+        if k:
+            n[k] = n.get(k, 0) + 1
+    if not n:
+        return None
+    if n.get("kana"):
+        return "kana"
+    return max(n, key=n.get)
+
+
+def pron_score(conf, low):
+    """인식 신뢰도(글자 조각 평균 확률) → 1~5점. 기준은 어림값이다 — 실제 학습자 녹음으로 다시 맞춰야 한다."""
+    s = 5 if conf >= 0.93 else 4 if conf >= 0.86 else 3 if conf >= 0.76 else 2 if conf >= 0.62 else 1
+    if low >= 0.25 and s > 3:   # 평균은 높아도 몇 군데가 크게 흔들렸으면 한 단계 내린다
+        s -= 1
+    return s
+
+
+PRON_PROMPT = """A {level}-level learner of {target} said one sentence aloud. Their pronunciation was unclear, so speech recognition may have misheard some words.
+Speech recognition heard: "{heard}"
+{prev}Write the 2 most likely sentences the learner MEANT to say, in natural, correct {target}. Keep the learner's meaning and level; fix only what was probably misheard or mispronounced. The two must differ from each other. If the heard sentence already makes sense, use it (lightly corrected) as the first.
+Return only JSON: {{"c": ["sentence 1", "sentence 2"]}}"""
+
+
+def pron_candidates(heard, target, prev, level):
+    model = pick()
+    if model is None:
+        return []
+    prompt = PRON_PROMPT.format(level=level, target=target, heard=heard[:400],
+                                prev=('Their chat partner had just said: "%s"\n' % prev) if prev else "")
+    req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                      "options": {"temperature": 0.3, "num_predict": 160, "num_ctx": ctx(model[0])},
+                      "messages": [{"role": "user", "content": prompt}]})).encode()
+    with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=12) as r:
+        c = json.loads((json.load(r).get("message") or {}).get("content") or "{}").get("c") or []
+    out = []
+    for x in c:
+        x = " ".join(str(x).split())[:300]
+        if x and x not in out:
+            out.append(x)
+    return out[:2]
+
+
+REPORT_PROMPT = """You are a careful {target} teacher writing a learning report for a {native}-speaking learner (self-reported CEFR {level}).
+Below is their recent chat. Line types:
+- LEARNER: what the learner wrote in {target} by themselves. This is what you evaluate.
+- SUGGESTED: a sentence the app wrote for the learner (they only tapped it). Context only: never correct or score it.
+- VOICE: the learner spoke in {native} and the app translated it. Shown as "<what they said in {native}> => <app translation>". It shows what they wanted to say but could not yet say in {target}. Do not correct it; use it only for "wanted".
+- EARLIER: a learner sentence that a previous report already reviewed. Context only: never correct or score it again.
+- PARTNER: the other side. Context only: never evaluate.
+
+Rules:
+- Judge only what is really in the LEARNER lines. Never invent a mistake. If a sentence is fine, leave it out.
+- It is a chat: ignore capital letters and missing final punctuation. A typo counts only if it is repeated.
+- Quote the learner exactly in "original".
+- Write every explanation in {native}. Keep {target} examples in {target}.
+- Be specific and kind. No general advice that could apply to anyone. Do not praise attitude or effort.
+
+Score three axes from the LEARNER lines only (0-100 each, with one short note in {native} that points to evidence in their sentences):
+- naturalness: do their sentences sound like what a native speaker would actually say (word choice, collocations, chat register)?
+- utility: do they use expressions that are frequent and reusable in many situations, and can they get everyday meanings across?
+- learning: are they reaching beyond the easiest forms (new structures, longer or linked sentences, varied vocabulary) so that the next level is in sight?
+
+Return JSON only, in this shape:
+{{"summary": "<2 sentences in {native}: what they can already do, and the one thing to work on>",
+ "level_estimate": "<A1|A2|B1|B2|C1, from the evidence>",
+ "axes": {{"naturalness": {{"score": <0-100>, "note": "<{native}>"}}, "utility": {{"score": <0-100>, "note": "<{native}>"}}, "learning": {{"score": <0-100>, "note": "<{native}>"}}}},
+ "corrections": [{{"original": "<learner sentence>", "better": "<natural {target} version>", "why": "<one short reason in {native}>"}}],
+ "weaknesses": [{{"title": "<short name in {native}>", "detail": "<one sentence in {native}>", "example": "<wrong> → <right>"}}],
+ "wanted": [{{"native": "<what they said in {native}, from a VOICE line>", "target": "<a natural {target} sentence for it that fits their level>", "tip": "<one short note in {native}: the key word or pattern to remember>"}}],
+ "next": ["<one concrete thing to practise next, in {native}>"]}}
+Limits: corrections at most 5 (most useful first), weaknesses at most 4 (patterns that repeat or matter most), wanted at most 4 (only from VOICE lines; empty list if there are none), next at most 3.
+
+CHAT:
+{chat}"""
+REPORT_MIN = 10
+REPORTS = {}                          # id → {"t": 시각, "status": running|done|error, "result": …} — 메모리에만, 1시간 뒤 지움
+REPORT_SLOT = threading.Semaphore(1)  # 리포트는 길다(수백 토큰) — 한 번에 한 건
+
+
+def _report_run(rid, body):
+    try:
+        tcode, ncode = str(body.get("targetLang") or "en"), str(body.get("nativeLang") or "ko")
+        target = LANG.get(tcode) or ALL_LANG.get(tcode) or "English"
+        native = LANG.get(ncode) or ALL_LANG.get(ncode) or "Korean"
+        turns = [t for t in (body.get("turns") or [])[-80:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
+        one = lambda v, n=400: " ".join(str(v or "").split())[:n]
+
+        def line(t):
+            if not t.get("mine"):
+                return "PARTNER: " + one(t["text"])
+            if t.get("tr") and one(t.get("orig")):
+                return "VOICE: " + one(t.get("orig"), 300) + " => " + one(t["text"], 300)
+            if t.get("old"):
+                return "EARLIER: " + one(t["text"])
+            return ("SUGGESTED: " if t.get("sug") else "LEARNER: ") + one(t["text"])
+        chat = "\n".join(line(t) for t in turns)
+        chat = chat[-5500:]            # num_ctx 4096 에 들어가게(프롬프트 + 답 900 토큰)
+        with REPORT_SLOT:
+            model = pick(tcode)
+            if model is None:
+                raise RuntimeError("warming up")
+            req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                              "options": {"temperature": 0.2, "num_predict": 1000, "num_ctx": ctx(model[0])},
+                              "messages": [{"role": "user", "content": REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)}]})).encode()
+            t0 = time.time()
+            with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=420) as r:
+                raw = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
+        txt = lambda v, n: " ".join(str(v or "").split())[:n]
+        ax = raw.get("axes") or {}
+        num = lambda v: max(0, min(100, int(float(v)))) if str(v).replace(".", "", 1).isdigit() else 0
+        out = {"summary": txt(raw.get("summary"), 400), "level": txt(raw.get("level_estimate"), 4),
+               "axes": {k: {"score": num((ax.get(k) or {}).get("score") if isinstance(ax.get(k), dict) else ax.get(k)),
+                            "note": txt((ax.get(k) or {}).get("note"), 200) if isinstance(ax.get(k), dict) else ""}
+                        for k in ("naturalness", "utility", "learning")},
+               "corrections": [{"original": txt(c.get("original"), 300), "better": txt(c.get("better"), 300), "why": txt(c.get("why"), 200)}
+                               for c in (raw.get("corrections") or [])[:5] if isinstance(c, dict) and txt(c.get("better"), 300)],
+               "weaknesses": [{"title": txt(w.get("title"), 60), "detail": txt(w.get("detail"), 240), "example": txt(w.get("example"), 200)}
+                              for w in (raw.get("weaknesses") or [])[:4] if isinstance(w, dict) and txt(w.get("title"), 60)],
+               "wanted": [{"native": txt(w.get("native"), 240), "target": txt(w.get("target"), 240), "tip": txt(w.get("tip"), 200)}
+                          for w in (raw.get("wanted") or [])[:4] if isinstance(w, dict) and txt(w.get("target"), 240)],
+               "next": [txt(x, 200) for x in (raw.get("next") or [])[:3] if txt(x, 200)],
+               "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "ms": int((time.time() - t0) * 1000)}
+        if not out["summary"]:
+            raise RuntimeError("empty")
+        REPORTS[rid].update(status="done", result=out)
+    except Exception as e:
+        REPORTS[rid].update(status="error", error=type(e).__name__)
+
+
+def report_start(body):
+    """학습 리포트(2026-11-26): 대화를 받아 뒤에서 분석을 시작하고 번호만 돌려준다. 앱이 /v1/report/get 으로 물어 본다.
+    대화 원문은 저장하지 않는다 — 결과만 메모리에 1시간."""
+    # 직접 쓴 문장이 REPORT_MIN 개는 있어야 분석한다(사용자 지시 2026-11-26 "최소 10개는 분석해야 한다. 대화 10개를 묶어서 리포트 하나로")
+    turns = [t for t in (body.get("turns") or []) if isinstance(t, dict) and t.get("mine") and not t.get("sug") and not t.get("old")
+             and not t.get("tr") and str(t.get("text") or "").strip()]
+    if len(turns) < REPORT_MIN:
+        raise ValueError("too few")
+    now = time.time()
+    for k in [k for k, v in REPORTS.items() if now - v["t"] > 3600]:
+        REPORTS.pop(k, None)
+    rid = os.urandom(8).hex()
+    REPORTS[rid] = {"t": now, "status": "running"}
+    threading.Thread(target=_report_run, args=(rid, body), daemon=True).start()
+    return {"id": rid, "status": "running"}
+
+
+def report_get(body):
+    r = REPORTS.get(str(body.get("id") or ""))
+    if not r:
+        return {"status": "gone"}
+    return {"status": r["status"], "result": r.get("result"), "error": r.get("error"), "sec": int(time.time() - r["t"])}
+
+
+def translate_text(body):
+    """글 번역(2026-11-26): 앱의 번역 버튼·번역 시트. 예전에는 폰이 PC Ollama 로 직접 갔다(Tailscale 필요, 모델이 없어 실패)."""
+    text = str(body.get("text") or "").strip()[:1500]
+    to = str(body.get("to") or "").strip()[:40]
+    src = str(body.get("from") or "").strip()[:40]
+    if not text or not to:
+        raise ValueError("bad request")
+    src = "the source language" if src.lower() in ("", "auto") else src
+    # 번역 품질 선택(2026-11-28): fast = GB10 12B 먼저(평균 1.0초), 그 밖 = GB10 27B 먼저(평균 2.1초). 2060 4B 는 둘 다 안 될 때.
+    fast = str(body.get("quality") or "") == "fast"
+    key = (text, to.lower())
+    with TR_LOCK:
+        if key in TEXT_CACHE:   # 27B 가 미리 만들어 둔 번역이 있으면 fast 요청에도 그것을 준다
+            return {"text": TEXT_CACHE[key], "model": "cache", "cached": True}
+        if fast and key + ("fast",) in TEXT_CACHE:
+            return {"text": TEXT_CACHE[key + ("fast",)], "model": "cache", "cached": True}
+    prompt = (f"You are a professional translator into {to}. Accurately convey the meaning and nuances of the original text "
+              f"while adhering to {to} grammar, vocabulary, and cultural sensitivities. Produce only the {to} translation, "
+              f"without any additional explanations or commentary. Please translate the following text from {src} into {to}:\n\n\n{text}")
+    order = ((TR_FAST, 10), (TR, 20), (TR_BACKUP, 12)) if fast else ((TR, 20), (TR_FAST, 10), (TR_BACKUP, 12))
+    for (url, mdl), limit in order:
+        if (url, mdl) not in LOADED:
+            continue
+        req = json.dumps({"model": mdl, "stream": False, "keep_alive": -1,
+                          "options": {"temperature": 0.1, "num_predict": 600, "num_ctx": ctx(url)},
+                          "messages": [{"role": "user", "content": prompt}]}).encode()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=limit) as r:
+                out = ((json.load(r).get("message") or {}).get("content") or "").strip()
+            if out:
+                with TR_LOCK:
+                    if len(TEXT_CACHE) > 4000:
+                        TEXT_CACHE.clear()
+                    TEXT_CACHE[key if (url, mdl) == TR else key + ("fast",)] = out
+                return {"text": out, "model": mdl}
+        except Exception:
+            pass
+    raise RuntimeError("no translation")
+
+
+TEXT_CACHE = {}                      # (원문, 도착 언어 이름) → 번역문
+PRE_SLOT = threading.Semaphore(2)    # 미리 번역은 동시에 2건까지만(대화를 밀어내지 않게)
+# 앱의 Language.name(영어 이름)과 같아야 번역 버튼이 캐시에 맞는다
+APP_LANG_NAME = {"ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Chinese", "tw": "Chinese (TW)", "vi": "Vietnamese",
+                 "mn": "Mongolian", "id": "Indonesian"}
+
+
+def pretranslate(reply, native, fast=False):
+    """봇 답을 보낸 직후 모국어 번역을 미리 만들어 둔다(2026-11-26 사용자 "번역이 좀 느리네") — 번역 버튼을 누르면 바로 나온다."""
+    name = APP_LANG_NAME.get(str(native or "").lower().split("-")[0])
+    if not name or not PRE_SLOT.acquire(blocking=False):
+        return
+    try:
+        translate_text({"text": reply, "from": "auto", "to": name, "quality": "fast" if fast else "best"})   # 무료는 12B, Pro 는 27B(2026-11-28)
+    except Exception:
+        pass
+    finally:
+        PRE_SLOT.release()
+
+
+def suggest(body):
+    """문장 추천(표현 사다리) — 대화 흐름에 맞는 다음 답 하나를 A2·B1·B2 세 단계로. 쓰다 만 글(draft)이 있으면 그 뜻으로."""
+    tcode = str(body.get("targetLang") or "en")
+    target = LANG.get(tcode) or ALL_LANG.get(tcode) or "English"
+    ncode = str(body.get("nativeLang") or "ko")
+    native = LANG.get(ncode) or ALL_LANG.get(ncode) or "Korean"
+    lv = str(body.get("level") or "B1")[:4]
+    turns = [t for t in (body.get("history") or [])[-8:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
+    # 미리 만들어 둔 것(봇 답 직후 presuggest)이 있으면 바로 준다 — 쓰다 만 글이 없을 때만
+    last_bot = next((str(t["text"]).strip() for t in reversed(turns) if not t.get("mine")), "")
+    ckey = (tcode, lv[:2], last_bot)
+    if not str(body.get("draft") or "").strip() and last_bot and not body.get("fresh"):
+        with TR_LOCK:
+            hit = SUG_CACHE.get(ckey)
+            ev = SUG_INFLIGHT.get(ckey)
+        if hit:
+            return dict(hit, cached=True)
+        if ev is not None:   # 같은 것을 미리 만드는 중 — 또 만들지 말고 그 결과를 기다린다
+            ev.wait(45)
+            with TR_LOCK:
+                hit = SUG_CACHE.get(ckey)
+            if hit:
+                return dict(hit, cached=True)
+    mine_ev = None
+    if not str(body.get("draft") or "").strip() and last_bot:
+        with TR_LOCK:
+            if ckey not in SUG_INFLIGHT:
+                mine_ev = SUG_INFLIGHT[ckey] = threading.Event()
+    try:
+        return _suggest_make(body, target, native, lv, turns, ckey, last_bot)
+    finally:
+        if mine_ev is not None:
+            with TR_LOCK:
+                SUG_INFLIGHT.pop(ckey, None)
+            mine_ev.set()
+
+
+SUG_INFLIGHT = {}
+
+
+def _suggest_make(body, target, native, lv, turns, ckey, last_bot):
+    chat = "\n".join(("LEARNER: " if t.get("mine") else "FRIEND: ") + str(t["text"]).strip()[:400] for t in turns) or "(the chat has just started)"
+    d = str(body.get("draft") or "").strip()[:300]
+    draft = ('The learner started typing (possibly in their own language): "%s". Build the ladder for THAT meaning.\n' % d.replace('"', "'")) if d else ""
+    model = pick(body.get("targetLang"))
+    if model is None:
+        raise RuntimeError("warming up")
+    req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                      "options": {"temperature": 0.7, "num_predict": 220, "num_ctx": ctx(model[0])},
+                      "messages": [{"role": "user", "content": SUGGEST_PROMPT.format(target=target, native=native, level=lv, chat=chat, draft=draft)}]})).encode()
+    with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=40) as r:
+        raw = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
+    rungs = []
+    for x in (raw.get("rungs") or [])[:3]:
+        band, text = str((x or {}).get("band") or "")[:2].upper(), " ".join(str((x or {}).get("text") or "").split())[:200]
+        if band in ("A2", "B1", "B2") and text:
+            rungs.append({"band": band, "text": text})
+    if not rungs:
+        raise RuntimeError("empty")
+    out = {"intent": " ".join(str(raw.get("intent") or "").split())[:80], "rungs": rungs, "model": model[1]}
+    if not d and last_bot:
+        with TR_LOCK:
+            if len(SUG_CACHE) > 2000:
+                SUG_CACHE.clear()
+            SUG_CACHE[ckey] = out
+    return out
+
+
+SUG_CACHE = {}                       # (학습 언어 코드, 레벨, 봇의 마지막 말) → 추천 3단계
+# 처리량 개선(2026-11-26 사용자 "처리량 개선 좋다"): 추천 미리 만들기는 기본 꺼짐 — 메시지마다 약 100토큰을 써서 GB10 한 대가
+# 받는 사용자 수를 절반으로 줄였다(메시지당 160 → 약 70토큰). ✦ 를 누를 때만 만든다. 다시 켜려면 run_llm_gateway.sh 에 PRESUGGEST=1.
+PRESUGGEST = os.environ.get("PRESUGGEST", "0") == "1"
+SUG_SLOT = threading.Semaphore(1)    # 미리 만들기는 한 번에 한 건
+try:   # 앱 언어 55개의 영어 이름(build_personas.py 가 만든 표) — LANG 에 없는 언어의 추천이 영어로 나오던 것을 막는다
+    ALL_LANG = {x["code"]: x["en"] for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "data", "persona_langs.json"), encoding="utf-8"))}
+except Exception:
+    ALL_LANG = {}
+
+
+def presuggest(system, messages, reply, lang, native):
+    """봇 답을 보낸 직후 다음 답 추천을 미리 만들어 둔다(2026-11-26) — ✦ 를 누르면 바로 나온다. 친구 방만(코치 방은 문제 풀이라 쓰지 않음)."""
+    if not SUG_SLOT.acquire(blocking=False):
+        return
+    try:
+        m = re.search(r"CEFR ([A-C][12])", system)
+        hist = [{"mine": x["role"] == "user", "text": x["content"]} for x in messages[-7:]] + [{"mine": False, "text": reply}]
+        suggest({"targetLang": lang, "nativeLang": native, "level": m.group(1) if m else "B1", "history": hist, "fresh": True})
+    except Exception:
+        pass
+    finally:
+        SUG_SLOT.release()
+
+
+SCRIPT_RANGES = {
+    "hangul": ((0x1100, 0x11FF), (0x3130, 0x318F), (0xAC00, 0xD7A3)),
+    "kana": ((0x3040, 0x30FF),),
+    "han": ((0x4E00, 0x9FFF), (0x3400, 0x4DBF)),
+    "cyrillic": ((0x0400, 0x04FF),),
+    "arabic": ((0x0600, 0x06FF), (0x0750, 0x077F)),
+    "hebrew": ((0x0590, 0x05FF),),
+    "greek": ((0x0370, 0x03FF),),
+    "thai": ((0x0E00, 0x0E7F),),
+    "devanagari": ((0x0900, 0x097F),),
+    "bengali": ((0x0980, 0x09FF),),
+    "gurmukhi": ((0x0A00, 0x0A7F),),
+    "gujarati": ((0x0A80, 0x0AFF),),
+    "tamil": ((0x0B80, 0x0BFF),),
+    "telugu": ((0x0C00, 0x0C7F),),
+    "kannada": ((0x0C80, 0x0CFF),),
+    "malayalam": ((0x0D00, 0x0D7F),),
+}
+LANG_SCRIPT = {"ko": "hangul", "ja": "kana", "zh": "han", "tw": "han", "ru": "cyrillic", "uk": "cyrillic", "bg": "cyrillic",
+               "sr": "cyrillic", "ar": "arabic", "fa": "arabic", "ur": "arabic", "he": "hebrew", "el": "greek", "th": "thai",
+               "hi": "devanagari", "mr": "devanagari", "bn": "bengali", "pa": "gurmukhi", "gu": "gujarati", "ta": "tamil",
+               "te": "telugu", "kn": "kannada", "ml": "malayalam"}
+NATIVE_NAME = {"ko": "Korean", "ja": "Japanese", "zh": "Chinese", "tw": "Chinese", "ru": "Russian", "uk": "Ukrainian",
+               "ar": "Arabic", "fa": "Persian", "ur": "Urdu", "he": "Hebrew", "el": "Greek", "th": "Thai", "hi": "Hindi",
+               "bn": "Bengali", "bg": "Bulgarian", "sr": "Serbian", "mr": "Marathi", "pa": "Punjabi", "gu": "Gujarati",
+               "ta": "Tamil", "te": "Telugu", "kn": "Kannada", "ml": "Malayalam"}
+TR_CACHE = {}   # (원문, 학습 언어) → 번역문. 지난 턴의 메시지는 매 요청에 다시 오므로 다시 번역하지 않는다.
+TR_LOCK = threading.Lock()
+
+
+def script_of(code):
+    return LANG_SCRIPT.get(str(code or "").lower().split("-")[0])
+
+
+def in_script(ch, script):
+    o = ord(ch)
+    return any(a <= o <= b for a, b in SCRIPT_RANGES[script])
+
+
+def written_in_native(text, native, lang):
+    """모국어 문자로 쓴 메시지인가. 확실할 때만 True."""
+    ns, ts = script_of(native), script_of(lang)
+    if not ns or ns == ts:
+        return False
+    letters = [c for c in text if c.isalpha()]
+    if len(letters) < 2:
+        return False
+    hit = sum(1 for c in letters if in_script(c, ns))
+    if ns == "kana":  # 일본어는 한자가 섞인다 — 가나가 조금만 있어도 일본어(단, 학습 언어가 한자권이 아닐 때는 한자도 센다)
+        if ts != "han":
+            hit += sum(1 for c in letters if in_script(c, "han"))
+        return sum(1 for c in letters if in_script(c, "kana")) >= 1 and hit / len(letters) >= 0.5
+    return hit / len(letters) >= 0.6
+
+
+def translate_to_target(text, native, target, limits=(3, 2)):
+    key = (text, target)
+    with TR_LOCK:
+        if key in TR_CACHE:
+            return TR_CACHE[key]
+    src = NATIVE_NAME.get(str(native).lower().split("-")[0], "the source language")
+    prompt = (f"You are a professional translator into {target}. Accurately convey the meaning and nuances of the original text "
+              f"while adhering to {target} grammar, vocabulary, and cultural sensitivities. Produce only the {target} translation, "
+              f"without any additional explanations or commentary. Please translate the following text from {src} into {target}:\n\n\n{text}")
+    out = ""
+    for (url, mdl), limit in ((TR, limits[0]), (TR_BACKUP, limits[1])):  # 대화 전체가 8초 한도 — 오래 기다리지 않는다
+        if (url, mdl) not in LOADED:
+            continue
+        req = json.dumps({"model": mdl, "stream": False, "keep_alive": -1, "options": {"temperature": 0.1, "num_predict": 200, "num_ctx": ctx(url)},
+                          "messages": [{"role": "user", "content": prompt}]}).encode()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=limit) as r:
+                out = " ".join(((json.load(r).get("message") or {}).get("content") or "").split())
+            if out:
+                break
+        except Exception:
+            pass
+    if not out:
+        raise RuntimeError("no translation")
+    with TR_LOCK:
+        if len(TR_CACHE) > 5000:
+            TR_CACHE.clear()
+        TR_CACHE[key] = out
+    return out
+
+
+def tag_translated(messages, native, lang, target):
+    """모국어로 쓴 학습자 메시지를 번역+표시로 바꾼다. 캐시에 없는 것은 최근 2개까지만 새로 번역(8초 한도), 실패하면 원문 그대로."""
+    if not target or not script_of(native) or script_of(native) == script_of(lang):
+        return messages, 0
+    src = NATIVE_NAME.get(str(native).lower().split("-")[0], "another language")
+    budget, n = 2, 0
+    for m in reversed(messages):
+        if m["role"] != "user" or not written_in_native(m["content"], native, lang):
+            continue
+        key = (m["content"], target)
+        with TR_LOCK:
+            cached = TR_CACHE.get(key)
+        if cached is None:
+            if budget <= 0:
+                continue
+            budget -= 1
+            try:
+                cached = translate_to_target(m["content"][:600], native, target)
+            except Exception as e:
+                sys.stderr.write("%s translate-tag failed: %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), type(e).__name__))
+                budget = 0
+                continue
+        m["content"] = f"[translated from {src}] {cached}"
+        n += 1
+    return messages, n
+
+
+
+def no_think(mdl, body):
+    """Gemma 4 는 생각(thinking) 기능이 있다 — 켜지면 60토큰을 생각에 다 쓴다. 대화·메모·점검은 끈다."""
+    if mdl.startswith("gemma4"):
+        body["think"] = False
+    return body
+
+
+def ollama_stream(system, messages, max_tokens, temperature, model, limit=12):
+    """글자가 만들어지는 대로 내준다(2026-11-28 스트리밍). limit = 첫 조각까지·조각 사이의 기다림 한도."""
+    body = json.dumps(no_think(model[1], {
+        "model": model[1], "stream": True, "keep_alive": -1,
+        "options": {"temperature": temperature, "num_predict": max_tokens, "num_ctx": ctx(model[0])},
+        "messages": [{"role": "system", "content": system}] + messages,
+    })).encode()
+    req = urllib.request.Request(model[0] + "/api/chat", body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=limit) as r:
+        for line in r:
+            if not line.strip():
+                continue
+            d = json.loads(line)
+            piece = (d.get("message") or {}).get("content") or ""
+            if piece:
+                yield piece
+            if d.get("done"):
+                return
+
+
+def ollama_chat(system, messages, max_tokens, temperature, model, limit=12):
+    body = json.dumps(no_think(model[1], {
+        "model": model[1],
+        "stream": False,
+        "keep_alive": -1,  # 2060 HDD 첫 로딩이 ~60초 — 내리지 않는다
+        "options": {"temperature": temperature, "num_predict": max_tokens, "num_ctx": ctx(model[0])},
+        "messages": [{"role": "system", "content": system}] + messages,
+    })).encode()
+    req = urllib.request.Request(model[0] + "/api/chat", body, {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=limit) as r:  # Worker 는 8초(코치 20초)에 포기한다 — 오래 붙잡지 않는다
+            return json.load(r)
+    except Exception:
+        if limit <= 12:
+            BAD[model] = time.time() + 120  # 다음 요청은 다른 모델로. warmer 점검이 통과하면 바로 풀린다
+        raise
+
+
+LOADED = set()      # 마지막으로 확인한 "2060 에 올라와 있는 모델"
+LOADED_AT = {}        # 서버 주소 → 마지막 확인 시각
+RETRY_AFTER = {}    # 모델 → 다음 로딩 시도 시각
+BAD = {}            # 모델 → 이 시각까지 쓰지 않음(올라와 있다고 나오지만 답을 못 내는 상태 — 2026-11-23 llama 러너가 밤새 멈춰 있었다)
+FAILS = {}          # 모델 → 연속 점검 실패 횟수
+
+
+def usable(m):
+    return m in LOADED and time.time() >= BAD.get(m, 0)
+
+
+def probe(h):
+    """올라와 있는 모델이 실제로 답하는지 한 토큰으로 확인. 두 번 연속 실패하면 내렸다가(keep_alive 0) 다음 주기에 다시 올린다."""
+    url, mdl = h
+    body = json.dumps(no_think(mdl, {"model": mdl, "stream": False, "keep_alive": -1, "options": {"num_predict": 1, "num_ctx": ctx(url)},
+                       "messages": [{"role": "user", "content": "hi"}]})).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request(url + "/api/chat", body, {"Content-Type": "application/json"}), timeout=45).read()
+        FAILS.pop(h, None); BAD.pop(h, None)
+        return
+    except Exception:
+        pass
+    FAILS[h] = FAILS.get(h, 0) + 1
+    BAD[h] = time.time() + (60 if FAILS[h] < 3 else 300)  # 2026-11-27: GB10 을 다른 작업과 같이 쓸 때 한 번 늦었다고 5분씩 빼면 대화가 통째로 멈췄다
+    sys.stderr.write("%s warmer: %s loaded but not answering (%d)\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), mdl, FAILS[h]))
+    if FAILS[h] >= 4:
+        try:
+            body = json.dumps({"model": mdl, "keep_alive": 0, "prompt": "", "stream": False}).encode()
+            urllib.request.urlopen(urllib.request.Request(url + "/api/generate", body, {"Content-Type": "application/json"}), timeout=60).read()
+            sys.stderr.write("%s warmer: unloaded stuck %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), mdl))
+            FAILS.pop(h, None); LOADED.discard(h)
+        except Exception as e:
+            sys.stderr.write("%s warmer: unload %s failed %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), mdl, type(e).__name__))
+
+
+def refresh(url, timeout=3):
+    try:
+        with urllib.request.urlopen(url + "/api/ps", timeout=timeout) as r:
+            names = {m.get("name") for m in json.load(r).get("models", [])}
+        for h in [h for h in LOADED if h[0] == url]:
+            LOADED.discard(h)
+        LOADED.update((url, n) for n in names)
+        LOADED_AT[url] = time.time()
+        return True
+    except Exception:
+        return False
+
+
+def pick(lang=None):
+    """대화·메모 모델. GB10 주력이 올라와 답하면 그것, 아니면 2060 보조, 둘 다 없으면 None(→ 503).
+    이미 올라와 있는 모델로만 보낸다 — 안 올라온 모델로 보내면 요청이 끊길 때 Ollama 가 진행 중인 로딩까지 취소한다(2026-11-22 사고).
+    로딩은 warmer 만 길게 기다리며 한다."""
+    for h in (CHAT, CHAT_BACKUP):
+        if time.time() - LOADED_AT.get(h[0], 0) > 20:
+            refresh(h[0])  # 실패하면 마지막으로 본 목록을 그대로 쓴다
+        if usable(h):
+            return h
+    return None
+
+
+def warmer(url, handles):
+    """2분마다 이 서버에 모델이 올라와 있는지 보고, 없으면 올린다(서버마다 스레드 하나). 로딩은 15분까지 기다리고 실패하면 5분 뒤 다시."""
+    tag = "gb10" if url == UPSTREAM else "2060"
+    while True:
+        try:
+            if refresh(url, 10):
+                for h in (handles() if callable(handles) else handles):
+                    mdl = h[1]
+                    if h in LOADED:
+                        probe(h)
+                        continue
+                    if time.time() < RETRY_AFTER.get(h, 0):
+                        continue
+                    RETRY_AFTER[h] = time.time() + 300
+                    sys.stderr.write("%s warmer[%s]: %s not loaded -> loading\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), tag, mdl))
+                    body = json.dumps({"model": mdl, "keep_alive": -1, "prompt": "", "stream": False}).encode()
+                    urllib.request.urlopen(urllib.request.Request(url + "/api/generate", body,
+                                           {"Content-Type": "application/json"}), timeout=900).read()
+                    RETRY_AFTER.pop(h, None); LOADED.add(h); LOADED_AT[url] = time.time()
+                    sys.stderr.write("%s warmer[%s]: loaded %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), tag, mdl))
+            else:
+                sys.stderr.write("%s warmer[%s]: ps timeout\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), tag))
+        except Exception as e:
+            sys.stderr.write("%s warmer[%s]: %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), tag, type(e).__name__))
+        time.sleep(120)
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "chatlish-llm/1"
+
+    def log_message(self, fmt, *args):  # 본문·키는 남기지 않는다
+        sys.stderr.write("%s %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), fmt % args))
+
+    def _send(self, code, obj):
+        data = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _authed(self):
+        got = self.headers.get("Authorization", "")
+        return bool(KEY) and hmac.compare_digest(got, "Bearer " + KEY)
+
+    def do_GET(self):
+        if self.path == "/health":
+            return self._send(200, {"ok": True})
+        # 지도 타일(2026-11-26, 직접 운영): /v1/tiles/z/x/y.
+        #   먼저 GB10 의 전 세계 전체 지도(planet.pmtiles, 줌 0~15, pmtiles serve 100.84.94.23:8796)를 보고,
+        #   없거나 실패하면 줌 11 까지는 M6 의 world_z11(127.0.0.1:8794)로 대신한다. 없는 타일은 204.
+        m = re.match(r"^/v1/tiles/(\d{1,2})/(\d{1,7})/(\d{1,7})$", self.path)
+        if m:
+            if not self._authed():
+                return self._send(401, {"error": "unauthorized"})
+            z = int(m.group(1))
+            srcs = [TILES_GB10 + "/planet/%s/%s/%s.mvt" % m.groups()]
+            if z <= 11:
+                srcs.append("http://127.0.0.1:8794/world_z11/%s/%s/%s.mvt" % m.groups())
+            data, enc, code, src = b"", None, 204, ""
+            for i, u in enumerate(srcs):
+                try:
+                    req = urllib.request.Request(u, headers={"Accept-Encoding": "gzip"})
+                    with urllib.request.urlopen(req, timeout=4 if i == 0 else 8) as r:
+                        data, enc, code, src = r.read(), r.headers.get("Content-Encoding"), 200, ("gb10" if i == 0 else "m6")
+                    break
+                except urllib.error.HTTPError as e:
+                    # GB10 에 파일이 아직 없으면 404 — 다음 출처로. 파일은 있는데 그 타일만 없으면(바다 등) 204.
+                    code = 204 if e.code in (204, 404) else 502
+                    if e.code == 204:
+                        break
+                except Exception:
+                    code = 502
+            if not data and code == 200:
+                code = 204
+            self.send_response(code)
+            self.send_header("Content-Type", "application/x-protobuf")
+            if src:
+                self.send_header("X-Tile-Source", src)
+            if enc and data:
+                self.send_header("Content-Encoding", enc)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            if data:
+                self.wfile.write(data)
+            return
+        self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        if not self._authed():
+            return self._send(401, {"error": "unauthorized"})
+        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach"):
+            return self._send(404, {"error": "not found"})
+        n = int(self.headers.get("Content-Length") or 0)
+        if n <= 0 or n > (MAX_AUDIO_BODY if self.path == "/v1/transcribe" else MAX_PHOTO_BODY if self.path in ("/v1/verify/photo", "/v1/face/detect") else MAX_BODY):
+            return self._send(413, {"error": "bad size"})
+        if self.path in ("/v1/report", "/v1/report/get"):
+            try:
+                body = json.loads(self.rfile.read(n))
+                return self._send(200, report_start(body) if self.path == "/v1/report" else report_get(body))
+            except ValueError:
+                return self._send(400, {"error": "too few turns"})
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path == "/v1/teach":
+            # 클라우드 예비 경로용(2026-11-28): 코치 단원·친구 방 연습 초점 글만 내준다 — Worker 가 Haiku 로 넘길 때 붙인다.
+            try:
+                body = json.loads(self.rfile.read(n))
+                system, target = str(body.get("system") or "")[:6000], str(body.get("target") or "English")[:40]
+                seed, turns = str(body.get("seed") or "")[:120], body.get("turns")
+                coach = str(body.get("coach") or "")[:60]
+                if coach and teach.has(coach):
+                    return self._send(200, {"block": teach.block(coach, seed, turns, target, system), "coach": True})
+                if body.get("focus"):
+                    return self._send(200, {"block": teach.focus_block(str(body.get("focus"))[:60], seed, turns, target, system), "coach": False})
+                return self._send(200, {"block": "", "coach": False})
+            except Exception as e:
+                return self._send(502, {"error": "teach: " + type(e).__name__})
+        if self.path == "/v1/face/detect":
+            try:
+                return self._send(200, face_detect(json.loads(self.rfile.read(n))))
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path == "/v1/verify/photo":
+            try:
+                return self._send(200, verify_photo(json.loads(self.rfile.read(n))))
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path == "/v1/translate":
+            try:
+                body = json.loads(self.rfile.read(n))
+                t0 = time.time()
+                out = translate_text(body)
+                out["ms"] = int((time.time() - t0) * 1000)
+                return self._send(200, out)
+            except ValueError:
+                return self._send(400, {"error": "bad request"})
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path == "/v1/transcribe":
+            try:
+                body = json.loads(self.rfile.read(n))
+            except Exception:
+                return self._send(400, {"error": "bad request"})
+            t0 = time.time()
+            try:
+                out = transcribe(body)
+                out["ms"] = int((time.time() - t0) * 1000)
+                return self._send(200, out)
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path == "/v1/flashcards":
+            try:
+                body = json.loads(self.rfile.read(n))
+            except Exception:
+                return self._send(400, {"error": "bad request"})
+            if not CARD_SLOTS.acquire(timeout=30):
+                return self._send(503, {"error": "busy"})
+            t0 = time.time()
+            try:
+                cards = card_extract(body)
+                return self._send(200, {"cards": cards, "model": CARD_USED[0], "ms": int((time.time() - t0) * 1000)})
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+            finally:
+                CARD_SLOTS.release()
+        if self.path == "/v1/suggest":
+            try:
+                body = json.loads(self.rfile.read(n))
+            except Exception:
+                return self._send(400, {"error": "bad request"})
+            if not SLOTS.acquire(timeout=6):
+                return self._send(503, {"error": "busy"})
+            t0 = time.time()
+            try:
+                out = suggest(body)
+                out["ms"] = int((time.time() - t0) * 1000)
+                return self._send(200, out)
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+            finally:
+                SLOTS.release()
+        if self.path == "/v1/memory":
+            try:
+                body = json.loads(self.rfile.read(n))
+            except Exception:
+                return self._send(400, {"error": "bad request"})
+            if not SLOTS.acquire(timeout=20):  # 대화와 같은 2060 슬롯 — 급하지 않으니 더 오래 줄 선다
+                return self._send(503, {"error": "busy"})
+            t0 = time.time()
+            try:
+                out = memory_extract(body)
+                out["ms"] = int((time.time() - t0) * 1000)
+                return self._send(200, out)
+            except Exception as e:
+                return self._send(502, {"error": "upstream: " + type(e).__name__})
+            finally:
+                SLOTS.release()
+        try:
+            body = json.loads(self.rfile.read(n))
+            system = str(body.get("system") or "")[:6000]
+            messages = [
+                {"role": "assistant" if m.get("role") == "assistant" else "user",
+                 "content": str(m.get("content") or "")[:2000]}
+                for m in (body.get("messages") or [])[-MAX_MESSAGES:]
+            ]
+            max_tokens = max(16, min(int(body.get("max_tokens") or 90), MAX_TOKENS))
+            temperature = max(0.0, min(float(body.get("temperature") or 0.8), 1.2))
+            model = pick(body.get("lang"))
+            native, lang, target = str(body.get("native") or "")[:8], str(body.get("lang") or "en")[:8], str(body.get("target") or "")[:40]
+            if not messages:
+                raise ValueError("no messages")
+            # 코치 방: 자체 커리큘럼의 학습 항목을 붙여 문제를 내게 한다(teach.py·curriculum.py, 2026-11-27 — 책 조각은 TEACH_SOURCE=books 일 때만)
+            limit = 12
+            coach = str(body.get("coach") or "")[:60]
+            if coach and teach.has(coach):
+                system += teach.block(coach, str(body.get("seed") or "")[:120], body.get("turns"), target or "English", system)
+                max_tokens, limit = 170, 28   # 문제를 읽어 줘야 해서 길다
+            elif body.get("focus"):   # 나라별 AI 친구 방: 같은 커리큘럼의 항목을 대화 속에 녹인다(문제는 내지 않음, 2026-11-27)
+                system += teach.focus_block(str(body.get("focus"))[:60], str(body.get("seed") or "")[:120], body.get("turns"), target or "English", system)
+        except Exception:
+            return self._send(400, {"error": "bad request"})
+        if model is None:
+            return self._send(503, {"error": "warming up"})
+        if not SLOTS.acquire(timeout=4):  # 잠깐 줄 서게 하고(대부분 1~2초 안에 빈다), 4초 넘게 밀리면 503 → Worker 가 Claude 로
+            return self._send(503, {"error": "busy"})
+        t0 = time.time()
+        try:
+            original = messages[-1]["content"] if messages[-1]["role"] == "user" else ""
+            messages, translated = tag_translated(messages, native, lang, target)
+            seen = messages[-1]["content"]
+            if original and lookup.SERVE:  # 룩업 서빙(기본 꺼짐): 검수 통과한 답이 맞으면 참고로 붙인다
+                system += lookup.reference(system, original, seen, lang)
+            if body.get("stream"):
+                # 스트리밍: 한 줄에 사건 하나(SSE). d = 글자 조각, 마지막에 done + 전체 답.
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                def ev(o):
+                    self.wfile.write(b"data: " + json.dumps(o, ensure_ascii=False).encode() + b"\n\n")
+                    self.wfile.flush()
+                parts = []
+                try:
+                    for piece in ollama_stream(system, messages, max_tokens, temperature, model, limit):
+                        parts.append(piece)
+                        ev({"d": piece})
+                    reply = " ".join("".join(parts).split())
+                    if not reply:
+                        raise RuntimeError("empty")
+                    ev({"done": True, "reply": reply, "model": model[1], "translated": translated, "ms": int((time.time() - t0) * 1000)})
+                except (BrokenPipeError, ConnectionResetError):
+                    return
+                except Exception as e:
+                    try:
+                        ev({"error": "upstream: " + type(e).__name__})
+                    except Exception:
+                        pass
+                    return
+            else:
+              d = ollama_chat(system, messages, max_tokens, temperature, model, limit)
+              reply = " ".join((d.get("message") or {}).get("content", "").split())  # 줄바꿈·겹공백 정리
+              if not reply:
+                raise RuntimeError("empty")
+              self._send(200, {"reply": reply, "model": model[1], "backend": "gb10" if model[0] == UPSTREAM else "2060", "tokens": d.get("eval_count", 0), "translated": translated,
+                             "ms": int((time.time() - t0) * 1000)})
+            threading.Thread(target=pretranslate, args=(reply, native, not body.get("pro")), daemon=True).start()
+            if PRESUGGEST and not coach:
+                threading.Thread(target=presuggest, args=(system, messages, reply, lang, native), daemon=True).start()
+            if original:  # 파서 라우팅·룩업 수집 — 응답을 보낸 뒤 뒤에서(대화 지연 없음)
+                threading.Thread(target=lookup.observe, args=(system, original, seen, reply, lang, target), daemon=True).start()
+        except Exception as e:
+            self._send(502, {"error": "upstream: " + type(e).__name__})
+        finally:
+            SLOTS.release()
+
+
+if __name__ == "__main__":
+    if not KEY:
+        sys.exit("CHATLISH_LLM_KEY 가 없음 — Doppler keys/prd 에서 주입해 실행")
+    threading.Thread(target=warmer, args=(UPSTREAM, (CHAT, TR, TR_FAST)), daemon=True).start()
+    # 2060 은 6GB 라 한 번에 한 모델만 올라간다(2026-11-27 재설치, MAX_LOADED_MODELS=1) — 대화 보조만 올려 두고,
+    # 번역 보조는 쓸 때 올라온다(그때 대화 보조가 밀려나고, 2분 안에 warmer 가 다시 올린다).
+    # 2026-11-28: 평소에는 빠른 번역용 translategemma:4b 를 올려 두고, GB10 대화 모델이 안 될 때만 대화 보조(gemma3:4b)로 바꿔 올린다.
+    threading.Thread(target=warmer, args=(BACKUP_UPSTREAM, (CHAT_BACKUP,)), daemon=True).start()  # 빠른 번역이 GB10 12B 로 정해져 2060 은 다시 대화 보조만 올려 둔다(번역 보조 4B 는 쓸 때 올라온다)
+    ThreadingHTTPServer.request_queue_size = 128  # 기본 5 는 동시 8건에서 연결이 끊긴다(2026-11-22 부하 시험)
+    ThreadingHTTPServer.daemon_threads = True
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

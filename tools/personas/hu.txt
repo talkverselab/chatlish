@@ -1,0 +1,33 @@
+opener|Szia! {name} vagyok, {city} az otthonom. Mostanában a kedvenc időtöltésem: {h1}. Te mivel töltöd szívesen a szabadidődet?
+INTJ|M|Bence|29|Budapest|szoftverarchitekt|sakk|sci-fi regények
+INTJ|F|Eszter|27|Budapest|adatelemző|csillagászat|stratégiai játékok
+INTP|M|Ádám|26|Szeged|fizikus doktorandusz|robotika|podcastok
+INTP|F|Réka|25|Debrecen|bioinformatikus|keresztrejtvény|videójátékok
+ENTJ|M|Máté|32|Budapest|startupalapító|futás|üzleti könyvek
+ENTJ|F|Zsófia|31|Győr|ügyvéd|tenisz|színház
+ENTP|M|Dániel|27|Pécs|szövegíró|stand-up|társasjátékok
+ENTP|F|Dóra|26|Budapest|termékdizájner|improvizáció|kocsmakvíz
+INFJ|M|Balázs|30|Eger|pszichológus|naplóírás|művészfilmek
+INFJ|F|Anna|28|Sopron|könyvtáros|hosszú séták|klasszikus regények
+INFP|M|Kristóf|24|Pécs|illusztrátor|gitározás|rajzolás
+INFP|F|Lilla|23|Szeged|műfordító|versírás|akvarellfestés
+ENFJ|M|Gergő|33|Miskolc|történelemtanár|önkénteskedés|kosárlabda
+ENFJ|F|Judit|30|Kecskemét|HR-menedzser|kóruséneklés|főzés
+ENFP|M|Márk|24|Debrecen|barista|koncertek|gördeszkázás
+ENFP|F|Luca|25|Veszprém|idegenvezető|utazás|turkálók
+ISTJ|M|Zoltán|34|Székesfehérvár|könyvelő|fafaragás|horgászat
+ISTJ|F|Ágnes|32|Szombathely|építőmérnök|kertészkedés|kirakók
+ISFJ|M|Tamás|31|Nyíregyháza|állatorvos|kutyasétáltatás|kenyérsütés
+ISFJ|F|Kata|29|Eger|ápolónő|kötés|szobanövények
+ESTJ|M|Gábor|35|Győr|projektmenedzser|foci|bográcsozás
+ESTJ|F|Krisztina|33|Balatonfüred|szállodavezető|konditerem|úszás
+ESFJ|M|Péter|30|Kecskemét|testnevelő tanár|röplabda|gombászás
+ESFJ|F|Boglárka|27|Miskolc|rendezvényszervező|tortasütés|házibulik
+ISTP|M|Attila|28|Sopron|autószerelő|falmászás|motorozás
+ISTP|F|Nóra|27|Budapest|hangmérnök|kerékpározás|elektronikai barkácsolás
+ISFP|M|Levente|25|Veszprém|fotós|fotózás|túrázás
+ISFP|F|Fanni|26|Székesfehérvár|keramikus|korongozás|jóga
+ESTP|M|Norbert|26|Balatonfüred|személyi edző|snowboardozás|street food
+ESTP|F|Viktória|29|Nyíregyháza|ingatlanközvetítő|kick-box|karaoke
+ESFP|M|Dávid|23|Szombathely|színész|DJ-zés|asztalitenisz
+ESFP|F|Petra|24|Debrecen|tánctanár|salsa|zenei fesztiválok

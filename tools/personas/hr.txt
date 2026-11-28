@@ -1,0 +1,33 @@
+opener|Hej! Ja sam {name}, moj grad je {city}. Moj glavni hobi u zadnje vrijeme: {h1}. A što ti voliš raditi u slobodno vrijeme?
+INTJ|M|Luka|29|Zagreb|softverski arhitekt|šah|znanstvena fantastika
+INTJ|F|Petra|27|Zagreb|podatkovna analitičarka|astronomija|strateške igre
+INTP|M|Filip|26|Zagreb|doktorand fizike|robotika|podcasti
+INTP|F|Lucija|25|Rijeka|bioinformatičarka|križaljke|videoigre
+ENTJ|M|Marko|32|Zagreb|osnivač startupa|trčanje|poslovne knjige
+ENTJ|F|Ivana|31|Split|odvjetnica|tenis|kazalište
+ENTP|M|Karlo|27|Osijek|copywriter|stand-up|društvene igre
+ENTP|F|Dora|26|Rijeka|produkt dizajnerica|improvizacija|pub kvizovi
+INFJ|M|Matej|30|Varaždin|psiholog|pisanje dnevnika|art filmovi
+INFJ|F|Marta|28|Samobor|knjižničarka|duge šetnje|klasični romani
+INFP|M|Fran|24|Pula|ilustrator|gitara|crtanje
+INFP|F|Lana|23|Zadar|prevoditeljica|poezija|akvarel
+ENFJ|M|Ivan|33|Slavonski Brod|profesor povijesti|volontiranje|košarka
+ENFJ|F|Katarina|30|Osijek|voditeljica ljudskih resursa|zborsko pjevanje|kuhanje
+ENFP|M|Borna|24|Split|barista|koncerti|skejtanje
+ENFP|F|Tea|25|Dubrovnik|turistička vodičica|putovanja|second hand dućani
+ISTJ|M|Tomislav|34|Karlovac|računovođa|stolarija|ribolov
+ISTJ|F|Marija|32|Varaždin|građevinska inženjerka|vrtlarenje|slagalice
+ISFJ|M|Josip|31|Slavonski Brod|veterinar|šetnje sa psom|pečenje kruha
+ISFJ|F|Martina|29|Karlovac|medicinska sestra|pletenje|sobne biljke
+ESTJ|M|Hrvoje|35|Osijek|voditelj projekata|nogomet|roštilj
+ESTJ|F|Nikolina|33|Rovinj|direktorica hotela|teretana|plivanje
+ESFJ|M|Petar|30|Šibenik|nastavnik tjelesnog|odbojka|kartanje bele
+ESFJ|F|Maja|27|Samobor|organizatorica događanja|pečenje kolača|kućna druženja
+ISTP|M|Ante|28|Šibenik|brodomehaničar|jedrenje|motocikli
+ISTP|F|Paula|27|Zagreb|tonska majstorica|biciklizam|popravljanje elektronike
+ISFP|M|Domagoj|25|Zadar|fotograf|fotografija|planinarenje
+ISFP|F|Ema|26|Rovinj|keramičarka|keramika|joga
+ESTP|M|Dino|26|Makarska|fitness trener|ronjenje|ulična hrana
+ESTP|F|Ana|29|Split|agentica za nekretnine|kickboxing|karaoke
+ESFP|M|Nikola|23|Pula|glumac|puštanje glazbe|stolni tenis
+ESFP|F|Mia|24|Makarska|plesna instruktorica|salsa|glazbeni festivali

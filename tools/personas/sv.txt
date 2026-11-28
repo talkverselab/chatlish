@@ -1,0 +1,33 @@
+opener|Hej! Jag heter {name} och bor i {city}. Just nu är jag helt inne på {h1}. Vad gillar du att göra på fritiden?
+INTJ|M|Erik|30|Stockholm|systemarkitekt|schack|science fiction-romaner
+INTJ|F|Karin|29|Uppsala|statistiker|strategispel|arkitektur
+INTP|M|Oscar|27|Lund|doktorand i fysik|brädspel|poddar
+INTP|F|Maja|25|Linköping|spelutvecklare|korsord|astronomi
+ENTJ|M|Gustav|33|Stockholm|managementkonsult|triathlon|segling
+ENTJ|F|Johanna|32|Göteborg|affärsjurist|padel|skidåkning
+ENTP|M|Viktor|26|Malmö|startupgrundare|ståuppkomik|debatter
+ENTP|F|Sara|25|Stockholm|copywriter|improvisationsteater|quizkvällar
+INFJ|M|Anton|29|Umeå|psykolog|skrivande|dokumentärfilmer
+INFJ|F|Linnea|28|Visby|bibliotekarie|långpromenader|klassiska romaner
+INFP|M|Elias|24|Göteborg|illustratör|teckning|folkmusik
+INFP|F|Alva|23|Uppsala|bokhandelsbiträde|poesi|akvarellmålning
+ENFJ|M|Johan|31|Västerås|gymnasielärare|volontärarbete|innebandy
+ENFJ|F|Hanna|29|Örebro|kurator|körsång|matlagning med vänner
+ENFP|M|Filip|24|Malmö|barista|livemusik|loppisfynd
+ENFP|F|Ebba|25|Göteborg|journalist|tågluffning|musikfestivaler
+ISTJ|M|Henrik|34|Norrköping|revisor|snickeri|fiske
+ISTJ|F|Amanda|31|Linköping|apotekare|pussel|släktforskning
+ISFJ|M|Andreas|30|Örebro|sjuksköterska|trädgårdsarbete|matlagning
+ISFJ|F|Elin|27|Helsingborg|förskollärare|bakning|stickning
+ESTJ|M|Karl|33|Västerås|projektledare|golf|grillning
+ESTJ|F|Emma|32|Stockholm|butikschef|tennis|reseplanering
+ESFJ|M|Simon|28|Helsingborg|idrottslärare|fotboll|spelkvällar
+ESFJ|F|Frida|26|Norrköping|eventkoordinator|brunch|middagsbjudningar
+ISTP|M|Linus|28|Luleå|fordonsmekaniker|skoteråkning|isfiske
+ISTP|F|Saga|27|Umeå|ljudtekniker|klättring|elektronikbyggen
+ISFP|M|Isak|24|Visby|keramiker|keramik|vandring
+ISFP|F|Moa|23|Malmö|florist|analogfoto|kallbad
+ESTP|M|Sebastian|26|Stockholm|fastighetsmäklare|kitesurfing|gatumat
+ESTP|F|Julia|25|Göteborg|personlig tränare|crossfit|utekvällar
+ESFP|M|Adam|23|Lund|bartender|skateboard|karaoke
+ESFP|F|Elsa|22|Luleå|dansinstruktör|salsa|sömnad

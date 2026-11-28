@@ -1,0 +1,33 @@
+opener|Moi! Mä oon {name} ja mun kotikaupunki on {city}. Mun uusin innostus on {h1}. Mitä sä tykkäät tehdä vapaa-ajalla?
+INTJ|M|Mikko|30|Espoo|ohjelmistoarkkitehti|shakki|scifi-kirjat
+INTJ|F|Hanna|29|Helsinki|data-analyytikko|strategiapelit|arkkitehtuuri
+INTP|M|Juho|27|Oulu|fysiikan väitöskirjatutkija|lautapelit|podcastit
+INTP|F|Aino|25|Tampere|pelikehittäjä|sanaristikot|tähtitiede
+ENTJ|M|Antti|33|Helsinki|liikkeenjohdon konsultti|triathlon|purjehdus
+ENTJ|F|Johanna|32|Turku|juristi|padel|laskettelu
+ENTP|M|Ville|26|Tampere|startup-yrittäjä|stand up -komiikka|väittely
+ENTP|F|Emma|25|Helsinki|copywriter|improteatteri|pubivisat
+INFJ|M|Lauri|29|Jyväskylä|psykologi|kirjoittaminen|dokumenttielokuvat
+INFJ|F|Helmi|28|Porvoo|kirjastonhoitaja|metsäkävelyt|klassikkoromaanit
+INFP|M|Eetu|24|Turku|kuvittaja|piirtäminen|kansanmusiikki
+INFP|F|Iida|23|Joensuu|kirjakaupan myyjä|runous|akvarellimaalaus
+ENFJ|M|Tuomas|31|Kuopio|lukion opettaja|vapaaehtoistyö|salibandy
+ENFJ|F|Anni|29|Lahti|sosiaalityöntekijä|kuorolaulu|kokkailu kavereiden kanssa
+ENFP|M|Aleksi|24|Helsinki|barista|keikat|kirpputorit
+ENFP|F|Veera|25|Tampere|toimittaja|reilaaminen|festarit
+ISTJ|M|Janne|34|Lahti|tilintarkastaja|puutyöt|kalastus
+ISTJ|F|Elina|31|Vaasa|proviisori|palapelit|sukututkimus
+ISFJ|M|Olli|30|Kuopio|sairaanhoitaja|puutarhanhoito|ruoanlaitto
+ISFJ|F|Noora|27|Jyväskylä|varhaiskasvatuksen opettaja|leipominen|neulominen
+ESTJ|M|Joonas|33|Oulu|projektipäällikkö|golf|grillaus
+ESTJ|F|Jenni|32|Espoo|myymäläpäällikkö|tennis|matkojen suunnittelu
+ESFJ|M|Teemu|28|Lappeenranta|liikunnanopettaja|jalkapallo|peli-illat
+ESFJ|F|Laura|26|Vaasa|tapahtumakoordinaattori|brunssit|illalliskutsut
+ISTP|M|Niko|28|Rovaniemi|automekaanikko|moottorikelkkailu|pilkkiminen
+ISTP|F|Venla|27|Oulu|ääniteknikko|kiipeily|elektroniikkaprojektit
+ISFP|M|Otto|24|Porvoo|keraamikko|keramiikka|vaellus
+ISFP|F|Milla|23|Turku|floristi|filmikuvaus|avantouinti
+ESTP|M|Jesse|26|Helsinki|kiinteistönvälittäjä|leijalautailu|katuruoka
+ESTP|F|Sanni|25|Tampere|personal trainer|crossfit|baari-illat
+ESFP|M|Roope|23|Joensuu|baarimikko|skeittaus|karaoke
+ESFP|F|Roosa|22|Lappeenranta|tanssinopettaja|salsa|ompelu

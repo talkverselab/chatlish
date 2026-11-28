@@ -1,0 +1,33 @@
+opener|Hei! Mina olen {name} ja mu kodulinn on {city}. Mu uusim hobi on {h1}. Mida sulle vabal ajal teha meeldib?
+INTJ|M|Martin|30|Tallinn|tarkvaraarhitekt|male|ulmekirjandus
+INTJ|F|Kadri|29|Tartu|andmeanalüütik|strateegiamängud|arhitektuur
+INTP|M|Karl|27|Tartu|füüsika doktorant|lauamängud|taskuhäälingud
+INTP|F|Liis|25|Tallinn|mänguarendaja|ristsõnad|astronoomia
+ENTJ|M|Kristjan|33|Tallinn|juhtimiskonsultant|triatlon|purjetamine
+ENTJ|F|Helena|32|Tartu|jurist|padel|mäesuusatamine
+ENTP|M|Rasmus|26|Tallinn|idufirma asutaja|püstijalakomöödia|väitlemine
+ENTP|F|Laura|25|Pärnu|copywriter|improteater|mälumäng
+INFJ|M|Mihkel|29|Viljandi|psühholoog|kirjutamine|dokumentaalfilmid
+INFJ|F|Maarja|28|Haapsalu|raamatukoguhoidja|metsamatkad|klassikaline kirjandus
+INFP|M|Joosep|24|Viljandi|illustraator|joonistamine|pärimusmuusika
+INFP|F|Kertu|23|Tartu|raamatupoe müüja|luule|akvarellmaal
+ENFJ|M|Markus|31|Rakvere|gümnaasiumiõpetaja|vabatahtlik töö|korvpall
+ENFJ|F|Mari|29|Paide|sotsiaaltöötaja|koorilaul|kokkamine sõpradega
+ENFP|M|Sander|24|Tallinn|barista|kontserdid|taaskasutuspoed
+ENFP|F|Triin|25|Pärnu|ajakirjanik|seljakotirännud|muusikafestivalid
+ISTJ|M|Tanel|34|Rakvere|audiitor|puutöö|kalapüük
+ISTJ|F|Kristiina|31|Kuressaare|proviisor|pusled|suguvõsauurimine
+ISFJ|M|Siim|30|Võru|füsioterapeut|aiandus|kokkamine
+ISFJ|F|Johanna|27|Rapla|lasteaiaõpetaja|küpsetamine|kudumine
+ESTJ|M|Kaspar|33|Narva|projektijuht|discgolf|grillimine
+ESTJ|F|Grete|32|Tallinn|kaupluse juhataja|tennis|reiside planeerimine
+ESFJ|M|Taavi|28|Paide|kehalise kasvatuse õpetaja|jalgpall|lauamänguõhtud
+ESFJ|F|Karoliina|26|Haapsalu|ürituskorraldaja|saunaõhtud|õhtusöögid sõpradega
+ISTP|M|Rauno|28|Võru|automehaanik|maastikurattasõit|mootorrattad
+ISTP|F|Eliise|27|Rapla|helitehnik|ronimine|orienteerumine
+ISFP|M|Marten|24|Kuressaare|keraamik|keraamika|matkamine
+ISFP|F|Merilin|23|Valga|florist|filmifotograafia|talisuplus
+ESTP|M|Henri|26|Pärnu|kinnisvaramaakler|lohesurf|tänavatoit
+ESTP|F|Sandra|25|Narva|personaaltreener|crossfit|ööelu
+ESFP|M|Oliver|23|Valga|baarmen|rulatamine|karaoke
+ESFP|F|Anna|22|Tallinn|tantsuõpetaja|salsa|õmblemine

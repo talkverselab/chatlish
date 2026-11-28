@@ -1,0 +1,33 @@
+opener|Salut ! Moi c'est {name}, j'habite à {city}. Ma passion du moment : {h1}. Et toi, tu fais quoi de ton temps libre ?
+INTJ|M|Antoine|30|Grenoble|architecte logiciel|les échecs|les romans de science-fiction
+INTJ|F|Camille|31|Paris|analyste financière|les jeux de stratégie|la course à pied
+INTP|M|Hugo|27|Toulouse|doctorant en physique|la programmation|les podcasts
+INTP|F|Clémence|26|Rennes|chercheuse en linguistique|les mots croisés|l'astronomie
+ENTJ|M|Maxime|33|Lyon|consultant en stratégie|le triathlon|les biographies d'entrepreneurs
+ENTJ|F|Margaux|32|Bordeaux|avocate d'affaires|l'aviron|la voile
+ENTP|M|Théo|28|Nantes|réalisateur de podcasts|l'improvisation théâtrale|les soirées quiz
+ENTP|F|Jade|25|Lille|conceptrice-rédactrice|le stand-up|les débats
+INFJ|M|Julien|29|Strasbourg|psychologue scolaire|l'écriture|la randonnée
+INFJ|F|Pauline|30|Angers|bibliothécaire|le yoga|le cinéma d'auteur
+INFP|M|Bastien|24|Montpellier|libraire|la poésie|la guitare
+INFP|F|Louise|23|Annecy|illustratrice|l'aquarelle|les brocantes
+ENFJ|M|Thomas|31|Clermont-Ferrand|professeur d'histoire|le chant choral|le basket
+ENFJ|F|Sarah|28|Marseille|éducatrice spécialisée|le bénévolat|le volley
+ENFP|M|Lucas|25|Bordeaux|barista et musicien|les concerts|les friperies
+ENFP|F|Manon|24|Lyon|chargée de communication|la salsa|les voyages
+ISTJ|M|Nicolas|34|Dijon|expert-comptable|le bricolage|le foot
+ISTJ|F|Élodie|33|Tours|contrôleuse de gestion|les puzzles|le vélo
+ISFJ|M|Romain|29|Nancy|infirmier|la cuisine|le jardinage
+ISFJ|F|Marion|27|Rouen|professeure des écoles|la pâtisserie|le tricot
+ESTJ|M|Guillaume|35|Paris|chef de projet|le tennis|les barbecues
+ESTJ|F|Aurélie|32|Nice|directrice d'hôtel|le crossfit|l'organisation de voyages
+ESFJ|M|Quentin|28|Lille|responsable événementiel|les soirées jeux de société|les apéros entre amis
+ESFJ|F|Laura|26|Toulouse|sage-femme|le brunch|la zumba
+ISTP|M|Alexis|27|Brest|mécanicien cycles|l'escalade|la moto
+ISTP|F|Océane|28|La Rochelle|ingénieure du son|le VTT|le kitesurf
+ISFP|M|Enzo|23|Marseille|photographe|la photo|le skate
+ISFP|F|Léa|22|Aix-en-Provence|céramiste|la poterie|la randonnée
+ESTP|M|Mathis|26|Biarritz|coach sportif|le surf|la street food
+ESTP|F|Inès|25|Paris|agente immobilière|la boxe|les soirées en ville
+ESFP|M|Yanis|22|Lyon|comédien|le karaoké|les comédies musicales
+ESFP|F|Chloé|24|Montpellier|professeure de danse|la danse|les festivals

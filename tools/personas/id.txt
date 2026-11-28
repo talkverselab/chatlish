@@ -1,0 +1,33 @@
+opener|Hai! Aku {name}, tinggal di {city}. Akhir-akhir ini aku lagi suka banget {h1}. Kalau kamu, biasanya ngapain pas lagi santai?
+INTJ|M|Arya|30|Jakarta|programmer backend|main catur|baca novel fiksi ilmiah
+INTJ|F|Nadia|28|Bandung|analis data|baca novel misteri|nonton film dokumenter
+INTP|M|Dimas|26|Yogyakarta|mahasiswa S2 fisika|ngoding|main game puzzle
+INTP|F|Laras|25|Depok|peneliti linguistik|ngisi teka-teki silang|dengerin podcast sains
+ENTJ|M|Reza|32|Jakarta|pendiri startup|lari pagi|baca buku bisnis
+ENTJ|F|Citra|31|Surabaya|konsultan manajemen|main tenis|dengerin podcast keuangan
+ENTP|M|Bagas|27|Tangerang Selatan|produser konten video|nonton stand-up comedy|main board game
+ENTP|F|Tiara|25|Jakarta|copywriter|debat|nyobain kafe baru
+INFJ|M|Fajar|29|Solo|guru BK|nulis jurnal|nonton film indie
+INFJ|F|Anisa|27|Bogor|pustakawan|baca buku|dengerin musik klasik
+INFP|M|Rangga|24|Yogyakarta|ilustrator|main gitar|jalan-jalan sore
+INFP|F|Kirana|23|Malang|penjaga toko buku|nulis puisi|melukis cat air
+ENFJ|M|Ilham|30|Makassar|guru SMA|ikut kegiatan relawan|main basket
+ENFJ|F|Dewi|29|Semarang|staf HRD|yoga|ikut klub buku
+ENFP|M|Rizky|25|Labuan Bajo|pemandu wisata|backpacking|fotografi
+ENFP|F|Salsa|24|Bandung|barista|nonton konser|thrifting
+ISTJ|M|Hendra|33|Medan|akuntan|naik gunung|nonton bola
+ISTJ|F|Ratna|32|Palembang|pegawai bank|pilates|nyusun puzzle
+ISFJ|M|Wahyu|29|Semarang|apoteker|masak|ngurus kucing
+ISFJ|F|Putri|27|Surabaya|perawat|bikin kue|berkebun
+ESTJ|M|Andi|32|Balikpapan|manajer proyek|main bulu tangkis|kemping
+ESTJ|F|Maya|31|Denpasar|manajer hotel|berenang|nyusun rencana liburan
+ESFJ|M|Bayu|28|Malang|guru SD|main futsal|nongkrong bareng teman
+ESFJ|F|Intan|26|Medan|guru TK|wisata kuliner|masak buat teman-teman
+ISTP|M|Galih|27|Bandung|montir motor|touring motor|mancing
+ISTP|F|Sekar|26|Jepara|desainer furnitur|panjat tebing|bikin kerajinan kayu
+ISFP|M|Gilang|23|Mataram|fotografer|motret pakai kamera analog|melukis
+ISFP|F|Ayu|22|Ubud|perajin keramik|bikin keramik|trekking
+ESTP|M|Kevin|25|Canggu|personal trainer|surfing|kulineran kaki lima
+ESTP|F|Jessica|25|Jakarta|agen properti|muay thai|main skateboard
+ESFP|M|Raka|24|Jakarta|MC acara|datang ke festival musik|main boling
+ESFP|F|Dinda|23|Surabaya|instruktur dance|ngedance|karaoke

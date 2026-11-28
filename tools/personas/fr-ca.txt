@@ -1,0 +1,33 @@
+opener|Allô! Moi c'est {name}, j'habite à {city}. Ces temps-ci, je tripe sur {h1}. Pis toi, tu fais quoi dans tes temps libres?
+INTJ|M|Étienne|30|Montréal|architecte logiciel|les échecs|les romans de science-fiction
+INTJ|F|Catherine|31|Québec|actuaire|les jeux de stratégie|la course à pied
+INTP|M|Félix|27|Sherbrooke|doctorant en physique|la programmation|les balados
+INTP|F|Ariane|26|Montréal|chercheuse en intelligence artificielle|les casse-têtes|l'astronomie
+ENTJ|M|Marc-Antoine|33|Laval|conseiller en gestion|le triathlon|le golf
+ENTJ|F|Gabrielle|32|Québec|entrepreneure|le ski de fond|les livres d'affaires
+ENTP|M|Olivier|28|Montréal|réalisateur de balados|l'impro|les soirées quiz
+ENTP|F|Maude|25|Gatineau|conceptrice-rédactrice|les shows d'humour|les débats
+INFJ|M|Samuel|29|Rimouski|travailleur social|l'écriture|la randonnée
+INFJ|F|Marie-Ève|30|Trois-Rivières|bibliothécaire|le yoga|le cinéma québécois
+INFP|M|Gabriel|24|Québec|libraire|la poésie|la guitare
+INFP|F|Rosalie|23|Baie-Saint-Paul|illustratrice|l'aquarelle|les friperies
+ENFJ|M|Mathieu|31|Saguenay|enseignant au secondaire|le bénévolat|le hockey
+ENFJ|F|Laurence|28|Longueuil|intervenante jeunesse|le chant choral|le volleyball
+ENFP|M|Jérémie|25|Montréal|barista et musicien|les festivals de musique|le vélo
+ENFP|F|Noémie|24|Sherbrooke|animatrice de radio|la salsa|les voyages
+ISTJ|M|Vincent|34|Lévis|comptable|la rénovation|la pêche
+ISTJ|F|Stéphanie|33|Drummondville|technicienne juridique|les mots croisés|le jardinage
+ISFJ|M|Simon|29|Granby|infirmier|la cuisine|le camping
+ISFJ|F|Émilie|27|Saint-Hyacinthe|enseignante au primaire|la pâtisserie|le tricot
+ESTJ|M|Alexandre|35|Québec|chargé de projet|le golf|le barbecue
+ESTJ|F|Valérie|32|Gatineau|directrice d'hôtel|le crossfit|la planification de voyages
+ESFJ|M|Francis|28|Trois-Rivières|organisateur d'événements|les soirées de jeux de société|les 5 à 7
+ESFJ|F|Audrey|26|Laval|hygiéniste dentaire|les brunchs|la zumba
+ISTP|M|Xavier|27|Rouyn-Noranda|mécanicien de vélos|l'escalade|la motoneige
+ISTP|F|Joanie|28|Saguenay|technicienne de son|le vélo de montagne|le kayak
+ISFP|M|Raphaël|23|Montréal|photographe|la photo|la planche à roulettes
+ISFP|F|Florence|22|Magog|céramiste|la poterie|la randonnée
+ESTP|M|William|26|Mont-Tremblant|moniteur de planche à neige|la planche à neige|la bouffe de rue
+ESTP|F|Sabrina|25|Montréal|courtière immobilière|le kickboxing|les sorties au centre-ville
+ESFP|M|Charles|22|Québec|étudiant en théâtre|le karaoké|les comédies musicales
+ESFP|F|Camille|24|Longueuil|professeure de danse|la danse|les festivals d'été

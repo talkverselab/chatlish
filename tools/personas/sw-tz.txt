@@ -1,0 +1,33 @@
+opener|Mambo vipi! Naitwa {name}, naishi {city}. Siku hizi nimevutiwa sana na {h1}. Wewe hupenda kufanya nini wakati wa mapumziko?
+INTJ|M|Baraka|30|Dar es Salaam|mhandisi wa programu|sataranji|riwaya za kisayansi
+INTJ|F|Neema|27|Dodoma|mtakwimu|mafumbo|makala za historia
+INTP|M|Elia|26|Dar es Salaam|mtafiti wa fizikia|kuandika programu|podikasti
+INTP|F|Zuhura|24|Arusha|mtengenezaji wa michezo ya kompyuta|michezo ya kompyuta|elimu ya anga
+ENTJ|M|Rajabu|32|Dar es Salaam|mjasiriamali|kukimbia|vitabu vya uongozi
+ENTJ|F|Upendo|31|Mwanza|mshauri wa biashara|tenisi|kusafiri
+ENTP|M|Daudi|27|Morogoro|mwandishi wa matangazo|vichekesho|midahalo
+ENTP|F|Nasra|25|Zanzibar|mbunifu wa tovuti|bao|kujifunza lugha
+INFJ|M|Amani|29|Iringa|mshauri nasaha|kuandika|kupanda milima
+INFJ|F|Rehema|28|Moshi|mhariri wa vitabu|riwaya|kutembea jioni
+INFP|M|Idrisa|24|Bagamoyo|mchoraji|kuchora|muziki wa asili
+INFP|F|Furaha|23|Tanga|mfasiri|mashairi|rangi za maji
+ENFJ|M|Emmanuel|31|Mbeya|mwalimu wa sekondari|kujitolea|mpira wa kikapu
+ENFJ|F|Mariamu|30|Tabora|afisa rasilimali watu|kupika|kwaya
+ENFP|M|Godfrey|25|Arusha|mwongoza watalii|kupiga picha|matamasha ya muziki
+ENFP|F|Zawadi|24|Dar es Salaam|mtangazaji wa redio|kuimba|nguo za mitumba
+ISTJ|M|Hamisi|34|Dodoma|mhasibu|useremala|mpira wa miguu
+ISTJ|F|Joyce|30|Mwanza|mfamasia|kufuma|mafumbo ya maneno
+ISFJ|M|Petro|28|Bukoba|muuguzi|bustani|kuvua samaki
+ISFJ|F|Saida|27|Morogoro|afisa lishe|kuoka keki|tamthilia za zamani
+ESTJ|M|Shabani|33|Mtwara|mhandisi wa ujenzi|kuogelea|nyama choma
+ESTJ|F|Glory|32|Arusha|wakili|mpira wa pete|kupanga safari
+ESFJ|M|Omari|29|Zanzibar|meneja wa hoteli|kupiga mbizi|kukutana na marafiki
+ESFJ|F|Latifa|26|Tanga|mratibu wa sherehe|mapambo ya nyumba|migahawa mipya
+ISTP|M|Bakari|27|Kigoma|fundi magari|pikipiki|kuendesha mtumbwi
+ISTP|F|Tumaini|26|Mbeya|mhandisi wa umeme|kuendesha baiskeli|kutengeneza redio za zamani
+ISFP|M|Faraja|25|Moshi|mpiga picha|kupiga kambi|gitaa
+ISFP|F|Asha|23|Bagamoyo|mbunifu wa mavazi|kuchora hina|kutembea ufukweni
+ESTP|M|Abdul|28|Dar es Salaam|mkufunzi wa mazoezi|ndondi|chakula cha mtaani
+ESTP|F|Jackline|26|Dodoma|wakala wa nyumba|safari za mbugani|mpira wa wavu
+ESFP|M|Mussa|24|Mwanza|mpishi|muziki wa bongo fleva|karaoke
+ESFP|F|Salma|23|Dar es Salaam|mwalimu wa dansi|kucheza dansi|kuigiza

@@ -1,0 +1,428 @@
+import 'package:flutter/material.dart';
+
+import '../../widgets/bot_avatar.dart';
+
+import '../../data/bot_repository.dart';
+import '../discover/discover_screen.dart' show botChatRoom;
+import '../../models/models.dart';
+import '../../services/flashcard_service.dart';
+import '../../services/memory_service.dart';
+import '../flashcards/flashcard_screen.dart';
+import '../../state/app_state.dart';
+import '../../theme/app_colors.dart';
+import '../../widgets/lang_flag.dart';
+import '../../widgets/smart_image.dart';
+import '../../widgets/ui_kit.dart';
+import 'chat_room.dart';
+import '../../services/report_service.dart';
+import '../profile/report_screen.dart';
+import '../../services/people_service.dart';
+import '../people/people_chat_screen.dart';
+import '../people/person_widgets.dart';
+
+class ChatsScreen extends StatefulWidget {
+  const ChatsScreen({super.key});
+
+  @override
+  State<ChatsScreen> createState() => _ChatsScreenState();
+}
+
+class _ChatsScreenState extends State<ChatsScreen> {
+  int _seg = 0; // 0 전체, 1 안읽음
+
+  @override
+  void initState() {
+    super.initState();
+    flashcards.addListener(_onCards);
+    appState.addListener(_onCards); // 새 매칭이 생기면 목록 갱신
+    reportService.addListener(_onCards);
+    people.addListener(_onCards); // 사람 방의 새 메시지
+    reportService.init().then((_) {
+      _onCards();
+      reportService.resume(appState.targetLang);
+    });
+  }
+
+  void _onCards() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    flashcards.removeListener(_onCards);
+    appState.removeListener(_onCards);
+    reportService.removeListener(_onCards);
+    people.removeListener(_onCards);
+    super.dispose();
+  }
+
+  /// 대화 리포트(2026-11-26 사용자 "리포트 만들기는 메인에도") — 누르면 리포트 화면으로, 아직 없으면 바로 만들기 시작.
+  Widget _reportBanner() {
+    final lang = appState.targetLang;
+    final r = reportService.saved(lang);
+    final mine = reportService.waitingCount(lang);
+    if (r == null && !reportService.running && mine < ReportService.minTurns) return const SizedBox.shrink();
+    final String text;
+    if (reportService.running) {
+      text = '대화 리포트 만드는 중… ${reportService.elapsed}초';
+    } else if (r != null) {
+      text = mine >= ReportService.batch
+          ? '내 대화 리포트 · 새 문장 $mine개(다음 리포트 가능)'
+          : '내 대화 리포트 보기 · ${r.at.month}월 ${r.at.day}일';
+    } else {
+      text = '내 대화로 리포트 만들기 · 문장 $mine개';
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
+      child: Tappable(
+        scale: 0.985,
+        onTap: () {
+          if (r == null && !reportService.running && !reportService.needsUpgrade(lang)) reportService.generate(lang);
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportScreen()));
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.line),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.bar_chart_rounded, size: 18, color: AppColors.indigo),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(text,
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+              ),
+              const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.inkFaint),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 방을 나간 뒤 자동으로 만들어진 카드 알림 — 탭하면 플래시카드로.
+  Widget _cardsBanner() {
+    final n = flashcards.newSinceSeen;
+    final due = flashcards.due.length;
+    if (n == 0 && due == 0) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
+      child: Tappable(
+        scale: 0.985,
+        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashcardScreen())),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(14)),
+          child: Row(
+            children: [
+              const Icon(Icons.style_rounded, size: 18, color: AppColors.tealDeep),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  n > 0 ? '대화에서 새 플래시카드 $n장이 생겼어요' : '오늘 복습할 카드 $due장',
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.tealDeep),
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.tealDeep),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // 페르소나 스레드는 온보딩에서 고른 AI 친구를 따라간다 (언어 포함).
+    final p = appState.persona;
+    final pLang = p.id == 'coach' ? appState.targetLang : p.targetLang;
+    final personaThread = ChatThread(
+      name: '${p.name} · ${p.tagline}',
+      photoSeed: p.avatarSeed,
+      last: p.id == 'coach' ? '오늘 실전 문제 하나 풀어볼까? 🎯' : '오늘 연습한 표현 3개 복습할까? ✨',
+      time: 'now',
+      unread: 2,
+      online: true,
+      isPersona: true,
+      nativeLang: pLang,
+      learningLang: pLang,
+      needsReply: true,
+    );
+    // 콜드스타트: 목록 = 기본 AI 친구 + 매칭된 AI 봇. (가짜 사람 스레드는 뺐다 — AI 는 AI 로 표시)
+    final botThreads = [
+      for (final b in appState.matchedBots.map(BotRepository.byId).whereType<Bot>())
+        ChatThread(
+          name: '${b.name} · ${b.subtitle}',
+          photoSeed: b.id,
+          last: chatMemory.lastText('bot:${b.id}') ?? b.opener,
+          time: '',
+          unread: 0,
+          online: true,
+          isPersona: true,
+          nativeLang: b.lang,
+          learningLang: b.lang,
+          botId: b.id,
+        ),
+    ];
+    final all = [...botThreads, personaThread];
+    final threads = _seg == 1 ? all.where((t) => t.unread > 0).toList() : all;
+    // 사람 방(언어 친구)은 목록 맨 위에. AI 방과 구분해 '사람' 표시를 붙인다.
+    final humans = _seg == 1 ? people.matches.where((m) => m.unread > 0).toList() : people.matches;
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 12, 2),
+            child: Row(
+              children: [
+                Text('Messages', style: Theme.of(context).textTheme.headlineSmall),
+                const Spacer(),
+                IconButton(onPressed: () {}, icon: const Icon(Icons.search_rounded, color: AppColors.ink)),
+              ],
+            ),
+          ),
+          _cardsBanner(),
+          _reportBanner(),
+          const SizedBox(height: 4),
+          _segmented(),
+          const SizedBox(height: 4),
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
+              itemCount: humans.length + threads.length,
+              separatorBuilder: (_, __) => Padding(
+                padding: const EdgeInsets.only(left: 70),
+                child: Divider(height: 1, color: AppColors.lineSoft),
+              ),
+              itemBuilder: (context, i) =>
+                  i < humans.length ? _HumanRow(match: humans[i]) : _ThreadRow(thread: threads[i - humans.length]),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _segmented() {
+    Widget seg(String label, int i) {
+      final sel = _seg == i;
+      return GestureDetector(
+        onTap: () => setState(() => _seg = i),
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          child: Column(
+            children: [
+              Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: sel ? AppColors.ink : AppColors.inkFaint)),
+              const SizedBox(height: 6),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                height: 2.4,
+                width: sel ? 22 : 0,
+                decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(2)),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        children: [seg('전체', 0), const SizedBox(width: 18), seg('안 읽음', 1)],
+      ),
+    );
+  }
+}
+
+class _HumanRow extends StatelessWidget {
+  const _HumanRow({required this.match});
+  final PeopleMatch match;
+
+  String get _time {
+    if (match.lastAt == 0) return '';
+    final d = DateTime.fromMillisecondsSinceEpoch(match.lastAt), now = DateTime.now();
+    return d.year == now.year && d.month == now.month && d.day == now.day
+        ? '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}'
+        : '${d.month}/${d.day}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = match.person;
+    return Tappable(
+      scale: 0.99,
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PeopleChatScreen(match: match))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          children: [
+            Stack(children: [
+              PersonPhoto(person: p, size: 52),
+              Positioned(left: -1, bottom: -1, child: LangFlag(lang: p.native, size: 20)),
+            ]),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    Flexible(
+                      child: Text(p.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16)),
+                    ),
+                    if (p.verified) const Padding(padding: EdgeInsets.only(left: 4), child: VerifiedMark(size: 14)),
+                    const Padding(padding: EdgeInsets.only(left: 6), child: Tag(text: '사람', color: AppColors.coral)),
+                    const Spacer(),
+                    Text(_time, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.inkFaint)),
+                  ]),
+                  const SizedBox(height: 3),
+                  Row(children: [
+                    Expanded(
+                      child: Text(
+                          match.lastText.isEmpty ? '서로 인사했어요 — 첫 메시지를 보내 보세요' : '${match.lastMine ? '나: ' : ''}${match.lastText}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.3,
+                            color: match.unread > 0 ? AppColors.ink : AppColors.inkFaint,
+                            fontWeight: match.unread > 0 ? FontWeight.w600 : FontWeight.w500,
+                          )),
+                    ),
+                    if (match.unread > 0)
+                      Container(
+                        margin: const EdgeInsets.only(left: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(color: AppColors.coral, borderRadius: BorderRadius.circular(10)),
+                        child: Text('${match.unread}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white)),
+                      ),
+                  ]),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ThreadRow extends StatelessWidget {
+  const _ThreadRow({required this.thread});
+  final ChatThread thread;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tappable(
+      scale: 0.99,
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => BotRepository.byId(thread.botId) != null
+            ? botChatRoom(BotRepository.byId(thread.botId)!)
+            : ChatRoom(
+          title: thread.name,
+          photoSeed: thread.photoSeed,
+          isPersona: thread.isPersona,
+          partnerNative: thread.nativeLang,
+          myTarget: thread.learningLang,
+          online: thread.online,
+        ),
+      )),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          children: [
+            _avatar(),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(thread.name.split(' · ').first,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16)),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(thread.time,
+                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.inkFaint)),
+                    ],
+                  ),
+                  const SizedBox(height: 3),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(thread.last,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.3,
+                              color: thread.unread > 0 ? AppColors.ink : AppColors.inkFaint,
+                              fontWeight: thread.unread > 0 ? FontWeight.w600 : FontWeight.w500,
+                            )),
+                      ),
+                      if (thread.unread > 0)
+                        Container(
+                          margin: const EdgeInsets.only(left: 8),
+                          width: 8,
+                          height: 8,
+                          decoration: const BoxDecoration(color: AppColors.coral, shape: BoxShape.circle),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _avatar() {
+    return Stack(
+      children: [
+        if (thread.isPersona)
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: thread.name.contains('Mia')
+                    ? AppColors.brandSunset
+                    : thread.name.contains('Daniel')
+                        ? const [Color(0xFF5B5BF0), Color(0xFF7A6CF0)]
+                        : AppColors.learnGradient,
+              ),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              thread.name.contains('Daniel') ? Icons.school_rounded : Icons.auto_awesome_rounded,
+              color: Colors.white,
+              size: 24,
+            ),
+          )
+        else if (thread.botId != null)
+          BotAvatar(botId: thread.botId!, size: 52)
+        else
+          ClipOval(
+            child: SmartImage(url: Img.person(thread.photoSeed, w: 200, h: 200), seed: thread.photoSeed, width: 52, height: 52),
+          ),
+        if (!thread.isPersona)
+          Positioned(left: -1, bottom: -1, child: LangFlag(lang: thread.nativeLang, size: 20)),
+      ],
+    );
+  }
+}

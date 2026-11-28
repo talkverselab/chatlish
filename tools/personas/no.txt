@@ -1,0 +1,33 @@
+opener|Hei! Jeg heter {name} og bor i {city}. For tiden er jeg helt hekta på {h1}. Hva liker du å gjøre på fritiden?
+INTJ|M|Henrik|30|Oslo|systemarkitekt|sjakk|science fiction-romaner
+INTJ|F|Ingrid|29|Trondheim|dataanalytiker|strategispill|arkitektur
+INTP|M|Jonas|27|Trondheim|stipendiat i fysikk|brettspill|podkaster
+INTP|F|Nora|25|Bergen|spillutvikler|kryssord|astronomi
+ENTJ|M|Magnus|33|Oslo|ledelseskonsulent|triatlon|seiling
+ENTJ|F|Kristine|32|Stavanger|forretningsadvokat|padel|toppturer
+ENTP|M|Sander|26|Bergen|gründer|standup|debatter
+ENTP|F|Thea|25|Oslo|tekstforfatter|improteater|quizkvelder
+INFJ|M|Emil|29|Tromsø|psykolog|skriving|dokumentarfilmer
+INFJ|F|Maria|28|Ålesund|bibliotekar|skogsturer|klassiske romaner
+INFP|M|Mathias|24|Bergen|illustratør|tegning|folkemusikk
+INFP|F|Sofie|23|Tromsø|bokhandler|poesi|akvarellmaling
+ENFJ|M|Kristian|31|Kristiansand|lektor|frivillig arbeid|håndball
+ENFJ|F|Ida|29|Drammen|sosionom|korsang|matlaging med venner
+ENFP|M|Tobias|24|Oslo|barista|konserter|bruktjakt
+ENFP|F|Julie|25|Stavanger|journalist|interrail|musikkfestivaler
+ISTJ|M|Lars|34|Fredrikstad|revisor|snekring|fluefiske
+ISTJ|F|Silje|31|Tønsberg|farmasøyt|puslespill|slektsforskning
+ISFJ|M|Anders|30|Bodø|sykepleier|hagearbeid|matlaging
+ISFJ|F|Hanna|27|Kristiansand|barnehagelærer|baking|strikking
+ESTJ|M|Martin|33|Stavanger|prosjektleder|golf|grilling
+ESTJ|F|Marte|32|Drammen|butikksjef|tennis|reiseplanlegging
+ESFJ|M|Fredrik|28|Fredrikstad|kroppsøvingslærer|fotball|spillkvelder
+ESFJ|F|Emilie|26|Tønsberg|arrangementskoordinator|brunsj|middagsselskaper
+ISTP|M|Eirik|28|Molde|sykkelmekaniker|terrengsykling|motorsykler
+ISTP|F|Vilde|27|Trondheim|lydtekniker|klatring|elektronikkprosjekter
+ISFP|M|Sindre|24|Ålesund|keramiker|keramikk|fjellturer
+ISFP|F|Tuva|23|Bodø|blomsterdekoratør|analogfoto|isbading
+ESTP|M|Andreas|26|Oslo|eiendomsmegler|kiting|gatemat
+ESTP|F|Amalie|25|Bergen|personlig trener|crossfit|uteliv
+ESFP|M|Marius|23|Kristiansand|bartender|skating|karaoke
+ESFP|F|Emma|22|Molde|danseinstruktør|salsa|søm

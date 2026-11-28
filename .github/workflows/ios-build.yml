@@ -1,0 +1,54 @@
+name: iOS Build (unsigned)
+
+# GitHub 의 macOS 러너로 iOS 앱을 빌드한다 (Xcode·CocoaPods 내장).
+# 서명은 하지 않는다 — 결과물 Runner.app / unsigned .ipa 는 사이드로딩(Sideloadly 등)이나
+# 개발자 계정이 준비된 뒤 TestFlight 서명 단계의 입력으로 쓴다.
+# ※ 이 리포는 PRIVATE — macOS 러너는 분당 10배로 무료 쿼터를 소모한다 (docs/IOS_SETUP.md 참고).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'ios/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Flutter 는 개발 PC 와 같은 3.41.7 로 고정 — CI 가 최신 stable(3.47)을 받으면
+      # 로컬에서 검증 안 된 API 제거(예: CupertinoPageTransitionsBuilder 삭제)로
+      # 컴파일이 깨진다(run 34682969127). 로컬 업그레이드와 함께 올릴 것.
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.41.7
+          cache: true
+
+      - run: flutter --version
+      - run: flutter config --no-enable-swift-package-manager # CocoaPods 경로 고정
+      - run: flutter pub get
+
+      - name: Build iOS (release, no codesign)
+        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+
+      - name: Package unsigned IPA
+        run: |
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -qr talkverse-unsigned.ipa Payload
+          ls -la talkverse-unsigned.ipa
+          du -sh Runner.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: talkverse-ios-unsigned-${{ github.run_number }}
+          path: build/ios/iphoneos/talkverse-unsigned.ipa
+          retention-days: 14

@@ -1,0 +1,33 @@
+opener|Olá! Chamo-me {name} e vivo em {city}. O meu vício do momento: {h1}. E tu, o que gostas de fazer nos tempos livres?
+INTJ|M|Gonçalo|30|Lisboa|arquiteto de software|xadrez|livros de ficção científica
+INTJ|F|Filipa|31|Lisboa|analista financeira|jogos de estratégia|corrida
+INTP|M|Tiago|27|Coimbra|doutorando em Física|programação|podcasts
+INTP|F|Leonor|26|Braga|investigadora em bioinformática|quebra-cabeças|astronomia
+ENTJ|M|Bernardo|33|Cascais|consultor de gestão|triatlo|vela
+ENTJ|F|Carolina|32|Vila Nova de Gaia|empresária|padel|livros de gestão
+ENTP|M|Diogo|28|Lisboa|produtor de podcasts|teatro de improviso|jogos de tabuleiro
+ENTP|F|Rita|25|Matosinhos|copywriter|stand-up|debates
+INFJ|M|Miguel|29|Évora|psicólogo|escrita|cinema de autor
+INFJ|F|Joana|30|Coimbra|bibliotecária|ioga|caminhadas
+INFP|M|Duarte|24|Guimarães|livreiro|poesia|guitarra
+INFP|F|Matilde|23|Aveiro|ilustradora|aguarela|feiras de velharias
+ENFJ|M|Pedro|31|Viseu|professor de História|voluntariado|basquetebol
+ENFJ|F|Marta|28|Setúbal|assistente social|canto coral|voleibol
+ENFP|M|Tomás|25|Braga|barista e músico|concertos|viagens de mochila às costas
+ENFP|F|Inês|24|Lisboa|gestora de redes sociais|kizomba|viagens
+ISTJ|M|Ricardo|34|Leiria|contabilista|bricolage|futebol
+ISTJ|F|Sofia|33|Santarém|jurista|palavras cruzadas|ciclismo
+ISFJ|M|André|29|Viana do Castelo|enfermeiro|culinária|jardinagem
+ISFJ|F|Catarina|27|Tomar|professora primária|pastelaria|tricô
+ESTJ|M|Nuno|35|Vila Nova de Gaia|gestor de projetos|ténis|churrascos
+ESTJ|F|Daniela|32|Faro|diretora de hotel|crossfit|planeamento de viagens
+ESFJ|M|Bruno|28|Almada|organizador de eventos|jantaradas com os amigos|futsal
+ESFJ|F|Ana|26|Ponta Delgada|higienista oral|brunches ao fim de semana|zumba
+ISTP|M|Rui|27|Aveiro|mecânico de bicicletas|escalada|motas
+ISTP|F|Sara|28|Lisboa|técnica de som|BTT|campismo
+ISFP|M|Francisco|23|Faro|fotógrafo|fotografia|skate
+ISFP|F|Margarida|22|Viana do Castelo|ceramista|cerâmica|caminhadas
+ESTP|M|Rodrigo|26|Peniche|instrutor de surf|surf|petiscos
+ESTP|F|Beatriz|25|Cascais|consultora imobiliária|kickboxing|saídas à noite
+ESFP|M|Hugo|22|Lisboa|ator|karaoke|musicais
+ESFP|F|Mariana|24|Braga|professora de dança|dança|festivais de verão

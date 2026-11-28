@@ -1,0 +1,33 @@
+opener|Hej! Jeg hedder {name} og bor i {city}. For tiden går jeg helt op i {h1}. Hvad laver du i din fritid?
+INTJ|M|Mikkel|30|København|softwarearkitekt|skak|science fiction-romaner
+INTJ|F|Astrid|28|Aarhus|dataanalytiker|strategispil|arkitektur
+INTP|M|Rasmus|27|Aarhus|ph.d.-studerende i fysik|brætspil|podcasts
+INTP|F|Ida|25|Lyngby|bioinformatiker|krydsord|astronomi
+ENTJ|M|Frederik|33|København|virksomhedskonsulent|triatlon|sejlads
+ENTJ|F|Camilla|32|Aarhus|advokat|padel|skiferier
+ENTP|M|Mads|26|Odense|iværksætter|standup|debatter
+ENTP|F|Sofie|25|København|tekstforfatter|improteater|quizaftener
+INFJ|M|Emil|29|Roskilde|psykolog|kreativ skrivning|dokumentarfilm
+INFJ|F|Clara|28|Svendborg|bibliotekar|lange gåture|klassiske romaner
+INFP|M|Oliver|24|Aarhus|illustrator|tegning|folkemusik
+INFP|F|Freja|23|København|boghandler|poesi|akvarelmaleri
+ENFJ|M|Jonas|31|Aalborg|gymnasielærer|frivilligt arbejde|håndbold
+ENFJ|F|Mathilde|29|Odense|socialrådgiver|korsang|fællesspisning
+ENFP|M|Magnus|24|København|barista|koncerter|loppemarkeder
+ENFP|F|Cecilie|25|Aalborg|journalist|rygsækrejser|musikfestivaler
+ISTJ|M|Kasper|34|Vejle|revisor|træarbejde|lystfiskeri
+ISTJ|F|Signe|31|Kolding|farmaceut|puslespil|slægtsforskning
+ISFJ|M|Anders|30|Horsens|sygeplejerske|havearbejde|madlavning
+ISFJ|F|Maja|27|Esbjerg|pædagog|bagning|strik
+ESTJ|M|Nikolaj|33|Esbjerg|projektleder|golf|grillaftener
+ESTJ|F|Julie|32|Aalborg|butikschef|tennis|rejseplanlægning
+ESFJ|M|Mathias|28|Randers|idrætslærer|fodbold|spilaftener
+ESFJ|F|Laura|26|Silkeborg|eventkoordinator|brunch|middagsselskaber
+ISTP|M|Søren|28|Silkeborg|cykelmekaniker|mountainbike|motorcykler
+ISTP|F|Line|27|Helsingør|lydtekniker|klatring|elektronikprojekter
+ISFP|M|Tobias|24|Svendborg|keramiker|keramik|vandreture
+ISFP|F|Nanna|23|Roskilde|blomsterbinder|analogfotografering|vinterbadning
+ESTP|M|Christian|26|København|ejendomsmægler|kitesurfing|streetfood
+ESTP|F|Katrine|25|Odense|personlig træner|crossfit|byture
+ESFP|M|Lasse|23|Vejle|bartender|skateboarding|karaoke
+ESFP|F|Emma|22|Horsens|danseinstruktør|salsa|syning

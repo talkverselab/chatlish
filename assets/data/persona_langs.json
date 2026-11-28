@@ -1,0 +1,387 @@
+[
+{
+"code": "ko",
+"flag": "ko",
+"en": "Korean",
+"ko": "한국어",
+"countryKo": "한국"
+},
+{
+"code": "ja",
+"flag": "ja",
+"en": "Japanese",
+"ko": "일본어",
+"countryKo": "일본"
+},
+{
+"code": "zh",
+"flag": "zh",
+"en": "Chinese (Simplified)",
+"ko": "중국어(간체)",
+"countryKo": "중국"
+},
+{
+"code": "tw",
+"flag": "tw",
+"en": "Chinese (Traditional)",
+"ko": "중국어(번체)",
+"countryKo": "대만"
+},
+{
+"code": "vi",
+"flag": "vi",
+"en": "Vietnamese",
+"ko": "베트남어",
+"countryKo": "베트남"
+},
+{
+"code": "id",
+"flag": "id",
+"en": "Indonesian",
+"ko": "인도네시아어",
+"countryKo": "인도네시아"
+},
+{
+"code": "th",
+"flag": "th",
+"en": "Thai",
+"ko": "태국어",
+"countryKo": "태국"
+},
+{
+"code": "fil",
+"flag": "ph",
+"en": "Filipino",
+"ko": "필리핀어",
+"countryKo": "필리핀"
+},
+{
+"code": "hi",
+"flag": "in",
+"en": "Hindi",
+"ko": "힌디어",
+"countryKo": "인도"
+},
+{
+"code": "bn",
+"flag": "bd",
+"en": "Bengali",
+"ko": "벵골어",
+"countryKo": "방글라데시"
+},
+{
+"code": "gu",
+"flag": "in",
+"en": "Gujarati",
+"ko": "구자라트어",
+"countryKo": "인도"
+},
+{
+"code": "kn",
+"flag": "in",
+"en": "Kannada",
+"ko": "칸나다어",
+"countryKo": "인도"
+},
+{
+"code": "ml",
+"flag": "in",
+"en": "Malayalam",
+"ko": "말라얄람어",
+"countryKo": "인도"
+},
+{
+"code": "mr",
+"flag": "in",
+"en": "Marathi",
+"ko": "마라티어",
+"countryKo": "인도"
+},
+{
+"code": "pa",
+"flag": "in",
+"en": "Punjabi (Gurmukhi)",
+"ko": "펀자브어",
+"countryKo": "인도"
+},
+{
+"code": "ta",
+"flag": "in",
+"en": "Tamil",
+"ko": "타밀어",
+"countryKo": "인도"
+},
+{
+"code": "te",
+"flag": "in",
+"en": "Telugu",
+"ko": "텔루구어",
+"countryKo": "인도"
+},
+{
+"code": "ur",
+"flag": "pk",
+"en": "Urdu",
+"ko": "우르두어",
+"countryKo": "파키스탄"
+},
+{
+"code": "ar-eg",
+"flag": "eg",
+"en": "Arabic (Egyptian)",
+"ko": "아랍어(이집트)",
+"countryKo": "이집트"
+},
+{
+"code": "ar-sa",
+"flag": "sa",
+"en": "Arabic (Saudi)",
+"ko": "아랍어(사우디)",
+"countryKo": "사우디아라비아"
+},
+{
+"code": "fa",
+"flag": "ir",
+"en": "Persian",
+"ko": "페르시아어",
+"countryKo": "이란"
+},
+{
+"code": "he",
+"flag": "il",
+"en": "Hebrew",
+"ko": "히브리어",
+"countryKo": "이스라엘"
+},
+{
+"code": "tr",
+"flag": "tr",
+"en": "Turkish",
+"ko": "튀르키예어",
+"countryKo": "튀르키예"
+},
+{
+"code": "sw-ke",
+"flag": "ke",
+"en": "Swahili (Kenya)",
+"ko": "스와힐리어(케냐)",
+"countryKo": "케냐"
+},
+{
+"code": "sw-tz",
+"flag": "tz",
+"en": "Swahili (Tanzania)",
+"ko": "스와힐리어(탄자니아)",
+"countryKo": "탄자니아"
+},
+{
+"code": "zu",
+"flag": "za",
+"en": "Zulu",
+"ko": "줄루어",
+"countryKo": "남아프리카공화국"
+},
+{
+"code": "de",
+"flag": "de",
+"en": "German",
+"ko": "독일어",
+"countryKo": "독일"
+},
+{
+"code": "fr-fr",
+"flag": "fr",
+"en": "French (France)",
+"ko": "프랑스어(프랑스)",
+"countryKo": "프랑스"
+},
+{
+"code": "fr-ca",
+"flag": "ca",
+"en": "French (Canada)",
+"ko": "프랑스어(캐나다)",
+"countryKo": "캐나다"
+},
+{
+"code": "es-mx",
+"flag": "mx",
+"en": "Spanish (Mexico)",
+"ko": "스페인어(멕시코)",
+"countryKo": "멕시코"
+},
+{
+"code": "it",
+"flag": "it",
+"en": "Italian",
+"ko": "이탈리아어",
+"countryKo": "이탈리아"
+},
+{
+"code": "pt-br",
+"flag": "br",
+"en": "Portuguese (Brazil)",
+"ko": "포르투갈어(브라질)",
+"countryKo": "브라질"
+},
+{
+"code": "pt-pt",
+"flag": "pt",
+"en": "Portuguese (Portugal)",
+"ko": "포르투갈어(포르투갈)",
+"countryKo": "포르투갈"
+},
+{
+"code": "nl",
+"flag": "nl",
+"en": "Dutch",
+"ko": "네덜란드어",
+"countryKo": "네덜란드"
+},
+{
+"code": "ca-es",
+"flag": "es-ct",
+"en": "Catalan",
+"ko": "카탈루냐어",
+"countryKo": "스페인"
+},
+{
+"code": "da",
+"flag": "dk",
+"en": "Danish",
+"ko": "덴마크어",
+"countryKo": "덴마크"
+},
+{
+"code": "sv",
+"flag": "se",
+"en": "Swedish",
+"ko": "스웨덴어",
+"countryKo": "스웨덴"
+},
+{
+"code": "no",
+"flag": "no",
+"en": "Norwegian (Bokmål)",
+"ko": "노르웨이어",
+"countryKo": "노르웨이"
+},
+{
+"code": "fi",
+"flag": "fi",
+"en": "Finnish",
+"ko": "핀란드어",
+"countryKo": "핀란드"
+},
+{
+"code": "is",
+"flag": "is",
+"en": "Icelandic",
+"ko": "아이슬란드어",
+"countryKo": "아이슬란드"
+},
+{
+"code": "et",
+"flag": "ee",
+"en": "Estonian",
+"ko": "에스토니아어",
+"countryKo": "에스토니아"
+},
+{
+"code": "lv",
+"flag": "lv",
+"en": "Latvian",
+"ko": "라트비아어",
+"countryKo": "라트비아"
+},
+{
+"code": "lt",
+"flag": "lt",
+"en": "Lithuanian",
+"ko": "리투아니아어",
+"countryKo": "리투아니아"
+},
+{
+"code": "ru",
+"flag": "ru",
+"en": "Russian",
+"ko": "러시아어",
+"countryKo": "러시아"
+},
+{
+"code": "uk",
+"flag": "ua",
+"en": "Ukrainian",
+"ko": "우크라이나어",
+"countryKo": "우크라이나"
+},
+{
+"code": "pl",
+"flag": "pl",
+"en": "Polish",
+"ko": "폴란드어",
+"countryKo": "폴란드"
+},
+{
+"code": "cs",
+"flag": "cz",
+"en": "Czech",
+"ko": "체코어",
+"countryKo": "체코"
+},
+{
+"code": "sk",
+"flag": "sk",
+"en": "Slovak",
+"ko": "슬로바키아어",
+"countryKo": "슬로바키아"
+},
+{
+"code": "sl",
+"flag": "si",
+"en": "Slovenian",
+"ko": "슬로베니아어",
+"countryKo": "슬로베니아"
+},
+{
+"code": "hr",
+"flag": "hr",
+"en": "Croatian",
+"ko": "크로아티아어",
+"countryKo": "크로아티아"
+},
+{
+"code": "sr",
+"flag": "rs",
+"en": "Serbian (Cyrillic)",
+"ko": "세르비아어",
+"countryKo": "세르비아"
+},
+{
+"code": "bg",
+"flag": "bg",
+"en": "Bulgarian",
+"ko": "불가리아어",
+"countryKo": "불가리아"
+},
+{
+"code": "ro",
+"flag": "ro",
+"en": "Romanian",
+"ko": "루마니아어",
+"countryKo": "루마니아"
+},
+{
+"code": "hu",
+"flag": "hu",
+"en": "Hungarian",
+"ko": "헝가리어",
+"countryKo": "헝가리"
+},
+{
+"code": "el",
+"flag": "gr",
+"en": "Greek",
+"ko": "그리스어",
+"countryKo": "그리스"
+}
+]

@@ -1,0 +1,296 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/bot_repository.dart';
+import '../models/models.dart';
+import '../state/app_state.dart';
+import '../state/progress_state.dart';
+import 'chatlish_api.dart';
+import 'memory_service.dart';
+
+/// 대화 리포트(2026-11-26) — 폰에 저장된 내 대화를 서버(GB10 Gemma 4)가 분석한 결과.
+///
+/// 흐름: [generate] → Worker `/api/report`(번호만 받음) → 4초마다 `/api/report/get` → 끝나면 폰에 저장.
+/// 서버는 대화 원문을 저장하지 않는다(결과만 메모리에 1시간). 리포트는 학습 언어마다 한 장(가장 최근 것).
+class ConversationReport {
+  ConversationReport(this.json, this.at);
+  final Map<String, dynamic> json;
+  final DateTime at;
+
+  String get summary => (json['summary'] as String?) ?? '';
+  String get level => (json['level'] as String?) ?? '';
+  int get turns => (json['turns'] as num?)?.toInt() ?? 0;
+  /// 3축 평가(자연스러움·활용도·학습 가치) — 점수와 한 줄 근거. 옛 리포트에는 없다(null).
+  bool get hasAxes => json['axes'] is Map;
+  int axisScore(String k) => (((json['axes'] as Map?)?[k] as Map?)?['score'] as num?)?.toInt() ?? 0;
+  String axisNote(String k) => '${((json['axes'] as Map?)?[k] as Map?)?['note'] ?? ''}';
+  List<Map<String, dynamic>> _maps(String k) =>
+      [for (final x in (json[k] as List? ?? const [])) if (x is Map) x.cast<String, dynamic>()];
+  List<Map<String, dynamic>> get corrections => _maps('corrections');
+  List<Map<String, dynamic>> get weaknesses => _maps('weaknesses');
+  /// 모국어로 말해 번역되어 올라간 음성 메시지 — 말하고 싶었던 표현(native → target, tip).
+  List<Map<String, dynamic>> get wanted => _maps('wanted');
+  List<String> get next => [for (final x in (json['next'] as List? ?? const [])) '$x'];
+}
+
+class ReportService extends ChangeNotifier {
+  /// 리포트 한 장 = 직접 쓴 문장 10개(사용자 지시 2026-11-26 "최소 10개는 분석해야 한다. 대화 10개를 묶어서 리포트 하나로").
+  /// 오래된 것부터 차례로(선입선출) — 한 번 분석한 문장은 다음 리포트에 다시 쓰지 않는다.
+  static const minTurns = 10;
+  static const batch = 10;
+  static const _seenKey = 'conv_report_seen_v1';
+  bool running = false;
+  int elapsed = 0; // 만드는 중 경과 초
+  String? error;
+  SharedPreferences? _prefs;
+
+  Future<void> init() async => _prefs ??= await SharedPreferences.getInstance();
+
+  String _key(String lang) => 'conv_report_v1_$lang';
+
+  ConversationReport? saved(String lang) {
+    final raw = _prefs?.getString(_key(lang));
+    if (raw == null) return null;
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      return ConversationReport((m['r'] as Map).cast<String, dynamic>(), DateTime.parse(m['at'] as String));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // 문장 식별자: 방 + 시각 + 글(같은 방에서 같은 시각에 같은 글을 두 번 보낸 경우만 겹친다)
+  String _mid(String room, ChatMessage m) {
+    var h = 0x811c9dc5;
+    for (final c in '$room|${m.time}|${m.text}'.codeUnits) {
+      h = ((h ^ c) * 0x01000193) & 0xffffffff;
+    }
+    return h.toRadixString(16);
+  }
+
+  Set<String> _seen() => (_prefs?.getStringList(_seenKey) ?? const <String>[]).toSet();
+
+  bool _own(ChatMessage m) =>
+      m.mine && m.text.trim().isNotEmpty && m.usedLevel == null && !(m.audioPath != null && (m.translation ?? '').trim().isNotEmpty);
+
+  /// 리포트에 넣을 만한 문장인가(2026-11-28 사용자 "리포트에 넣을 만한 10개"): "ok"·"yes" 같은 짧은 답은 세지 않는다.
+  /// 띄어 쓰는 언어는 낱말 3개 이상, 띄어 쓰지 않는 언어(중국어·일본어·태국어 등)는 글자 6자 이상.
+  bool _worth(ChatMessage m) {
+    final t = m.text.trim();
+    final words = t.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length;
+    if (words >= 3) return true;
+    final spaced = RegExp(r'[A-Za-z\u00C0-\u024F\u0400-\u04FF\uAC00-\uD7A3\u0600-\u06FF\u0900-\u097F\u0370-\u03FF\u0590-\u05FF]').hasMatch(t);
+    return !spaced && t.runes.length >= 6;
+  }
+
+  /// 한 장을 만들 때 같이 지나간 짧은 답들 — 분석이 끝나면 함께 "본 것"으로 표시해 다음 장에서 다시 걸리지 않게 한다.
+  List<String> _skipped = const [];
+
+  /// 이 학습 언어의 방들(AI 친구·코치) — (방 키, 메시지들).
+  List<(String, List<ChatMessage>)> _rooms(String lang) {
+    final out = <(String, List<ChatMessage>)>[];
+    for (final key in chatMemory.roomKeys()) {
+      if (key.startsWith('bot:')) {
+        final b = BotRepository.byId(key.substring(4));
+        if (b == null || b.lang != lang) continue;
+      } else if (lang != appState.targetLang) {
+        continue;
+      }
+      final h = chatMemory.loadRoom(key);
+      if (h != null && h.messages.isNotEmpty) out.add((key, h.messages));
+    }
+    return out;
+  }
+
+  /// 아직 리포트에 쓰지 않은, 내가 직접 쓴 문장 수(추천 문장·번역된 음성 제외).
+  int waitingCount(String lang) {
+    final seen = _seen();
+    var n = 0;
+    for (final (key, msgs) in _rooms(lang)) {
+      for (final m in msgs) {
+        if (_own(m) && _worth(m) && !seen.contains(_mid(key, m))) n++;
+      }
+    }
+    return n;
+  }
+
+  /// 다음 리포트 한 장 분량: 아직 안 쓴 문장을 오래된 것부터 [batch]개. 맥락으로 그 사이의 상대 말·추천 문장·
+  /// 번역된 음성(tr·orig, "말하고 싶었던 표현")·이미 분석한 문장(old)을 함께 보낸다. 돌려주는 ids = 이번에 분석하는 문장들.
+  (List<Map<String, dynamic>>, List<String>) nextBatch(String lang) {
+    final seen = _seen();
+    final turns = <Map<String, dynamic>>[];
+    final ids = <String>[];
+    final skipped = <String>[];
+    for (final (key, msgs) in _rooms(lang)) {
+      if (ids.length >= batch) break;
+      var started = false;
+      for (var i = 0; i < msgs.length; i++) {
+        final m = msgs[i];
+        if (m.text.trim().isEmpty) continue;
+        final unseen = _own(m) && !seen.contains(_mid(key, m));
+        final fresh = unseen && _worth(m);
+        if (!started) {
+          if (!fresh) continue;
+          started = true;
+          // 바로 앞의 상대 말 하나를 맥락으로
+          for (var k = i - 1; k >= 0; k--) {
+            if (!msgs[k].mine && msgs[k].text.trim().isNotEmpty) {
+              turns.add({'mine': false, 'text': msgs[k].text});
+              break;
+            }
+          }
+        }
+        if (fresh && ids.length >= batch) break;
+        final voiceTr = m.mine && m.audioPath != null && (m.translation ?? '').trim().isNotEmpty;
+        turns.add({
+          'mine': m.mine,
+          'text': m.text,
+          if (m.mine && m.usedLevel != null) 'sug': true,
+          if (voiceTr) 'tr': true,
+          if (voiceTr) 'orig': m.translation,
+          if (_own(m) && !fresh) 'old': true, // 이미 본 문장 + 너무 짧아 세지 않는 답 — 맥락으로만
+        });
+        if (fresh) ids.add(_mid(key, m));
+        if (unseen && !fresh) skipped.add(_mid(key, m));
+      }
+    }
+    _skipped = skipped;
+    return (turns, ids);
+  }
+
+  Future<void> _markSeen(List<String> ids) async {
+    final all = [...(_prefs?.getStringList(_seenKey) ?? const <String>[]), ...ids];
+    await _prefs?.setStringList(_seenKey, all.length > 600 ? all.sublist(all.length - 600) : all);
+  }
+
+  // ---- 하루 1개 무료, 추가는 Pro(2026-11-26 사용자 지시 "하루한개 무료 추가는 유료") ----
+  // 폰에서 먼저 세고, 서버(Worker cl_usage)도 계정별로 센다 — 서버가 402 를 주면 폰의 표시도 맞춘다.
+  static const _dayKey = 'conv_report_day_v1';
+
+  String get _today {
+    final n = DateTime.now();
+    return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
+  }
+
+  bool get usedFreeToday => _prefs?.getString(_dayKey) == _today;
+
+  /// 새로 만들려면 Pro 가 필요한가(무료·Basic 이 오늘 1개를 이미 만들었을 때). 만들다 만 것을 이어받는 것은 해당 없음.
+  bool needsUpgrade(String lang) =>
+      !progress.tier.atLeast(Tier.pro) && usedFreeToday && _pending(lang) == null && !running;
+
+  String _pendingKey(String lang) => 'conv_report_pending_v1_$lang';
+
+  /// 서버에서 만드는 중인 리포트 번호와 시작 시각 — 앱이 뒤로 가거나 꺼졌다 켜져도 이어서 받는다(서버는 결과를 1시간 둔다).
+  List<String> _pendingIds(String lang) {
+    try {
+      final m = jsonDecode(_prefs?.getString(_pendingKey(lang)) ?? '{}') as Map<String, dynamic>;
+      return [for (final x in (m['ids'] as List? ?? const [])) '$x'];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  (String, DateTime)? _pending(String lang) {
+    final raw = _prefs?.getString(_pendingKey(lang));
+    if (raw == null) return null;
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      final t0 = DateTime.parse(m['t0'] as String);
+      if (DateTime.now().difference(t0).inMinutes >= 55) return null;
+      return ('${m['id']}', t0);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 만들다 만 리포트가 있으면 이어서 받는다(화면을 열 때 부른다).
+  Future<void> resume(String lang) async {
+    await init();
+    if (!running && _pending(lang) != null) await generate(lang);
+  }
+
+  Future<void> generate(String lang) async {
+    if (running) return;
+    await init();
+    var pend = _pending(lang);
+    if (pend == null && needsUpgrade(lang)) return; // 화면에서 Pro 안내를 띄운다
+    final (turns, ids) = pend == null ? nextBatch(lang) : (const <Map<String, dynamic>>[], const <String>[]);
+    if (pend == null && ids.length < minTurns) {
+      error = '직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)';
+      notifyListeners();
+      return;
+    }
+    running = true;
+    elapsed = pend == null ? 0 : DateTime.now().difference(pend.$2).inSeconds;
+    error = null;
+    notifyListeners();
+    try {
+      if (pend == null) {
+        final start = await ChatlishApi.post('/report', {
+          'targetLang': lang,
+          'nativeLang': appState.nativeLang,
+          'level': appState.level,
+          'turns': turns,
+          'tz': DateTime.now().timeZoneOffset.inMinutes, // 서버가 '오늘'을 내 날짜로 센다
+        }, timeout: const Duration(seconds: 20));
+        final id = '${start['id'] ?? ''}';
+        if (id.isEmpty) throw StateError('no id');
+        pend = (id, DateTime.now());
+        await _prefs?.setString(_pendingKey(lang), jsonEncode({'id': id, 't0': pend.$2.toIso8601String(), 'ids': [...ids, ..._skipped]}));
+        await _prefs?.setString(_dayKey, _today); // 오늘 무료분 사용
+      }
+      final (id, t0) = pend;
+      var first = true;
+      while (true) {
+        // 먼저 묻고, 그다음에 기다린다 — 앱이 한참 멈췄다 돌아와도 이미 끝난 결과를 바로 받는다.
+        if (!first) await Future<void>.delayed(const Duration(seconds: 4));
+        first = false;
+        elapsed = DateTime.now().difference(t0).inSeconds;
+        notifyListeners();
+        Map<String, dynamic>? g;
+        try {
+          g = await ChatlishApi.post('/report/get', {'id': id}, timeout: const Duration(seconds: 15));
+        } catch (_) {
+          g = null; // 잠깐 끊긴 것 — 다음에 다시 묻는다
+        }
+        final st = g?['status'];
+        if (st == 'done' && g!['result'] is Map) {
+          await _prefs?.setString(_key(lang),
+              jsonEncode({'at': DateTime.now().toIso8601String(), 'r': g['result']}));
+          await _markSeen(_pendingIds(lang)); // 이번에 분석한 문장은 다음 리포트에 다시 쓰지 않는다
+          await _prefs?.remove(_pendingKey(lang));
+          break;
+        }
+        if (st == 'error' || st == 'gone') {
+          await _prefs?.remove(_pendingKey(lang));
+          throw StateError('${g?['error'] ?? st}');
+        }
+        if (elapsed > 3300) {
+          await _prefs?.remove(_pendingKey(lang));
+          throw TimeoutException('report');
+        }
+      }
+    } on TimeoutException {
+      error = '서버에서 끝나지 않았어요 — 다시 만들어 주세요';
+    } catch (e) {
+      final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
+      if (m?.group(1) == '402') {
+        // 서버가 센 오늘 무료분을 이미 썼다(다른 폰·재설치 포함) — 화면이 Pro 안내를 띄운다.
+        await _prefs?.setString(_dayKey, _today);
+        error = '오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요';
+        running = false;
+        notifyListeners();
+        return;
+      }
+      error = '리포트를 만들지 못했어요(${m != null ? '서버 ${m.group(1)}' : '연결 또는 분석 오류'}) — 다시 만들어 주세요';
+    } finally {
+      running = false;
+      notifyListeners();
+    }
+  }
+}
+
+final reportService = ReportService();

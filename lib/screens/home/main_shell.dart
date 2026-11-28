@@ -1,0 +1,202 @@
+import 'package:flutter/material.dart';
+
+import '../../services/account_service.dart';
+
+import '../../theme/app_colors.dart';
+import '../people/people_screen.dart';
+import '../../services/people_service.dart';
+import '../learn/learn_screen.dart';
+import '../chat/chats_screen.dart';
+import '../profile/profile_screen.dart';
+import '../chat/chat_room.dart';
+import '../../state/app_state.dart';
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key, this.initialIndex = 0, this.openPersonaChat = false});
+
+  /// Landing tab (0=학습, 1=대화, 2=언어 교환, 3=프로필) — 2026-11-27 학습 중심으로 순서를 바꿨다.
+  final int initialIndex;
+
+  /// After onboarding we land on Chats and auto-open the chosen AI persona's
+  /// chat room (per PM: 스와이프 대신 챗방 직행).
+  final bool openPersonaChat;
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  late int _index = widget.initialIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    people.addListener(_onPeople);
+    account.addListener(_onPeople);
+    if (widget.openPersonaChat) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openPersonaChat());
+    }
+  }
+
+  void _onPeople() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    people.removeListener(_onPeople);
+    account.removeListener(_onPeople);
+    super.dispose();
+  }
+
+  void _openPersonaChat() {
+    final p = appState.persona;
+    // 일상대화 친구는 자기 언어로 말한다 — 그 방의 학습언어 = 친구의 언어.
+    final lang = p.id == 'coach' ? appState.targetLang : p.targetLang;
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => ChatRoom(
+        title: '${p.name} · ${p.tagline}',
+        photoSeed: p.avatarSeed,
+        isPersona: true,
+        partnerNative: lang,
+        myTarget: lang,
+        online: true,
+      ),
+    ));
+  }
+
+  static const _tabs = [
+    _TabDef(Icons.school_rounded, Icons.school_outlined),
+    _TabDef(Icons.mode_comment_rounded, Icons.mode_comment_outlined),
+    _TabDef(Icons.people_alt_rounded, Icons.people_alt_outlined),
+    _TabDef(Icons.person_rounded, Icons.person_outline_rounded),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    // 언어 교환(사람)은 서버 스위치가 켜져 있을 때만 탭으로 보인다.
+    final withPeople = account.peopleEnabled;
+    final pages = <Widget>[
+      const LearnScreen(),
+      const ChatsScreen(),
+      if (withPeople) const PeopleScreen(),
+      const ProfileScreen(),
+    ];
+    final tabs = [_tabs[0], _tabs[1], if (withPeople) _tabs[2], _tabs[3]];
+    final index = _index.clamp(0, pages.length - 1);
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: IndexedStack(index: index, children: pages),
+      bottomNavigationBar: _BottomNav(
+        index: index,
+        tabs: tabs,
+        unread: withPeople ? people.unread : 0,
+        likes: withPeople ? people.likesMe : 0,
+        likesAt: withPeople ? 2 : -1,
+        onTap: (i) => setState(() => _index = i),
+      ),
+    );
+  }
+}
+
+class _TabDef {
+  final IconData active;
+  final IconData inactive;
+  const _TabDef(this.active, this.inactive);
+}
+
+class _BottomNav extends StatelessWidget {
+  const _BottomNav({required this.index, required this.tabs, required this.onTap, this.unread = 0, this.likes = 0, this.likesAt = 2});
+  final int likesAt; // 받은 인사 배지를 붙일 탭(언어 교환) — 없으면 -1
+  final int unread; // 사람 방의 안 읽은 메시지
+  final int likes; // 받은 인사
+  final int index;
+  final List<_TabDef> tabs;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.line, width: 1)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF14161B).withValues(alpha: 0.04),
+            blurRadius: 20,
+            offset: const Offset(0, -6),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 56,
+          child: Row(
+            children: [
+              for (var i = 0; i < tabs.length; i++)
+                Expanded(
+                  child: _NavItem(
+                    def: tabs[i],
+                    selected: i == index,
+                    badge: i == 1 ? unread : (i == likesAt ? likes : 0),
+                    onTap: () => onTap(i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.def,
+    required this.selected,
+    required this.onTap,
+    this.badge = 0,
+  });
+  final _TabDef def;
+  final bool selected;
+  final VoidCallback onTap;
+  final int badge;
+
+  @override
+  Widget build(BuildContext context) {
+    // Hinge-style: icon-only, monochrome. Active = ink, inactive = faint.
+    final color = selected ? AppColors.ink : const Color(0xFFB7BAC2);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Center(
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            AnimatedScale(
+              scale: selected ? 1.08 : 1,
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutBack,
+              child: Icon(selected ? def.active : def.inactive, color: color, size: 27),
+            ),
+            if (badge > 0)
+              Positioned(
+                right: -8,
+                top: -3,
+                child: Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: AppColors.coral,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.surface, width: 1.5),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

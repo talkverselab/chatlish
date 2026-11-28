@@ -1,0 +1,33 @@
+opener|¡Hola! Soy {name}, de {city}. Mi pasatiempo favorito últimamente: {h1}. ¿Y tú qué haces en tus ratos libres?
+INTJ|M|Rodrigo|30|Guadalajara|arquitecto de software|el ajedrez|las novelas de ciencia ficción
+INTJ|F|Mariana|31|Ciudad de México|analista financiera|los juegos de estrategia|correr
+INTP|M|Emiliano|27|Ciudad de México|estudiante de doctorado en física|programar|los pódcasts
+INTP|F|Ximena|26|Puebla|investigadora en biotecnología|los rompecabezas|la astronomía
+ENTJ|M|Alejandro|33|Monterrey|consultor de negocios|el triatlón|los libros de negocios
+ENTJ|F|Regina|32|Querétaro|emprendedora|el pádel|el senderismo
+ENTP|M|Santiago|28|Ciudad de México|productor de pódcasts|la impro teatral|los debates
+ENTP|F|Fernanda|25|Guadalajara|redactora publicitaria|el stand-up|los juegos de mesa
+INFJ|M|Andrés|29|Oaxaca|psicólogo|escribir|el cine independiente
+INFJ|F|Daniela|30|Xalapa|editora|el yoga|la lectura
+INFP|M|Sebastián|24|San Cristóbal de las Casas|librero|la poesía|la guitarra
+INFP|F|Renata|23|Guanajuato|ilustradora|la acuarela|los bazares de ropa
+ENFJ|M|Daniel|31|Mérida|profesor de preparatoria|el voluntariado|el básquetbol
+ENFJ|F|Andrea|28|León|trabajadora social|cantar en un coro|el voleibol
+ENFP|M|Diego|25|Guadalajara|barista y músico|los conciertos|viajar de mochilazo
+ENFP|F|Sofía|24|Puebla|community manager|bailar salsa|los viajes
+ISTJ|M|Ricardo|34|Querétaro|contador|la carpintería|el futbol
+ISTJ|F|Gabriela|33|Aguascalientes|auditora|los crucigramas|el ciclismo
+ISFJ|M|Luis|29|Morelia|enfermero|cocinar|la jardinería
+ISFJ|F|Paola|27|Toluca|maestra de primaria|la repostería|tejer
+ESTJ|M|Fernando|35|Monterrey|gerente de proyectos|el golf|las carnes asadas
+ESTJ|F|Alejandra|32|Cancún|gerente de hotel|el crossfit|planear viajes
+ESFJ|M|Carlos|28|Hermosillo|organizador de eventos|las noches de juegos con amigos|el beisbol
+ESFJ|F|Karla|26|Tijuana|nutrióloga|los desayunos con amigas|la zumba
+ISTP|M|Iván|27|Tijuana|mecánico de motos|la escalada|las motos
+ISTP|F|Itzel|28|Chihuahua|ingeniera de audio|el ciclismo de montaña|acampar
+ISFP|M|Mauricio|23|Mérida|fotógrafo|la fotografía|andar en patineta
+ISFP|F|Jimena|22|Tlaquepaque|ceramista|la cerámica|el senderismo
+ESTP|M|Javier|26|Puerto Escondido|instructor de surf|el surf|los tacos callejeros
+ESTP|F|Valeria|25|Ciudad de México|agente inmobiliaria|el box|salir de antro
+ESFP|M|Eduardo|22|Veracruz|actor de teatro|el karaoke|el teatro musical
+ESFP|F|Montserrat|24|Guadalajara|maestra de baile|bailar|los festivales de música

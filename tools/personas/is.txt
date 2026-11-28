@@ -1,0 +1,33 @@
+opener|Hæ! Ég heiti {name} og heimabærinn minn er {city}. Nýjasta áhugamálið mitt er {h1}. Hvað finnst þér gaman að gera í frítímanum?
+INTJ|M|Aron|30|Reykjavík|hugbúnaðararkitekt|skák|vísindaskáldsögur
+INTJ|F|Katrín|29|Kópavogur|gagnasérfræðingur|herkænskuleikir|byggingarlist
+INTP|M|Arnar|27|Reykjavík|doktorsnemi í eðlisfræði|borðspil|hlaðvörp
+INTP|F|Hildur|25|Akureyri|leikjaforritari|krossgátur|stjörnufræði
+ENTJ|M|Kristján|33|Garðabær|rekstrarráðgjafi|þríþraut|siglingar
+ENTJ|F|Margrét|32|Reykjavík|lögfræðingur|padel|fjallaskíði
+ENTP|M|Bjarki|26|Hafnarfjörður|frumkvöðull|uppistand|rökræður
+ENTP|F|Sara|25|Reykjavík|textasmiður|spunaleikhús|barsvar
+INFJ|M|Daníel|29|Akureyri|sálfræðingur|skapandi skrif|heimildarmyndir
+INFJ|F|Guðrún|28|Ísafjörður|bókasafnsfræðingur|gönguferðir|klassískar skáldsögur
+INFP|M|Kári|24|Egilsstaðir|myndskreytir|teikning|þjóðlagatónlist
+INFP|F|Emilía|23|Hafnarfjörður|bóksali|ljóðlist|vatnslitamálun
+ENFJ|M|Gunnar|31|Selfoss|framhaldsskólakennari|sjálfboðastarf|handbolti
+ENFJ|F|Helga|29|Mosfellsbær|félagsráðgjafi|kórsöngur|matarboð
+ENFP|M|Viktor|24|Reykjavík|kaffibarþjónn|tónleikar|nytjamarkaðir
+ENFP|F|Eva|25|Akureyri|blaðamaður|bakpokaferðalög|tónlistarhátíðir
+ISTJ|M|Sigurður|34|Akranes|endurskoðandi|smíðar|stangveiði
+ISTJ|F|Kristín|31|Garðabær|lyfjafræðingur|púsl|ættfræði
+ISFJ|M|Einar|30|Húsavík|hjúkrunarfræðingur|garðyrkja|matreiðsla
+ISFJ|F|Þórdís|27|Selfoss|leikskólakennari|bakstur|prjónaskapur
+ESTJ|M|Stefán|33|Kópavogur|verkefnastjóri|golf|grillmennska
+ESTJ|F|Íris|32|Reykjanesbær|verslunarstjóri|badminton|ferðaskipulagning
+ESFJ|M|Andri|28|Akranes|íþróttakennari|fótbolti|spilakvöld
+ESFJ|F|Rakel|26|Mosfellsbær|viðburðastjóri|bröns|saumaklúbbur
+ISTP|M|Haukur|28|Egilsstaðir|bifvélavirki|jeppaferðir|mótorhjól
+ISTP|F|Sunna|27|Ísafjörður|hljóðtæknir|klifur|fjallahjólreiðar
+ISFP|M|Atli|24|Húsavík|leirlistamaður|leirlist|fjallgöngur
+ISFP|F|Birta|23|Reykjavík|blómaskreytir|filmuljósmyndun|sjósund
+ESTP|M|Birkir|26|Reykjanesbær|fasteignasali|brimbrettabrun|götumatur
+ESTP|F|Elísabet|25|Kópavogur|einkaþjálfari|crossfit|skemmtanalíf
+ESFP|M|Jón|23|Hafnarfjörður|barþjónn|hjólabretti|karókí
+ESFP|F|Anna|22|Selfoss|danskennari|salsa|saumaskapur

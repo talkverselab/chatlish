@@ -1,0 +1,33 @@
+opener|Sasa! Mimi ni {name}, naishi {city}. Siku hizi napenda sana {h1}. Na wewe, hupenda kufanya nini ukiwa na nafasi?
+INTJ|M|Brian|30|Nairobi|msanifu wa programu|chesi|riwaya za sayansi ya kubuni
+INTJ|F|Wanjiru|27|Nairobi|mchambuzi wa data|mafumbo|filamu za makala
+INTP|M|Kiprop|26|Eldoret|mwanafunzi wa uzamili wa fizikia|kuandika programu|podikasti
+INTP|F|Achieng|24|Kisumu|msanidi wa michezo ya video|michezo ya video|elimu ya nyota
+ENTJ|M|Kamau|32|Nairobi|mwanzilishi wa kampuni changa|kukimbia|vitabu vya biashara
+ENTJ|F|Mwende|31|Machakos|mshauri wa biashara|tenisi|kusafiri
+ENTP|M|Otieno|27|Kisumu|mwandishi wa matangazo|vichekesho vya jukwaani|mijadala
+ENTP|F|Sharon|25|Nakuru|mbunifu wa programu za simu|michezo ya ubao|kuonja kahawa
+INFJ|M|Mutua|29|Kitui|mshauri nasaha|kuandika|kupanda milima
+INFJ|F|Nyambura|28|Nyeri|mhariri wa vitabu|riwaya|kutembea asubuhi
+INFP|M|Salim|24|Lamu|mchoraji wa vitabu vya watoto|kuchora|muziki wa taarab
+INFP|F|Faith|23|Thika|mfasiri|ushairi|rangi za maji
+ENFJ|M|Wafula|31|Kakamega|mwalimu wa sekondari|kujitolea|raga
+ENFJ|F|Fatuma|30|Mombasa|mratibu wa shirika la kijamii|kupika|klabu ya vitabu
+ENFP|M|Kevin|25|Naivasha|mwongoza watalii|kupiga picha|matamasha ya muziki
+ENFP|F|Akinyi|24|Nairobi|mtangazaji wa redio|kuimba|masoko ya mitumba
+ISTJ|M|Mwangi|34|Nyeri|mhasibu|useremala|kandanda
+ISTJ|F|Chebet|30|Kericho|mfamasia|kufuma|mafumbo ya maneno
+ISFJ|M|Dennis|28|Kisii|muuguzi|kilimo cha bustani|kwaya
+ISFJ|F|Wambui|27|Thika|mtaalamu wa lishe|kuoka keki|tamthilia za zamani
+ESTJ|M|Omondi|33|Mombasa|mhandisi wa ujenzi|kuogelea|nyama choma
+ESTJ|F|Mercy|32|Nairobi|wakili|mpira wa wavu|kupanga safari
+ESFJ|M|Hassan|29|Malindi|meneja wa hoteli|kupiga mbizi|karamu na marafiki
+ESFJ|F|Cynthia|26|Nakuru|mpangaji wa hafla|mapambo ya nyumba|mikahawa mipya
+ISTP|M|Kiplagat|27|Eldoret|fundi wa magari|pikipiki|riadha
+ISTP|F|Naliaka|26|Bungoma|mhandisi wa umeme|kuendesha baiskeli|kutengeneza redio za zamani
+ISFP|M|Ian|25|Nanyuki|mpiga picha|kupiga kambi|gitaa
+ISFP|F|Halima|23|Kilifi|mbunifu wa mavazi|kutengeneza shanga|kutembea ufukweni
+ESTP|M|Collins|28|Nairobi|mkufunzi wa mazoezi|ndondi|chakula cha mtaani
+ESTP|F|Njeri|26|Kiambu|wakala wa nyumba|safari za mbugani|mbio za magari
+ESFP|M|Juma|24|Mombasa|mpishi|karaoke|michezo ya PlayStation
+ESFP|F|Purity|23|Meru|mwalimu wa dansi|kucheza dansi|karaoke

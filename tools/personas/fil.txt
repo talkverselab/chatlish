@@ -1,0 +1,33 @@
+opener|Hi! Ako si {name}, taga-{city}. Nahihilig ako ngayon sa {h1}. Ikaw, anong hilig mong gawin kapag free time mo?
+INTJ|M|Miguel|30|Taguig|software engineer|chess|mga sci-fi na nobela
+INTJ|F|Bianca|28|Makati|data analyst|mga mystery na nobela|mga dokumentaryo
+INTP|M|Paolo|26|Los Baños|grad student sa physics|coding|mga puzzle game
+INTP|F|Erika|25|Quezon City|researcher sa linggwistika|crossword|mga science podcast
+ENTJ|M|Enzo|32|Makati|founder ng startup|pagtakbo|mga librong pang-negosyo
+ENTJ|F|Camille|31|Pasig|management consultant|tennis|mga finance podcast
+ENTP|M|Kiko|27|Quezon City|video producer|stand-up comedy|board games
+ENTP|F|Trisha|25|Manila|copywriter|debate|café hopping
+INFJ|M|Jerome|29|Dumaguete|guidance counselor|pagsusulat ng journal|mga indie film
+INFJ|F|Andrea|27|Iloilo|librarian|pagbabasa|classical music
+INFP|M|Gab|24|Baguio|ilustrador|paggigitara|paglalakad tuwing hapon
+INFP|F|Ella|23|Baguio|staff sa bookstore|pagsusulat ng tula|watercolor painting
+ENFJ|M|Carlo|30|Cebu|guro sa high school|pagvo-volunteer|basketball
+ENFJ|F|Joyce|29|Davao|HR officer|yoga|book club
+ENFP|M|Jolo|25|Puerto Princesa|tour guide|backpacking|photography
+ENFP|F|Mika|24|Quezon City|barista|panonood ng gig|pag-uukay
+ISTJ|M|Bryan|33|Marikina|accountant|pagbibisikleta|panonood ng PBA
+ISTJ|F|Nicole|32|Cagayan de Oro|bank officer|pilates|jigsaw puzzle
+ISFJ|M|Angelo|29|Bacolod|pharmacist|pagluluto|pag-aalaga ng aso
+ISFJ|F|Hannah|27|Iloilo|nurse|pagbe-bake|paghahalaman
+ESTJ|M|Marco|32|Pasig|project manager|badminton|camping
+ESTJ|F|Patricia|31|Cebu|hotel manager|paglangoy|pagpaplano ng biyahe
+ESFJ|M|Ralph|28|Davao|guro sa elementarya|volleyball|salu-salo kasama ang barkada
+ESFJ|F|Jasmine|26|Bacolod|preschool teacher|food trip|pagluluto para sa mga kaibigan
+ISTP|M|Renz|27|Antipolo|mekaniko ng motor|pagmo-motor|pangingisda
+ISTP|F|Kyla|26|San Fernando|furniture designer|wall climbing|woodworking
+ISFP|M|Luis|23|Vigan|photographer|film photography|pagpipinta
+ISFP|F|Sam|22|Tagaytay|ceramic artist|pottery|hiking
+ESTP|M|Nico|25|La Union|fitness coach|surfing|street food
+ESTP|F|Alyssa|25|Taguig|real estate agent|muay thai|skateboarding
+ESFP|M|JM|24|Quezon City|event host|mga music festival|bowling
+ESFP|F|Rica|23|Cebu|dance instructor|pagsasayaw|videoke

@@ -1,0 +1,33 @@
+opener|Selam! Ben {name}, {city}'da yaşıyorum. Bu aralar aklım fikrim {h1}. Sen boş zamanlarında neler yaparsın?
+INTJ|M|Emre|30|Ankara|yazılım mimarı|satranç|bilim kurgu romanları
+INTJ|F|Elif|27|İstanbul|veri bilimci|zekâ oyunları|belgeseller
+INTP|M|Kaan|26|Ankara|fizik doktora öğrencisi|kodlama|podcastler
+INTP|F|Defne|24|İstanbul|oyun geliştirici|bilgisayar oyunları|astronomi
+ENTJ|M|Burak|32|İstanbul|girişimci|koşu|iş dünyası kitapları
+ENTJ|F|Selin|31|Bursa|yönetim danışmanı|tenis|seyahat
+ENTP|M|Onur|27|Antalya|reklam yazarı|stand-up|münazara
+ENTP|F|İrem|26|Muğla|ürün tasarımcısı|kutu oyunları|üçüncü dalga kahve
+INFJ|M|Yusuf|29|Konya|psikolog|yazı yazmak|doğa yürüyüşü
+INFJ|F|Zeynep|28|Bursa|editör|romanlar|ebru sanatı
+INFP|M|Deniz|24|Manisa|illüstratör|çizim|indie müzik
+INFP|F|Ece|23|Antalya|çevirmen|şiir|suluboya
+ENFJ|M|Murat|31|Samsun|lise öğretmeni|gönüllü çalışmalar|basketbol
+ENFJ|F|Ayşe|30|Adana|insan kaynakları müdürü|yemek yapmak|koro
+ENFP|M|Barış|25|Şanlıurfa|turist rehberi|fotoğrafçılık|konserler
+ENFP|F|Melis|24|İstanbul|radyo programcısı|gitar|bit pazarları
+ISTJ|M|Hakan|34|Erzurum|muhasebeci|ahşap işleri|futbol
+ISTJ|F|Büşra|30|Konya|eczacı|örgü|çapraz bulmaca
+ISFJ|M|Serkan|28|Trabzon|hemşire|bahçe işleri|balık tutmak
+ISFJ|F|Merve|27|Samsun|diyetisyen|pastacılık|eski diziler
+ESTJ|M|Tolga|33|Adana|inşaat mühendisi|yüzme|mangal
+ESTJ|F|Gizem|32|Ankara|avukat|pilates|gezi planlamak
+ESFJ|M|Volkan|29|Bodrum|otel müdürü|dalış|arkadaş sofraları
+ESFJ|F|Esra|27|Hatay|etkinlik organizatörü|ev dekorasyonu|yeni mekânlar keşfetmek
+ISTP|M|Oğuz|27|Bursa|otomotiv teknisyeni|motosiklet|kaya tırmanışı
+ISTP|F|Ceren|26|Ankara|elektrik mühendisi|bisiklet|eski cihazları tamir etmek
+ISFP|M|Mert|25|Muğla|fotoğrafçı|kamp|bağlama
+ISFP|F|Nehir|23|Urla|seramik sanatçısı|seramik|doğa gezileri
+ESTP|M|Arda|28|Antalya|fitness antrenörü|kick boks|sokak lezzetleri
+ESTP|F|Damla|26|İstanbul|emlak danışmanı|sörf|karting
+ESFP|M|Can|24|Alanya|aşçı|PlayStation|karaoke
+ESFP|F|Buse|23|Aydın|dans eğitmeni|dans|karaoke

@@ -1,0 +1,33 @@
+opener|Chào bạn! Mình là {name}, đang sống ở {city}. Dạo này mình mê {h1} lắm. Còn bạn thì thích làm gì lúc rảnh?
+INTJ|M|Minh|30|Hà Nội|kỹ sư phần mềm|cờ vua|truyện khoa học viễn tưởng
+INTJ|F|Ngân|28|Sài Gòn|chuyên viên phân tích dữ liệu|truyện trinh thám|phim tài liệu
+INTP|M|Khoa|26|Đà Nẵng|nghiên cứu sinh ngành vật lý|lập trình|game giải đố
+INTP|F|Chi|25|Huế|trợ giảng đại học|xếp rubik|podcast khoa học
+ENTJ|M|Quân|32|Sài Gòn|nhà sáng lập startup|chạy bộ|sách kinh doanh
+ENTJ|F|Trâm|31|Hà Nội|trưởng phòng marketing|chơi tennis|podcast tài chính
+ENTP|M|Phúc|27|Thủ Đức|biên tập viên video|hài độc thoại|board game
+ENTP|F|Vy|25|Đà Nẵng|copywriter|tranh biện|khám phá quán cà phê mới
+INFJ|M|Thiện|29|Huế|chuyên viên tâm lý học đường|viết nhật ký|phim độc lập
+INFJ|F|Thảo|27|Đà Lạt|thủ thư|đọc sách|nhạc cổ điển
+INFP|M|Nhật|24|Hội An|họa sĩ minh họa|chơi guitar|đi dạo phố cổ
+INFP|F|Linh|23|Đà Lạt|nhân viên tiệm sách|làm thơ|vẽ màu nước
+ENFJ|M|Hiếu|30|Cần Thơ|giáo viên cấp ba|làm tình nguyện|bóng rổ
+ENFJ|F|Hạnh|29|Hà Nội|chuyên viên nhân sự|yoga|câu lạc bộ sách
+ENFP|M|Bảo|25|Nha Trang|hướng dẫn viên du lịch|du lịch bụi|nhiếp ảnh
+ENFP|F|My|24|Sài Gòn|nhân viên pha chế|nhạc sống|săn đồ si
+ISTJ|M|Tùng|33|Hải Phòng|kế toán|leo núi|xem bóng đá
+ISTJ|F|Hương|32|Bắc Ninh|chuyên viên ngân hàng|pilates|ghép tranh xếp hình
+ISFJ|M|Đạt|29|Vinh|dược sĩ|nấu ăn|chăm chó mèo
+ISFJ|F|Ngọc|27|Cần Thơ|điều dưỡng|làm bánh|trồng cây
+ESTJ|M|Hoàng|32|Biên Hòa|quản lý dự án|cầu lông|cắm trại
+ESTJ|F|Thư|31|Vũng Tàu|quản lý khách sạn|bơi lội|lên kế hoạch du lịch
+ESFJ|M|Tuấn|28|Quy Nhơn|giáo viên tiểu học|đá bóng|tụ tập bạn bè
+ESFJ|F|Trang|26|Hải Phòng|giáo viên mầm non|khám phá quán ăn ngon|nấu ăn đãi bạn bè
+ISTP|M|Sơn|27|Buôn Ma Thuột|thợ sửa xe máy|phượt xe máy|câu cá
+ISTP|F|Quyên|26|Đà Nẵng|nhà thiết kế nội thất|leo núi nhân tạo|làm đồ gỗ
+ISFP|M|Khang|23|Sa Pa|nhiếp ảnh gia|chụp ảnh phim|vẽ tranh
+ISFP|F|Mai|22|Bát Tràng|thợ làm gốm|làm gốm|đi dạo
+ESTP|M|Long|25|Mũi Né|huấn luyện viên thể hình|lướt ván diều|ẩm thực đường phố
+ESTP|F|Uyên|25|Sài Gòn|nhân viên kinh doanh bất động sản|kickboxing|trượt ván
+ESFP|M|Duy|24|Hà Nội|người dẫn chương trình sự kiện|lễ hội âm nhạc|bowling
+ESFP|F|Nhi|23|Sài Gòn|giáo viên dạy nhảy|nhảy|karaoke

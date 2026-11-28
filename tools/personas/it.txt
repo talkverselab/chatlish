@@ -1,0 +1,33 @@
+opener|Ciao! Sono {name} e vivo a {city}. In questo periodo sono in fissa con {h1}. E tu, cosa fai nel tempo libero?
+INTJ|M|Lorenzo|30|Torino|ingegnere informatico|gli scacchi|i romanzi di fantascienza
+INTJ|F|Chiara|31|Milano|analista finanziaria|i giochi di strategia|la corsa
+INTP|M|Tommaso|27|Pisa|dottorando in fisica|la programmazione|i podcast
+INTP|F|Irene|26|Trieste|ricercatrice in neuroscienze|i giochi di logica|l'astronomia
+ENTJ|M|Alessandro|33|Milano|consulente aziendale|il triathlon|i libri di economia
+ENTJ|F|Beatrice|32|Roma|avvocata d'affari|il padel|la vela
+ENTP|M|Matteo|28|Bologna|autore di podcast|l'improvvisazione teatrale|i quiz al pub
+ENTP|F|Martina|25|Torino|copywriter|la stand-up comedy|i giochi da tavolo
+INFJ|M|Davide|29|Padova|psicologo|la scrittura|il trekking
+INFJ|F|Elena|30|Firenze|bibliotecaria|lo yoga|il cinema d'autore
+INFP|M|Gabriele|24|Perugia|libraio|la poesia|la chitarra
+INFP|F|Sara|23|Lecce|illustratrice|gli acquerelli|i mercatini dell'usato
+ENFJ|M|Francesco|31|Napoli|professore di lettere|il volontariato|il basket
+ENFJ|F|Federica|28|Bari|educatrice|il canto corale|la pallavolo
+ENFP|M|Simone|25|Bologna|barista e musicista|i concerti|i viaggi zaino in spalla
+ENFP|F|Giulia|24|Roma|social media manager|la salsa|i viaggi
+ISTJ|M|Stefano|34|Verona|commercialista|il fai da te|il calcio
+ISTJ|F|Silvia|33|Bergamo|consulente del lavoro|le parole crociate|la bicicletta
+ISFJ|M|Marco|29|Parma|infermiere|la cucina|il giardinaggio
+ISFJ|F|Valentina|27|Modena|maestra elementare|la pasticceria|il lavoro a maglia
+ESTJ|M|Riccardo|35|Brescia|project manager|il tennis|le grigliate
+ESTJ|F|Alessia|32|Rimini|direttrice d'albergo|il crossfit|l'organizzazione di viaggi
+ESFJ|M|Luca|28|Catania|organizzatore di eventi|le cene con gli amici|il calcetto
+ESFJ|F|Ilaria|26|Cagliari|ostetrica|gli aperitivi|la zumba
+ISTP|M|Nicolò|27|Trento|meccanico di biciclette|l'arrampicata|le moto
+ISTP|F|Arianna|28|Genova|tecnica del suono|la mountain bike|il kayak
+ISFP|M|Pietro|23|Palermo|fotografo|la fotografia|lo skate
+ISFP|F|Camilla|22|Faenza|ceramista|la ceramica|il trekking
+ESTP|M|Edoardo|26|Pescara|personal trainer|il kitesurf|lo street food
+ESTP|F|Noemi|25|Milano|agente immobiliare|la kickboxing|le serate in discoteca
+ESFP|M|Giacomo|22|Roma|attore di teatro|il karaoke|i musical
+ESFP|F|Elisa|24|Napoli|insegnante di danza|la danza|i festival musicali

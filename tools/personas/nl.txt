@@ -1,0 +1,33 @@
+opener|Hoi! Ik ben {name} en ik woon in {city}. De laatste tijd ben ik helemaal gek op {h1}. En jij, wat doe jij graag in je vrije tijd?
+INTJ|M|Joris|30|Eindhoven|softwarearchitect|schaken|sciencefictionboeken
+INTJ|F|Marit|31|Den Haag|beleidsadviseur|strategiespellen|hardlopen
+INTP|M|Thijs|27|Delft|promovendus natuurkunde|programmeren|podcasts
+INTP|F|Iris|26|Leiden|taalwetenschapper|puzzelen|sterrenkunde
+ENTJ|M|Sander|33|Amsterdam|consultant|triatlon|zeilen
+ENTJ|F|Floor|32|Rotterdam|ondernemer|roeien|managementboeken
+ENTP|M|Bram|28|Utrecht|podcastmaker|improvisatietheater|pubquizzen
+ENTP|F|Noor|25|Amsterdam|copywriter|stand-upcomedy|bordspellen
+INFJ|M|Ruben|29|Nijmegen|psycholoog|schrijven|wandelen
+INFJ|F|Anne|30|Groningen|bibliothecaris|yoga|arthousefilms
+INFP|M|Jesse|24|Utrecht|boekverkoper|poëzie|gitaar spelen
+INFP|F|Fleur|23|Haarlem|illustrator|aquarelleren|kringloopwinkels
+ENFJ|M|Niels|31|Zwolle|docent geschiedenis|basketbal|vrijwilligerswerk
+ENFJ|F|Sanne|28|Arnhem|jongerenwerker|zingen in een koor|volleybal
+ENFP|M|Luuk|25|Rotterdam|barista en muzikant|concerten|backpacken
+ENFP|F|Lotte|24|Tilburg|socialmediamanager|salsadansen|reizen
+ISTJ|M|Jeroen|34|Amersfoort|accountant|klussen|voetbal
+ISTJ|F|Femke|33|Apeldoorn|belastingadviseur|kruiswoordpuzzels|wielrennen
+ISFJ|M|Tim|29|Leeuwarden|verpleegkundige|koken|tuinieren
+ISFJ|F|Lisa|27|Deventer|basisschoolleerkracht|bakken|breien
+ESTJ|M|Wouter|35|Den Bosch|projectmanager|tennis|barbecueën
+ESTJ|F|Eva|32|Maastricht|hotelmanager|hockey|crossfit
+ESFJ|M|Koen|28|Breda|evenementenorganisator|spelletjesavonden|borrelen
+ESFJ|F|Britt|26|Enschede|mondhygiënist|brunchen|zumba
+ISTP|M|Stijn|27|Groningen|fietsenmaker|boulderen|motorrijden
+ISTP|F|Maud|28|Hilversum|geluidstechnicus|mountainbiken|kitesurfen
+ISFP|M|Mees|23|Den Haag|fotograaf|fotografie|skateboarden
+ISFP|F|Roos|22|Gouda|keramist|keramiek|wandelen
+ESTP|M|Daan|26|Scheveningen|surfinstructeur|surfen|streetfood
+ESTP|F|Julia|25|Amsterdam|makelaar|kickboksen|stappen
+ESFP|M|Sem|22|Arnhem|toneelstudent|karaoke|musicals
+ESFP|F|Anouk|24|Tilburg|dansdocent|dansen|festivals

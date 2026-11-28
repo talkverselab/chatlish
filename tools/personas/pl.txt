@@ -1,0 +1,33 @@
+opener|Cześć! Tu {name}, moje miasto to {city}. Ostatnio moja największa pasja to {h1}. A co ty lubisz robić po godzinach?
+INTJ|M|Jakub|29|Warszawa|architekt oprogramowania|szachy|fantastyka naukowa
+INTJ|F|Zuzanna|27|Wrocław|analityczka danych|astronomia|gry strategiczne
+INTP|M|Szymon|26|Kraków|doktorant fizyki|robotyka|podcasty
+INTP|F|Natalia|25|Poznań|bioinformatyczka|krzyżówki|gry wideo
+ENTJ|M|Mateusz|32|Warszawa|założyciel startupu|bieganie|książki o biznesie
+ENTJ|F|Aleksandra|31|Gdańsk|prawniczka|tenis|teatr
+ENTP|M|Bartek|27|Łódź|copywriter|stand-up|planszówki
+ENTP|F|Julia|26|Kraków|projektantka produktu|improwizacja|pub quizy
+INFJ|M|Michał|30|Lublin|psycholog|pisanie dziennika|kino autorskie
+INFJ|F|Magdalena|28|Toruń|bibliotekarka|długie spacery|klasyczne powieści
+INFP|M|Filip|24|Wrocław|ilustrator|gitara|rysowanie
+INFP|F|Maja|23|Olsztyn|tłumaczka|poezja|akwarela
+ENFJ|M|Paweł|33|Rzeszów|nauczyciel historii|wolontariat|koszykówka
+ENFJ|F|Karolina|30|Katowice|specjalistka HR|śpiewanie w chórze|gotowanie
+ENFP|M|Kacper|24|Gdynia|barista|koncerty|deskorolka
+ENFP|F|Weronika|25|Gdańsk|przewodniczka miejska|podróże|lumpeksy
+ISTJ|M|Tomasz|34|Białystok|księgowy|stolarstwo|wędkarstwo
+ISTJ|F|Agnieszka|32|Opole|inżynierka budownictwa|ogrodnictwo|puzzle
+ISFJ|M|Krzysztof|31|Lublin|weterynarz|spacery z psem|pieczenie chleba
+ISFJ|F|Katarzyna|29|Szczecin|pielęgniarka|robienie na drutach|rośliny doniczkowe
+ESTJ|M|Marcin|35|Katowice|kierownik projektów|piłka nożna|grillowanie
+ESTJ|F|Monika|33|Zakopane|menedżerka hotelu|siłownia|pływanie
+ESFJ|M|Piotr|30|Poznań|nauczyciel WF-u|siatkówka|grzybobranie
+ESFJ|F|Paulina|27|Łódź|organizatorka wydarzeń|pieczenie ciast|domówki
+ISTP|M|Adrian|28|Szczecin|mechanik samochodowy|wspinaczka|motocykle
+ISTP|F|Marta|27|Warszawa|realizatorka dźwięku|kolarstwo|naprawianie elektroniki
+ISFP|M|Wojtek|25|Zakopane|fotograf|fotografia|górskie wędrówki
+ISFP|F|Dominika|26|Toruń|ceramiczka|ceramika|joga
+ESTP|M|Kamil|26|Rzeszów|trener personalny|snowboard|street food
+ESTP|F|Patrycja|29|Białystok|agentka nieruchomości|kickboxing|karaoke
+ESFP|M|Dawid|23|Kraków|aktor|miksowanie muzyki|tenis stołowy
+ESFP|F|Wiktoria|24|Gdynia|instruktorka tańca|salsa|festiwale muzyczne
