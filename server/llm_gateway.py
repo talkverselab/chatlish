@@ -448,6 +448,19 @@ def translate_text(body):
                 return {"text": out, "model": mdl}
         except Exception:
             pass
+    # 마지막 수단(2026-11-28): 번역 모델이 하나도 올라와 있지 않을 때(GB10 을 꺼 둔 밤 등) 2060 에 올라와 있는 대화 보조 모델로 옮긴다.
+    # 2060 은 한 번에 한 모델이라 번역 4B 를 부르면 대화 모델이 밀려나 서로 다시 올리게 된다 — 그래서 올라와 있는 것을 쓴다.
+    url, mdl = CHAT_BACKUP
+    try:
+        req = json.dumps({"model": mdl, "stream": False, "keep_alive": -1,
+                          "options": {"temperature": 0.1, "num_predict": 600, "num_ctx": ctx(url)},
+                          "messages": [{"role": "user", "content": prompt}]}).encode()
+        with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=25) as r:
+            out = ((json.load(r).get("message") or {}).get("content") or "").strip()
+        if out:
+            return {"text": out, "model": mdl}
+    except Exception:
+        pass
     raise RuntimeError("no translation")
 
 
