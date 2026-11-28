@@ -1,7 +1,7 @@
 # talkverse-m iOS 빌드 → TestFlight 준비 상태
 
 > 원본 안내서: `C:\Users\Johnjeon\talkverse\th\docs\ios-build-and-testflight.md` (talkverse-th 구현 기준).
-> 이 문서는 **이 리포(talkverselab/talkverse-m)에 맞춘 값과 남은 단계**만 적는다.
+> 이 문서는 **이 리포(talkverselab/chatlish)에 맞춘 값과 남은 단계**만 적는다.
 
 ## 이 리포의 값
 
@@ -39,8 +39,8 @@ th 앱과 **같은 계정·같은 인증서**를 쓴다. 배포 인증서는 팀
 4. App Store Connect → Apps → ⊕ New App (iOS · TalkVerse · ko · com.talkverse.chatlish · SKU)
 5. 시크릿 6개 + 변수 1개:
    ```bash
-   while IFS='=' read -r k v; do gh secret set "$k" -R talkverselab/talkverse-m --body "$v"; done < ios_secrets/secrets.txt
-   gh variable set IOS_TESTFLIGHT_ENABLED -R talkverselab/talkverse-m --body true
+   while IFS='=' read -r k v; do gh secret set "$k" -R talkverselab/chatlish --body "$v"; done < ios_secrets/secrets.txt
+   gh variable set IOS_TESTFLIGHT_ENABLED -R talkverselab/chatlish --body true
    ```
 6. 푸시 → Actions `iOS TestFlight` 성공 확인 → App Store Connect → TestFlight → Internal Testing 그룹 + 본인 Apple ID → 아이폰 TestFlight 앱에서 수락
 
