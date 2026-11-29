@@ -1,3 +1,4 @@
+import '../../data/mock_data.dart';
 import '../../services/people_service.dart';
 import '../people/profile_edit_screen.dart';
 import '../people/safety_screen.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/tr.dart';
 import '../../services/account_service.dart';
 
 import '../../models/models.dart';
@@ -52,82 +54,140 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _scoreCard(context),
             const SizedBox(height: 24),
 
-            _sectionHeader('학습 설정'),
-            _langRow(context, '모국어', appState.nativeLang),
+            _sectionHeader(tr('학습 설정', 'Learning settings', ja: '学習設定', zh: '学习设置', tw: '學習設定')),
+            _langRow(context, tr('모국어', 'Your language', ja: '母語', zh: '母语', tw: '母語'), appState.nativeLang),
             _divider(),
-            _langRow(context, '학습 언어', appState.targetLang, level: appState.level),
+            _langRow(context, tr('학습 언어', "Language you're learning", ja: '学習言語', zh: '学习语言', tw: '學習語言'), appState.targetLang, level: appState.level),
             _divider(),
-            _prefRow(context, '학습 목표', appState.goals.isEmpty ? '미설정' : appState.goals.take(2).join(' · ')),
+            _prefRow(context, tr('학습 목표', 'Learning goals', ja: '学習目標', zh: '学习目标', tw: '學習目標'), appState.goals.isEmpty ? tr('미설정', 'Not set', ja: '未設定', zh: '未设置', tw: '未設定') : appState.goals.take(2).map(Mock.goalLabel).join(' · ')),
             _divider(),
-            _toggleRow('번역 빠르게 (끄면 정확한 번역 · 무료는 하루 한도 있음)', appState.translateFast, appState.setTranslateFast),
+            _toggleRow(tr('번역 빠르게 (끄면 정확한 번역 · 무료는 하루 한도 있음)', 'Faster translation (off = more accurate · daily limit on free)',
+                ja: '翻訳を速く（オフで高精度翻訳 · 無料は1日の上限あり）',
+                zh: '快速翻译（关闭则为精准翻译 · 免费版每日有限额）',
+                tw: '快速翻譯（關閉則為精準翻譯 · 免費版每日有上限）'), appState.translateFast, appState.setTranslateFast),
             const SizedBox(height: 26),
 
-            _sectionHeader('구독'),
+            _sectionHeader(tr('구독', 'Subscription', ja: 'サブスクリプション', zh: '订阅', tw: '訂閱')),
             _upgradeCard(context),
             const SizedBox(height: 4),
-            _lockedRow(context, 'AI 추천 문장 B1·B2', '전 레벨 잠금 해제', unlockAt: Tier.pro),
+            _lockedRow(context, tr('AI 추천 문장 B1·B2', 'AI suggested sentences B1·B2', ja: 'AIおすすめ文 B1·B2', zh: 'AI推荐句子 B1·B2', tw: 'AI 推薦句子 B1·B2'), tr('전 레벨 잠금 해제', 'All levels unlocked', ja: '全レベル解放', zh: '解锁全部级别', tw: '解鎖全部等級'), unlockAt: Tier.pro),
             _divider(),
-            _lockedRow(context, '대화 리포트', '무제한 · 약점 전체', unlockAt: Tier.pro),
+            _lockedRow(context, tr('대화 리포트', 'Conversation reports', ja: '会話レポート', zh: '对话报告', tw: '對話報告'), tr('무제한 · 약점 전체', 'Unlimited · all weak points', ja: '無制限 · 弱点すべて', zh: '无限次 · 全部弱点', tw: '無限次 · 全部弱點'), unlockAt: Tier.pro),
             const SizedBox(height: 26),
 
             if (account.peopleEnabled) ...[
-            _sectionHeader('안전'),
+            _sectionHeader(tr('안전', 'Safety', ja: '安全', zh: '安全', tw: '安全')),
             _safetyRow(context),
             const SizedBox(height: 26),
 
-            _menuRow(context, Icons.people_alt_outlined, '언어 친구 프로필',
-                people.hasProfile ? '사람에게 보이는 내 프로필 · 사진 · 위치 설정' : '사람과 언어를 교환하려면 프로필을 만들어요',
+            _menuRow(context, Icons.people_alt_outlined, tr('언어 친구 프로필', 'Language partner profile', ja: '言語パートナーのプロフィール', zh: '语伴资料', tw: '語言夥伴個人檔案'),
+                people.hasProfile
+                    ? tr('사람에게 보이는 내 프로필 · 사진 · 위치 설정', 'Your profile, photos, and location that people see',
+                        ja: '他の人に表示されるプロフィール · 写真 · 位置の設定',
+                        zh: '别人看到的我的资料 · 照片 · 位置设置',
+                        tw: '別人看到的個人檔案 · 照片 · 位置設定')
+                    : tr('사람과 언어를 교환하려면 프로필을 만들어요', 'Create a profile to exchange languages with people',
+                        ja: '人と言語交換するにはプロフィールを作成しましょう',
+                        zh: '创建资料，和真人交换语言',
+                        tw: '建立個人檔案，和真人交換語言'),
                 onTap: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => const ProfileEditScreen())).then((_) => setState(() {}))),
             _divider(),
-            _menuRow(context, Icons.shield_outlined, '안전 센터', '이용 규칙 · 차단 목록 · 신고 내역',
+            _menuRow(context, Icons.shield_outlined, tr('안전 센터', 'Safety center', ja: '安全センター', zh: '安全中心', tw: '安全中心'), tr('이용 규칙 · 차단 목록 · 신고 내역', 'Rules · blocked list · your reports',
+                ja: '利用ルール · ブロックリスト · 通報履歴',
+                zh: '使用规则 · 屏蔽列表 · 举报记录',
+                tw: '使用規則 · 封鎖名單 · 檢舉紀錄'),
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyScreen()))),
             _divider(),
-            _menuRow(context, Icons.verified_user_outlined, '사진인증',
+            _menuRow(context, Icons.verified_user_outlined, tr('사진인증', 'Photo verification', ja: '写真認証', zh: '照片认证', tw: '照片認證'),
                 photoVerify.verified
-                    ? '인증됨 · 프로필 사진을 바꾸면 다시 인증해요'
+                    ? tr('인증됨 · 프로필 사진을 바꾸면 다시 인증해요', 'Verified · verify again if you change your profile photo',
+                        ja: '認証済み · プロフィール写真を変えたら再認証が必要です',
+                        zh: '已认证 · 更换头像后需重新认证',
+                        tw: '已認證 · 更換大頭貼後需重新認證')
                     : photoVerify.inReview
-                        ? '검토 중'
-                        : '프로필 사진이 본인인지 셀카로 확인 · 언어 교환에 필요해요',
+                        ? tr('검토 중', 'In review', ja: '審査中', zh: '审核中', tw: '審核中')
+                        : tr('프로필 사진이 본인인지 셀카로 확인 · 언어 교환에 필요해요',
+                            'Confirm your profile photo is you with a selfie · needed for language exchange',
+                                ja: 'プロフィール写真が本人かセルフィーで確認 · 言語交換に必要です',
+                                zh: '用自拍确认头像是本人 · 语言交换需要',
+                                tw: '用自拍確認大頭貼是本人 · 語言交換需要'),
                 onTap: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => const PhotoVerifyScreen())).then((_) => setState(() {}))),
             _divider(),
             ],
-            _menuRow(context, Icons.bar_chart_rounded, '학습 리포트', '내 대화 분석 · 교정 · 약점 · 다음 연습',
+            _menuRow(context, Icons.bar_chart_rounded, tr('학습 리포트', 'Learning report', ja: '学習レポート', zh: '学习报告', tw: '學習報告'),
+                tr('내 대화 분석 · 교정 · 약점 · 다음 연습', 'Chat analysis · corrections · weak points · what to practice next',
+                    ja: '会話の分析 · 添削 · 弱点 · 次の練習',
+                    zh: '对话分析 · 纠错 · 弱点 · 下一步练习',
+                    tw: '對話分析 · 糾錯 · 弱點 · 下一步練習'),
                 onTap: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => const ReportScreen()))),
             _divider(),
-            _menuRow(context, Icons.style_rounded, '플래시카드', '대화에서 뽑힌 표현 복습 · 오늘 ${flashcards.due.length}장',
+            _menuRow(context, Icons.style_rounded, tr('플래시카드', 'Flashcards', ja: 'フラッシュカード', zh: '闪卡', tw: '單字卡'),
+                tr('대화에서 뽑힌 표현 복습 · 오늘 ${flashcards.due.length}장',
+                    'Review expressions from your chats · ${flashcards.due.length} due today',
+                        ja: '会話から抽出した表現を復習 · 今日 ${flashcards.due.length}枚',
+                        zh: '复习对话中提取的表达 · 今天 ${flashcards.due.length} 张',
+                        tw: '複習對話中擷取的表達 · 今天 ${flashcards.due.length} 張'),
                 onTap: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => const FlashcardScreen())).then((_) => setState(() {}))),
             _divider(),
-            _menuRow(context, Icons.psychology_alt_outlined, 'AI 친구의 기억',
-                chatMemory.isEmpty ? '아직 기억한 내용이 없어요 · 이 폰에만 저장돼요' : '나에 대해 ${chatMemory.count}가지를 기억해요 · 이 폰에만 저장돼요',
+            _menuRow(context, Icons.psychology_alt_outlined, tr('AI 친구의 기억', "AI friend's memory", ja: 'AIフレンドの記憶', zh: 'AI朋友的记忆', tw: 'AI朋友的記憶'),
+                chatMemory.isEmpty
+                    ? tr('아직 기억한 내용이 없어요 · 이 폰에만 저장돼요', 'Nothing remembered yet · stored only on this phone',
+                        ja: 'まだ記憶した内容はありません · このスマホにのみ保存されます',
+                        zh: '还没有记住任何内容 · 仅保存在这部手机上',
+                        tw: '還沒有記住任何內容 · 只儲存在這支手機上')
+                    : tr('나에 대해 ${chatMemory.count}가지를 기억해요 · 이 폰에만 저장돼요',
+                        chatMemory.count == 1
+                            ? 'Remembers 1 thing about you · stored only on this phone'
+                            : 'Remembers ${chatMemory.count} things about you · stored only on this phone',
+                                ja: 'あなたについて${chatMemory.count}件を記憶しています · このスマホにのみ保存されます',
+                                zh: '记住了关于你的 ${chatMemory.count} 件事 · 仅保存在这部手机上',
+                                tw: '記住了關於你的 ${chatMemory.count} 件事 · 只儲存在這支手機上'),
                 onTap: _showMemory),
             const SizedBox(height: 26),
 
-            _sectionHeader('약관 · 계정'),
-            _menuRow(context, Icons.description_outlined, '이용약관', 'AI 기능 안내 · 구독 · 이용 규칙',
+            _sectionHeader(tr('약관 · 계정', 'Terms · account', ja: '規約 · アカウント', zh: '条款 · 账号', tw: '條款 · 帳號')),
+            _menuRow(context, Icons.description_outlined, tr('이용약관', 'Terms of service', ja: '利用規約', zh: '服务条款', tw: '服務條款'), tr('AI 기능 안내 · 구독 · 이용 규칙', 'AI features · subscription · rules',
+                ja: 'AI機能のご案内 · サブスクリプション · 利用ルール',
+                zh: 'AI功能说明 · 订阅 · 使用规则',
+                tw: 'AI 功能說明 · 訂閱 · 使用規則'),
                 onTap: () => _open('terms')),
             _divider(),
-            _menuRow(context, Icons.lock_outline_rounded, '개인정보처리방침', '무엇을 처리하고 어디에 저장하는지',
+            _menuRow(context, Icons.lock_outline_rounded, tr('개인정보처리방침', 'Privacy policy', ja: 'プライバシーポリシー', zh: '隐私政策', tw: '隱私權政策'), tr('무엇을 처리하고 어디에 저장하는지', 'What we process and where it is stored',
+                ja: '処理する情報と保存場所',
+                zh: '我们处理哪些数据、存放在哪里',
+                tw: '我們處理哪些資料、存放在哪裡'),
                 onTap: () => _open('privacy')),
             _divider(),
             if (account.peopleEnabled) ...[
-            _menuRow(context, Icons.groups_outlined, '커뮤니티 가이드', '언어 교환에서 지킬 것 · 나를 지키는 방법',
+            _menuRow(context, Icons.groups_outlined, tr('커뮤니티 가이드', 'Community guidelines', ja: 'コミュニティガイドライン', zh: '社区准则', tw: '社群守則'),
+                tr('언어 교환에서 지킬 것 · 나를 지키는 방법', 'Rules for language exchange · how to stay safe',
+                    ja: '言語交換で守ること · 自分を守る方法',
+                    zh: '语言交换须知 · 保护自己的方法',
+                    tw: '語言交換須知 · 保護自己的方法'),
                 onTap: () => _open('guidelines')),
             _divider(),
             ],
-            _menuRow(context, Icons.child_care_outlined, '아동 안전 기준', '미성년자 보호 원칙 · 신고 방법',
+            _menuRow(context, Icons.child_care_outlined, tr('아동 안전 기준', 'Child safety standards', ja: '児童の安全基準', zh: '儿童安全标准', tw: '兒童安全標準'), tr('미성년자 보호 원칙 · 신고 방법', 'How we protect minors · how to report',
+                ja: '未成年者保護の方針 · 通報方法',
+                zh: '未成年人保护原则 · 举报方式',
+                tw: '未成年人保護原則 · 檢舉方式'),
                 onTap: () => _open('safety')),
             _divider(),
-            _menuRow(context, Icons.delete_outline_rounded, '계정 삭제', '서버와 이 폰의 내 자료를 모두 지워요 · 되돌릴 수 없어요',
+            _menuRow(context, Icons.delete_outline_rounded, tr('계정 삭제', 'Delete account', ja: 'アカウント削除', zh: '删除账号', tw: '刪除帳號'),
+                tr('서버와 이 폰의 내 자료를 모두 지워요 · 되돌릴 수 없어요', "Erases all your data on the server and this phone · can't be undone",
+                    ja: 'サーバーとこのスマホのあなたのデータをすべて削除します · 元に戻せません',
+                    zh: '删除服务器和这部手机上的你的所有数据 · 无法恢复',
+                    tw: '刪除伺服器和這支手機上的你的所有資料 · 無法復原'),
                 onTap: _deleteAccount),
             const SizedBox(height: 18),
             Center(
               child: Text(
-                  'AI 코치와 AI 친구는 사람이 아니며 답이 틀릴 수 있어요.\n'
-                  '${account.id == null ? '' : '계정 번호 ${account.id} · '}Chatlish',
+                  '${tr('AI 코치와 AI 친구는 사람이 아니며 답이 틀릴 수 있어요.', 'AI coaches and AI friends are not people, and their answers can be wrong.', ja: 'AIコーチとAIフレンドは人間ではなく、答えが間違っていることがあります。', zh: 'AI教练和AI朋友不是真人，回答可能有误。', tw: 'AI教練和AI朋友不是真人，回答可能有誤。')}\n'
+                  '${account.id == null ? '' : tr('계정 번호 ${account.id} · ', 'Account no. ${account.id} · ', ja: 'アカウント番号 ${account.id} · ', zh: '账号编号 ${account.id} · ', tw: '帳號編號 ${account.id} · ')}Chatlish',
                   textAlign: TextAlign.center,
                   style: AppType.micro.copyWith(color: AppColors.inkFaint, height: 1.6)),
             ),
@@ -212,11 +272,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         child: Row(
           children: [
-            _scoreStat('학습 점수', '${progress.learnPoints}', AppColors.teal),
+            _scoreStat(tr('학습 점수', 'Learning score', ja: '学習スコア', zh: '学习分数', tw: '學習分數'), '${progress.learnPoints}', AppColors.teal),
             _scoreDivider(),
-            _scoreStat('실전 점수', '${progress.usePoints}', AppColors.coral),
+            _scoreStat(tr('실전 점수', 'Real-use score', ja: '実践スコア', zh: '实战分数', tw: '實戰分數'), '${progress.usePoints}', AppColors.coral),
             _scoreDivider(),
-            _scoreStat('연속 학습', '${progress.streakDays}일', AppColors.indigo),
+            _scoreStat(tr('연속 학습', 'Streak', ja: '連続学習', zh: '连续学习', tw: '連續學習'),
+                tr('${progress.streakDays}일', progress.streakDays == 1 ? '1 day' : '${progress.streakDays} days', ja: '${progress.streakDays}日', zh: '${progress.streakDays}天', tw: '${progress.streakDays}天'), AppColors.indigo),
             const SizedBox(width: 6),
             Tag(text: progress.tier.label, color: AppColors.purple),
             const Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint, size: 20),
@@ -266,7 +327,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             if (dealbreaker)
               Padding(
                 padding: const EdgeInsets.only(right: 10),
-                child: Text('필수', style: AppType.micro.copyWith(color: AppColors.purple)),
+                child: Text(tr('필수', 'Required', ja: '必須', zh: '必填', tw: '必填'), style: AppType.micro.copyWith(color: AppColors.purple)),
               ),
             if (trailingBadge != null) ...[
               Tag(text: trailingBadge, color: AppColors.teal),
@@ -332,7 +393,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
               decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(30)),
-              child: Text(t == Tier.free ? 'Upgrade' : t.label,
+              child: Text(t == Tier.free ? tr('Upgrade', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級') : t.label,
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.purple)),
             ),
           ),
@@ -340,8 +401,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Expanded(
             child: Text(
                 t == Tier.free
-                    ? 'chatlish+ 로 AI 추천 문장 전 단계와 리포트 무제한을 열어요'
-                    : '현재 ${t.label} 플랜 — ${t.price}/월 · 플랜 변경은 여기서',
+                    ? tr('chatlish+ 로 AI 추천 문장 전 단계와 리포트 무제한을 열어요',
+                        'Get chatlish+ to unlock every level of AI suggested sentences and unlimited reports',
+                        ja: 'chatlish+ でAIおすすめ文の全レベルとレポート無制限を解放しましょう',
+                        zh: '开通 chatlish+，解锁全部级别的 AI 推荐句子和无限次报告',
+                        tw: '開通 chatlish+，解鎖全部等級的 AI 推薦句子和無限次報告')
+                    : tr('현재 ${t.label} 플랜 — ${t.price}/월 · 플랜 변경은 여기서',
+                        "You're on ${t.label} — ${t.price}/mo · change your plan here",
+                        ja: '現在 ${t.label} プラン — ${t.price}/月 · プランの変更はこちら',
+                        zh: '当前为 ${t.label} 方案 — ${t.price}/月 · 在这里更改方案',
+                        tw: '目前為 ${t.label} 方案 — ${t.price}/月 · 在這裡變更方案'),
                 style: const TextStyle(fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w500, color: AppColors.ink)),
           ),
         ],
@@ -385,9 +454,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('커뮤니티 안전', style: Theme.of(context).textTheme.titleSmall),
+                Text(tr('커뮤니티 안전', 'Community safety', ja: 'コミュニティの安全', zh: '社区安全', tw: '社群安全'), style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 3),
-                Text('대화 첫 3일 연락처 가림 · 신고 · 차단 · 무관용 정책',
+                Text(
+                    tr('대화 첫 3일 연락처 가림 · 신고 · 차단 · 무관용 정책',
+                        'Contact info hidden for the first 3 days · report · block · zero tolerance',
+                            ja: '会話の最初の3日間は連絡先を非表示 · 通報 · ブロック · ゼロトレランス',
+                            zh: '对话前 3 天隐藏联系方式 · 举报 · 屏蔽 · 零容忍',
+                            tw: '對話前 3 天隱藏聯絡方式 · 檢舉 · 封鎖 · 零容忍'),
                     style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
@@ -403,7 +477,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         .catchError((_) => false);
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          behavior: SnackBarBehavior.floating, content: Text('talkverse.uk/chatlish/$page 를 브라우저에서 열어 주세요')));
+          behavior: SnackBarBehavior.floating, content: Text(tr('talkverse.uk/chatlish/$page 를 브라우저에서 열어 주세요', 'Please open talkverse.uk/chatlish/$page in your browser',
+              ja: 'ブラウザで talkverse.uk/chatlish/$page を開いてください',
+              zh: '请在浏览器中打开 talkverse.uk/chatlish/$page',
+              tw: '請在瀏覽器中開啟 talkverse.uk/chatlish/$page'))));
     }
   }
 
@@ -411,16 +488,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final yes = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('계정을 삭제할까요?'),
-        content: const Text('삭제되는 것\n'
-            '• 서버: 계정과 사용 기록\n'
-            '• 이 폰: AI 대화 기록과 기억, 복습 카드, 학습 리포트, 설정\n\n'
-            '되돌릴 수 없어요. 구독 중이라면 스토어에서 따로 해지해야 해요.'),
+        title: Text(tr('계정을 삭제할까요?', 'Delete your account?', ja: 'アカウントを削除しますか？', zh: '要删除账号吗？', tw: '要刪除帳號嗎？')),
+        content: Text(tr(
+            '삭제되는 것\n'
+                '• 서버: 계정과 사용 기록\n'
+                '• 이 폰: AI 대화 기록과 기억, 복습 카드, 학습 리포트, 설정\n\n'
+                '되돌릴 수 없어요. 구독 중이라면 스토어에서 따로 해지해야 해요.',
+            'What gets deleted\n'
+                '• Server: your account and usage records\n'
+                '• This phone: AI chat history and memory, review cards, learning reports, settings\n\n'
+                "This can't be undone. If you have a subscription, cancel it separately in the store.",
+                    ja: '削除されるもの\n• サーバー：アカウントと利用記録\n• このスマホ：AIとの会話履歴と記憶、復習カード、学習レポート、設定\n\n元に戻せません。サブスクリプション中の場合は、ストアで別途解約してください。',
+                    zh: '将删除的内容\n• 服务器：账号和使用记录\n• 这部手机：AI 对话记录和记忆、复习卡片、学习报告、设置\n\n无法恢复。如果正在订阅，请另外在商店中取消。',
+                    tw: '將刪除的內容\n• 伺服器：帳號和使用紀錄\n• 這支手機：AI 對話紀錄和記憶、複習卡片、學習報告、設定\n\n無法復原。如果正在訂閱，請另外到商店取消。')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('취소')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('취소', 'Cancel', ja: 'キャンセル', zh: '取消', tw: '取消'))),
           TextButton(
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('삭제', style: TextStyle(color: Colors.red, fontWeight: FontWeight.w800))),
+              child: Text(tr('삭제', 'Delete', ja: '削除', zh: '删除', tw: '刪除'), style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w800))),
         ],
       ),
     );
@@ -436,8 +521,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop();
     if (!ok) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          behavior: SnackBarBehavior.floating, content: Text('삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(tr('삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+              "We couldn't delete your account. Check your connection and try again.",
+                  ja: '削除できませんでした。インターネット接続を確認して、もう一度お試しください。',
+                  zh: '删除失败。请检查网络连接后重试。',
+                  tw: '刪除失敗。請檢查網路連線後再試一次。'))));
       return;
     }
     Navigator.of(context, rootNavigator: true)
@@ -449,23 +539,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final wipe = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('AI 친구의 기억'),
+        title: Text(tr('AI 친구의 기억', "AI friend's memory", ja: 'AIフレンドの記憶', zh: 'AI朋友的记忆', tw: 'AI朋友的記憶')),
         content: SingleChildScrollView(
           child: Text(chatMemory.isEmpty
-              ? '아직 기억한 내용이 없어요.\n대화를 나누고 방을 나가면 AI 친구가 나에 대해 알게 된 것을 짧게 적어 둬요.'
+              ? tr('아직 기억한 내용이 없어요.\n대화를 나누고 방을 나가면 AI 친구가 나에 대해 알게 된 것을 짧게 적어 둬요.',
+                  'Nothing remembered yet.\nAfter you chat and leave the room, your AI friend jots down a few things it learned about you.',
+                      ja: 'まだ記憶した内容はありません。\n会話してルームを出ると、AIフレンドがあなたについて知ったことを短くメモします。',
+                      zh: '还没有记住任何内容。\n聊天后离开房间，AI朋友会简短记下它了解到的关于你的事。',
+                      tw: '還沒有記住任何內容。\n聊天後離開聊天室，AI朋友會簡短記下它了解到關於你的事。')
               : [
-                  if (chatMemory.key.isNotEmpty || chatMemory.events.isNotEmpty) '★ 항상 기억하는 것',
+                  if (chatMemory.key.isNotEmpty || chatMemory.events.isNotEmpty) tr('★ 항상 기억하는 것', '★ Always remembered', ja: '★ いつも覚えていること', zh: '★ 一直记住的事', tw: '★ 一直記住的事'),
                   for (final s in ChatMemory.slots)
                     if (chatMemory.key[s.$1] != null) '• ${s.$2}: ${chatMemory.key[s.$1]}',
-                  for (final e in chatMemory.events) '• 큰 일: $e',
-                  if (chatMemory.facts.isNotEmpty) '\n그 밖에',
+                  for (final e in chatMemory.events) tr('• 큰 일: $e', '• Big event: $e', ja: '• 大きな出来事: $e', zh: '• 大事: $e', tw: '• 大事: $e'),
+                  if (chatMemory.facts.isNotEmpty) tr('\n그 밖에', '\nOther things', ja: '\nその他', zh: '\n其他', tw: '\n其他'),
                   for (final f in chatMemory.facts) '• $f',
-                  '\n이 메모와 대화 기록은 이 폰에만 저장돼요.',
+                  tr('\n이 메모와 대화 기록은 이 폰에만 저장돼요.', '\nThese notes and your chat history are stored only on this phone.',
+                      ja: '\nこのメモと会話履歴は、このスマホにのみ保存されます。',
+                      zh: '\n这些记录和聊天记录仅保存在这部手机上。',
+                      tw: '\n這些筆記和聊天紀錄只儲存在這支手機上。'),
                 ].join('\n')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('기억·대화 기록 지우기')),
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('닫기')),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('기억·대화 기록 지우기', 'Clear memory and chat history',
+              ja: '記憶と会話履歴を消去',
+              zh: '清除记忆和聊天记录',
+              tw: '清除記憶和聊天紀錄'))),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('닫기', 'Close', ja: '閉じる', zh: '关闭', tw: '關閉'))),
         ],
       ),
     );
@@ -522,17 +622,25 @@ class _DeletedScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.check_circle_outline_rounded, size: 54, color: AppColors.teal),
                 const SizedBox(height: 18),
-                Text('계정이 삭제됐어요', style: Theme.of(context).textTheme.titleLarge),
+                Text(tr('계정이 삭제됐어요', 'Your account is deleted', ja: 'アカウントが削除されました', zh: '账号已删除', tw: '帳號已刪除'), style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: 10),
                 Text(
                     android
-                        ? '서버와 이 폰의 자료를 모두 지웠어요.\n다시 쓰려면 앱을 새로 열어 주세요.'
-                        : '서버와 이 폰의 자료를 모두 지웠어요.\n앱을 완전히 닫았다가 다시 열면 처음부터 시작해요.',
+                        ? tr('서버와 이 폰의 자료를 모두 지웠어요.\n다시 쓰려면 앱을 새로 열어 주세요.',
+                            'Everything on the server and this phone has been erased.\nOpen the app again to start over.',
+                                ja: 'サーバーとこのスマホのデータをすべて削除しました。\nまた使うには、アプリを開き直してください。',
+                                zh: '已删除服务器和这部手机上的所有数据。\n如需再次使用，请重新打开应用。',
+                                tw: '已刪除伺服器和這支手機上的所有資料。\n如需再次使用，請重新開啟 App。')
+                        : tr('서버와 이 폰의 자료를 모두 지웠어요.\n앱을 완전히 닫았다가 다시 열면 처음부터 시작해요.',
+                            'Everything on the server and this phone has been erased.\nClose the app completely and reopen it to start fresh.',
+                                ja: 'サーバーとこのスマホのデータをすべて削除しました。\nアプリを完全に終了してから開き直すと、最初から始まります。',
+                                zh: '已删除服务器和这部手机上的所有数据。\n完全关闭应用后重新打开，即可从头开始。',
+                                tw: '已刪除伺服器和這支手機上的所有資料。\n完全關閉 App 後重新開啟，即可從頭開始。'),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium),
                 if (android) ...[
                   const SizedBox(height: 26),
-                  GradientButton(label: '앱 닫기', onTap: () => SystemNavigator.pop()),
+                  GradientButton(label: tr('앱 닫기', 'Close app', ja: 'アプリを閉じる', zh: '关闭应用', tw: '關閉 App'), onTap: () => SystemNavigator.pop()),
                 ],
               ],
             ),

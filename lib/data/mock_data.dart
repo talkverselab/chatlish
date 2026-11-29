@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../models/models.dart';
 import '../theme/app_colors.dart';
 
@@ -14,6 +15,14 @@ class Mock {
       name: 'Kai',
       tagline: '시험 코치',
       tone: '선택한 시험에 맞춰 출제·코칭 — TOEIC S/OPIc/OPI/TOEFL',
+      taglineEn: 'Exam coach',
+      toneEn: 'Questions and coaching for the exam you pick — TOEIC S/OPIc/OPI/TOEFL',
+      taglineJa: '試験コーチ',
+      taglineZh: '考试教练',
+      taglineTw: '考試教練',
+      toneJa: '選んだ試験に合わせて出題・コーチング — TOEIC S/OPIc/OPI/TOEFL',
+      toneZh: '根据你选的考试出题和辅导 — TOEIC S/OPIc/OPI/TOEFL',
+      toneTw: '依照你選的考試出題和指導 — TOEIC S/OPIc/OPI/TOEFL',
       avatarSeed: 'persona_coach',
       icon: Icons.track_changes_rounded,
       gradient: [Color(0xFF5B5BF0), Color(0xFF7A6CF0)],
@@ -24,6 +33,14 @@ class Mock {
       name: '유나',
       tagline: '서울 토박이 친구',
       tone: '카페투어·전시 수다쟁이 · 반말↔존댓말 자유',
+      taglineEn: 'Your friend from Seoul',
+      toneEn: 'Loves cafe hopping and exhibitions · switches between casual and polite Korean',
+      taglineJa: 'ソウル生まれの友だち',
+      taglineZh: '首尔本地朋友',
+      taglineTw: '首爾在地朋友',
+      toneJa: 'カフェ巡りと展示が好きなおしゃべり · タメ口と敬語を自由に',
+      toneZh: '爱聊探店和看展 · 随意切换平语和敬语',
+      toneTw: '愛聊咖啡廳和看展 · 隨意切換半語和敬語',
       avatarSeed: 'persona_yuna',
       icon: Icons.local_cafe_rounded,
       gradient: [Color(0xFFFF6A5E), Color(0xFFFF3D8A)],
@@ -35,6 +52,14 @@ class Mock {
       name: 'Sophie',
       tagline: '런던의 위트있는 친구',
       tone: '브런치·여행 토크 · 자연스러운 구어체 영어',
+      taglineEn: 'Your witty friend in London',
+      toneEn: 'Brunch and travel talk · natural spoken English',
+      taglineJa: 'ロンドンのウィットに富んだ友だち',
+      taglineZh: '伦敦的风趣朋友',
+      taglineTw: '倫敦的風趣朋友',
+      toneJa: 'ブランチと旅行の話 · 自然な話し言葉の英語',
+      toneZh: '早午餐和旅行话题 · 地道的英语口语',
+      toneTw: '早午餐和旅行話題 · 道地的英語口語',
       avatarSeed: 'persona_sophie',
       icon: Icons.local_bar_rounded,
       gradient: [Color(0xFF11B5A6), Color(0xFF18C7B6)],
@@ -46,6 +71,14 @@ class Mock {
       name: 'Ren',
       tagline: '도쿄의 차분한 친구',
       tone: '영화·산책 이야기 · 부드러운 일본어(タメ口/敬語)',
+      taglineEn: 'Your calm friend in Tokyo',
+      toneEn: 'Movies and long walks · gentle Japanese (タメ口/敬語)',
+      taglineJa: '東京の落ち着いた友だち',
+      taglineZh: '东京的沉稳朋友',
+      taglineTw: '東京的沉穩朋友',
+      toneJa: '映画と散歩の話 · やわらかい日本語（タメ口/敬語）',
+      toneZh: '电影和散步话题 · 温和的日语（タメ口/敬語）',
+      toneTw: '電影和散步話題 · 溫和的日語（タメ口/敬語）',
       avatarSeed: 'persona_ren',
       icon: Icons.movie_outlined,
       gradient: [Color(0xFF8B5CF6), Color(0xFFA78BFA)],
@@ -57,6 +90,14 @@ class Mock {
       name: 'Wei',
       tagline: '상하이의 활발한 친구',
       tone: '맛집·테크 수다 · 유행어 섞인 중국어',
+      taglineEn: 'Your lively friend in Shanghai',
+      toneEn: 'Food spots and tech chat · Chinese with a bit of slang',
+      taglineJa: '上海の元気な友だち',
+      taglineZh: '上海的活泼朋友',
+      taglineTw: '上海的活潑朋友',
+      toneJa: 'グルメとテックの話 · 流行語まじりの中国語',
+      toneZh: '美食和科技闲聊 · 夹带流行语的中文',
+      toneTw: '美食和科技閒聊 · 夾帶流行語的中文',
       avatarSeed: 'persona_wei',
       icon: Icons.ramen_dining_rounded,
       gradient: [Color(0xFFFF9F43), Color(0xFFFFC169)],
@@ -90,6 +131,15 @@ class Mock {
           const ('OPI', Icons.forum_rounded),
         const ('비즈니스', Icons.business_center_rounded),
       ];
+
+  /// 목표 키(저장·비교·서버 전송에 쓰는 값)를 화면 글자로. 키 자체는 바꾸지 않는다.
+  static String goalLabel(String key) => switch (key) {
+        '친구만들기' => tr('친구만들기', 'Make friends', ja: '友だちを作る', zh: '交朋友', tw: '交朋友'),
+        '회화실력늘리기' => tr('회화실력늘리기', 'Improve my speaking', ja: '会話力を伸ばす', zh: '提高口语', tw: '提升口說'),
+        '일상대화하기' => tr('일상대화하기', 'Everyday conversation', ja: '日常会話', zh: '日常对话', tw: '日常對話'),
+        '비즈니스' => tr('비즈니스', 'Business', ja: 'ビジネス', zh: '商务', tw: '商務'),
+        _ => key,
+      };
 
   static const interestsPool = <String>[
     'K-pop', 'K-drama', 'Anime', 'Travel', 'Coffee', 'Photography',

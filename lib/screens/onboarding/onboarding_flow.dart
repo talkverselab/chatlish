@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/mock_data.dart';
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
@@ -72,7 +73,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                   controller: _controller,
                   physics: const NeverScrollableScrollPhysics(),
                   onPageChanged: (i) => setState(() => _step = i),
-                  children: const [
+                  children: [
                     _LanguageStep(isNative: true),
                     _LanguageStep(isNative: false),
                     _GoalsStep(),
@@ -87,7 +88,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
               child: AnimatedBuilder(
                 animation: appState,
                 builder: (context, _) => GradientButton(
-                  label: _step == _steps - 1 ? '시작하기' : '계속',
+                  label: _step == _steps - 1 ? tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始') : tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'),
                   icon: _step == _steps - 1 ? Icons.celebration_rounded : null,
                   enabled: _canProceed,
                   onTap: _next,
@@ -182,10 +183,21 @@ class _LanguageStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = isNative ? appState.nativeLang : appState.targetLang;
     return _StepShell(
-      title: isNative ? '모국어가 무엇인가요?' : '어떤 언어를 배우고 싶나요?',
+      title: isNative
+          ? tr('모국어가 무엇인가요?', 'What\'s your language?',
+              ja: 'あなたの母語は？', zh: '你的母语是什么？', tw: '你的母語是什麼？')
+          : tr('어떤 언어를 배우고 싶나요?', 'Which language do you want to learn?',
+              ja: 'どの言語を学びたいですか？', zh: '你想学哪种语言？', tw: '你想學哪種語言？'),
       subtitle: isNative
-          ? 'UI와 번역이 이 언어로 맞춰져요.'
-          : '채팅방마다 학습 언어를 명시해요. 이 언어로 입력한 발화만 평가·기록돼요.',
+          ? tr('UI와 번역이 이 언어로 맞춰져요.', 'The app and translations will use this language.',
+              ja: 'アプリの表示と翻訳がこの言語になります。',
+              zh: '应用界面和翻译将使用这种语言。',
+              tw: 'App 介面和翻譯會使用這個語言。')
+          : tr('채팅방마다 학습 언어를 명시해요. 이 언어로 입력한 발화만 평가·기록돼요.',
+              'Each chat shows the language you\'re learning. Only what you say in that language is reviewed and saved.',
+              ja: 'チャットごとに学習言語が表示されます。この言語で話した内容だけが評価・記録されます。',
+              zh: '每个聊天都会标明学习语言。只有用这种语言说的话才会被评估和记录。',
+              tw: '每個聊天都會標示學習語言。只有用這個語言說的話才會被評估和記錄。'),
       child: Column(
         children: [
           for (final l in Language.all)
@@ -262,15 +274,19 @@ class _GoalsStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = Language.byCode(appState.targetLang);
     return _StepShell(
-      title: '무엇을 위해 배우나요?',
-      subtitle: '${lang.native} 학습에 맞는 시험·목적이에요. 1~3개 선택하면 코치와 추천이 맞춰져요.',
+      title: tr('무엇을 위해 배우나요?', 'What are you learning for?', ja: '何のために学びますか？', zh: '你学习的目的是什么？', tw: '你學習的目的是什麼？'),
+      subtitle: tr('${lang.native} 학습에 맞는 시험·목적이에요. 1~3개 선택하면 코치와 추천이 맞춰져요.',
+          'Exams and goals for ${lang.native}. Pick 1 to 3 and we\'ll match your coaches and suggestions.',
+          ja: '${lang.native}の学習に合った試験・目的です。1〜3個選ぶと、コーチとおすすめがあなたに合わせて変わります。',
+          zh: '适合学习${lang.native}的考试和目标。选择 1~3 个，教练和推荐会随之调整。',
+          tw: '適合學習${lang.native}的考試和目標。選擇 1~3 個，教練和推薦會隨之調整。'),
       child: Wrap(
         spacing: 10,
         runSpacing: 10,
         children: [
           for (final g in Mock.goalsFor(appState.targetLang))
             PillChip(
-              label: g.$1,
+              label: Mock.goalLabel(g.$1),
               selected: appState.goals.contains(g.$1),
               leading: Icon(g.$2,
                   size: 15,
@@ -292,23 +308,46 @@ class _LevelStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final isOpic = appState.goals.contains('OPIc');
     final levels = isOpic
-        ? const [
-            ('A1', '입문 · NL~NH', '기초 단어와 짧은 표현 위주'),
-            ('A2', '초급 · IL~IM2', '익숙한 일상 주제를 문장으로 답해요'),
-            ('B1', '중급 · IM3~IH', '문단 단위로 서사·묘사가 가능해요'),
-            ('B2', '고급 · IH~AL', '복잡한 상황도 유창하게 — OPIc 최고 등급대'),
+        ? [
+            ('A1',
+              tr('입문 · NL~NH', 'Beginner · NL–NH', ja: '入門 · NL〜NH', zh: '入门 · NL~NH', tw: '入門 · NL~NH'),
+              tr('기초 단어와 짧은 표현 위주', 'Basic words and short phrases', ja: '基本的な単語と短いフレーズが中心', zh: '以基础词汇和简短表达为主', tw: '以基礎單字和簡短表達為主')),
+            ('A2',
+              tr('초급 · IL~IM2', 'Elementary · IL–IM2', ja: '初級 · IL〜IM2', zh: '初级 · IL~IM2', tw: '初級 · IL~IM2'),
+              tr('익숙한 일상 주제를 문장으로 답해요', 'You answer in sentences on everyday topics', ja: '身近な日常の話題に文で答えられます', zh: '能用句子回答熟悉的日常话题', tw: '能用句子回答熟悉的日常話題')),
+            ('B1',
+              tr('중급 · IM3~IH', 'Intermediate · IM3–IH', ja: '中級 · IM3〜IH', zh: '中级 · IM3~IH', tw: '中級 · IM3~IH'),
+              tr('문단 단위로 서사·묘사가 가능해요', 'You can narrate and describe in paragraphs', ja: '段落単位で説明や描写ができます', zh: '能以段落进行叙述和描写', tw: '能以段落進行敘述和描寫')),
+            ('B2',
+              tr('고급 · IH~AL', 'Advanced · IH–AL', ja: '上級 · IH〜AL', zh: '高级 · IH~AL', tw: '高級 · IH~AL'),
+              tr('복잡한 상황도 유창하게 — OPIc 최고 등급대', 'Fluent even in complex situations — top OPIc range', ja: '複雑な場面でも流暢に — OPIcの最上位レベル', zh: '复杂情境也能流利应对 — OPIc 最高等级', tw: '複雜情境也能流利應對 — OPIc 最高等級')),
           ]
-        : const [
-            ('A1', '입문', '단어와 짧은 문장 위주'),
-            ('A2', '초급', '익숙한 주제로 간단히'),
-            ('B1', '중급', '일상 대화가 가능해요'),
-            ('B2', 'B2 이상', '복잡한 주제도 이해하고 원어민과 자연스럽고 유창하게 소통'),
+        : [
+            ('A1',
+              tr('입문', 'Beginner', ja: '入門', zh: '入门', tw: '入門'),
+              tr('단어와 짧은 문장 위주', 'Words and short sentences', ja: '単語と短い文が中心', zh: '以单词和短句为主', tw: '以單字和短句為主')),
+            ('A2',
+              tr('초급', 'Elementary', ja: '初級', zh: '初级', tw: '初級'),
+              tr('익숙한 주제로 간단히', 'Simple talk on familiar topics', ja: '身近な話題で簡単に', zh: '能简单聊熟悉的话题', tw: '能簡單聊熟悉的話題')),
+            ('B1',
+              tr('중급', 'Intermediate', ja: '中級', zh: '中级', tw: '中級'),
+              tr('일상 대화가 가능해요', 'You can handle everyday conversation', ja: '日常会話ができます', zh: '能进行日常对话', tw: '能進行日常對話')),
+            ('B2',
+              tr('B2 이상', 'B2 and above', ja: 'B2以上', zh: 'B2 及以上', tw: 'B2 以上'),
+              tr('복잡한 주제도 이해하고 원어민과 자연스럽고 유창하게 소통', 'You follow complex topics and talk naturally with native speakers', ja: '複雑な話題も理解し、ネイティブと自然で流暢に話せます', zh: '能理解复杂话题，与母语者自然流利地交流', tw: '能理解複雜話題，與母語人士自然流利地交流')),
           ];
     return _StepShell(
-      title: '현재 실력은 어느 정도인가요?',
+      title: tr('현재 실력은 어느 정도인가요?', 'What\'s your level right now?', ja: '今のレベルはどのくらいですか？', zh: '你现在的水平如何？', tw: '你現在的程度如何？'),
       subtitle: isOpic
-          ? 'OPIc 등급 기준이에요. 지금 대충 골라도 30초 진단으로 자동 보정돼요.'
-          : '지금 대충 골라도 30초 진단으로 자동 보정돼요.',
+          ? tr('OPIc 등급 기준이에요. 지금 대충 골라도 30초 진단으로 자동 보정돼요.',
+              'Based on OPIc levels. A rough guess is fine — a 30-second check will adjust it.',
+              ja: 'OPIcのレベル基準です。今はだいたいで大丈夫。30秒の診断で自動調整されます。',
+              zh: '以 OPIc 等级为准。现在大概选一下就行，30 秒测试会自动校准。',
+              tw: '以 OPIc 等級為準。現在大概選一下就好，30 秒測驗會自動校正。')
+          : tr('지금 대충 골라도 30초 진단으로 자동 보정돼요.', 'A rough guess is fine — a 30-second check will adjust it.',
+              ja: '今はだいたいで大丈夫。30秒の診断で自動調整されます。',
+              zh: '现在大概选一下就行，30 秒测试会自动校准。',
+              tw: '現在大概選一下就好，30 秒測驗會自動校正。'),
       child: Column(
         children: [
           for (final lv in levels)
@@ -386,8 +425,12 @@ class _PersonaStep extends StatelessWidget {
         return rank(a).compareTo(rank(b));
       });
     return _StepShell(
-      title: '첫 대화 연습 상대를 골라보세요',
-      subtitle: '코치는 시험을 출제·코칭하고, 친구들은 자기 언어로 일상 수다를 떨어요.',
+      title: tr('첫 대화 연습 상대를 골라보세요', 'Pick your first chat partner', ja: '最初の練習相手を選びましょう', zh: '选择你的第一个练习对象', tw: '選擇你的第一個練習對象'),
+      subtitle: tr('코치는 시험을 출제·코칭하고, 친구들은 자기 언어로 일상 수다를 떨어요.',
+          'Coaches set questions and guide you. Friends just chat about everyday life in their language.',
+          ja: 'コーチは問題を出して指導し、フレンドは自分の言語で日常のおしゃべりをします。',
+          zh: '教练出题并指导你，朋友们用自己的语言和你闲聊日常。',
+          tw: '教練出題並指導你，朋友們用自己的語言和你閒聊日常。'),
       child: Column(
         children: [
           for (final p in ordered)
@@ -439,7 +482,7 @@ class _PersonaStep extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 3),
-                            Text(p.tone, style: Theme.of(context).textTheme.bodySmall),
+                            Text(p.toneUi, style: Theme.of(context).textTheme.bodySmall),
                           ],
                         ),
                       ),

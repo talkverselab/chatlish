@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
 import '../../theme/app_colors.dart';
@@ -51,8 +52,8 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('플래시카드',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+        title: Text(tr('플래시카드', 'Flashcards', ja: 'フラッシュカード', zh: '闪卡', tw: '單字卡'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(height: 1, color: AppColors.line),
@@ -67,7 +68,10 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                 const SizedBox(height: 12),
                 if (due.isEmpty) _doneCard() else _reviewCard(due.first),
                 const SizedBox(height: 22),
-                Text('전체 ${all.length}장',
+                Text(tr('전체 ${all.length}장', 'All cards · ${all.length}',
+                    ja: 'すべてのカード · ${all.length}枚',
+                    zh: '全部卡片 · ${all.length} 张',
+                    tw: '全部卡片 · ${all.length} 張'),
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.inkSoft)),
                 const SizedBox(height: 8),
                 for (final c in all) _row(c),
@@ -84,10 +88,13 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             children: [
               const Icon(Icons.style_rounded, size: 44, color: AppColors.inkFaint),
               const SizedBox(height: 14),
-              const Text('아직 카드가 없어요',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+              Text(tr('아직 카드가 없어요', 'No cards yet', ja: 'まだカードがありません', zh: '还没有卡片', tw: '還沒有卡片'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
               const SizedBox(height: 6),
-              Text('AI 친구와 대화를 마치면 외울 만한 표현이\n자동으로 카드가 돼요.',
+              Text(tr('AI 친구와 대화를 마치면 외울 만한 표현이\n자동으로 카드가 돼요.', 'When you finish a chat with an AI friend,\nuseful expressions turn into cards automatically.',
+                  ja: 'AIフレンドとの会話を終えると、覚えたい表現が\n自動でカードになります。',
+                  zh: '和 AI 朋友聊完后，值得记的表达\n会自动变成卡片。',
+                  tw: '和 AI 朋友聊完後，值得記的表達\n會自動變成卡片。'),
                   textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
@@ -96,9 +103,9 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
 
   Widget _stats(int due, int total) => Row(
         children: [
-          _stat('오늘 복습', '$due', AppColors.coral),
+          _stat(tr('오늘 복습', 'Review today', ja: '今日の復習', zh: '今日复习', tw: '今日複習'), '$due', AppColors.coral),
           const SizedBox(width: 10),
-          _stat('전체', '$total', AppColors.teal),
+          _stat(tr('전체', 'All', ja: 'すべて', zh: '全部', tw: '全部'), '$total', AppColors.teal),
         ],
       );
 
@@ -124,13 +131,18 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   Widget _doneCard() => Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(16)),
-        child: const Row(
+        child: Row(
           children: [
-            Icon(Icons.check_circle_rounded, color: AppColors.tealDeep),
-            SizedBox(width: 10),
+            const Icon(Icons.check_circle_rounded, color: AppColors.tealDeep),
+            const SizedBox(width: 10),
             Expanded(
-              child: Text('오늘 복습할 카드를 다 봤어요. 대화를 더 하면 새 카드가 생겨요.',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.tealDeep)),
+              child: Text(
+                  tr('오늘 복습할 카드를 다 봤어요. 대화를 더 하면 새 카드가 생겨요.',
+                      "You're done with today's review. Chat more to get new cards.",
+                      ja: '今日の復習はすべて終わりました。もっと会話すると新しいカードができます。',
+                      zh: '今天的复习都完成了。多聊聊就会有新卡片。',
+                      tw: '今天的複習都完成了。多聊聊就會有新卡片。'),
+                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.tealDeep)),
             ),
           ],
         ),
@@ -158,7 +170,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(_flipped ? '뜻 · 용법' : lang,
+                Text(_flipped ? tr('뜻 · 용법', 'Meaning · usage', ja: '意味 · 使い方', zh: '释义 · 用法', tw: '釋義 · 用法') : lang,
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -182,7 +194,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                 ],
                 if (!_flipped) ...[
                   const SizedBox(height: 16),
-                  const Text('탭해서 뒤집기', style: TextStyle(fontSize: 11.5, color: Colors.white70)),
+                  Text(tr('탭해서 뒤집기', 'Tap to flip', ja: 'タップでめくる', zh: '点击翻面', tw: '點一下翻面'), style: const TextStyle(fontSize: 11.5, color: Colors.white70)),
                 ],
               ],
             ),
@@ -192,11 +204,11 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         Row(
           children: [
             Expanded(
-              child: GhostButton(label: '다시', onTap: () => _rate(c, false)),
+              child: GhostButton(label: tr('다시', 'Again', ja: 'もう一度', zh: '再来', tw: '再來'), onTap: () => _rate(c, false)),
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: GradientButton(label: '알아요', onTap: () => _rate(c, true)),
+              child: GradientButton(label: tr('알아요', 'Got it', ja: '覚えた', zh: '记住了', tw: '記住了'), onTap: () => _rate(c, true)),
             ),
           ],
         ),
@@ -236,7 +248,10 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              Tag(text: c.isDue ? '복습' : '상자 ${c.box + 1}', color: c.isDue ? AppColors.coral : AppColors.teal),
+              Tag(text: c.isDue ? tr('복습', 'Review', ja: '復習', zh: '复习', tw: '複習') : tr('상자 ${c.box + 1}', 'Box ${c.box + 1}',
+                  ja: 'ボックス ${c.box + 1}',
+                  zh: '第 ${c.box + 1} 盒',
+                  tw: '第 ${c.box + 1} 盒'), color: c.isDue ? AppColors.coral : AppColors.teal),
             ],
           ),
         ),

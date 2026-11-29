@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/tr.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/ui_kit.dart';
 
@@ -22,12 +23,12 @@ class _MbtiSheet extends StatefulWidget {
 }
 
 class _MbtiSheetState extends State<_MbtiSheet> {
-  static const _axes = <(String, String, String, String)>[
-    ('E', '외향', 'I', '내향'),
-    ('S', '감각', 'N', '직관'),
-    ('T', '사고', 'F', '감정'),
-    ('J', '판단', 'P', '인식'),
-  ];
+  static List<(String, String, String, String)> get _axes => [
+        ('E', tr('외향', 'Extravert', ja: '外向', zh: '外向', tw: '外向'), 'I', tr('내향', 'Introvert', ja: '内向', zh: '内向', tw: '內向')),
+        ('S', tr('감각', 'Sensing', ja: '感覚', zh: '实感', tw: '實感'), 'N', tr('직관', 'Intuitive', ja: '直観', zh: '直觉', tw: '直覺')),
+        ('T', tr('사고', 'Thinking', ja: '思考', zh: '思考', tw: '思考'), 'F', tr('감정', 'Feeling', ja: '感情', zh: '情感', tw: '情感')),
+        ('J', tr('판단', 'Judging', ja: '判断', zh: '判断', tw: '判斷'), 'P', tr('인식', 'Perceiving', ja: '知覚', zh: '感知', tw: '感知')),
+      ];
   late final List<String> _pick = widget.current.length == 4
       ? widget.current.toUpperCase().split('')
       : ['E', 'N', 'F', 'P'];
@@ -59,14 +60,17 @@ class _MbtiSheetState extends State<_MbtiSheet> {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  const Text('AI 친구 성격',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                  Text(tr('AI 친구 성격', 'AI friend personality', ja: 'AIフレンドの性格', zh: 'AI朋友的性格', tw: 'AI朋友的個性'),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
                   const Spacer(),
                   Tag(text: _type, color: AppColors.indigo, filled: true),
                 ],
               ),
               const SizedBox(height: 4),
-              Text('성격만 바뀌고, 친구는 계속 학습 언어로만 말해요.',
+              Text(tr('성격만 바뀌고, 친구는 계속 학습 언어로만 말해요.', "Only the personality changes. Your friend still speaks only the language you're learning.",
+                  ja: '変わるのは性格だけ。フレンドはこれまでどおり学習言語だけで話します。',
+                  zh: '只会改变性格，朋友仍然只用你的学习语言说话。',
+                  tw: '只會改變個性，朋友仍然只用你的學習語言說話。'),
                   style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 14),
               for (var i = 0; i < _axes.length; i++) ...[
@@ -74,7 +78,10 @@ class _MbtiSheetState extends State<_MbtiSheet> {
                 const SizedBox(height: 8),
               ],
               const SizedBox(height: 6),
-              GradientButton(label: '이 성격으로 대화하기', onTap: () => Navigator.pop(context, _type)),
+              GradientButton(label: tr('이 성격으로 대화하기', 'Chat with this personality',
+                  ja: 'この性格で話す',
+                  zh: '用这个性格聊天',
+                  tw: '用這個個性聊天'), onTap: () => Navigator.pop(context, _type)),
             ],
           ),
         ),

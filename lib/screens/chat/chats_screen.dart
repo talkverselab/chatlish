@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/bot_avatar.dart';
 
 import '../../data/bot_repository.dart';
+import '../../l10n/tr.dart';
 import '../discover/discover_screen.dart' show botChatRoom;
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
@@ -64,13 +65,25 @@ class _ChatsScreenState extends State<ChatsScreen> {
     if (r == null && !reportService.running && mine < ReportService.minTurns) return const SizedBox.shrink();
     final String text;
     if (reportService.running) {
-      text = '대화 리포트 만드는 중… ${reportService.elapsed}초';
+      text = tr('대화 리포트 만드는 중… ${reportService.elapsed}초', 'Making your conversation report… ${reportService.elapsed}s',
+          ja: '会話レポートを作成中… ${reportService.elapsed}秒',
+          zh: '正在生成对话报告… ${reportService.elapsed} 秒',
+          tw: '正在產生對話報告… ${reportService.elapsed} 秒');
     } else if (r != null) {
       text = mine >= ReportService.batch
-          ? '내 대화 리포트 · 새 문장 $mine개(다음 리포트 가능)'
-          : '내 대화 리포트 보기 · ${r.at.month}월 ${r.at.day}일';
+          ? tr('내 대화 리포트 · 새 문장 $mine개(다음 리포트 가능)', 'My conversation report · $mine new sentences (next report ready)',
+              ja: '会話レポート · 新しい文 $mine個（次のレポートを作成できます）',
+              zh: '我的对话报告 · 新句子 $mine 个（可生成下一份报告）',
+              tw: '我的對話報告 · 新句子 $mine 個（可產生下一份報告）')
+          : tr('내 대화 리포트 보기 · ${r.at.month}월 ${r.at.day}일', 'View my conversation report · ${r.at.month}/${r.at.day}',
+              ja: '会話レポートを見る · ${r.at.month}月${r.at.day}日',
+              zh: '查看我的对话报告 · ${r.at.month}月${r.at.day}日',
+              tw: '查看我的對話報告 · ${r.at.month}月${r.at.day}日');
     } else {
-      text = '내 대화로 리포트 만들기 · 문장 $mine개';
+      text = tr('내 대화로 리포트 만들기 · 문장 $mine개', 'Make a report from my chats · $mine sentences',
+          ja: '自分の会話からレポートを作る · 文 $mine個',
+          zh: '用我的对话生成报告 · $mine 个句子',
+          tw: '用我的對話產生報告 · $mine 個句子');
     }
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
@@ -122,7 +135,15 @@ class _ChatsScreenState extends State<ChatsScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  n > 0 ? '대화에서 새 플래시카드 $n장이 생겼어요' : '오늘 복습할 카드 $due장',
+                  n > 0
+                      ? tr('대화에서 새 플래시카드 $n장이 생겼어요', n == 1 ? '1 new flashcard from your chats' : '$n new flashcards from your chats',
+                          ja: '会話から新しいフラッシュカードが$n枚できました',
+                          zh: '从对话中新增了 $n 张闪卡',
+                          tw: '從對話中新增了 $n 張單字卡')
+                      : tr('오늘 복습할 카드 $due장', due == 1 ? '1 card to review today' : '$due cards to review today',
+                          ja: '今日復習するカード $due枚',
+                          zh: '今天要复习的卡片 $due 张',
+                          tw: '今天要複習的卡片 $due 張'),
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.tealDeep),
                 ),
               ),
@@ -142,7 +163,15 @@ class _ChatsScreenState extends State<ChatsScreen> {
     final personaThread = ChatThread(
       name: '${p.name} · ${p.tagline}',
       photoSeed: p.avatarSeed,
-      last: p.id == 'coach' ? '오늘 실전 문제 하나 풀어볼까? 🎯' : '오늘 연습한 표현 3개 복습할까? ✨',
+      last: p.id == 'coach'
+          ? tr('오늘 실전 문제 하나 풀어볼까? 🎯', 'Want to try a practice question today? 🎯',
+              ja: '今日は実戦問題を1つ解いてみる？ 🎯',
+              zh: '今天来做一道实战题吧？🎯',
+              tw: '今天來做一道實戰題吧？🎯')
+          : tr('오늘 연습한 표현 3개 복습할까? ✨', 'Shall we review 3 expressions from today? ✨',
+              ja: '今日練習した表現、3つ復習しようか？ ✨',
+              zh: '复习一下今天练过的 3 个表达？✨',
+              tw: '複習一下今天練過的 3 個表達？✨'),
       time: 'now',
       unread: 2,
       online: true,
@@ -235,7 +264,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
-        children: [seg('전체', 0), const SizedBox(width: 18), seg('안 읽음', 1)],
+        children: [seg(tr('전체', 'All', ja: 'すべて', zh: '全部', tw: '全部'), 0), const SizedBox(width: 18), seg(tr('안 읽음', 'Unread', ja: '未読', zh: '未读', tw: '未讀'), 1)],
       ),
     );
   }
@@ -280,7 +309,7 @@ class _HumanRow extends StatelessWidget {
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16)),
                     ),
                     if (p.verified) const Padding(padding: EdgeInsets.only(left: 4), child: VerifiedMark(size: 14)),
-                    const Padding(padding: EdgeInsets.only(left: 6), child: Tag(text: '사람', color: AppColors.coral)),
+                    Padding(padding: const EdgeInsets.only(left: 6), child: Tag(text: tr('사람', 'Person', ja: '人間', zh: '真人', tw: '真人'), color: AppColors.coral)),
                     const Spacer(),
                     Text(_time, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.inkFaint)),
                   ]),
@@ -288,7 +317,12 @@ class _HumanRow extends StatelessWidget {
                   Row(children: [
                     Expanded(
                       child: Text(
-                          match.lastText.isEmpty ? '서로 인사했어요 — 첫 메시지를 보내 보세요' : '${match.lastMine ? '나: ' : ''}${match.lastText}',
+                          match.lastText.isEmpty
+                              ? tr('서로 인사했어요 — 첫 메시지를 보내 보세요', 'You both said hi — send the first message',
+                                  ja: 'お互いにあいさつしました — 最初のメッセージを送ってみましょう',
+                                  zh: '你们互相打了招呼 — 发送第一条消息吧',
+                                  tw: '你們互相打了招呼 — 傳送第一則訊息吧')
+                              : '${match.lastMine ? tr('나: ', 'You: ', ja: '自分: ', zh: '我: ', tw: '我: ') : ''}${match.lastText}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

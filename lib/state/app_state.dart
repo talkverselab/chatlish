@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/mock_data.dart';
+import '../l10n/tr.dart';
 import '../models/models.dart';
 
 /// Lightweight global store for prototype state (onboarding choices, etc.).
@@ -21,7 +22,9 @@ class AppState extends ChangeNotifier {
   Persona persona = Mock.personaForLang('en');
   String mbti = 'ENFP'; // AI 친구 성격(콜드스타트 한시 기능)
   final List<String> matchedBots = []; // 매칭된 AI 봇 id — 최근 매칭이 앞
-  String displayName = '나';
+  String _displayName = '나'; // 저장값(기본 '나')은 그대로 두고, 읽을 때만 화면 언어에 맞춘다.
+  String get displayName => _displayName == '나' ? tr('나', 'Me', ja: 'わたし', zh: '我', tw: '我') : _displayName;
+  set displayName(String v) => _displayName = v;
   bool onboarded = false;
 
   /// 번역 속도(2026-11-28): true = 빠르게(12B), false = 정확하게(27B — 무료는 하루 10개, 그 뒤로는 빠른 번역).
@@ -30,7 +33,13 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     final raw = _prefs?.getString(_prefsKey);
-    if (raw == null) return;
+    if (raw == null) {
+      // 첫 실행: 폰 언어가 한국어면 한국어 화면, 아니면 영어 화면(모국어는 온보딩에서 다시 고른다).
+      final dev = PlatformDispatcher.instance.locale.languageCode;
+      nativeLang = dev == 'ko' ? 'ko' : (Language.all.any((l) => l.code == dev) ? dev : 'en');
+      if (nativeLang == targetLang) targetLang = nativeLang == 'en' ? 'ko' : 'en';
+      return;
+    }
     try {
       final m = jsonDecode(raw) as Map<String, dynamic>;
       nativeLang = (m['native'] as String?) ?? nativeLang;
@@ -39,7 +48,7 @@ class AppState extends ChangeNotifier {
         ..clear()
         ..addAll(((m['goals'] as List?) ?? const []).cast<String>());
       level = (m['level'] as String?) ?? level;
-      displayName = (m['name'] as String?) ?? displayName;
+      _displayName = (m['name'] as String?) ?? _displayName;
       mbti = (m['mbti'] as String?) ?? mbti;
       matchedBots
         ..clear()
@@ -65,7 +74,7 @@ class AppState extends ChangeNotifier {
           'target': targetLang,
           'goals': goals.toList(),
           'level': level,
-          'name': displayName,
+          'name': _displayName,
           'onboarded': onboarded,
           'personaId': persona.id,
           'mbti': mbti,

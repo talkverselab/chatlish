@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/tr.dart';
 import '../../services/chatlish_api.dart';
 import 'package:flutter/services.dart';
 
@@ -42,20 +43,54 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
     ChatlishApi.logEvent('paywall_open');
   }
 
-  static const _features = <Tier, List<String>>{
-    Tier.basic: ['광고 제거', '번역 무제한', '플래시카드 무제한'],
-    Tier.pro: [
-      'AI 추천 문장 B1·B2 전부 열기',
-      '대화 리포트 무제한 · 약점 전체 공개',
-      '무료 기능(대화·번역·음성 메시지·코치)은 그대로',
-    ],
-    Tier.master: [
-      'Opus 기반 심층 분석',
-      '원어민급 Level 4–5 용법 추천',
-      '월간 학습 컨설팅 리포트',
-      'AI 원어민 모의 역할극',
-    ],
-  };
+  static Map<Tier, List<String>> get _features => <Tier, List<String>>{
+        Tier.basic: [
+          tr('광고 제거', 'No ads',
+              ja: '広告なし',
+              zh: '无广告',
+              tw: '無廣告'),
+          tr('번역 무제한', 'Unlimited translation',
+              ja: '翻訳し放題',
+              zh: '翻译无限次',
+              tw: '翻譯無限次'),
+          tr('플래시카드 무제한', 'Unlimited flashcards',
+              ja: 'フラッシュカード使い放題',
+              zh: '闪卡无限用',
+              tw: '單字卡無限用'),
+        ],
+        Tier.pro: [
+          tr('AI 추천 문장 B1·B2 전부 열기', 'Unlock all AI suggested sentences at B1 and B2',
+              ja: 'AIおすすめ文のB1・B2をすべて解放',
+              zh: '解锁全部 B1·B2 AI推荐句子',
+              tw: '解鎖全部 B1·B2 AI 推薦句子'),
+          tr('대화 리포트 무제한 · 약점 전체 공개', 'Unlimited conversation reports · every weak point shown',
+              ja: '会話レポート無制限 · 弱点をすべて表示',
+              zh: '对话报告无限次 · 显示全部弱点',
+              tw: '對話報告無限次 · 顯示全部弱點'),
+          tr('무료 기능(대화·번역·음성 메시지·코치)은 그대로', 'Free features (chat, translation, voice messages, coaches) stay free',
+              ja: '無料機能（会話・翻訳・音声メッセージ・コーチ）はそのまま',
+              zh: '免费功能（对话、翻译、语音消息、教练）照常免费',
+              tw: '免費功能（對話、翻譯、語音訊息、教練）照常免費'),
+        ],
+        Tier.master: [
+          tr('Opus 기반 심층 분석', 'Opus-powered deep analysis',
+              ja: 'Opusによる詳細分析',
+              zh: '基于 Opus 的深度分析',
+              tw: '以 Opus 進行深度分析'),
+          tr('원어민급 Level 4–5 용법 추천', 'Native-level usage tips (Level 4–5)',
+              ja: 'ネイティブ級の用法アドバイス（Level 4–5）',
+              zh: '母语者级用法推荐（Level 4–5）',
+              tw: '母語者等級用法推薦（Level 4–5）'),
+          tr('월간 학습 컨설팅 리포트', 'Monthly learning consultation report',
+              ja: '月間学習コンサルティングレポート',
+              zh: '每月学习咨询报告',
+              tw: '每月學習諮詢報告'),
+          tr('AI 원어민 모의 역할극', 'Role-play with an AI native speaker',
+              ja: 'AIネイティブとのロールプレイ',
+              zh: '与 AI 母语者角色扮演',
+              tw: '與 AI 母語者角色扮演'),
+        ],
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +125,12 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                   if (trigger != null) _triggerBanner(trigger!),
                   Text('chatlish+', style: AppType.serif(24)),
                   const SizedBox(height: 4),
-                  Text('연간 \$44.99 — 월 \$3.75, 37% 할인 · 연간은 3일 무료 체험',
+                  Text(
+                      tr('연간 \$44.99 — 월 \$3.75, 37% 할인 · 연간은 3일 무료 체험',
+                          'Yearly \$44.99 — \$3.75/mo, 37% off · 3-day free trial on yearly',
+                              ja: '年額 \$44.99 — 月あたり \$3.75、37%オフ · 年額プランは3日間無料体験',
+                              zh: '年付 \$44.99 — 每月 \$3.75，省 37% · 年付可免费试用 3 天',
+                              tw: '年繳 \$44.99 — 每月 \$3.75，省 37% · 年繳方案可免費試用 3 天'),
                       style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
@@ -112,10 +152,21 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
               child: Text(
                   purchases.error ??
                       (purchases.canBuy
-                          ? '구독은 스토어 계정으로 결제되고, 스토어 설정에서 언제든 해지할 수 있어요'
+                          ? tr('구독은 스토어 계정으로 결제되고, 스토어 설정에서 언제든 해지할 수 있어요',
+                              'Subscriptions are billed to your store account. Cancel anytime in your store settings.',
+                                  ja: 'サブスクリプションはストアのアカウントで請求され、ストアの設定からいつでも解約できます',
+                                  zh: '订阅通过应用商店账号付款，可随时在商店设置中取消',
+                                  tw: '訂閱會透過商店帳號付款，可隨時在商店設定中取消')
                           : PurchaseService.testUpgrade
-                              ? '시험 빌드 — 스토어 상품이 없어 결제 없이 전환됩니다'
-                              : '스토어 결제를 준비하고 있어요'),
+                              ? tr('시험 빌드 — 스토어 상품이 없어 결제 없이 전환됩니다',
+                                  'Test build — no store products yet, so you switch without paying',
+                                      ja: 'テストビルド — ストアの商品がないため、支払いなしで切り替わります',
+                                      zh: '测试版 — 商店暂无商品，无需付款即可切换',
+                                      tw: '測試版 — 商店尚無商品，不必付款即可切換')
+                              : tr('스토어 결제를 준비하고 있어요', 'Store billing is coming soon',
+                                  ja: 'ストア決済は準備中です',
+                                  zh: '商店支付即将开放',
+                                  tw: '商店付款即將開放')),
                   style: AppType.micro.copyWith(
                       color: purchases.error != null ? AppColors.coralDeep : null)),
             ),
@@ -177,12 +228,12 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
             children: [
               Text(t.label, style: AppType.serif(18)),
               const SizedBox(width: 8),
-              if (highlight) Tag(text: '추천', color: accent, filled: true),
+              if (highlight) Tag(text: tr('추천', 'Recommended', ja: 'おすすめ', zh: '推荐', tw: '推薦'), color: accent, filled: true),
               const Spacer(),
               Text(purchases.price(PurchaseService.monthly) ?? t.price,
                   style: TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w800, color: accent)),
-              Text(' /월',
+              Text(tr(' /월', ' /mo', ja: ' /月', zh: ' /月', tw: ' /月'),
                   style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
@@ -196,8 +247,15 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                 alignment: Alignment.centerRight,
                 child: Text(
                     purchases.price(PurchaseService.yearly) != null
-                        ? '또는 연 ${purchases.price(PurchaseService.yearly)}'
-                        : '또는 연 \$44.99 (월 \$3.75)',
+                        ? tr('또는 연 ${purchases.price(PurchaseService.yearly)}',
+                            'or ${purchases.price(PurchaseService.yearly)} a year',
+                                ja: '年額 ${purchases.price(PurchaseService.yearly)} も選べます',
+                                zh: '或年付 ${purchases.price(PurchaseService.yearly)}',
+                                tw: '或年繳 ${purchases.price(PurchaseService.yearly)}')
+                        : tr('또는 연 \$44.99 (월 \$3.75)', 'or \$44.99 a year (\$3.75/mo)',
+                            ja: 'または年額 \$44.99（月あたり \$3.75）',
+                            zh: '或年付 \$44.99（每月 \$3.75）',
+                            tw: '或年繳 \$44.99（每月 \$3.75）'),
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: accent)),
               ),
             ),
@@ -230,8 +288,11 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                       color: AppColors.surfaceAlt,
                       borderRadius: BorderRadius.circular(21),
                     ),
-                    child: const Text('사용 중',
-                        style: TextStyle(
+                    child: Text(tr('사용 중', 'Current plan',
+                        ja: '利用中',
+                        zh: '当前方案',
+                        tw: '目前方案'),
+                        style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: AppColors.inkFaint)),
@@ -249,7 +310,10 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.ink,
       duration: const Duration(milliseconds: 1600),
-      content: Text('${t.label} 시작! 잠금이 해제됐어요 ✨'),
+      content: Text(tr('${t.label} 시작! 잠금이 해제됐어요 ✨', '${t.label} is on. Everything is unlocked ✨',
+          ja: '${t.label}スタート！ロックが解除されました ✨',
+          zh: '${t.label} 已开启！已全部解锁 ✨',
+          tw: '${t.label} 已開啟！已全部解鎖 ✨')),
     ));
   }
 
@@ -262,20 +326,31 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
       if (!PurchaseService.testUpgrade) {
         // 스토어 상품이 아직 없는 시험 기간: 결제 대신 "관심 있어요"만 받는다(서버가 횟수를 센다).
         return GradientButton(
-          label: '출시되면 쓰고 싶어요',
+          label: tr('출시되면 쓰고 싶어요', "I'd like this at launch",
+              ja: 'リリースされたら使いたい',
+              zh: '上线后我想用',
+              tw: '上線後我想用'),
           height: 42,
           gradient: AppColors.brandSunset,
           onTap: () {
             HapticFeedback.mediumImpact();
             ChatlishApi.logEvent('paywall_want');
             Navigator.of(context).maybePop();
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                behavior: SnackBarBehavior.floating, content: Text('고마워요! 아직 결제는 열리지 않았어요. 관심을 기록해 둘게요.')));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                behavior: SnackBarBehavior.floating,
+                content: Text(tr('고마워요! 아직 결제는 열리지 않았어요. 관심을 기록해 둘게요.',
+                    "Thanks! Billing isn't open yet. We've noted your interest.",
+                        ja: 'ありがとうございます！まだ決済は始まっていません。ご関心を記録しておきます。',
+                        zh: '谢谢！付款功能尚未开放，我们已记下你的意向。',
+                        tw: '謝謝！付款功能尚未開放，我們已記下你的意願。'))));
           },
         );
       }
       return GradientButton(
-        label: '${t.label} 시작하기 (시험)',
+        label: tr('${t.label} 시작하기 (시험)', 'Start ${t.label} (test)',
+            ja: '${t.label}を始める（テスト）',
+            zh: '开始使用 ${t.label}（测试）',
+            tw: '開始使用 ${t.label}（測試）'),
         height: 42,
         gradient: AppColors.brandSunset,
         onTap: () {
@@ -296,8 +371,14 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
             if (yearly != null)
               GradientButton(
                 label: purchases.hasTrial(PurchaseService.yearly)
-                    ? '연간 · 3일 무료로 시작'
-                    : '연간 ${purchases.price(PurchaseService.yearly)}',
+                    ? tr('연간 · 3일 무료로 시작', 'Yearly · start 3 days free',
+                        ja: '年額 · 3日間無料で始める',
+                        zh: '年付 · 免费试用 3 天',
+                        tw: '年繳 · 免費試用 3 天')
+                    : tr('연간 ${purchases.price(PurchaseService.yearly)}', 'Yearly ${purchases.price(PurchaseService.yearly)}',
+                        ja: '年額 ${purchases.price(PurchaseService.yearly)}',
+                        zh: '年付 ${purchases.price(PurchaseService.yearly)}',
+                        tw: '年繳 ${purchases.price(PurchaseService.yearly)}'),
                 height: 42,
                 gradient: AppColors.brandSunset,
                 onTap: () {
@@ -321,15 +402,21 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                       HapticFeedback.mediumImpact();
                       purchases.buy(PurchaseService.monthly);
                     },
-                    child: Text('월간 ${purchases.price(PurchaseService.monthly)}',
+                    child: Text(tr('월간 ${purchases.price(PurchaseService.monthly)}', 'Monthly ${purchases.price(PurchaseService.monthly)}',
+                        ja: '月額 ${purchases.price(PurchaseService.monthly)}',
+                        zh: '月付 ${purchases.price(PurchaseService.monthly)}',
+                        tw: '月繳 ${purchases.price(PurchaseService.monthly)}'),
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
             TextButton(
               onPressed: purchases.restore,
-              child: const Text('구매 복원',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.inkFaint)),
+              child: Text(tr('구매 복원', 'Restore purchases',
+                  ja: '購入を復元',
+                  zh: '恢复购买',
+                  tw: '恢復購買'),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.inkFaint)),
             ),
           ],
         ),

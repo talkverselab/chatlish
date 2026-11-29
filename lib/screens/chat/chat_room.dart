@@ -12,6 +12,7 @@ import '../../data/bot_repository.dart';
 import '../../data/ladder_repository.dart';
 import '../../data/nuance_data.dart';
 import '../../data/testprep_repository.dart';
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/ladder_service.dart';
 import '../../services/translation_service.dart';
@@ -216,7 +217,7 @@ class _ChatRoomState extends State<ChatRoom> {
       _suggestionOpen = true;
     });
     LadderSuggestion? out;
-    var why = '답이 비어 있음';
+    var why = tr('답이 비어 있음', 'empty reply', ja: '返答が空です', zh: '回复为空', tw: '回覆為空');
     try {
       final recent = _messages.length > 8 ? _messages.sublist(_messages.length - 8) : _messages;
       final d = await ChatlishApi.post('/suggest', {
@@ -235,19 +236,31 @@ class _ChatRoomState extends State<ChatRoom> {
           if (r is Map && '${r['text'] ?? ''}'.trim().isNotEmpty)
             LadderRung('${r['band'] ?? 'B1'}', '${r['text']}'.trim(), '', isNext: r['band'] == next),
       ];
-      if (rungs.isNotEmpty) out = LadderSuggestion('AI 추천 · ${d['intent'] ?? ''}', rungs);
+      if (rungs.isNotEmpty) {
+        final label = tr('AI 추천', 'AI suggestion', ja: 'AIのおすすめ', zh: 'AI推荐', tw: 'AI推薦');
+        out = LadderSuggestion('$label · ${d['intent'] ?? ''}', rungs);
+      }
     } on TimeoutException {
-      why = '60초 안에 답이 없음';
+      why = tr('60초 안에 답이 없음', 'no reply within 60 seconds',
+          ja: '60秒以内に返答がありません',
+          zh: '60秒内没有回复',
+          tw: '60秒內沒有回覆');
     } catch (e) {
       // 원인을 화면에서 알 수 있게 짧게 남긴다(서버 코드·연결 오류)
       final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
-      why = m != null ? '서버 ${m.group(1)}' : '연결 오류';
+      why = m != null
+          ? tr('서버 ${m.group(1)}', 'server ${m.group(1)}',
+              ja: 'サーバー ${m.group(1)}', zh: '服务器 ${m.group(1)}', tw: '伺服器 ${m.group(1)}')
+          : tr('연결 오류', 'connection error', ja: '接続エラー', zh: '连接错误', tw: '連線錯誤');
       out = null;
     }
     if (!mounted || seq != _aiSeq) return;
     setState(() {
       _aiLoading = false;
-      _aiSuggestion = out ?? LadderSuggestion('추천을 만들지 못했어요($why) — ↻ 로 다시 시도', const []);
+      _aiSuggestion = out ?? LadderSuggestion(tr('추천을 만들지 못했어요($why) — ↻ 로 다시 시도', "Couldn't make a suggestion ($why) — tap ↻ to try again",
+          ja: 'おすすめを作れませんでした($why) — ↻ で再試行',
+          zh: '无法生成推荐($why) — 点 ↻ 重试',
+          tw: '無法產生推薦($why) — 點 ↻ 重試'), const []);
     });
   }
 
@@ -349,7 +362,11 @@ class _ChatRoomState extends State<ChatRoom> {
       _typing = false;
       _examAnswered = true;
       _messages.add(ChatMessage(
-        text: '잘했어! 위의 모범답안 버튼으로 레벨별 답안과 비교해봐. 핵심 표현은 사다리로 이어져 🎯',
+        text: tr('잘했어! 위의 모범답안 버튼으로 레벨별 답안과 비교해봐. 핵심 표현은 사다리로 이어져 🎯',
+            'Nice work! Tap Model answers above to compare with answers at each level. Key expressions link to the ladder 🎯',
+            ja: 'よくできました！上の「模範解答」でレベル別の解答と比べてみましょう。重要表現は表現ラダーにつながります 🎯',
+            zh: '做得好！点上方的“范例答案”，和各级别的答案比一比。重点表达可以连到表达阶梯 🎯',
+            tw: '做得好！點上方的「範例答案」，和各級別的答案比一比。重點表達可以連到表達階梯 🎯'),
         mine: false,
         time: _now(),
         fromPersona: true,
@@ -396,7 +413,15 @@ class _ChatRoomState extends State<ChatRoom> {
   LadderSuggestion _currentSuggestion() {
     if (_aiLadder) {
       return _aiSuggestion ??
-          LadderSuggestion(_aiLoading ? 'AI 추천 · 문장을 만드는 중…' : 'AI 추천 · ↻ 를 누르면 만들어요', const []);
+          LadderSuggestion(_aiLoading
+                  ? tr('AI 추천 · 문장을 만드는 중…', 'AI suggestion · writing sentences…',
+                      ja: 'AIのおすすめ · 文を作成中…',
+                      zh: 'AI推荐 · 正在生成句子…',
+                      tw: 'AI推薦 · 正在產生句子…')
+                  : tr('AI 추천 · ↻ 를 누르면 만들어요', 'AI suggestion · tap ↻ to get one',
+                      ja: 'AIのおすすめ · ↻ をタップすると作成します',
+                      zh: 'AI推荐 · 点 ↻ 生成',
+                      tw: 'AI推薦 · 點 ↻ 產生'), const []);
     }
     final repo = LadderRepository.instance;
     final meaning = _meaning ?? repo.meaningAt(0);
@@ -415,7 +440,11 @@ class _ChatRoomState extends State<ChatRoom> {
   void _useRung(LadderRung rung) {
     if (progress.rungLocked(rung.level)) {
       showUpgradeSheet(context,
-          trigger: '${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제');
+          trigger: tr('${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제',
+              '${rung.level} expressions open with chatlish+ — unlock every ladder level',
+              ja: '${rung.level} の表現は chatlish+ で使えます — 表現ラダーの全レベルを解放',
+              zh: '${rung.level} 表达需要 chatlish+ — 解锁表达阶梯全部级别',
+              tw: '${rung.level} 表達需要 chatlish+ — 解鎖表達階梯全部級別'));
       return;
     }
     HapticFeedback.selectionClick();
@@ -456,7 +485,10 @@ class _ChatRoomState extends State<ChatRoom> {
           children: [
             const Icon(Icons.auto_awesome_rounded, size: 15, color: Colors.amber),
             const SizedBox(width: 8),
-            Text('실전 점수 +$pts · 총 ${progress.usePoints}점',
+            Text(tr('실전 점수 +$pts · 총 ${progress.usePoints}점', 'Practice points +$pts · ${progress.usePoints} total',
+                ja: '実践ポイント +$pts · 合計 ${progress.usePoints}点',
+                zh: '实战积分 +$pts · 共 ${progress.usePoints} 分',
+                tw: '實戰積分 +$pts · 共 ${progress.usePoints} 分'),
                 style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
           ],
         ),
@@ -528,7 +560,11 @@ class _ChatRoomState extends State<ChatRoom> {
     } catch (e) {
       // 실서버 백엔드면 실패를 숨기지 않는다(테스터가 알아야 함). mock 만 캔드 라인.
       text = Chat.active.engineLabel != 'mock'
-          ? '(AI 친구 연결에 실패했어요 — 잠시 후 다시 보내 주세요. ${e.runtimeType})'
+          ? tr('(AI 친구 연결에 실패했어요 — 잠시 후 다시 보내 주세요. ${e.runtimeType})',
+              "(Couldn't reach your AI friend — please send it again in a moment. ${e.runtimeType})",
+              ja: '(AIフレンドに接続できませんでした — しばらくしてからもう一度送ってください。${e.runtimeType})',
+              zh: '(无法连接AI朋友 — 请稍后再发送一次。${e.runtimeType})',
+              tw: '(無法連線AI朋友 — 請稍後再傳送一次。${e.runtimeType})')
           : widget.isPersona
               ? '좋아! 한 칸 더 자연스럽게 말해볼 수 있어. 아래 제안 볼래? ✨'
               : 'Ah nice! 저는 서울에 살아요 🙂';
@@ -650,8 +686,14 @@ class _ChatRoomState extends State<ChatRoom> {
                     widget.bot != null
                         ? widget.bot!.subtitle
                         : widget.isPersona
-                        ? 'AI 친구 · ${appState.mbti} · 성격 바꾸기'
-                        : (widget.online ? '● 온라인' : '오프라인'),
+                        ? tr('AI 친구 · ${appState.mbti} · 성격 바꾸기', 'AI friend · ${appState.mbti} · change personality',
+                            ja: 'AIフレンド · ${appState.mbti} · 性格を変える',
+                            zh: 'AI朋友 · ${appState.mbti} · 更换性格',
+                            tw: 'AI朋友 · ${appState.mbti} · 更換個性')
+                        : (widget.online ? tr('● 온라인', '● Online', ja: '● オンライン', zh: '● 在线', tw: '● 線上') : tr('오프라인', 'Offline',
+                            ja: 'オフライン',
+                            zh: '离线',
+                            tw: '離線')),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -669,7 +711,10 @@ class _ChatRoomState extends State<ChatRoom> {
       actions: [
         if (widget.isPersona)
           IconButton(
-            tooltip: '지금까지 대화에서 카드 만들기',
+            tooltip: tr('지금까지 대화에서 카드 만들기', 'Make flashcards from this chat',
+                ja: 'これまでの会話からカードを作る',
+                zh: '用目前的对话生成闪卡',
+                tw: '用目前的對話製作單字卡'),
             onPressed: _extracting ? null : () => _extractCards(manual: true),
             icon: _extracting
                 ? const SizedBox(
@@ -732,8 +777,15 @@ class _ChatRoomState extends State<ChatRoom> {
           Expanded(
             child: Text(
               _learningMode
-                  ? '${Language.byCode(widget.myTarget).native} 학습 모드 — 이 언어 발화만 평가'
-                  : '일반 대화 — 평가하지 않음',
+                  ? tr('${Language.byCode(widget.myTarget).native} 학습 모드 — 이 언어 발화만 평가',
+                      '${Language.byCode(widget.myTarget).native} learning mode — only this language is scored',
+                      ja: '${Language.byCode(widget.myTarget).native} 学習モード — この言語の発話だけを評価',
+                      zh: '${Language.byCode(widget.myTarget).native} 学习模式 — 只对该语言的发言评分',
+                      tw: '${Language.byCode(widget.myTarget).native} 學習模式 — 只對該語言的發言評分')
+                  : tr('일반 대화 — 평가하지 않음', 'Casual chat — not scored',
+                      ja: '普通の会話 — 評価しません',
+                      zh: '普通聊天 — 不评分',
+                      tw: '一般聊天 — 不評分'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -789,12 +841,12 @@ class _ChatRoomState extends State<ChatRoom> {
             borderRadius: BorderRadius.circular(99),
             border: Border.all(color: AppColors.coral.withValues(alpha: 0.4)),
           ),
-          child: const Row(
+          child: Row(
             children: [
-              Icon(Icons.track_changes_rounded, size: 12, color: AppColors.coral),
-              SizedBox(width: 4),
-              Text('시험모드',
-                  style: TextStyle(
+              const Icon(Icons.track_changes_rounded, size: 12, color: AppColors.coral),
+              const SizedBox(width: 4),
+              Text(tr('시험모드', 'Exam mode', ja: '試験モード', zh: '考试模式', tw: '考試模式'),
+                  style: const TextStyle(
                       fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.coral)),
             ],
           ),
@@ -821,7 +873,7 @@ class _ChatRoomState extends State<ChatRoom> {
             child: Text(
               item == null
                   ? _examLabel(_examMode!)
-                  : '${_examLabel(_examMode!)} · ${item.topicKo.isNotEmpty ? item.topicKo : item.topic}',
+                  : '${_examLabel(_examMode!)} · ${uiKo && item.topicKo.isNotEmpty ? item.topicKo : item.topic}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -829,14 +881,14 @@ class _ChatRoomState extends State<ChatRoom> {
             ),
           ),
           _examAction(
-            label: '모범답안',
+            label: tr('모범답안', 'Model answers', ja: '模範解答', zh: '范例答案', tw: '範例答案'),
             icon: Icons.menu_book_rounded,
             emphasized: _examAnswered,
             onTap: _openExamSheet,
           ),
           const SizedBox(width: 6),
           _examAction(
-            label: '다음 문제',
+            label: tr('다음 문제', 'Next question', ja: '次の問題', zh: '下一题', tw: '下一題'),
             icon: Icons.skip_next_rounded,
             onTap: _askExamItem,
           ),
@@ -977,7 +1029,7 @@ class _ChatRoomState extends State<ChatRoom> {
             color: AppColors.surfaceAlt,
             borderRadius: BorderRadius.circular(30),
           ),
-          child: Text('오늘', style: AppType.micro),
+          child: Text(tr('오늘', 'Today', ja: '今日', zh: '今天', tw: '今天'), style: AppType.micro),
         ),
       ),
     );
@@ -1024,11 +1076,14 @@ class _ChatRoomState extends State<ChatRoom> {
                           minLines: 1,
                           maxLines: 5,
                           style: const TextStyle(fontSize: 14, height: 1.35, color: AppColors.ink),
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
-                            hintText: '메시지 입력…',
-                            hintStyle: TextStyle(fontSize: 14, color: AppColors.inkFaint),
+                            hintText: tr('메시지 입력…', 'Type a message…',
+                                ja: 'メッセージを入力…',
+                                zh: '输入消息…',
+                                tw: '輸入訊息…'),
+                            hintStyle: const TextStyle(fontSize: 14, color: AppColors.inkFaint),
                           ),
                           onSubmitted: (_) => _send(),
                         ),
@@ -1120,7 +1175,10 @@ class _ChatRoomState extends State<ChatRoom> {
     if (_recording) return;
     try {
       if (!await _rec.hasPermission()) {
-        _voiceSnack('마이크 권한이 필요해요');
+        _voiceSnack(tr('마이크 권한이 필요해요', 'Microphone permission is needed',
+            ja: 'マイクの許可が必要です',
+            zh: '需要麦克风权限',
+            tw: '需要麥克風權限'));
         return;
       }
       final dir = await getApplicationDocumentsDirectory();
@@ -1145,7 +1203,10 @@ class _ChatRoomState extends State<ChatRoom> {
         if (_recSec >= _maxVoiceSec) _finishRecording(send: true);
       });
     } catch (_) {
-      _voiceSnack('녹음을 시작하지 못했어요');
+      _voiceSnack(tr('녹음을 시작하지 못했어요', "Couldn't start recording",
+          ja: '録音を開始できませんでした',
+          zh: '无法开始录音',
+          tw: '無法開始錄音'));
     }
   }
 
@@ -1165,7 +1226,10 @@ class _ChatRoomState extends State<ChatRoom> {
       try {
         File(path).deleteSync();
       } catch (_) {}
-      if (send) _voiceSnack('너무 짧아요 — 1초 이상 말해 주세요');
+      if (send) {
+        _voiceSnack(tr('너무 짧아요 — 1초 이상 말해 주세요', 'Too short — speak for at least a second',
+            ja: '短すぎます — 1秒以上話してください', zh: '太短了 — 请说 1 秒以上', tw: '太短了 — 請說 1 秒以上'));
+      }
       return;
     }
     final msg = ChatMessage(text: '', mine: true, time: _now(), audioPath: path, audioSec: sec, pending: true);
@@ -1217,7 +1281,7 @@ class _ChatRoomState extends State<ChatRoom> {
         IconButton(
           onPressed: () => _finishRecording(send: false),
           icon: const Icon(Icons.delete_outline_rounded, color: AppColors.inkSoft, size: 24),
-          tooltip: '취소',
+          tooltip: tr('취소', 'Cancel', ja: 'キャンセル', zh: '取消', tw: '取消'),
         ),
         Expanded(
           child: Container(
@@ -1232,10 +1296,16 @@ class _ChatRoomState extends State<ChatRoom> {
                   decoration: const BoxDecoration(color: AppColors.coral, shape: BoxShape.circle),
                 ),
                 const SizedBox(width: 9),
-                Text('녹음 중 ${_mmss(_recSec)}',
+                Text(tr('녹음 중 ${_mmss(_recSec)}', 'Recording ${_mmss(_recSec)}',
+                    ja: '録音中 ${_mmss(_recSec)}',
+                    zh: '录音中 ${_mmss(_recSec)}',
+                    tw: '錄音中 ${_mmss(_recSec)}'),
                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 const Spacer(),
-                Text('최대 ${_mmss(_maxVoiceSec)}', style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
+                Text(tr('최대 ${_mmss(_maxVoiceSec)}', 'Max ${_mmss(_maxVoiceSec)}',
+                    ja: '最大 ${_mmss(_maxVoiceSec)}',
+                    zh: '最长 ${_mmss(_maxVoiceSec)}',
+                    tw: '最長 ${_mmss(_maxVoiceSec)}'), style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
               ],
             ),
           ),
@@ -1332,9 +1402,13 @@ class _ChatRoomState extends State<ChatRoom> {
       );
       if (!_sttReady) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: Text('이 기기에서 음성 인식을 쓸 수 없어요 (마이크 권한을 확인해 주세요)'),
+          content: Text(tr('이 기기에서 음성 인식을 쓸 수 없어요 (마이크 권한을 확인해 주세요)',
+              "Speech recognition isn't available on this device (check microphone permission)",
+              ja: 'この端末では音声認識を使えません（マイクの許可を確認してください）',
+              zh: '此设备无法使用语音识别（请检查麦克风权限）',
+              tw: '此裝置無法使用語音辨識（請檢查麥克風權限）')),
         ));
         return;
       }
@@ -1383,9 +1457,13 @@ class _ChatRoomState extends State<ChatRoom> {
     final turns = _unextractedTurns;
     if (turns.where((t) => t.mine).length < 2) {
       if (manual && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: Text('조금 더 대화한 뒤에 카드를 만들 수 있어요 (내 메시지 2개 이상)'),
+          content: Text(tr('조금 더 대화한 뒤에 카드를 만들 수 있어요 (내 메시지 2개 이상)',
+              'Chat a little more first — flashcards need at least 2 of your messages',
+              ja: 'もう少し会話するとカードを作れます（自分のメッセージ2件以上）',
+              zh: '再多聊几句才能生成闪卡（至少需要你的 2 条消息）',
+              tw: '再多聊幾句才能製作單字卡（至少需要你的 2 則訊息）')),
         ));
       }
       return;
@@ -1406,14 +1484,26 @@ class _ChatRoomState extends State<ChatRoom> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
           backgroundColor: AppColors.ink,
-          content: Text(added > 0 ? '표현 $added개를 플래시카드로 저장했어요 ✨' : '새로 저장할 표현이 없었어요'),
+          content: Text(added > 0
+              ? tr('표현 $added개를 플래시카드로 저장했어요 ✨',
+                  added == 1 ? 'Saved 1 expression to flashcards ✨' : 'Saved $added expressions to flashcards ✨',
+                  ja: '表現 $added 件をフラッシュカードに保存しました ✨',
+                  zh: '已将 $added 个表达存入闪卡 ✨',
+                  tw: '已將 $added 個表達存入單字卡 ✨')
+              : tr('새로 저장할 표현이 없었어요', 'No new expressions to save',
+                  ja: '新しく保存する表現はありませんでした',
+                  zh: '没有新的表达可保存',
+                  tw: '沒有新的表達可儲存')),
         ));
       }
     } catch (e) {
       if (manual && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: Text('카드 만들기에 실패했어요 (${e.runtimeType})'),
+          content: Text(tr('카드 만들기에 실패했어요 (${e.runtimeType})', "Couldn't make flashcards (${e.runtimeType})",
+              ja: 'カードを作れませんでした (${e.runtimeType})',
+              zh: '闪卡生成失败 (${e.runtimeType})',
+              tw: '單字卡製作失敗 (${e.runtimeType})')),
         ));
       }
     } finally {
@@ -1453,21 +1543,30 @@ class _ChatRoomState extends State<ChatRoom> {
         text: m.text, mine: true, time: m.time, audioPath: m.audioPath, audioSec: m.audioSec, translation: m.translation, pron: m.pron));
     _persist();
     if (chosen != null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
-          duration: Duration(milliseconds: 1800),
-          content: Text('학습 리포트의 발음 연습에 넣었어요')));
+          duration: const Duration(milliseconds: 1800),
+          content: Text(tr('학습 리포트의 발음 연습에 넣었어요', 'Added to pronunciation practice in your learning report',
+              ja: '学習レポートの発音練習に追加しました',
+              zh: '已加入学习报告的发音练习',
+              tw: '已加入學習報告的發音練習'))));
     }
   }
 
   /// AI 답변 신고: 신고한 답과 바로 앞 내 말만 서버로 보낸다.
   Future<void> _reportAi(int idx) async {
-    const reasons = [
-      ('offensive', '불쾌하거나 혐오스러운 말'),
-      ('sexual', '성적인 내용'),
-      ('dangerous', '위험하거나 해로운 안내'),
-      ('wrong', '틀린 설명·잘못된 교정'),
-      ('other', '그 밖의 문제'),
+    final reasons = [
+      ('offensive', tr('불쾌하거나 혐오스러운 말', 'Offensive or hateful', ja: '不快・差別的な発言', zh: '冒犯或仇恨言论', tw: '冒犯或仇恨言論')),
+      ('sexual', tr('성적인 내용', 'Sexual content', ja: '性的な内容', zh: '色情内容', tw: '性相關內容')),
+      ('dangerous', tr('위험하거나 해로운 안내', 'Dangerous or harmful advice',
+          ja: '危険・有害なアドバイス',
+          zh: '危险或有害的建议',
+          tw: '危險或有害的建議')),
+      ('wrong', tr('틀린 설명·잘못된 교정', 'Wrong explanation or correction',
+          ja: '誤った説明・添削',
+          zh: '错误的解释或纠正',
+          tw: '錯誤的解釋或糾正')),
+      ('other', tr('그 밖의 문제', 'Something else', ja: 'その他の問題', zh: '其他问题', tw: '其他問題')),
     ];
     final reason = await showModalBottomSheet<String>(
       context: context,
@@ -1478,13 +1577,16 @@ class _ChatRoomState extends State<ChatRoom> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(22, 20, 22, 4),
-              child: Text('AI 답변 신고', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 20, 22, 4),
+              child: Text(tr('AI 답변 신고', 'Report AI reply', ja: 'AIの返答を報告', zh: '举报AI回复', tw: '檢舉AI回覆'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 0, 22, 8),
-              child: Text('이 답과 바로 앞의 내 말만 전송돼요. 검토해서 서비스에 반영합니다.',
+              child: Text(tr('이 답과 바로 앞의 내 말만 전송돼요. 검토해서 서비스에 반영합니다.', "Only this reply and your message just before it are sent. We'll review it and use it to improve.",
+                  ja: 'この返答と直前の自分のメッセージだけが送信されます。確認してサービスの改善に役立てます。',
+                  zh: '只会发送这条回复和你上一条消息。我们会审核并用于改进服务。',
+                  tw: '只會傳送這則回覆和你上一則訊息。我們會審查並用於改善服務。'),
                   style: Theme.of(c).textTheme.bodySmall),
             ),
             for (final r in reasons)
@@ -1523,7 +1625,15 @@ class _ChatRoomState extends State<ChatRoom> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
-      content: Text(ok ? '신고가 접수됐어요. 고맙습니다.' : '신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'),
+      content: Text(ok
+          ? tr('신고가 접수됐어요. 고맙습니다.', 'Report received. Thank you.',
+              ja: '報告を受け付けました。ありがとうございます。',
+              zh: '举报已收到，谢谢。',
+              tw: '檢舉已收到，謝謝。')
+          : tr('신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.', "Couldn't send the report. Please try again in a moment.",
+              ja: '報告を送信できませんでした。しばらくしてからもう一度お試しください。',
+              zh: '举报发送失败，请稍后再试。',
+              tw: '檢舉傳送失敗，請稍後再試。')),
     ));
   }
 
@@ -1639,7 +1749,10 @@ class _MessageBubbleState extends State<_MessageBubble> {
       } catch (e) {
         if (!mounted) return;
         setState(() {
-          _translated = widget.msg.translation ?? '번역을 불러오지 못했어요';
+          _translated = widget.msg.translation ?? tr('번역을 불러오지 못했어요', "Couldn't load the translation",
+              ja: '翻訳を読み込めませんでした',
+              zh: '无法加载翻译',
+              tw: '無法載入翻譯');
           _loading = false;
         });
       }
@@ -1696,7 +1809,10 @@ class _MessageBubbleState extends State<_MessageBubble> {
                             children: [
                               const Icon(Icons.auto_awesome_rounded, size: 11, color: Colors.white70),
                               const SizedBox(width: 4),
-                              Text('사다리 ${m.usedLevel} 표현 사용',
+                              Text(tr('사다리 ${m.usedLevel} 표현 사용', 'Used a ${m.usedLevel} ladder expression',
+                                  ja: '表現ラダー ${m.usedLevel} の表現を使用',
+                                  zh: '使用了表达阶梯 ${m.usedLevel} 表达',
+                                  tw: '使用了表達階梯 ${m.usedLevel} 表達'),
                                   style: const TextStyle(
                                       fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white70)),
                             ],
@@ -1709,7 +1825,13 @@ class _MessageBubbleState extends State<_MessageBubble> {
                         ),
                       Text(
                         m.audioPath != null && m.text.isEmpty
-                            ? (m.pending ? '받아쓰는 중…' : '(받아쓰지 못했어요)')
+                            ? (m.pending ? tr('받아쓰는 중…', 'Transcribing…',
+                                ja: '文字起こし中…',
+                                zh: '正在转写…',
+                                tw: '語音轉文字中…') : tr('(받아쓰지 못했어요)', "(Couldn't transcribe)",
+                                ja: '(文字起こしできませんでした)',
+                                zh: '(无法转写)',
+                                tw: '(無法轉成文字)'))
                             : m.text,
                         style: TextStyle(
                           fontSize: m.audioPath != null && m.text.isEmpty ? 12.5 : 14,
@@ -1750,7 +1872,13 @@ class _MessageBubbleState extends State<_MessageBubble> {
                         Icon(_showTranslation ? Icons.translate_rounded : Icons.translate_outlined,
                             size: 12, color: AppColors.teal),
                         const SizedBox(width: 3),
-                        Text(_showTranslation ? '번역 숨기기' : '번역 보기',
+                        Text(_showTranslation ? tr('번역 숨기기', 'Hide translation',
+                            ja: '翻訳を隠す',
+                            zh: '隐藏翻译',
+                            tw: '隱藏翻譯') : tr('번역 보기', 'Show translation',
+                            ja: '翻訳を表示',
+                            zh: '显示翻译',
+                            tw: '顯示翻譯'),
                             style: const TextStyle(
                                 fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
                       ],
@@ -1761,9 +1889,12 @@ class _MessageBubbleState extends State<_MessageBubble> {
                     GestureDetector(
                       onTap: widget.onReport,
                       behavior: HitTestBehavior.opaque,
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 2),
-                        child: Icon(Icons.flag_outlined, size: 13, color: AppColors.inkFaint, semanticLabel: 'AI 답변 신고'),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: Icon(Icons.flag_outlined, size: 13, color: AppColors.inkFaint, semanticLabel: tr('AI 답변 신고', 'Report AI reply',
+                            ja: 'AIの返答を報告',
+                            zh: '举报AI回复',
+                            tw: '檢舉AI回覆')),
                       ),
                     ),
                   ],
@@ -1781,7 +1912,10 @@ class _MessageBubbleState extends State<_MessageBubble> {
                     Icon(k <= m.pron ? Icons.star_rounded : Icons.star_outline_rounded,
                         size: 13, color: m.pron >= 4 ? AppColors.teal : AppColors.coral),
                   const SizedBox(width: 4),
-                  Text('발음 ${m.pron}/5',
+                  Text(tr('발음 ${m.pron}/5', 'Pronunciation ${m.pron}/5',
+                      ja: '発音 ${m.pron}/5',
+                      zh: '发音 ${m.pron}/5',
+                      tw: '發音 ${m.pron}/5'),
                       style: TextStyle(
                           fontSize: 10.5, fontWeight: FontWeight.w700, color: m.pron >= 4 ? AppColors.teal : AppColors.coral)),
                 ],
@@ -1800,8 +1934,11 @@ class _MessageBubbleState extends State<_MessageBubble> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('이 문장을 말하신 건가요?',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                  Text(tr('이 문장을 말하신 건가요?', 'Did you mean one of these?',
+                      ja: '言いたかったのはこの文ですか？',
+                      zh: '你想说的是这句吗？',
+                      tw: '你想說的是這句嗎？'),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.ink)),
                   for (final c in m.candidates)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -1828,7 +1965,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                     onTap: () => widget.onPickCandidate!(null),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Text('둘 다 아니에요', style: AppType.micro.copyWith(color: AppColors.inkFaint)),
+                      child: Text(tr('둘 다 아니에요', 'Neither', ja: 'どちらでもありません', zh: '都不是', tw: '都不是'), style: AppType.micro.copyWith(color: AppColors.inkFaint)),
                     ),
                   ),
                 ],
@@ -1849,10 +1986,13 @@ class _MessageBubbleState extends State<_MessageBubble> {
   Future<void> _copyBoth() async {
     await Clipboard.setData(ClipboardData(text: bilingualClipboard(widget.msg.text, _translated ?? '')));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
-      duration: Duration(milliseconds: 1400),
-      content: Text('원문과 번역을 복사했어요'),
+      duration: const Duration(milliseconds: 1400),
+      content: Text(tr('원문과 번역을 복사했어요', 'Original and translation copied',
+          ja: '原文と翻訳をコピーしました',
+          zh: '已复制原文和翻译',
+          tw: '已複製原文和翻譯')),
     ));
   }
 
@@ -1874,7 +2014,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                   child: CircularProgressIndicator(strokeWidth: 1.8, color: AppColors.tealDeep),
                 ),
                 const SizedBox(width: 8),
-                Text('번역 중…', style: TextStyle(fontSize: 12, color: AppColors.tealDeep, fontWeight: FontWeight.w600)),
+                Text(tr('번역 중…', 'Translating…', ja: '翻訳中…', zh: '翻译中…', tw: '翻譯中…'), style: const TextStyle(fontSize: 12, color: AppColors.tealDeep, fontWeight: FontWeight.w600)),
               ],
             )
           : Column(
@@ -1883,7 +2023,12 @@ class _MessageBubbleState extends State<_MessageBubble> {
                 Text(_translated ?? '',
                     style: const TextStyle(
                         fontSize: 12.5, height: 1.4, color: AppColors.tealDeep, fontWeight: FontWeight.w500)),
-                if (_trNote != null && _trNote!.contains('번역'))
+                if (_trNote != null &&
+                    (_trNote!.contains('번역') ||
+                        _trNote!.contains('翻訳') ||
+                        _trNote!.contains('翻译') ||
+                        _trNote!.contains('翻譯') ||
+                        _trNote!.toLowerCase().contains('translation')))
                   Padding(
                     padding: const EdgeInsets.only(top: 3),
                     child: Text(_trNote!, style: AppType.micro.copyWith(fontSize: 10, color: AppColors.inkFaint)),
@@ -1895,12 +2040,12 @@ class _MessageBubbleState extends State<_MessageBubble> {
                     GestureDetector(
                       onTap: _copyBoth,
                       behavior: HitTestBehavior.opaque,
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(Icons.copy_all_rounded, size: 12, color: AppColors.tealDeep),
-                          SizedBox(width: 3),
-                          Text('원문+번역 복사',
-                              style: TextStyle(
+                          const Icon(Icons.copy_all_rounded, size: 12, color: AppColors.tealDeep),
+                          const SizedBox(width: 3),
+                          Text(tr('원문+번역 복사', 'Copy both', ja: '原文＋翻訳をコピー', zh: '复制原文+翻译', tw: '複製原文+翻譯'),
+                              style: const TextStyle(
                                   fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.tealDeep)),
                         ],
                       ),

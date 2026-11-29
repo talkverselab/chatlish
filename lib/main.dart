@@ -48,14 +48,21 @@ Future<void> main() async {
 class TalkverseApp extends StatelessWidget {
   const TalkverseApp({super.key});
 
+  // 첫 화면은 시작할 때 한 번만 정한다 — 온보딩을 끝내는 순간 아래에 깔린 첫 화면이 바뀌지 않게.
+  static final bool _startOnboarded = appState.onboarded;
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Chatlish',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      // 온보딩은 1회 — 이후 실행은 저장된 설정으로 메인 셸 직행.
-      home: appState.onboarded ? const MainShell() : const WelcomeScreen(),
+    // 모국어(화면 글자 언어)가 바뀌면 앱 전체를 다시 그린다.
+    return ListenableBuilder(
+      listenable: appState,
+      builder: (context, _) => MaterialApp(
+        title: 'Chatlish',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        // 온보딩은 1회 — 이후 실행은 저장된 설정으로 메인 셸 직행.
+        home: _startOnboarded ? const MainShell() : const WelcomeScreen(),
+      ),
     );
   }
 }

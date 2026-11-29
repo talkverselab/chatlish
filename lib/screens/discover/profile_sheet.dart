@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models/models.dart';
+import '../../l10n/tr.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/lang_flag.dart';
@@ -49,7 +50,7 @@ class _ProfileSheet extends StatelessWidget {
                         const SizedBox(height: 14),
                         _langCard(context),
                         const SizedBox(height: 14),
-                        _section(context, '소개'),
+                        _section(context, tr('소개', 'About', ja: '自己紹介', zh: '简介', tw: '簡介')),
                         Text(profile.bio, style: Theme.of(context).textTheme.bodyLarge),
                         const SizedBox(height: 18),
                         for (final card in profile.prompts) ...[
@@ -58,7 +59,7 @@ class _ProfileSheet extends StatelessWidget {
                         ],
                         _photo(profile.photos.length > 1 ? profile.photos[1] : profile.photos[0]),
                         const SizedBox(height: 18),
-                        _section(context, '관심사'),
+                        _section(context, tr('관심사', 'Interests', ja: '興味', zh: '兴趣', tw: '興趣')),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
@@ -103,8 +104,8 @@ class _ProfileSheet extends StatelessWidget {
                     color: const Color(0x55000000),
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: const Text('● 지금 온라인',
-                      style: TextStyle(color: AppColors.online, fontSize: 11, fontWeight: FontWeight.w700)),
+                  child: Text(tr('● 지금 온라인', '● Online now', ja: '● 現在オンライン', zh: '● 当前在线', tw: '● 目前線上'),
+                      style: const TextStyle(color: AppColors.online, fontSize: 11, fontWeight: FontWeight.w700)),
                 ),
               ),
           ],
@@ -132,13 +133,16 @@ class _ProfileSheet extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            LabeledFlag(label: '모국어', lang: profile.nativeLang),
+            LabeledFlag(label: tr('모국어', 'Native', ja: '母語', zh: '母语', tw: '母語'), lang: profile.nativeLang),
             _divider(),
-            LabeledFlag(label: '유창', lang: profile.fluent.length > 1 ? profile.fluent[1] : profile.fluent.first),
+            LabeledFlag(label: tr('유창', 'Fluent', ja: '流暢', zh: '流利', tw: '流利'), lang: profile.fluent.length > 1 ? profile.fluent[1] : profile.fluent.first),
             _divider(),
             Column(
               children: [
-                Text('학습 · ${profile.level}', style: AppType.micro.copyWith(color: AppColors.coral)),
+                Text(tr('학습 · ${profile.level}', 'Learning · ${profile.level}',
+                    ja: '学習 · ${profile.level}',
+                    zh: '学习 · ${profile.level}',
+                    tw: '學習 · ${profile.level}'), style: AppType.micro.copyWith(color: AppColors.coral)),
                 const SizedBox(height: 6),
                 LangFlag(lang: profile.learning.first, size: 26),
               ],
@@ -217,7 +221,7 @@ class _ProfileSheet extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: GradientButton(
-                label: '인사 보내기',
+                label: tr('인사 보내기', 'Say hi', ja: 'あいさつする', zh: '打个招呼', tw: '打個招呼'),
                 icon: Icons.waving_hand_rounded,
                 height: 52,
                 onTap: () => Navigator.pop(context),

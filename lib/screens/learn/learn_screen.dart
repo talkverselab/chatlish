@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../data/bot_repository.dart';
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
 import '../../state/app_state.dart';
@@ -101,9 +102,15 @@ class _LearnScreenState extends State<LearnScreen> {
             const SizedBox(height: 10),
             Text('"${bot.opener}"', style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.inkSoft)),
             const SizedBox(height: 10),
-            const Text('AI 가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', style: TextStyle(fontSize: 12, color: AppColors.inkFaint)),
+            Text(tr('AI 가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', 'You\'ll be chatting with an AI, not a real person.',
+                ja: '会話の相手はAIです。実在の人ではありません。',
+                zh: '和你聊天的是 AI，不是真人。',
+                tw: '和你聊天的是 AI，不是真人。'), style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
             const SizedBox(height: 16),
-            GradientButton(label: bot.isCoach ? '수업 시작' : '대화 연습 시작', onTap: () => Navigator.pop(ctx, true)),
+            GradientButton(label: bot.isCoach ? tr('수업 시작', 'Start lesson', ja: 'レッスン開始', zh: '开始上课', tw: '開始上課') : tr('대화 연습 시작', 'Start chatting',
+                ja: '会話練習を始める',
+                zh: '开始对话练习',
+                tw: '開始對話練習'), onTap: () => Navigator.pop(ctx, true)),
           ]),
         ),
       ),
@@ -135,25 +142,41 @@ class _LearnScreenState extends State<LearnScreen> {
             Tag(text: appState.level, color: AppColors.teal),
           ]),
           const SizedBox(height: 18),
-          Text('오늘의 학습', style: Theme.of(context).textTheme.headlineSmall),
+          Text(tr('오늘의 학습', 'Today', ja: '今日の学習', zh: '今日学习', tw: '今日學習'), style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 12),
           Row(children: [
             Expanded(
-              child: _tile(Icons.style_rounded, AppColors.teal, '복습', due > 0 ? '오늘 $due장' : '오늘 복습 끝',
+              child: _tile(Icons.style_rounded, AppColors.teal, tr('복습', 'Review', ja: '復習', zh: '复习', tw: '複習'), due > 0 ? tr('오늘 $due장', due == 1 ? '1 card today' : '$due cards today',
+                  ja: '今日 $due枚',
+                  zh: '今天 $due 张',
+                  tw: '今天 $due 張') : tr('오늘 복습 끝', 'All done today',
+                  ja: '今日の復習完了',
+                  zh: '今日复习完成',
+                  tw: '今日複習完成'),
                   () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashcardScreen())).then((_) => _changed())),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: _tile(Icons.bar_chart_rounded, AppColors.coral, '학습 리포트', '교정 · 약점 · 다음 연습',
+              child: _tile(Icons.bar_chart_rounded, AppColors.coral, tr('학습 리포트', 'Learning report', ja: '学習レポート', zh: '学习报告', tw: '學習報告'), tr('교정 · 약점 · 다음 연습', 'Fixes · weak spots · next steps',
+                  ja: '添削 · 弱点 · 次の練習',
+                  zh: '纠错 · 弱点 · 下一步练习',
+                  tw: '糾錯 · 弱點 · 下一步練習'),
                   () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportScreen()))),
             ),
           ]),
           const SizedBox(height: 26),
-          _header('코치와 수업', '문제를 풀고 바로 교정받아요'),
+          _header(tr('코치와 수업', 'Lessons with a coach', ja: 'コーチとレッスン', zh: '跟教练上课', tw: '跟教練上課'), tr('문제를 풀고 바로 교정받아요', 'Answer questions and get corrected right away',
+              ja: '問題を解いて、すぐに添削してもらえます',
+              zh: '做题并立即获得纠正',
+              tw: '做題並立即獲得糾正')),
           if (coaches.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 14),
-              child: Text('이 언어는 아직 코치가 없어요. 아래 대화 연습으로 시작해 보세요.', style: TextStyle(fontSize: 13.5, color: AppColors.inkSoft)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Text(tr('이 언어는 아직 코치가 없어요. 아래 대화 연습으로 시작해 보세요.', 'No coaches for this language yet. Start with a chat below.',
+                  ja: 'この言語にはまだコーチがいません。下の会話練習から始めてみましょう。',
+                  zh: '这种语言还没有教练。先从下面的对话练习开始吧。',
+                  tw: '這個語言還沒有教練。先從下面的對話練習開始吧。'),
+                  style: const TextStyle(fontSize: 13.5, color: AppColors.inkSoft)),
             ),
           for (final b in shownCoaches) _row(b),
           if (coaches.length > 5 && !_allCoaches)
@@ -161,18 +184,24 @@ class _LearnScreenState extends State<LearnScreen> {
               alignment: Alignment.centerLeft,
               child: TextButton(
                 onPressed: () => setState(() => _allCoaches = true),
-                child: Text('코치 ${coaches.length}명 모두 보기', style: const TextStyle(color: AppColors.tealDeep, fontWeight: FontWeight.w700)),
+                child: Text(tr('코치 ${coaches.length}명 모두 보기', 'See all ${coaches.length} coaches',
+                    ja: 'コーチ${coaches.length}人をすべて見る',
+                    zh: '查看全部 ${coaches.length} 位教练',
+                    tw: '查看全部 ${coaches.length} 位教練'), style: const TextStyle(color: AppColors.tealDeep, fontWeight: FontWeight.w700)),
               ),
             ),
           const SizedBox(height: 22),
-          _header('대화 연습', 'AI 상대와 실제 대화처럼 말해 봐요'),
+          _header(tr('대화 연습', 'Chat practice', ja: '会話練習', zh: '对话练习', tw: '對話練習'), tr('AI 상대와 실제 대화처럼 말해 봐요', 'Talk with AI friends like a real conversation',
+              ja: 'AIと本物の会話のように話してみましょう',
+              zh: '像真实对话一样和 AI 聊聊',
+              tw: '像真實對話一樣和 AI 聊聊')),
           for (final b in friends.take(_partners)) _row(b),
           if (friends.length > _partners)
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
                 onPressed: () => setState(() => _partners += 12),
-                child: const Text('더 보기', style: TextStyle(color: AppColors.tealDeep, fontWeight: FontWeight.w700)),
+                child: Text(tr('더 보기', 'Show more', ja: 'もっと見る', zh: '查看更多', tw: '查看更多'), style: const TextStyle(color: AppColors.tealDeep, fontWeight: FontWeight.w700)),
               ),
             ),
         ],
@@ -221,7 +250,7 @@ class _LearnScreenState extends State<LearnScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Flexible(
-                  child: Text(b.isCoach ? '${b.name} · ${b.job}' : '${b.name} · ${b.countryKo} ${b.city}',
+                  child: Text(b.isCoach ? '${b.name} · ${b.job}' : '${b.name} · ${b.place}',
                       overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 ),
                 const SizedBox(width: 6),
@@ -233,7 +262,7 @@ class _LearnScreenState extends State<LearnScreen> {
               ],
             ]),
           ),
-          if (started) const Tag(text: '이어 하기', color: AppColors.teal),
+          if (started) Tag(text: tr('이어 하기', 'Continue', ja: '続きから', zh: '继续', tw: '繼續'), color: AppColors.teal),
           const Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint),
         ]),
       ),

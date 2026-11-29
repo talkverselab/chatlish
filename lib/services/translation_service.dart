@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../l10n/tr.dart';
 import '../state/app_state.dart';
 import '../state/progress_state.dart';
 import 'chatlish_api.dart';
@@ -96,14 +97,19 @@ class ChatlishTranslationService implements TranslationService {
     final left = (r['bestLeft'] as num?)?.toInt();
     final wantBest = !appState.translateFast;
     var label = m.contains(':4b')
-        ? '빠른 번역'
+        ? tr('빠른 번역', 'Fast translation', ja: '高速翻訳', zh: '快速翻译', tw: '快速翻譯')
         : m.contains(':12b')
-            ? '빠른 번역'
+            ? tr('빠른 번역', 'Fast translation', ja: '高速翻訳', zh: '快速翻译', tw: '快速翻譯')
             : m.contains('27b')
-                ? '정확한 번역'
-                : '번역';
+                ? tr('정확한 번역', 'Accurate translation', ja: '正確な翻訳', zh: '精准翻译', tw: '精準翻譯')
+                : tr('번역', 'Translation', ja: '翻訳', zh: '翻译', tw: '翻譯');
     if (left != null && wantBest) {
-      label += left > 0 ? ' · 정확한 번역 오늘 $left개 남음' : (m.contains('27b') ? ' · 오늘의 정확한 번역을 다 썼어요' : ' · 정확한 번역은 하루 ${(r['bestPerDay'] as num?)?.toInt() ?? 10}개 (Pro 무제한)');
+      final perDay = (r['bestPerDay'] as num?)?.toInt() ?? 10;
+      label += left > 0
+          ? tr(' · 정확한 번역 오늘 $left개 남음', ' · $left accurate left today', ja: ' · 正確な翻訳は今日あと$left回', zh: ' · 今天还剩 $left 次精准翻译', tw: ' · 今天還剩 $left 次精準翻譯')
+          : (m.contains('27b')
+              ? tr(' · 오늘의 정확한 번역을 다 썼어요', ' · That was your last accurate translation today', ja: ' · 今日の正確な翻訳を使い切りました', zh: ' · 今天的精准翻译已用完', tw: ' · 今天的精準翻譯已用完')
+              : tr(' · 정확한 번역은 하루 $perDay개 (Pro 무제한)', ' · $perDay accurate translations a day (unlimited with chatlish+)', ja: ' · 正確な翻訳は1日$perDay回（chatlish+は無制限）', zh: ' · 精准翻译每天 $perDay 次（chatlish+ 无限制）', tw: ' · 精準翻譯每天 $perDay 次（chatlish+ 無限制）'));
     }
     return TranslationResult(out, label);
   }

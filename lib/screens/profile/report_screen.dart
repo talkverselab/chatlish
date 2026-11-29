@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/nuance_data.dart';
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/pron_service.dart';
 import '../../services/report_service.dart';
@@ -21,36 +22,157 @@ class ReportScreen extends StatelessWidget {
   const ReportScreen({super.key});
 
   /// 페어별 학습 함정 (메모 10-K) — 타겟 언어 기준 약점 5가지 시드.
-  static const _weaknesses = <String, List<(String, String, int)>>{
-    'en': [
-      ('관사 a/the', '한국어에 없는 개념이라 거의 모든 문장에서 빠져요', 82),
-      ('시제 조합', 'have been -ing 같은 완료+진행 결합을 피하는 패턴이 보여요', 74),
-      ('전치사 in/on/at', '시간·장소 전치사를 서로 바꿔 쓰는 실수가 잦아요', 68),
-      ('구동사 회피', 'put up with 대신 딱딱한 단어(tolerate)만 골라요', 61),
-      ('어휘 레지스터', '격식/일상 어휘 구분이 흐려요 — 친구챗에 문어체가 섞여요', 55),
-    ],
-    'ko': [
-      ('은/는 vs 이/가', '주제와 주어의 구분 — 모든 문장에 나오는 1순위 함정', 85),
-      ('어순 SOV', '동사를 문장 끝에 두는 습관이 아직 안 잡혔어요', 76),
-      ('경어 단계', '해요체와 합쇼체가 한 대화 안에서 섞여요', 70),
-      ('받침 발음', 'ㄱ/ㅂ/ㄷ 받침과 연음 규칙이 약해요', 62),
-      ('한자어/고유어', '격식 맥락에서 고유어를, 일상에서 한자어를 골라요', 54),
-    ],
-    'ja': [
-      ('조사 は/が', '주제·주어 구분이 은/는 vs 이/가와 같은 급의 함정이에요', 80),
-      ('경어(겸양/존경)', '謙譲語와 尊敬語의 방향이 자주 뒤집혀요', 73),
-      ('한자 음독/훈독', '음독·훈독 선택이 불안정해요', 67),
-      ('수수표현', 'あげる/くれる/もらう의 방향 감각이 약해요', 60),
-      ('ている', '~고 있다와 1:1이 아닌 상태 용법을 놓쳐요', 53),
-    ],
-    'zh': [
-      ('성조', '2성과 3성의 구분이 특히 약해요', 84),
-      ('어순 전환', 'SOV 습관이 남아 목적어가 동사 뒤로 늦게 와요', 72),
-      ('분류사', '个에 몰아 쓰는 패턴 — 张/条/件 구분이 필요해요', 66),
-      ('了의 용법', '완료와 변화의 了를 혼용해요', 59),
-      ('한자어 간극', '같은 한자인데 한국어와 뜻이 다른 단어에서 실수해요', 52),
-    ],
-  };
+  static Map<String, List<(String, String, int)>> get _weaknesses => <String, List<(String, String, int)>>{
+        'en': [
+          (tr('관사 a/the', 'Articles a/the',
+              ja: '冠詞 a/the',
+              zh: '冠词 a/the',
+              tw: '冠詞 a/the'),
+              tr('한국어에 없는 개념이라 거의 모든 문장에서 빠져요', 'Often missing — a tough one if your language has no articles',
+                  ja: 'ほぼすべての文で抜けがちです — 冠詞のない言語の人には難しいポイント',
+                  zh: '几乎每句都会漏掉 — 母语没有冠词的人特别容易错',
+                  tw: '幾乎每句都會漏掉 — 母語沒有冠詞的人特別容易錯'), 82),
+          (tr('시제 조합', 'Tense combinations',
+              ja: '時制の組み合わせ',
+              zh: '时态组合',
+              tw: '時態組合'),
+              tr('have been -ing 같은 완료+진행 결합을 피하는 패턴이 보여요', 'You tend to avoid perfect + progressive forms like "have been -ing"',
+                  ja: '"have been -ing" のような完了進行形を避ける傾向があります',
+                  zh: '你倾向于避开 "have been -ing" 这类完成进行时',
+                  tw: '你傾向於避開 "have been -ing" 這類完成進行式'), 74),
+          (tr('전치사 in/on/at', 'Prepositions in/on/at',
+              ja: '前置詞 in/on/at',
+              zh: '介词 in/on/at',
+              tw: '介系詞 in/on/at'),
+              tr('시간·장소 전치사를 서로 바꿔 쓰는 실수가 잦아요', 'Time and place prepositions often get swapped',
+                  ja: '時間と場所の前置詞を取り違えることが多いです',
+                  zh: '时间和地点介词经常用混',
+                  tw: '時間和地點介系詞常常用混'), 68),
+          (tr('구동사 회피', 'Avoiding phrasal verbs',
+              ja: '句動詞を避けがち',
+              zh: '回避短语动词',
+              tw: '避開片語動詞'),
+              tr('put up with 대신 딱딱한 단어(tolerate)만 골라요', 'You pick stiff words (tolerate) instead of "put up with"',
+                  ja: '"put up with" の代わりに硬い単語(tolerate)を選びがちです',
+                  zh: '你总选生硬的词(tolerate),而不用 "put up with"',
+                  tw: '你總是選生硬的字(tolerate),而不用 "put up with"'), 61),
+          (tr('어휘 레지스터', 'Register',
+              ja: '言葉のレジスター',
+              zh: '语域',
+              tw: '語域'),
+              tr('격식/일상 어휘 구분이 흐려요 — 친구챗에 문어체가 섞여요', 'Formal and casual words blur — bookish wording slips into friendly chats',
+                  ja: 'フォーマルとカジュアルの言葉が混ざり、友だちとのチャットに書き言葉が入ります',
+                  zh: '正式和口语词汇分不清 — 和朋友聊天时混进书面语',
+                  tw: '正式和口語詞彙分不清 — 跟朋友聊天時混進書面語'), 55),
+        ],
+        'ko': [
+          ('은/는 vs 이/가', tr('주제와 주어의 구분 — 모든 문장에 나오는 1순위 함정', 'Topic vs subject — the number one trap, in every sentence',
+              ja: '主題と主語の区別 — どの文にも出てくる一番の落とし穴',
+              zh: '话题与主语的区分 — 每句都会遇到的头号陷阱',
+              tw: '主題與主詞的區分 — 每句都會遇到的頭號陷阱'), 85),
+          (tr('어순 SOV', 'SOV word order',
+              ja: 'SOV の語順',
+              zh: 'SOV 语序',
+              tw: 'SOV 語序'), tr('동사를 문장 끝에 두는 습관이 아직 안 잡혔어요', 'Putting the verb at the end is not a habit yet',
+                  ja: '動詞を文末に置く習慣がまだ身についていません',
+                  zh: '还没养成把动词放在句末的习惯',
+                  tw: '還沒養成把動詞放在句尾的習慣'), 76),
+          (tr('경어 단계', 'Speech levels',
+              ja: '敬語のレベル',
+              zh: '敬语等级',
+              tw: '敬語等級'), tr('해요체와 합쇼체가 한 대화 안에서 섞여요', '해요 and 합쇼 styles get mixed in one conversation',
+                  ja: '一つの会話の中で 해요体と 합쇼体が混ざります',
+                  zh: '同一段对话里 해요体和 합쇼体混着用',
+                  tw: '同一段對話裡 해요體和 합쇼體混著用'), 70),
+          (tr('받침 발음', 'Final consonants',
+              ja: 'パッチムの発音',
+              zh: '收音发音',
+              tw: '收尾音發音'), tr('ㄱ/ㅂ/ㄷ 받침과 연음 규칙이 약해요', 'ㄱ/ㅂ/ㄷ endings and linking sounds are weak',
+                  ja: 'ㄱ/ㅂ/ㄷ パッチムと連音のルールが弱いです',
+                  zh: 'ㄱ/ㅂ/ㄷ 收音和连音规则较弱',
+                  tw: 'ㄱ/ㅂ/ㄷ 收尾音和連音規則較弱'), 62),
+          (tr('한자어/고유어', 'Sino-Korean vs native words',
+              ja: '漢字語と固有語',
+              zh: '汉字词与固有词',
+              tw: '漢字詞與固有詞'),
+              tr('격식 맥락에서 고유어를, 일상에서 한자어를 골라요', 'Native words in formal settings, Sino-Korean words in casual ones',
+                  ja: 'フォーマルな場面で固有語を、日常で漢字語を選んでいます',
+                  zh: '正式场合用固有词,日常却用汉字词',
+                  tw: '正式場合用固有詞,日常卻用漢字詞'), 54),
+        ],
+        'ja': [
+          (tr('조사 は/が', 'Particles は/が',
+              ja: '助詞 は/が',
+              zh: '助词 は/が',
+              tw: '助詞 は/が'), tr('주제·주어 구분이 은/는 vs 이/가와 같은 급의 함정이에요', 'Topic vs subject — one of the biggest traps',
+                  ja: '主題と主語の区別 — 最大の落とし穴の一つです',
+                  zh: '话题与主语的区分 — 最大的陷阱之一',
+                  tw: '主題與主詞的區分 — 最大的陷阱之一'), 80),
+          (tr('경어(겸양/존경)', 'Keigo (humble/respectful)',
+              ja: '敬語(謙譲/尊敬)',
+              zh: '敬语(自谦/尊敬)',
+              tw: '敬語(謙讓/尊敬)'), tr('謙譲語와 尊敬語의 방향이 자주 뒤집혀요', '謙譲語 and 尊敬語 often point the wrong way',
+                  ja: '謙譲語と尊敬語の向きがよく逆になります',
+                  zh: '謙譲語和尊敬語的方向经常用反',
+                  tw: '謙譲語和尊敬語的方向常常用反'), 73),
+          (tr('한자 음독/훈독', 'Kanji readings',
+              ja: '漢字の音読み・訓読み',
+              zh: '汉字音读/训读',
+              tw: '漢字音讀/訓讀'), tr('음독·훈독 선택이 불안정해요', 'Choosing between on and kun readings is shaky',
+                  ja: '音読みと訓読みの選び方が不安定です',
+                  zh: '音读和训读的选择不稳定',
+                  tw: '音讀和訓讀的選擇不穩定'), 67),
+          (tr('수수표현', 'Giving and receiving',
+              ja: '授受表現',
+              zh: '授受表达',
+              tw: '授受表達'), tr('あげる/くれる/もらう의 방향 감각이 약해요', 'The direction of あげる/くれる/もらう is unclear',
+                  ja: 'あげる/くれる/もらう の方向がつかめていません',
+                  zh: 'あげる/くれる/もらう 的方向感较弱',
+                  tw: 'あげる/くれる/もらう 的方向感較弱'), 60),
+          ('ている', tr('~고 있다와 1:1이 아닌 상태 용법을 놓쳐요', 'You miss the state meaning that is not simply "be -ing"',
+              ja: '単なる進行ではない「状態」の用法を見落としています',
+              zh: '忽略了不只是“正在”的状态用法',
+              tw: '忽略了不只是「正在」的狀態用法'), 53),
+        ],
+        'zh': [
+          (tr('성조', 'Tones',
+              ja: '声調',
+              zh: '声调',
+              tw: '聲調'), tr('2성과 3성의 구분이 특히 약해요', 'Telling tone 2 from tone 3 is the weak spot',
+                  ja: '第2声と第3声の区別が特に弱いです',
+                  zh: '二声和三声特别难分',
+                  tw: '二聲和三聲特別難分'), 84),
+          (tr('어순 전환', 'Word order',
+              ja: '語順',
+              zh: '语序',
+              tw: '語序'), tr('SOV 습관이 남아 목적어가 동사 뒤로 늦게 와요', 'Word order from your own language slips in',
+                  ja: '母語の語順が混ざってしまいます',
+                  zh: '母语的语序会不自觉地带进来',
+                  tw: '母語的語序會不自覺地帶進來'), 72),
+          (tr('분류사', 'Measure words',
+              ja: '量詞',
+              zh: '量词',
+              tw: '量詞'), tr('个에 몰아 쓰는 패턴 — 张/条/件 구분이 필요해요', 'Leaning on 个 — 张/条/件 need sorting out',
+                  ja: '个 に頼りがち — 张/条/件 の使い分けが必要です',
+                  zh: '总用个 — 张/条/件 需要分清',
+                  tw: '總是用 个 — 张/条/件 需要分清'), 66),
+          (tr('了의 용법', 'Uses of 了',
+              ja: '了 の用法',
+              zh: '了的用法',
+              tw: '了的用法'), tr('완료와 변화의 了를 혼용해요', 'Completion 了 and change 了 get mixed up',
+                  ja: '完了の了と変化の了を混同しています',
+                  zh: '完成的了和变化的了混着用',
+                  tw: '完成的了和變化的了混著用'), 59),
+          (tr('한자어 간극', 'False friends',
+              ja: '紛らわしい語',
+              zh: '形似义异词',
+              tw: '形似義異詞'),
+              tr('같은 한자인데 한국어와 뜻이 다른 단어에서 실수해요', 'Words that look familiar from your language but mean something else',
+                  ja: '母語で見覚えがあるのに意味が違う語でミスします',
+                  zh: '看着像母语里的词,意思却不一样,容易出错',
+                  tw: '看起來像母語裡的詞,意思卻不一樣,容易出錯'), 52),
+        ],
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +182,10 @@ class ReportScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text('학습 리포트'),
+        title: Text(tr('학습 리포트', 'Learning report',
+            ja: '学習レポート',
+            zh: '学习报告',
+            tw: '學習報告')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
           onPressed: () => Navigator.pop(context),
@@ -71,31 +196,55 @@ class ReportScreen extends StatelessWidget {
         builder: (context, _) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
           children: [
-            _sectionHeader('대화 리포트'),
+            _sectionHeader(tr('대화 리포트', 'Conversation report',
+                ja: '会話レポート',
+                zh: '对话报告',
+                tw: '對話報告')),
             ConversationReportSection(lang: target),
             if (pron.forLang(target).isNotEmpty) ...[
               const SizedBox(height: 24),
-              _sectionHeader('발음 연습'),
+              _sectionHeader(tr('발음 연습', 'Pronunciation practice',
+                  ja: '発音練習',
+                  zh: '发音练习',
+                  tw: '發音練習')),
               _pronCard(context, target),
             ],
             const SizedBox(height: 24),
             _scoreHero(context),
             const SizedBox(height: 24),
             if (reportService.saved(target)?.hasAxes != true) ...[
-              _sectionHeader('3축 평가 (예시)'),
+              _sectionHeader(tr('3축 평가 (예시)', '3-axis rating (sample)',
+                  ja: '3軸評価(例)',
+                  zh: '三维评分(示例)',
+                  tw: '三維評分(範例)')),
               _gucCard(context),
               const SizedBox(height: 24),
             ],
-            _sectionHeader('표현 축 커버리지'),
-            Text('사다리에서 실제로 올라본 델타 축 — 실사용 기록으로 채워져요',
+            _sectionHeader(tr('표현 축 커버리지', 'Expression coverage',
+                ja: '表現カバレッジ',
+                zh: '表达覆盖',
+                tw: '表達涵蓋')),
+            Text(
+                tr('사다리에서 실제로 올라본 델타 축 — 실사용 기록으로 채워져요',
+                    'Kinds of expression you have tried on the expression ladder — filled in from real use',
+                        ja: '表現ラダーで試した表現の種類 — 実際の使用から記録されます',
+                        zh: '你在表达阶梯上试过的表达类型 — 根据实际使用记录',
+                        tw: '你在表達階梯上試過的表達類型 — 根據實際使用記錄'),
                 style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 10),
             _deltaCoverage(context),
             const SizedBox(height: 24),
             if (reportService.saved(target) == null) ...[
-              _sectionHeader('자주 나오는 약점 (예시)'),
+              _sectionHeader(tr('자주 나오는 약점 (예시)', 'Common weak points (sample)',
+                  ja: 'よくある弱点(例)',
+                  zh: '常见弱点(示例)',
+                  tw: '常見弱點(範例)')),
               Text(
-                '${Language.byCode(target).native} 학습자에게 흔한 함정이에요 — 위에서 리포트를 만들면 내 대화에서 찾은 약점으로 바뀌어요',
+                tr('${Language.byCode(target).native} 학습자에게 흔한 함정이에요 — 위에서 리포트를 만들면 내 대화에서 찾은 약점으로 바뀌어요',
+                    'Common traps for ${Language.byCode(target).native} learners — make a report above to see weak points from your own chats',
+                        ja: '${Language.byCode(target).native} 学習者によくある落とし穴です — 上でレポートを作ると、自分の会話から見つけた弱点に変わります',
+                        zh: '这是${Language.byCode(target).native}学习者常见的陷阱 — 在上方生成报告后,会换成从你的对话中找到的弱点',
+                        tw: '這是${Language.byCode(target).native}學習者常見的陷阱 — 在上方產生報告後,會換成從你的對話中找到的弱點'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 10),
@@ -103,8 +252,14 @@ class ReportScreen extends StatelessWidget {
               const SizedBox(height: 24),
             ],
             if (nuances.isNotEmpty) ...[
-              _sectionHeader('진짜 의미 카드'),
-              Text('표면 뜻과 진짜 의미가 다른 표현 — 이번 주 복습 추천',
+              _sectionHeader(tr('진짜 의미 카드', 'Real meaning cards',
+                  ja: '本当の意味カード',
+                  zh: '真正含义卡',
+                  tw: '真正含義卡')),
+              Text(tr('표면 뜻과 진짜 의미가 다른 표현 — 이번 주 복습 추천', 'Expressions that mean more than they say — suggested review this week',
+                  ja: '表面の意味と本当の意味が違う表現 — 今週の復習におすすめ',
+                  zh: '字面意思和真正含义不同的表达 — 本周推荐复习',
+                  tw: '字面意思和真正含義不同的表達 — 本週推薦複習'),
                   style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 10),
               for (final n in nuances.take(3)) _nuanceCard(n),
@@ -128,7 +283,10 @@ class ReportScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('발음이 잘 안 들렸던 문장이에요. ▶ 로 듣고 따라 말해 보세요.', style: Theme.of(context).textTheme.bodySmall),
+          Text(tr('발음이 잘 안 들렸던 문장이에요. ▶ 로 듣고 따라 말해 보세요.', 'These were hard to make out. Tap ▶ to listen, then say it again.',
+              ja: '聞き取りにくかった文です。▶ で聞いて、もう一度言ってみましょう。',
+              zh: '这些句子不太好听清。点 ▶ 听一听,再说一遍。',
+              tw: '這些句子不太好聽清楚。點 ▶ 聽一聽,再說一遍。'), style: Theme.of(context).textTheme.bodySmall),
           for (final it in list)
             Row(
               children: [
@@ -143,30 +301,47 @@ class ReportScreen extends StatelessWidget {
                         if (it.heard.isNotEmpty && it.heard != it.text)
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Text('들린 말: ${it.heard} · 발음 ${it.score}/5', style: AppType.micro),
+                            child: Text(tr('들린 말: ${it.heard} · 발음 ${it.score}/5', 'Heard: ${it.heard} · pronunciation ${it.score}/5',
+                                ja: '聞こえた言葉: ${it.heard} · 発音 ${it.score}/5',
+                                zh: '听到的:${it.heard} · 发音 ${it.score}/5',
+                                tw: '聽到的:${it.heard} · 發音 ${it.score}/5'), style: AppType.micro),
                           )
                         else
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Text('발음 ${it.score}/5', style: AppType.micro),
+                            child: Text(tr('발음 ${it.score}/5', 'Pronunciation ${it.score}/5',
+                                ja: '発音 ${it.score}/5',
+                                zh: '发音 ${it.score}/5',
+                                tw: '發音 ${it.score}/5'), style: AppType.micro),
                           ),
                       ],
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: '듣기',
+                  tooltip: tr('듣기', 'Listen',
+                      ja: '聞く',
+                      zh: '播放',
+                      tw: '播放'),
                   icon: const Icon(Icons.play_circle_fill_rounded, color: AppColors.teal, size: 30),
                   onPressed: () async {
                     final ok = await pron.speak(it.text, it.lang);
                     if (!ok && context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          behavior: SnackBarBehavior.floating, content: Text('이 언어의 음성이 폰에 없어요 — 폰 설정의 음성 출력에서 받을 수 있어요')));
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          behavior: SnackBarBehavior.floating,
+                          content: Text(tr('이 언어의 음성이 폰에 없어요 — 폰 설정의 음성 출력에서 받을 수 있어요',
+                              "Your phone has no voice for this language — download one in your phone's text-to-speech settings",
+                                  ja: 'この言語の音声がスマホにありません — スマホの読み上げ(音声出力)設定からダウンロードできます',
+                                  zh: '手机上没有这种语言的语音 — 可以在手机的文字转语音设置中下载',
+                                  tw: '手機上沒有這個語言的語音 — 可以在手機的文字轉語音設定中下載'))));
                     }
                   },
                 ),
                 IconButton(
-                  tooltip: '지우기',
+                  tooltip: tr('지우기', 'Remove',
+                      ja: '削除',
+                      zh: '删除',
+                      tw: '刪除'),
                   icon: const Icon(Icons.close_rounded, color: AppColors.inkFaint, size: 18),
                   onPressed: () => pron.remove(it),
                 ),
@@ -200,15 +375,31 @@ class ReportScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              _heroStat('학습 점수', '${progress.learnPoints}'),
+              _heroStat(tr('학습 점수', 'Learning score',
+                  ja: '学習スコア',
+                  zh: '学习分数',
+                  tw: '學習分數'), '${progress.learnPoints}'),
               _heroDivider(),
-              _heroStat('실전 점수', '${progress.usePoints}'),
+              _heroStat(tr('실전 점수', 'Real-use score',
+                  ja: '実戦スコア',
+                  zh: '实战分数',
+                  tw: '實戰分數'), '${progress.usePoints}'),
               _heroDivider(),
-              _heroStat('연속 학습', '${progress.streakDays}일'),
+              _heroStat(tr('연속 학습', 'Streak',
+                  ja: '連続学習',
+                  zh: '连续学习',
+                  tw: '連續學習'),
+                  tr('${progress.streakDays}일', progress.streakDays == 1 ? '1 day' : '${progress.streakDays} days',
+                      ja: '${progress.streakDays}日',
+                      zh: '${progress.streakDays}天',
+                      tw: '${progress.streakDays}天')),
             ],
           ),
           const SizedBox(height: 16),
-          Text('레벨별 사다리 사용',
+          Text(tr('레벨별 사다리 사용', 'Ladder use by level',
+              ja: 'レベル別のラダー使用',
+              zh: '各级别阶梯使用',
+              tw: '各級別階梯使用'),
               style: AppType.micro.copyWith(color: Colors.white70)),
           const SizedBox(height: 8),
           _levelBars(),
@@ -281,9 +472,27 @@ class ReportScreen extends StatelessWidget {
     // 프로토타입 산식: 시드 + 실전 점수의 미세 반영 (실측은 라벨링 서버 연결 후).
     final boost = (progress.usePoints ~/ 40).clamp(0, 12);
     final axes = <(String, String, int, Color)>[
-      ('자연스러움', 'Naturalness — 원어민이 실제 쓰는 표현인가', 58 + boost, AppColors.teal),
-      ('활용도', 'Utility — 자주, 여러 맥락에서 쓸 수 있는가', 71 + boost ~/ 2, AppColors.indigo),
-      ('학습 가치', 'Learning value — 다음 단계로 이어지는가', 64 + boost, AppColors.coral),
+      (tr('자연스러움', 'Naturalness',
+          ja: '自然さ',
+          zh: '自然度',
+          tw: '自然度'), tr('Naturalness — 원어민이 실제 쓰는 표현인가', 'Do native speakers really say it this way?',
+              ja: 'ネイティブが実際にこう言う?',
+              zh: '母语者真的会这么说吗?',
+              tw: '母語人士真的會這樣說嗎?'), 58 + boost, AppColors.teal),
+      (tr('활용도', 'Usefulness',
+          ja: '活用度',
+          zh: '实用度',
+          tw: '實用度'), tr('Utility — 자주, 여러 맥락에서 쓸 수 있는가', 'Can you use it often, in many situations?',
+              ja: 'いろいろな場面でよく使える?',
+              zh: '能在很多场合经常用吗?',
+              tw: '能在很多場合常常用嗎?'), 71 + boost ~/ 2, AppColors.indigo),
+      (tr('학습 가치', 'Learning value',
+          ja: '学習価値',
+          zh: '学习价值',
+          tw: '學習價值'), tr('Learning value — 다음 단계로 이어지는가', 'Does it lead you to the next level?',
+              ja: '次のレベルにつながる?',
+              zh: '能帮你迈向下一级吗?',
+              tw: '能幫你邁向下一級嗎?'), 64 + boost, AppColors.coral),
     ];
     return Container(
       padding: const EdgeInsets.all(16),
@@ -358,7 +567,7 @@ class ReportScreen extends StatelessWidget {
             runSpacing: 6,
             children: [
               for (final e in deltaLabelKo.entries)
-                _deltaChip(e.value, progress.deltaUsed[e.key] ?? 0),
+                _deltaChip(deltaLabel(e.key), progress.deltaUsed[e.key] ?? 0),
             ],
           ),
           if (unused.isNotEmpty) ...[
@@ -370,7 +579,11 @@ class ReportScreen extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    '다음 목표: ${unused.take(3).map((k) => deltaLabelKo[k]).join(' · ')} 축의 표현을 사다리에서 올라보세요',
+                    tr('다음 목표: ${unused.take(3).map(deltaLabel).join(' · ')} 축의 표현을 사다리에서 올라보세요',
+                        'Next goal: try ${unused.take(3).map(deltaLabel).join(' · ')} expressions on the ladder',
+                            ja: '次の目標: ラダーで ${unused.take(3).map(deltaLabel).join(' · ')} の表現を試してみましょう',
+                            zh: '下一个目标:在阶梯上试试 ${unused.take(3).map(deltaLabel).join(' · ')} 类表达',
+                            tw: '下一個目標:在階梯上試試 ${unused.take(3).map(deltaLabel).join(' · ')} 類表達'),
                     style: const TextStyle(
                         fontSize: 11.5,
                         height: 1.4,
@@ -416,7 +629,11 @@ class ReportScreen extends StatelessWidget {
     return GestureDetector(
       onTap: locked
           ? () => showUpgradeSheet(context,
-              trigger: '약점 3가지가 더 발견됐어요 — Pro에서 전체 분석과 보강 경로를 확인하세요')
+              trigger: tr('약점 3가지가 더 발견됐어요 — Pro에서 전체 분석과 보강 경로를 확인하세요',
+                  'We found 3 more weak points — see the full analysis and how to fix them with chatlish+',
+                      ja: '弱点があと3つ見つかりました — chatlish+ で詳しい分析と克服方法を確認しましょう',
+                      zh: '又发现了 3 个弱点 — 用 chatlish+ 查看完整分析和改进方法',
+                      tw: '又發現了 3 個弱點 — 用 chatlish+ 查看完整分析和改善方法'))
           : null,
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
@@ -471,8 +688,11 @@ class ReportScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        const Text('Pro에서 확인',
-                            style: TextStyle(
+                        Text(tr('Pro에서 확인', 'See with chatlish+',
+                            ja: 'chatlish+ で確認',
+                            zh: '用 chatlish+ 查看',
+                            tw: '用 chatlish+ 查看'),
+                            style: const TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.purple)),
@@ -490,7 +710,10 @@ class ReportScreen extends StatelessWidget {
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.ink)),
                             ),
-                            Text('빈도 $severity%',
+                            Text(tr('빈도 $severity%', 'Frequency $severity%',
+                                ja: '頻度 $severity%',
+                                zh: '频率 $severity%',
+                                tw: '頻率 $severity%'),
                                 style: AppType.micro),
                           ],
                         ),
@@ -551,9 +774,15 @@ class ReportScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          _nuanceLine('사전 뜻', n.literal, AppColors.inkFaint),
+          _nuanceLine(tr('사전 뜻', 'Literal',
+              ja: '辞書の意味',
+              zh: '字面意思',
+              tw: '字面意思'), n.literal, AppColors.inkFaint),
           const SizedBox(height: 4),
-          _nuanceLine('진짜 의미', n.implied, AppColors.tealDeep),
+          _nuanceLine(tr('진짜 의미', 'Implied',
+              ja: '本当の意味',
+              zh: '真正含义',
+              tw: '真正含義'), n.implied, AppColors.tealDeep),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -632,22 +861,34 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
               _summaryCard(context, r),
               if (r.corrections.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                _label('이렇게 말하면 더 좋아요'),
+                _label(tr('이렇게 말하면 더 좋아요', 'Better ways to say it',
+                    ja: 'もっと良い言い方',
+                    zh: '更好的说法',
+                    tw: '更好的說法')),
                 for (final c in r.corrections) _correction(c),
               ],
               if (r.weaknesses.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                _label('내 대화에서 찾은 약점'),
+                _label(tr('내 대화에서 찾은 약점', 'Weak points from your chats',
+                    ja: '会話から見つけた弱点',
+                    zh: '从你的对话中找到的弱点',
+                    tw: '從你的對話中找到的弱點')),
                 for (var i = 0; i < r.weaknesses.length; i++) _weakness(context, i, r.weaknesses[i]),
               ],
               if (r.wanted.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                _label('말하고 싶었던 표현 (음성으로 한 말)'),
+                _label(tr('말하고 싶었던 표현 (음성으로 한 말)', 'What you wanted to say (from voice messages)',
+                    ja: '言いたかった表現(音声メッセージから)',
+                    zh: '你想说的表达(来自语音消息)',
+                    tw: '你想說的表達(來自語音訊息)')),
                 for (final w in r.wanted) _wanted(w),
               ],
               if (r.next.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                _label('다음에 연습할 것'),
+                _label(tr('다음에 연습할 것', 'What to practice next',
+                    ja: '次に練習すること',
+                    zh: '接下来要练习的',
+                    tw: '接下來要練習的')),
                 _bullets(r.next, Icons.flag_outlined, AppColors.coral),
               ],
             ],
@@ -673,21 +914,44 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
     final mine = s.waitingCount(widget.lang); // 아직 리포트에 쓰지 않은, 직접 쓴 문장
     final String sub;
     if (s.running) {
-      sub = '대화를 분석하는 중… ${s.elapsed}초 (보통 1~3분. 앱을 나갔다 와도 이어서 받아요)';
+      sub = tr('대화를 분석하는 중… ${s.elapsed}초 (보통 1~3분. 앱을 나갔다 와도 이어서 받아요)',
+          'Analyzing your chats… ${s.elapsed}s (usually 1–3 min. You can leave the app and come back.)',
+              ja: '会話を分析中… ${s.elapsed}秒(通常1〜3分。アプリを離れても続きを受け取れます)',
+              zh: '正在分析你的对话… ${s.elapsed}秒(通常 1–3 分钟。离开应用再回来也能继续接收)',
+              tw: '正在分析你的對話… ${s.elapsed}秒(通常 1–3 分鐘。離開 App 再回來也能繼續接收)');
     } else if (s.error != null) {
       sub = s.error!;
     } else {
       // 리포트 한 장 = 직접 쓴 문장 10개, 오래된 것부터. 대기 문장이 10개가 안 되면 몇 개 더 필요한지 알려 준다.
       const n = ReportService.batch;
       final wait = mine >= n
-          ? '새 문장 $mine개 대기 — 오래된 $n개로 다음 리포트를 만들어요'
-          : '새 문장 $mine개 · ${n - mine}개 더 쓰면 다음 리포트를 만들 수 있어요';
+          ? tr('새 문장 $mine개 대기 — 오래된 $n개로 다음 리포트를 만들어요',
+              '$mine new sentences waiting — the oldest $n go into your next report',
+                  ja: '新しい文 $mine 件が待機中 — 古い順に $n 件で次のレポートを作ります',
+                  zh: '有 $mine 个新句子待分析 — 最早的 $n 个会用于下一份报告',
+                  tw: '有 $mine 個新句子待分析 — 最早的 $n 個會用於下一份報告')
+          : tr('새 문장 $mine개 · ${n - mine}개 더 쓰면 다음 리포트를 만들 수 있어요',
+              '${mine == 1 ? '1 new sentence' : '$mine new sentences'} · write ${n - mine} more for your next report',
+                  ja: '新しい文 $mine 件 · あと ${n - mine} 件書くと次のレポートを作れます',
+                  zh: '新句子 $mine 个 · 再写 ${n - mine} 个就能生成下一份报告',
+                  tw: '新句子 $mine 個 · 再寫 ${n - mine} 個就能產生下一份報告');
       if (r != null && s.needsUpgrade(widget.lang)) {
-        sub = '오늘 무료 1개를 만들었어요 — 더 만들려면 Pro\n$wait';
+        sub = tr('오늘 무료 1개를 만들었어요 — 더 만들려면 Pro\n$wait', "You've made today's free report — get chatlish+ for more\n$wait",
+            ja: '今日の無料レポートを作成しました — さらに作るには chatlish+\n$wait',
+            zh: '今天的免费报告已生成 — 想要更多请用 chatlish+\n$wait',
+            tw: '今天的免費報告已產生 — 想要更多請用 chatlish+\n$wait');
       } else if (r != null) {
-        sub = '${r.at.month}월 ${r.at.day}일 ${r.at.hour.toString().padLeft(2, '0')}:${r.at.minute.toString().padLeft(2, '0')} · 문장 ${r.turns}개 분석\n$wait';
+        final hm = '${r.at.hour.toString().padLeft(2, '0')}:${r.at.minute.toString().padLeft(2, '0')}';
+        sub = tr('${r.at.month}월 ${r.at.day}일 $hm · 문장 ${r.turns}개 분석\n$wait',
+            '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} sentences analyzed\n$wait',
+                ja: '${r.at.month}月${r.at.day}日 $hm · ${r.turns} 文を分析\n$wait',
+                zh: '${r.at.month}月${r.at.day}日 $hm · 已分析 ${r.turns} 个句子\n$wait',
+                tw: '${r.at.month}月${r.at.day}日 $hm · 已分析 ${r.turns} 個句子\n$wait');
       } else {
-        sub = '리포트 한 장은 내가 직접 쓴 문장 $n개로 만들어요\n$wait';
+        sub = tr('리포트 한 장은 내가 직접 쓴 문장 $n개로 만들어요\n$wait', 'Each report is made from $n sentences you wrote yourself\n$wait',
+            ja: 'レポート1枚は、自分で書いた文 $n 件から作ります\n$wait',
+            zh: '每份报告由你自己写的 $n 个句子生成\n$wait',
+            tw: '每份報告由你自己寫的 $n 個句子產生\n$wait');
       }
     }
     final can = !s.running && mine >= ReportService.minTurns;
@@ -700,7 +964,16 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(r == null ? '내 대화로 리포트 만들기' : '내 대화 리포트',
+                Text(
+                    r == null
+                        ? tr('내 대화로 리포트 만들기', 'Make a report from your chats',
+                            ja: '会話からレポートを作る',
+                            zh: '用我的对话生成报告',
+                            tw: '用我的對話產生報告')
+                        : tr('내 대화 리포트', 'Your conversation report',
+                            ja: '会話レポート',
+                            zh: '我的对话报告',
+                            tw: '我的對話報告'),
                     style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: AppColors.ink)),
                 const SizedBox(height: 4),
                 Text(sub,
@@ -723,7 +996,12 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
             onPressed: can
                 ? () {
                     if (reportService.needsUpgrade(widget.lang)) {
-                      showUpgradeSheet(context, trigger: '대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro');
+                      showUpgradeSheet(context,
+                          trigger: tr('대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro',
+                              'One conversation report a day is free — get chatlish+ for more',
+                                  ja: '会話レポートは1日1枚まで無料です — さらに作るには chatlish+',
+                                  zh: '对话报告每天可免费生成 1 份 — 想要更多请用 chatlish+',
+                                  tw: '對話報告每天可免費產生 1 份 — 想要更多請用 chatlish+'));
                     } else {
                       reportService.generate(widget.lang);
                     }
@@ -734,7 +1012,13 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            child: Text(r == null ? '만들기' : '다음 리포트',
+            child: Text(r == null ? tr('만들기', 'Create',
+                ja: '作成',
+                zh: '生成',
+                tw: '產生') : tr('다음 리포트', 'Next report',
+                    ja: '次のレポート',
+                    zh: '下一份报告',
+                    tw: '下一份報告'),
                 style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
           ),
         ],
@@ -743,10 +1027,28 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
   }
 
   Widget _summaryCard(BuildContext context, ConversationReport r) {
-    const axes = [
-      ('naturalness', '자연스러움', '원어민이 실제 쓰는 표현인가', AppColors.teal),
-      ('utility', '활용도', '자주, 여러 상황에서 쓸 수 있는 표현인가', AppColors.indigo),
-      ('learning', '학습 가치', '쉬운 형태를 넘어 다음 단계로 가고 있는가', AppColors.coral),
+    final axes = [
+      ('naturalness', tr('자연스러움', 'Naturalness',
+          ja: '自然さ',
+          zh: '自然度',
+          tw: '自然度'), tr('원어민이 실제 쓰는 표현인가', 'Do native speakers really say it this way?',
+              ja: 'ネイティブが実際にこう言う?',
+              zh: '母语者真的会这么说吗?',
+              tw: '母語人士真的會這樣說嗎?'), AppColors.teal),
+      ('utility', tr('활용도', 'Usefulness',
+          ja: '活用度',
+          zh: '实用度',
+          tw: '實用度'), tr('자주, 여러 상황에서 쓸 수 있는 표현인가', 'Can you use it often, in many situations?',
+              ja: 'いろいろな場面でよく使える?',
+              zh: '能在很多场合经常用吗?',
+              tw: '能在很多場合常常用嗎?'), AppColors.indigo),
+      ('learning', tr('학습 가치', 'Learning value',
+          ja: '学習価値',
+          zh: '学习价值',
+          tw: '學習價值'), tr('쉬운 형태를 넘어 다음 단계로 가고 있는가', 'Are you moving past the easy forms?',
+              ja: '簡単な形から一歩進めている?',
+              zh: '有没有超越简单的表达形式?',
+              tw: '有沒有超越簡單的表達形式?'), AppColors.coral),
     ];
     return Container(
       padding: const EdgeInsets.all(16),
@@ -760,14 +1062,20 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(8)),
-                child: Text('대화로 본 수준 ${r.level}',
+                child: Text(tr('대화로 본 수준 ${r.level}', 'Level from your chats: ${r.level}',
+                    ja: '会話から見たレベル: ${r.level}',
+                    zh: '对话显示的水平:${r.level}',
+                    tw: '對話顯示的程度:${r.level}'),
                     style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: AppColors.tealDeep)),
               ),
             ),
           Text(r.summary, style: const TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.ink)),
           if (r.hasAxes) ...[
             const SizedBox(height: 14),
-            const Text('3축 평가', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.ink)),
+            Text(tr('3축 평가', '3-axis rating',
+                ja: '3軸評価',
+                zh: '三维评分',
+                tw: '三維評分'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.ink)),
             for (final (k, label, sub, color) in axes)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
@@ -807,12 +1115,18 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                 ),
               ),
             const SizedBox(height: 10),
-            const Text('점수는 AI 가 이 대화만 보고 매긴 참고값이에요',
-                style: TextStyle(fontSize: 10.5, color: AppColors.inkFaint)),
+            Text(tr('점수는 AI 가 이 대화만 보고 매긴 참고값이에요', 'Scores are an AI estimate based only on these chats',
+                ja: 'スコアはこの会話だけを見たAIの参考値です',
+                zh: '分数是 AI 仅根据这些对话给出的参考值',
+                tw: '分數是 AI 僅根據這些對話給出的參考值'),
+                style: const TextStyle(fontSize: 10.5, color: AppColors.inkFaint)),
           ] else ...[
             const SizedBox(height: 8),
-            const Text('3축 평가는 "다시 만들기"를 누르면 나와요',
-                style: TextStyle(fontSize: 11, color: AppColors.inkFaint)),
+            Text(tr('3축 평가는 "다시 만들기"를 누르면 나와요', 'Make a new report to see the 3-axis rating',
+                ja: '新しいレポートを作ると3軸評価が表示されます',
+                zh: '生成新报告后即可查看三维评分',
+                tw: '產生新報告後即可查看三維評分'),
+                style: const TextStyle(fontSize: 11, color: AppColors.inkFaint)),
           ],
         ],
       ),
@@ -880,21 +1194,28 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
     final locked = i >= 2 && !progress.tier.atLeast(Tier.pro);
     return GestureDetector(
       onTap: locked
-          ? () => showUpgradeSheet(context, trigger: '약점이 더 발견됐어요 — Pro에서 전체 분석을 확인하세요')
+          ? () => showUpgradeSheet(context,
+              trigger: tr('약점이 더 발견됐어요 — Pro에서 전체 분석을 확인하세요', 'We found more weak points — see the full analysis with chatlish+',
+                  ja: 'さらに弱点が見つかりました — chatlish+ で詳しい分析を確認しましょう',
+                  zh: '发现了更多弱点 — 用 chatlish+ 查看完整分析',
+                  tw: '發現了更多弱點 — 用 chatlish+ 查看完整分析'))
           : null,
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(14),
         decoration: _box,
         child: locked
-            ? const Row(
+            ? Row(
                 children: [
-                  Icon(Icons.lock_rounded, size: 16, color: AppColors.inkFaint),
-                  SizedBox(width: 10),
+                  const Icon(Icons.lock_rounded, size: 16, color: AppColors.inkFaint),
+                  const SizedBox(width: 10),
                   Expanded(
-                      child: Text('Pro에서 확인',
-                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.purple))),
-                  Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint, size: 20),
+                      child: Text(tr('Pro에서 확인', 'See with chatlish+',
+                          ja: 'chatlish+ で確認',
+                          zh: '用 chatlish+ 查看',
+                          tw: '用 chatlish+ 查看'),
+                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.purple))),
+                  const Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint, size: 20),
                 ],
               )
             : Column(
@@ -938,3 +1259,5 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
     );
   }
 }
+
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

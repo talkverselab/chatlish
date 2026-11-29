@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../theme/app_colors.dart';
 
 /// Image helpers — deterministic, photographic, reliable (with gradient
@@ -85,10 +86,10 @@ enum Proficiency { beginner, intermediate, advanced, native }
 
 extension ProficiencyX on Proficiency {
   String get label => switch (this) {
-        Proficiency.beginner => '입문',
-        Proficiency.intermediate => '중급',
-        Proficiency.advanced => '고급',
-        Proficiency.native => '모국어',
+        Proficiency.beginner => tr('입문', 'Beginner', ja: '入門', zh: '入门', tw: '入門'),
+        Proficiency.intermediate => tr('중급', 'Intermediate', ja: '中級', zh: '中级', tw: '中級'),
+        Proficiency.advanced => tr('고급', 'Advanced', ja: '上級', zh: '高级', tw: '高級'),
+        Proficiency.native => tr('모국어', 'Native', ja: '母語', zh: '母语', tw: '母語'),
       };
 }
 
@@ -96,8 +97,18 @@ extension ProficiencyX on Proficiency {
 class Persona {
   final String id;
   final String name;
-  final String tagline;
+  final String _tagline;
+  final String _taglineEn;
+  final String _taglineJa;
+  final String _taglineZh;
+  final String _taglineTw;
+
+  /// 말투 설명(한국어 원문) — 대화 프롬프트로도 나가므로 번역하지 않는다. 화면에는 [toneUi].
   final String tone;
+  final String _toneEn;
+  final String _toneJa;
+  final String _toneZh;
+  final String _toneTw;
   final String avatarSeed;
   final IconData icon;
   final List<Color> gradient;
@@ -106,14 +117,40 @@ class Persona {
   const Persona({
     required this.id,
     required this.name,
-    required this.tagline,
+    required String tagline,
+    String taglineEn = '',
+    String taglineJa = '',
+    String taglineZh = '',
+    String taglineTw = '',
     required this.tone,
+    String toneEn = '',
+    String toneJa = '',
+    String toneZh = '',
+    String toneTw = '',
     required this.avatarSeed,
     required this.icon,
     required this.gradient,
     required this.accent,
     this.targetLang = 'en',
-  });
+  })  : _tagline = tagline,
+        _taglineEn = taglineEn,
+        _taglineJa = taglineJa,
+        _taglineZh = taglineZh,
+        _taglineTw = taglineTw,
+        _toneEn = toneEn,
+        _toneJa = toneJa,
+        _toneZh = toneZh,
+        _toneTw = toneTw;
+
+  static String? _opt(String s) => s.isEmpty ? null : s;
+
+  /// 화면에 보이는 한 줄 소개(화면 언어에 맞춤).
+  String get tagline => tr(_tagline, _taglineEn.isEmpty ? _tagline : _taglineEn,
+      ja: _opt(_taglineJa), zh: _opt(_taglineZh), tw: _opt(_taglineTw));
+
+  /// 화면에 보이는 말투 설명(화면 언어에 맞춤).
+  String get toneUi => tr(tone, _toneEn.isEmpty ? tone : _toneEn,
+      ja: _opt(_toneJa), zh: _opt(_toneZh), tw: _opt(_toneTw));
 }
 
 /// One rung of the expression ladder (CEFR-graded register).
@@ -176,7 +213,68 @@ const deltaLabelKo = <String, String>{
   'INDIRECT': '간접화법',
 };
 
-String deltaLabel(String code) => deltaLabelKo[code] ?? code;
+const deltaLabelEn = <String, String>{
+  'HEDGE': 'Hedging',
+  'IDIOM': 'Idiom',
+  'COLLOCATION': 'Collocation',
+  'VOCAB_UP': 'Richer vocabulary',
+  'NUANCE': 'Nuance',
+  'POLITENESS': 'Politeness',
+  'RAPPORT': 'Friendliness',
+  'CLAUSE_UP': 'Longer sentence',
+  'EMPHASIS': 'Emphasis',
+  'INDIRECT': 'Indirect phrasing',
+};
+
+const deltaLabelJa = <String, String>{
+  'HEDGE': '婉曲表現',
+  'IDIOM': '慣用表現',
+  'COLLOCATION': 'コロケーション',
+  'VOCAB_UP': '語彙レベルアップ',
+  'NUANCE': 'ニュアンス',
+  'POLITENESS': '丁寧さ',
+  'RAPPORT': '親しみ',
+  'CLAUSE_UP': '文の拡張',
+  'EMPHASIS': '強調',
+  'INDIRECT': '間接的な言い方',
+};
+
+const deltaLabelZh = <String, String>{
+  'HEDGE': '委婉表达',
+  'IDIOM': '习语',
+  'COLLOCATION': '固定搭配',
+  'VOCAB_UP': '词汇升级',
+  'NUANCE': '语感',
+  'POLITENESS': '礼貌',
+  'RAPPORT': '亲切感',
+  'CLAUSE_UP': '句子扩展',
+  'EMPHASIS': '强调',
+  'INDIRECT': '间接说法',
+};
+
+const deltaLabelTw = <String, String>{
+  'HEDGE': '委婉說法',
+  'IDIOM': '慣用語',
+  'COLLOCATION': '固定搭配',
+  'VOCAB_UP': '字彙升級',
+  'NUANCE': '語感',
+  'POLITENESS': '禮貌',
+  'RAPPORT': '親切感',
+  'CLAUSE_UP': '句子擴展',
+  'EMPHASIS': '強調',
+  'INDIRECT': '間接說法',
+};
+
+/// 화면 언어에 맞는 라벨 표(코드 → 라벨).
+Map<String, String> get deltaLabels => switch (uiLang) {
+      'ko' => deltaLabelKo,
+      'ja' => deltaLabelJa,
+      'zh' => deltaLabelZh,
+      'tw' => deltaLabelTw,
+      _ => deltaLabelEn,
+    };
+
+String deltaLabel(String code) => deltaLabels[code] ?? code;
 
 class ChatMessage {
   final String text;

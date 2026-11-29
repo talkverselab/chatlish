@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/tr.dart';
 import '../models/models.dart';
 import 'chat_service.dart';
 import 'chatlish_api.dart';
@@ -20,13 +21,13 @@ class ChatMemory {
   static const maxFacts = 8;
 
   /// 우선 기억 칸 — 서버(게이트웨이 PRIORITY_SLOTS · Worker MEMORY_SLOTS)와 같은 이름·순서.
-  static const slots = <(String, String)>[
-    ('name', '이름'),
-    ('work', '일·학교'),
-    ('home', '사는 곳'),
-    ('goal', '준비 중인 목표'),
-    ('people', '가까운 사람·반려동물'),
-    ('avoid', '꺼내지 않을 주제'),
+  static List<(String, String)> get slots => <(String, String)>[
+    ('name', tr('이름', 'Name', ja: '名前', zh: '名字', tw: '名字')),
+    ('work', tr('일·학교', 'Work or school', ja: '仕事・学校', zh: '工作·学校', tw: '工作·學校')),
+    ('home', tr('사는 곳', 'Where you live', ja: '住んでいる所', zh: '住在哪里', tw: '住在哪裡')),
+    ('goal', tr('준비 중인 목표', 'Goal you’re working on', ja: '取り組んでいる目標', zh: '正在准备的目标', tw: '正在準備的目標')),
+    ('people', tr('가까운 사람·반려동물', 'People and pets close to you', ja: '身近な人・ペット', zh: '亲近的人和宠物', tw: '親近的人和寵物')),
+    ('avoid', tr('꺼내지 않을 주제', 'Topics to avoid', ja: '触れない話題', zh: '不想聊的话题', tw: '不想聊的話題')),
   ];
   static const maxStored = 200; // 방별 보관 메시지 상한
 

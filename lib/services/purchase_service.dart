@@ -5,6 +5,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
+import '../l10n/tr.dart';
 import '../state/progress_state.dart';
 import 'account_service.dart';
 import 'chatlish_api.dart';
@@ -34,7 +35,7 @@ class PurchaseService extends ChangeNotifier {
   void init() {
     _sub ??= _iap.purchaseStream.listen(_onPurchases, onError: (Object e) {
       busy = false;
-      error = '결제 중 오류가 났어요';
+      error = tr('결제 중 오류가 났어요', 'Something went wrong with the payment', ja: '支払い中にエラーが発生しました', zh: '支付时出错了', tw: '付款時發生錯誤');
       notifyListeners();
     });
     // 안드로이드는 조용히 지난 구매를 다시 확인한다(새 폰·재설치). iOS 는 로그인 창이 뜰 수 있어 버튼으로만.
@@ -93,7 +94,7 @@ class PurchaseService extends ChangeNotifier {
           purchaseParam: PurchaseParam(productDetails: p, applicationUserName: account.id));
     } catch (_) {
       busy = false;
-      error = '결제를 시작하지 못했어요';
+      error = tr('결제를 시작하지 못했어요', 'Couldn’t start the purchase', ja: '購入を開始できませんでした', zh: '无法开始购买', tw: '無法開始購買');
       notifyListeners();
     }
   }
@@ -106,7 +107,7 @@ class PurchaseService extends ChangeNotifier {
     try {
       await _iap.restorePurchases();
     } catch (_) {
-      error = '구매 내역을 불러오지 못했어요';
+      error = tr('구매 내역을 불러오지 못했어요', 'Couldn’t load your purchases', ja: '購入履歴を読み込めませんでした', zh: '无法加载购买记录', tw: '無法載入購買紀錄');
     }
     // 복원할 것이 없으면 스토어가 아무것도 보내지 않는다.
     await Future<void>.delayed(const Duration(seconds: 3));
@@ -123,7 +124,7 @@ class PurchaseService extends ChangeNotifier {
           busy = false;
         case PurchaseStatus.error:
           busy = false;
-          error = '결제가 끝나지 않았어요';
+          error = tr('결제가 끝나지 않았어요', 'The purchase didn’t go through', ja: '購入が完了しませんでした', zh: '购买未完成', tw: '購買未完成');
           if (p.pendingCompletePurchase) await _iap.completePurchase(p);
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
@@ -150,7 +151,7 @@ class PurchaseService extends ChangeNotifier {
       return true;
     } catch (e) {
       // 조용한 재확인(앱 시작)에서 난 실패는 화면에 띄우지 않는다.
-      if (p.status == PurchaseStatus.purchased) error = '결제는 됐는데 확인이 늦어지고 있어요 — 잠시 뒤 "구매 복원"을 눌러 주세요';
+      if (p.status == PurchaseStatus.purchased) error = tr('결제는 됐는데 확인이 늦어지고 있어요 — 잠시 뒤 "구매 복원"을 눌러 주세요', 'Payment went through, but confirming it is taking a while. Tap "Restore purchases" in a moment.', ja: '支払いは完了しましたが、確認に時間がかかっています。少ししてから「購入を復元」をタップしてください', zh: '已付款，但确认需要一点时间。请稍后点击“恢复购买”', tw: '已付款，但確認需要一點時間。請稍後點「恢復購買」');
       return false;
     }
   }

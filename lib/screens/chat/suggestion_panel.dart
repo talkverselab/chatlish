@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/ui_kit.dart';
@@ -119,8 +120,8 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
             children: [
               const Icon(Icons.stairs_rounded, size: 13, color: AppColors.teal),
               const SizedBox(width: 5),
-              const Text('표현 사다리',
-                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.teal, letterSpacing: 0.2)),
+              Text(tr('표현 사다리', 'Expression ladder', ja: '表現ラダー', zh: '表达阶梯', tw: '表達階梯'),
+                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.teal, letterSpacing: 0.2)),
               const SizedBox(width: 6),
               Expanded(
                 child: AnimatedSwitcher(
@@ -166,7 +167,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
             Icon(polite ? Icons.workspace_premium_outlined : Icons.tag_faces_outlined,
                 size: 12, color: AppColors.tealDeep),
             const SizedBox(width: 3),
-            Text(polite ? '존대' : '반말',
+            Text(polite ? tr('존대', 'Polite', ja: '丁寧語', zh: '敬语', tw: '敬語') : tr('반말', 'Casual', ja: 'タメ口', zh: '随意', tw: '隨意'),
                 style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.tealDeep)),
           ],
         ),

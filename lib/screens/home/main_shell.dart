@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/tr.dart';
+
 import '../../services/account_service.dart';
 
 import '../../theme/app_colors.dart';
@@ -86,7 +88,14 @@ class _MainShellState extends State<MainShell> {
     final index = _index.clamp(0, pages.length - 1);
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: IndexedStack(index: index, children: pages),
+      // 화면 언어(한국어 ↔ 영어)가 바뀌면 탭 화면을 새로 만든다 — 탭들이 const 라 그대로 두면 글자가 안 바뀐다.
+      body: ListenableBuilder(
+        listenable: appState,
+        builder: (_, _) => KeyedSubtree(
+          key: ValueKey(uiLang),
+          child: IndexedStack(index: index, children: pages),
+        ),
+      ),
       bottomNavigationBar: _BottomNav(
         index: index,
         tabs: tabs,

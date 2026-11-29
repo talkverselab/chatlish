@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/translation_service.dart';
 import '../../theme/app_colors.dart';
@@ -74,19 +75,22 @@ class _TranslateSheetState extends State<TranslateSheet> {
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = '번역 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      setState(() => _error = tr('번역 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', "Couldn't reach the translation server. Please try again in a moment.",
+          ja: '翻訳サーバーに接続できませんでした。しばらくしてからもう一度お試しください。',
+          zh: '无法连接翻译服务器，请稍后再试。',
+          tw: '無法連線翻譯伺服器，請稍後再試。'));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
 
-  Future<void> _copy(String text, String what) async {
+  Future<void> _copy(String text, String message) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
       duration: const Duration(milliseconds: 1400),
-      content: Text('$what 복사했어요'),
+      content: Text(message),
     ));
   }
 
@@ -149,14 +153,14 @@ class _TranslateSheetState extends State<TranslateSheet> {
       children: [
         const Icon(Icons.translate_rounded, size: 18, color: AppColors.teal),
         const SizedBox(width: 6),
-        const Text('번역', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+        Text(tr('번역', 'Translate', ja: '翻訳', zh: '翻译', tw: '翻譯'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
         const Spacer(),
         chip(_from),
         IconButton(
           onPressed: _swap,
           visualDensity: VisualDensity.compact,
           icon: const Icon(Icons.swap_horiz_rounded, color: AppColors.inkSoft),
-          tooltip: '방향 바꾸기',
+          tooltip: tr('방향 바꾸기', 'Swap direction', ja: '方向を切り替え', zh: '切换方向', tw: '切換方向'),
         ),
         chip(_to),
       ],
@@ -174,7 +178,10 @@ class _TranslateSheetState extends State<TranslateSheet> {
           style: const TextStyle(fontSize: 14, height: 1.4, color: AppColors.ink),
           decoration: InputDecoration(
             border: InputBorder.none,
-            hintText: '${Language.byCode(_from).native}로 입력하세요',
+            hintText: tr('${Language.byCode(_from).native}로 입력하세요', 'Type in ${Language.byCode(_from).native}',
+                ja: '${Language.byCode(_from).native}で入力してください',
+                zh: '请用${Language.byCode(_from).native}输入',
+                tw: '請用${Language.byCode(_from).native}輸入'),
             hintStyle: const TextStyle(fontSize: 14, color: AppColors.inkFaint),
           ),
         ),
@@ -193,7 +200,7 @@ class _TranslateSheetState extends State<TranslateSheet> {
         child: _loading
             ? const SizedBox(
                 width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-            : const Text('번역하기', style: TextStyle(fontWeight: FontWeight.w700)),
+            : Text(tr('번역하기', 'Translate', ja: '翻訳する', zh: '翻译', tw: '翻譯'), style: const TextStyle(fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -218,20 +225,35 @@ class _TranslateSheetState extends State<TranslateSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          line('원문 · ${Language.byCode(_from).native}', original),
+          line('${tr('원문', 'Original', ja: '原文', zh: '原文', tw: '原文')} · ${Language.byCode(_from).native}', original),
           const SizedBox(height: 10),
-          line('번역 · ${Language.byCode(_to).native}', translated),
+          line('${tr('번역', 'Translation', ja: '翻訳', zh: '翻译', tw: '翻譯')} · ${Language.byCode(_to).native}', translated),
           const SizedBox(height: 12),
           Wrap(
             spacing: 6,
             runSpacing: 6,
             children: [
-              _action(Icons.copy_rounded, '원문 복사', () => _copy(original, '원문을')),
-              _action(Icons.copy_rounded, '번역 복사', () => _copy(translated, '번역을')),
-              _action(Icons.copy_all_rounded, '둘 다 복사',
-                  () => _copy(bilingualClipboard(original, translated), '원문과 번역을'),
+              _action(Icons.copy_rounded, tr('원문 복사', 'Copy original', ja: '原文をコピー', zh: '复制原文', tw: '複製原文'), () => _copy(original, tr('원문을 복사했어요', 'Original copied',
+                  ja: '原文をコピーしました',
+                  zh: '已复制原文',
+                  tw: '已複製原文'))),
+              _action(Icons.copy_rounded, tr('번역 복사', 'Copy translation',
+                  ja: '翻訳をコピー',
+                  zh: '复制翻译',
+                  tw: '複製翻譯'), () => _copy(translated, tr('번역을 복사했어요', 'Translation copied',
+                  ja: '翻訳をコピーしました',
+                  zh: '已复制翻译',
+                  tw: '已複製翻譯'))),
+              _action(Icons.copy_all_rounded, tr('둘 다 복사', 'Copy both', ja: '両方コピー', zh: '全部复制', tw: '全部複製'),
+                  () => _copy(bilingualClipboard(original, translated), tr('원문과 번역을 복사했어요', 'Both copied',
+                      ja: '原文と翻訳をコピーしました',
+                      zh: '已复制原文和翻译',
+                      tw: '已複製原文和翻譯')),
                   strong: true),
-              _action(Icons.subdirectory_arrow_left_rounded, '입력창에 넣기',
+              _action(Icons.subdirectory_arrow_left_rounded, tr('입력창에 넣기', 'Use in chat',
+                  ja: '入力欄に入れる',
+                  zh: '填入输入框',
+                  tw: '填入輸入框'),
                   () => Navigator.pop(context, translated)),
             ],
           ),

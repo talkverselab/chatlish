@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/bot_repository.dart';
 import '../models/models.dart';
+import '../l10n/tr.dart';
 import '../state/app_state.dart';
 import '../state/progress_state.dart';
 import 'chatlish_api.dart';
@@ -219,7 +220,11 @@ class ReportService extends ChangeNotifier {
     if (pend == null && needsUpgrade(lang)) return; // 화면에서 Pro 안내를 띄운다
     final (turns, ids) = pend == null ? nextBatch(lang) : (const <Map<String, dynamic>>[], const <String>[]);
     if (pend == null && ids.length < minTurns) {
-      error = '직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)';
+      error = tr('직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)',
+          'Write $minTurns sentences of your own (3+ words each) to get a report. You have ${ids.length} so far.',
+          ja: '自分で書いた文（3語以上）が$minTurns個たまると作れます（今${ids.length}個）',
+          zh: '自己写的句子（3个词以上）攒够 $minTurns 句就能生成（目前 ${ids.length} 句）',
+          tw: '自己寫的句子（3個字詞以上）累積 $minTurns 句就能產生（目前 ${ids.length} 句）');
       notifyListeners();
       return;
     }
@@ -274,18 +279,26 @@ class ReportService extends ChangeNotifier {
         }
       }
     } on TimeoutException {
-      error = '서버에서 끝나지 않았어요 — 다시 만들어 주세요';
+      error = tr('서버에서 끝나지 않았어요 — 다시 만들어 주세요', 'The report didn’t finish. Please try again.',
+          ja: 'サーバーで完了しませんでした。もう一度作成してください', zh: '服务器没有完成，请重新生成', tw: '伺服器沒有完成，請重新產生');
     } catch (e) {
       final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
       if (m?.group(1) == '402') {
         // 서버가 센 오늘 무료분을 이미 썼다(다른 폰·재설치 포함) — 화면이 Pro 안내를 띄운다.
         await _prefs?.setString(_dayKey, _today);
-        error = '오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요';
+        error = tr('오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요', 'You’ve used today’s free report. Get more with chatlish+.',
+            ja: '今日の無料レポートはもう作成済みです。chatlish+ ならもっと作れます',
+            zh: '今天的免费报告已经生成过了，chatlish+ 可以生成更多',
+            tw: '今天的免費報告已經產生過了，chatlish+ 可以產生更多');
         running = false;
         notifyListeners();
         return;
       }
-      error = '리포트를 만들지 못했어요(${m != null ? '서버 ${m.group(1)}' : '연결 또는 분석 오류'}) — 다시 만들어 주세요';
+      error = tr('리포트를 만들지 못했어요(${m != null ? '서버 ${m.group(1)}' : '연결 또는 분석 오류'}) — 다시 만들어 주세요',
+          'Couldn’t make the report (${m != null ? 'server ${m.group(1)}' : 'connection or analysis error'}). Please try again.',
+          ja: 'レポートを作成できませんでした（${m != null ? 'サーバー ${m.group(1)}' : '接続または分析エラー'}）。もう一度作成してください',
+          zh: '无法生成报告（${m != null ? '服务器 ${m.group(1)}' : '连接或分析出错'}），请重新生成',
+          tw: '無法產生報告（${m != null ? '伺服器 ${m.group(1)}' : '連線或分析錯誤'}），請重新產生');
     } finally {
       running = false;
       notifyListeners();

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../data/bot_repository.dart';
+import '../../l10n/tr.dart';
 import '../../state/app_state.dart';
 import '../chat/chat_room.dart';
 import '../../models/models.dart';
@@ -69,7 +70,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> with TickerProviderStat
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-        title: Text('${bot.name}님과 매칭됐어요 🎉',
+        title: Text(tr('${bot.name}님과 매칭됐어요 🎉', 'You matched with ${bot.name} 🎉',
+            ja: '${bot.name}さんとマッチしました 🎉',
+            zh: '你和 ${bot.name} 配对成功 🎉',
+            tw: '你和 ${bot.name} 配對成功 🎉'),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -79,16 +83,22 @@ class _DiscoverScreenState extends State<DiscoverScreen> with TickerProviderStat
             const SizedBox(height: 10),
             Text('"${bot.opener}"', style: const TextStyle(fontSize: 14, height: 1.4)),
             const SizedBox(height: 10),
-            const Text('AI가 대화 상대가 되어 줘요. 실제 사람이 아니에요.',
-                style: TextStyle(fontSize: 12, color: AppColors.inkSoft)),
+            Text(tr('AI가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', 'You\'ll be chatting with an AI, not a real person.',
+                ja: '会話の相手はAIです。実在の人ではありません。',
+                zh: '和你聊天的是 AI，不是真人。',
+                tw: '和你聊天的是 AI，不是真人。'),
+                style: const TextStyle(fontSize: 12, color: AppColors.inkSoft)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('계속 둘러보기')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('계속 둘러보기', 'Keep browsing',
+              ja: '引き続き見る',
+              zh: '继续浏览',
+              tw: '繼續瀏覽'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('대화 시작'),
+            child: Text(tr('대화 시작', 'Start chatting', ja: '会話を始める', zh: '开始聊天', tw: '開始聊天')),
           ),
         ],
       ),
@@ -104,7 +114,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> with TickerProviderStat
     if (_top >= _deck.length) return;
     if (!progress.tryMatch()) {
       showUpgradeSheet(context,
-          trigger: '오늘의 무료 매칭 3명을 모두 만났어요 — Basic부터 매칭 무제한이에요');
+          trigger: tr('오늘의 무료 매칭 3명을 모두 만났어요 — Basic부터 매칭 무제한이에요',
+              'You\'ve met all 3 free matches for today — matching is unlimited from Basic',
+              ja: '今日の無料マッチ3人すべてに会いました — Basicからマッチ無制限です',
+              zh: '今天的 3 个免费配对已用完 — Basic 起配对无限制',
+              tw: '今天的 3 個免費配對已用完 — Basic 起配對無限制'));
       return;
     }
     final p = _deck[_top];
@@ -155,7 +169,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> with TickerProviderStat
       padding: const EdgeInsets.only(right: 8),
       child: Tappable(
         onTap: () => showUpgradeSheet(context,
-            trigger: '무료 매칭은 하루 3명 — Basic부터 무제한이에요'),
+            trigger: tr('무료 매칭은 하루 3명 — Basic부터 무제한이에요', 'Free matching is 3 a day — unlimited from Basic',
+                ja: '無料マッチは1日3人 — Basicから無制限です',
+                zh: '免费配对每天 3 人 — Basic 起无限制',
+                tw: '免費配對每天 3 人 — Basic 起無限制')),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
           decoration: BoxDecoration(
@@ -203,14 +220,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> with TickerProviderStat
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        children: const [
-          _CaretPill(label: '학습 언어'),
-          SizedBox(width: 8),
-          _CaretPill(label: '레벨'),
-          SizedBox(width: 8),
-          _CaretPill(label: '나이'),
-          SizedBox(width: 8),
-          _CaretPill(label: '활동'),
+        children: [
+          _CaretPill(label: tr('학습 언어', 'Language', ja: '学習言語', zh: '学习语言', tw: '學習語言')),
+          const SizedBox(width: 8),
+          _CaretPill(label: tr('레벨', 'Level', ja: 'レベル', zh: '水平', tw: '程度')),
+          const SizedBox(width: 8),
+          _CaretPill(label: tr('나이', 'Age', ja: '年齢', zh: '年龄', tw: '年齡')),
+          const SizedBox(width: 8),
+          _CaretPill(label: tr('활동', 'Activity', ja: '活動状況', zh: '活跃度', tw: '活躍度')),
         ],
       ),
     );
@@ -487,7 +504,7 @@ class _ProfileCardVisual extends StatelessWidget {
                 if (profile.botId != null)
                   _glassChip('AI', Colors.white)
                 else if (profile.online)
-                  _glassChip('● 온라인', AppColors.online),
+                  _glassChip(tr('● 온라인', '● Online', ja: '● オンライン', zh: '● 在线', tw: '● 線上'), AppColors.online),
                 const Spacer(),
                 _glassChip(
                     profile.botId != null
@@ -554,12 +571,12 @@ class _ProfileCardVisual extends StatelessWidget {
           Positioned(
             top: 60,
             left: 22,
-            child: _stamp('인사하기', AppColors.coral, like, -0.2),
+            child: _stamp(tr('인사하기', 'Say hi', ja: 'あいさつ', zh: '打招呼', tw: '打招呼'), AppColors.coral, like, -0.2),
           ),
           Positioned(
             top: 60,
             right: 22,
-            child: _stamp('다음에', AppColors.inkSoft, pass, 0.2),
+            child: _stamp(tr('다음에', 'Later', ja: 'また今度', zh: '下次', tw: '下次'), AppColors.inkSoft, pass, 0.2),
           ),
         ],
       ),
@@ -594,11 +611,14 @@ class _ProfileCardVisual extends StatelessWidget {
 
     return Row(
       children: [
-        pair('모국어', [profile.nativeLang], AppColors.teal),
+        pair(tr('모국어', 'Native', ja: '母語', zh: '母语', tw: '母語'), [profile.nativeLang], AppColors.teal),
         const SizedBox(width: 8),
         Icon(Icons.swap_horiz_rounded, color: Colors.white.withValues(alpha: 0.7), size: 18),
         const SizedBox(width: 8),
-        pair('학습 · ${profile.level}', profile.learning, AppColors.coral),
+        pair(tr('학습 · ${profile.level}', 'Learning · ${profile.level}',
+            ja: '学習 · ${profile.level}',
+            zh: '学习 · ${profile.level}',
+            tw: '學習 · ${profile.level}'), profile.learning, AppColors.coral),
       ],
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/testprep_repository.dart';
+import '../../l10n/tr.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/ui_kit.dart';
 
@@ -106,13 +107,19 @@ class _ExamSheetState extends State<ExamSheet> {
                   _answerCard(a),
                   if (a.keyExpressions.isNotEmpty) ...[
                     const SizedBox(height: 18),
-                    _sectionTitle('핵심 표현', sub: '초록 칩은 표현 사다리로 이어져요'),
+                    _sectionTitle(tr('핵심 표현', 'Key expressions', ja: '重要表現', zh: '重点表达', tw: '重點表達'), sub: tr('초록 칩은 표현 사다리로 이어져요', 'Green chips open the expression ladder',
+                        ja: '緑のチップは表現ラダーにつながります',
+                        zh: '绿色标签可打开表达阶梯',
+                        tw: '綠色標籤可開啟表達階梯')),
                     const SizedBox(height: 8),
                     _expressionWrap(a.keyExpressions),
                   ],
                   if (_isToeic && widget.templates.isNotEmpty) ...[
                     const SizedBox(height: 18),
-                    _sectionTitle('만능 템플릿', sub: '막힐 때 그대로 가져다 쓰는 뼈대'),
+                    _sectionTitle(tr('만능 템플릿', 'Go-to templates', ja: '万能テンプレート', zh: '万能模板', tw: '萬用模板'), sub: tr('막힐 때 그대로 가져다 쓰는 뼈대', 'Ready-made frames for when you get stuck',
+                        ja: '詰まったときにそのまま使える型',
+                        zh: '卡住时直接套用的框架',
+                        tw: '卡住時直接套用的框架')),
                     const SizedBox(height: 8),
                     for (final t in widget.templates.take(3)) _templateRow(t),
                   ],
@@ -139,7 +146,7 @@ class _ExamSheetState extends State<ExamSheet> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                widget.item.topicKo.isNotEmpty ? widget.item.topicKo : widget.item.topic,
+                widget.item.topicUi,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -182,7 +189,7 @@ class _ExamSheetState extends State<ExamSheet> {
                 child: Column(
                   children: [
                     Text(
-                      a.targetBand,
+                      _bandLabel(a.targetBand),
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
@@ -273,7 +280,10 @@ class _ExamSheetState extends State<ExamSheet> {
             children: [
               if (hasNative)
                 _miniToggle(
-                  _showNative ? '번역 숨기기' : '번역 보기',
+                  _showNative ? tr('번역 숨기기', 'Hide translation', ja: '翻訳を隠す', zh: '隐藏翻译', tw: '隱藏翻譯') : tr('번역 보기', 'Show translation',
+                      ja: '翻訳を表示',
+                      zh: '显示翻译',
+                      tw: '顯示翻譯'),
                   Icons.translate_rounded,
                   () => setState(() => _showNative = !_showNative),
                 ),
@@ -281,19 +291,25 @@ class _ExamSheetState extends State<ExamSheet> {
               if (why.isNotEmpty)
                 _miniToggle(
                   _showWhy
-                      ? '접기'
-                      : (_isToeic ? '답안 설계 보기' : '왜 이 레벨인가'),
+                      ? tr('접기', 'Hide', ja: '閉じる', zh: '收起', tw: '收起')
+                      : (_isToeic ? tr('답안 설계 보기', 'See answer structure',
+                          ja: '解答の構成を見る',
+                          zh: '查看答案结构',
+                          tw: '查看答案結構') : tr('왜 이 레벨인가', 'Why this level',
+                          ja: 'このレベルの理由',
+                          zh: '为什么是这个级别',
+                          tw: '為什麼是這個級別')),
                   Icons.account_tree_outlined,
                   () => setState(() => _showWhy = !_showWhy),
                 ),
               const Spacer(),
               if (a.verified)
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.verified_rounded, size: 12, color: AppColors.teal),
-                    SizedBox(width: 3),
-                    Text('검수됨',
-                        style: TextStyle(
+                    const Icon(Icons.verified_rounded, size: 12, color: AppColors.teal),
+                    const SizedBox(width: 3),
+                    Text(tr('검수됨', 'Reviewed', ja: 'チェック済み', zh: '已审核', tw: '已審核'),
+                        style: const TextStyle(
                             fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.teal)),
                   ],
                 ),
@@ -304,17 +320,25 @@ class _ExamSheetState extends State<ExamSheet> {
     );
   }
 
+  /// 밴드 값(초급·중급·고급)은 자료 값이라 그대로 비교하고, 보여 줄 때만 옮긴다.
+  String _bandLabel(String band) => switch (band) {
+        '초급' => tr('초급', 'Beginner', ja: '初級', zh: '初级', tw: '初級'),
+        '중급' => tr('중급', 'Intermediate', ja: '中級', zh: '中级', tw: '中級'),
+        '고급' => tr('고급', 'Advanced', ja: '上級', zh: '高级', tw: '高級'),
+        _ => band,
+      };
+
   String _whyLabel(String key) => switch (key) {
-        'position' => '입장',
-        'reason1' => '이유 1',
-        'reason2' => '이유 2',
-        'example' => '예시',
-        'conclusion' => '결론',
-        'text_type' => '텍스트 유형',
-        'functions' => '언어 기능',
-        'context' => '맥락',
-        'accuracy' => '정확성',
-        'discourse' => '담화',
+        'position' => tr('입장', 'Position', ja: '立場', zh: '立场', tw: '立場'),
+        'reason1' => tr('이유 1', 'Reason 1', ja: '理由 1', zh: '理由 1', tw: '理由 1'),
+        'reason2' => tr('이유 2', 'Reason 2', ja: '理由 2', zh: '理由 2', tw: '理由 2'),
+        'example' => tr('예시', 'Example', ja: '例', zh: '例子', tw: '例子'),
+        'conclusion' => tr('결론', 'Conclusion', ja: '結論', zh: '结论', tw: '結論'),
+        'text_type' => tr('텍스트 유형', 'Text type', ja: 'テキストの種類', zh: '文本类型', tw: '文本類型'),
+        'functions' => tr('언어 기능', 'Functions', ja: '言語機能', zh: '语言功能', tw: '語言功能'),
+        'context' => tr('맥락', 'Context', ja: '文脈', zh: '语境', tw: '語境'),
+        'accuracy' => tr('정확성', 'Accuracy', ja: '正確さ', zh: '准确性', tw: '準確性'),
+        'discourse' => tr('담화', 'Discourse', ja: '談話', zh: '语篇', tw: '語篇'),
         _ => key,
       };
 
