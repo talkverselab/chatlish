@@ -35,7 +35,9 @@ class AppState extends ChangeNotifier {
     final raw = _prefs?.getString(_prefsKey);
     if (raw == null) {
       // 첫 실행: 폰 언어가 한국어면 한국어 화면, 아니면 영어 화면(모국어는 온보딩에서 다시 고른다).
-      final dev = PlatformDispatcher.instance.locale.languageCode;
+      final loc = PlatformDispatcher.instance.locale;
+      // 번체(대만·홍콩·마카오) 폰은 tw 로.
+      final dev = loc.languageCode == 'zh' && (loc.scriptCode == 'Hant' || const {'TW', 'HK', 'MO'}.contains(loc.countryCode)) ? 'tw' : loc.languageCode;
       nativeLang = dev == 'ko' ? 'ko' : (Language.all.any((l) => l.code == dev) ? dev : 'en');
       if (nativeLang == targetLang) targetLang = nativeLang == 'en' ? 'ko' : 'en';
       return;
