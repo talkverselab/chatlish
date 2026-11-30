@@ -20,7 +20,7 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   final _controller = PageController();
   int _step = 0;
-  static const _steps = 5;
+  static const _steps = 6;
 
   void _next() {
     if (_step == _steps - 1) {
@@ -78,6 +78,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                     _LanguageStep(isNative: false),
                     _GoalsStep(),
                     _LevelStep(),
+                    _MbtiStep(onSkip: () {
+                      appState.setMyMbti('');
+                      _next();
+                    }),
                     _PersonaStep(),
                   ],
                 ),
@@ -403,6 +407,100 @@ class _LevelStep extends StatelessWidget {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 학습자 본인의 MBTI(2026-11-30) — 네 축을 다 고르면 저장, 건너뛰어도 된다. 대화 상대가 말을 맞추는 데 쓴다.
+class _MbtiStep extends StatefulWidget {
+  const _MbtiStep({required this.onSkip});
+  final VoidCallback onSkip;
+
+  @override
+  State<_MbtiStep> createState() => _MbtiStepState();
+}
+
+class _MbtiStepState extends State<_MbtiStep> {
+  late final List<String?> _pick = appState.myMbti.length == 4 ? appState.myMbti.split('') : [null, null, null, null];
+
+  static List<(String, String, String, String)> get _axes => [
+        ('E', tr('외향', 'Extravert', ja: '外向', zh: '外向', tw: '外向'), 'I', tr('내향', 'Introvert', ja: '内向', zh: '内向', tw: '內向')),
+        ('S', tr('감각', 'Sensing', ja: '感覚', zh: '实感', tw: '實感'), 'N', tr('직관', 'Intuitive', ja: '直観', zh: '直觉', tw: '直覺')),
+        ('T', tr('사고', 'Thinking', ja: '思考', zh: '思考', tw: '思考'), 'F', tr('감정', 'Feeling', ja: '感情', zh: '情感', tw: '情感')),
+        ('J', tr('판단', 'Judging', ja: '判断', zh: '判断', tw: '判斷'), 'P', tr('인식', 'Perceiving', ja: '知覚', zh: '感知', tw: '感知')),
+      ];
+
+  void _set(int i, String v) {
+    setState(() => _pick[i] = v);
+    appState.setMyMbti(_pick.every((e) => e != null) ? _pick.join() : '');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final done = _pick.every((e) => e != null);
+    return _StepShell(
+      title: tr('MBTI를 알려 주세요', 'What’s your MBTI?', ja: 'MBTIを教えてください', zh: '你的 MBTI 是什么？', tw: '你的 MBTI 是什麼？'),
+      subtitle: tr('대화 상대가 나에게 맞는 화제와 말투를 고르는 데 써요. 몰라도 괜찮아요 — 건너뛸 수 있어요.',
+          'Your chat partners use it to pick topics and a tone that suit you. Not sure? You can skip this.',
+          ja: '会話の相手が、あなたに合う話題や話し方を選ぶのに使います。わからなければスキップできます。',
+          zh: '聊天对象会据此选择适合你的话题和语气。不清楚也没关系，可以跳过。',
+          tw: '聊天對象會據此選擇適合你的話題和語氣。不清楚也沒關係，可以跳過。'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < 4; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  for (final (letter, label) in [(_axes[i].$1, _axes[i].$2), (_axes[i].$3, _axes[i].$4)])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: Tappable(
+                          onTap: () => _set(i, letter),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 160),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            decoration: BoxDecoration(
+                              color: _pick[i] == letter ? AppColors.tealSoft : AppColors.surface,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: _pick[i] == letter ? AppColors.teal : AppColors.line, width: _pick[i] == letter ? 1.6 : 1),
+                            ),
+                            child: Column(
+                              children: [
+                                Text(letter, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: _pick[i] == letter ? AppColors.tealDeep : AppColors.ink)),
+                                const SizedBox(height: 2),
+                                Text(label, style: TextStyle(fontSize: 12.5, color: _pick[i] == letter ? AppColors.tealDeep : AppColors.inkSoft)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 6),
+          if (done)
+            Center(
+              child: Text(_pick.join(), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2, color: AppColors.tealDeep)),
+            ),
+          const SizedBox(height: 10),
+          Center(
+            child: Tappable(
+              onTap: widget.onSkip,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Text(
+                  tr('잘 모르겠어요 · 건너뛰기', 'Not sure · Skip', ja: 'わからない · スキップ', zh: '不清楚 · 跳过', tw: '不清楚 · 跳過'),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.inkSoft, decoration: TextDecoration.underline),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

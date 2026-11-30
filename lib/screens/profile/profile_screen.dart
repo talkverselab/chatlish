@@ -1,3 +1,4 @@
+import '../chat/mbti_sheet.dart';
 import '../../data/mock_data.dart';
 import '../../services/people_service.dart';
 import '../people/profile_edit_screen.dart';
@@ -60,6 +61,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _langRow(context, tr('학습 언어', "Language you're learning", ja: '学習言語', zh: '学习语言', tw: '學習語言'), appState.targetLang, level: appState.level),
             _divider(),
             _prefRow(context, tr('학습 목표', 'Learning goals', ja: '学習目標', zh: '学习目标', tw: '學習目標'), appState.goals.isEmpty ? tr('미설정', 'Not set', ja: '未設定', zh: '未设置', tw: '未設定') : appState.goals.take(2).map(Mock.goalLabel).join(' · ')),
+            _divider(),
+            _prefRow(
+              context,
+              tr('내 MBTI', 'My MBTI', ja: '自分のMBTI', zh: '我的 MBTI', tw: '我的 MBTI'),
+              appState.myMbti.isEmpty ? tr('미설정', 'Not set', ja: '未設定', zh: '未设置', tw: '未設定') : appState.myMbti,
+              onTap: () async {
+                final picked = await showMbtiSheet(context, current: appState.myMbti.isEmpty ? 'ENFP' : appState.myMbti);
+                if (picked != null) appState.setMyMbti(picked);
+              },
+            ),
             _divider(),
             _toggleRow(tr('번역 빠르게 (끄면 정확한 번역 · 무료는 하루 한도 있음)', 'Faster translation (off = more accurate · daily limit on free)',
                 ja: '翻訳を速く（オフで高精度翻訳 · 無料は1日の上限あり）',
@@ -316,9 +327,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Color? valueColor,
     bool dealbreaker = false,
     String? trailingBadge,
+    VoidCallback? onTap,
   }) {
     return Tappable(
       scale: 0.995,
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 15),
         child: Row(

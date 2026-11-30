@@ -21,6 +21,7 @@ class AppState extends ChangeNotifier {
   String level = 'B1';
   Persona persona = Mock.personaForLang('en');
   String mbti = 'ENFP'; // AI 친구 성격(콜드스타트 한시 기능)
+  String myMbti = ''; // 학습자 본인의 MBTI(온보딩에서 묻고 건너뛸 수 있다, '' = 모름)
   final List<String> matchedBots = []; // 매칭된 AI 봇 id — 최근 매칭이 앞
   String _displayName = '나'; // 저장값(기본 '나')은 그대로 두고, 읽을 때만 화면 언어에 맞춘다.
   String get displayName => _displayName == '나' ? tr('나', 'Me', ja: 'わたし', zh: '我', tw: '我') : _displayName;
@@ -52,6 +53,7 @@ class AppState extends ChangeNotifier {
       level = (m['level'] as String?) ?? level;
       _displayName = (m['name'] as String?) ?? _displayName;
       mbti = (m['mbti'] as String?) ?? mbti;
+      myMbti = (m['myMbti'] as String?) ?? '';
       matchedBots
         ..clear()
         ..addAll(((m['matchedBots'] as List?) ?? const []).cast<String>());
@@ -80,6 +82,7 @@ class AppState extends ChangeNotifier {
           'onboarded': onboarded,
           'personaId': persona.id,
           'mbti': mbti,
+          'myMbti': myMbti,
           'matchedBots': matchedBots,
           'trFast2': translateFast,
         }));
@@ -124,6 +127,12 @@ class AppState extends ChangeNotifier {
     matchedBots
       ..remove(id)
       ..insert(0, id);
+    _save();
+    notifyListeners();
+  }
+
+  void setMyMbti(String t) {
+    myMbti = t.length == 4 ? t.toUpperCase() : '';
     _save();
     notifyListeners();
   }

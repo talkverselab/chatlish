@@ -1,3 +1,4 @@
+import '../state/app_state.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -120,6 +121,7 @@ class ProxyChatService implements ChatService {
       if (ctx.botId.isNotEmpty) 'botId': ctx.botId,
       'personaName': ctx.personaName,
       'mbti': ctx.mbti,
+      if (appState.myMbti.isNotEmpty) 'learnerMbti': appState.myMbti, // 학습자 본인 MBTI(온보딩, 선택)
       'targetLang': ctx.targetLang,
       'nativeLang': ctx.nativeLang,
       'level': ctx.level,
