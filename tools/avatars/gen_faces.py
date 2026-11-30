@@ -11,11 +11,15 @@ os.environ['GROK_CDP_PORT'] = '9244'
 sys.path.insert(0, os.path.expanduser('~/Hanja/tools'))
 import grok_cdp as G
 
-BASE = ('Photorealistic candid portrait photo of a fictional person, shot on a phone camera, natural daylight, shallow depth of field, '
-        'head and shoulders, warm friendly smile, looking at the camera, stylish everyday clothes, real skin texture. '
-        'The person is an adult and very good-looking in a natural, approachable way (attractive, charming, a little cute), like a popular lifestyle influencer. '
+# 2026-11-30 사용자 "사진을 더 인간처럼 만들자 예쁘고 밝게 말고 평범하게" — 예전의 "미남미녀·인플루언서" 지시를 뒤집었다.
+BASE = ('An ordinary, unposed snapshot of a fictional everyday person, the kind of photo a friend takes on a mid-range phone and never edits. '
+        'Plain average looks: an ordinary face you would pass on the street, not a model, not an influencer, not glamorous. '
+        'Real unretouched skin with pores, small blemishes, uneven tone and slight under-eye shadows; ordinary slightly messy hair; little or no makeup; plain everyday clothes. '
+        'Relaxed neutral expression or only a faint, slightly awkward smile, eyes roughly toward the camera. '
+        'Flat ordinary indoor or overcast light, muted natural colors, no golden-hour glow, no studio or ring light, no bokeh showcase, no beauty filter, no smoothing. '
+        'Slightly off-center amateur framing, head and shoulders, an unremarkable real-life background. '
         'Square 1:1. No text, no watermark, no logo, no frame. '
-        'Each image must show a clearly different person (different face, hairstyle, outfit and background). Person: ')
+        'Each image must show a clearly different person (different face, age look, hairstyle, outfit and background). Person: ')
 OUT = os.path.expanduser('~/chatlish-data/avatars/raw')
 HERE = os.path.dirname(os.path.abspath(__file__))
 bots = json.load(open(os.path.join(HERE, '../../assets/data/personas.json'), encoding='utf-8'))
@@ -30,8 +34,8 @@ def group_desc(g):
     age = f"{lo}" if lo == hi else f"between {lo} and {hi}"
     place = b.get('countryEn') or 'the United States'
     if b.get('kind') == 'coach':
-        return f"a {who} from {place}, {age} years old, a language teacher and exam coach, smart-casual, confident and kind, softly blurred study or bookshelf behind."
-    return f"a {who} from {place}, {age} years old, casual everyday setting that fits a city in {place}."
+        return f"a {who} from {place}, {age} years old, a language teacher, plain work clothes, an ordinary classroom, office or living room behind."
+    return f"a {who} from {place}, {age} years old, an ordinary everyday place in {place} (home, street, office, cafe), nothing scenic."
 
 
 CL = "['pointerdown','pointerup'].forEach(t=>b.dispatchEvent(new PointerEvent(t,{bubbles:true})));b.click()"
@@ -109,6 +113,7 @@ for b in sel:
         groups[-1].append(b)
     else:
         groups.append([b])
+groups = groups[:int(os.environ.get('MAX_GROUPS', '9999'))]   # 시험할 때: MAX_GROUPS=1
 print('받을 것', len(sel), '장 ·', len(groups), '묶음', flush=True)
 URLS = "JSON.stringify([...new Set([...document.querySelectorAll('img')].filter(i=>i.naturalWidth>=700&&(i.currentSrc||i.src).includes('/generated/')).map(i=>i.currentSrc||i.src))])"
 fails = 0
