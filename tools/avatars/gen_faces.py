@@ -35,7 +35,9 @@ def group_desc(g):
     h = int(hashlib.md5(b['id'].encode()).hexdigest(), 16)
     if b.get('kind') == 'coach':
         age = 22 + (h >> 16) % 29      # 사용자 2026-12-01 "선생님 나이는 다양하게" — 사진 나이만 22~50 으로 흩는다(앱에 코치 나이는 안 보임)
-        return f"Front camera selfie of a {age} year old {who} from {place}, a language teacher, {COACH_PLACES[h % len(COACH_PLACES)].format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."
+        # 사용자 "무조건 선생님으로 프롬프터를 넣지마 다양하게" — "teacher" 라는 말은 쓰지 않고, 넷 중 하나만 교실·교무실, 나머지는 친구와 같은 생활 장소
+        pl = COACH_PLACES[h % len(COACH_PLACES)] if (h >> 24) % 4 == 0 else PLACES[h % len(PLACES)]
+        return f"Front camera selfie of a {age} year old {who} from {place} {pl.format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."
     return f"Front camera selfie of a {age} year old {who} from {place} {PLACES[h % len(PLACES)].format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."
 
 
