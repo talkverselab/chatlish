@@ -17,7 +17,11 @@ BASE = ('An ordinary, unposed snapshot of a fictional everyday person, the kind 
         'Real unretouched skin with pores, small blemishes, uneven tone and slight under-eye shadows; ordinary slightly messy hair; little or no makeup; plain everyday clothes. '
         'Relaxed neutral expression or only a faint, slightly awkward smile, eyes roughly toward the camera. '
         'Flat ordinary indoor or overcast light, muted natural colors, no golden-hour glow, no studio or ring light, no bokeh showcase, no beauty filter, no smoothing. '
-        'Slightly off-center amateur framing, head and shoulders, an unremarkable real-life background. '
+        'Slightly off-center amateur framing, head and shoulders. '
+        'Background: a mundane, cluttered real place shot at phone depth of field, so the background stays mostly IN FOCUS with ordinary detail visible - '
+        'a plain apartment wall with a shelf or a door, a kitchen, a hallway, an office desk, a bus stop, a parked-car street, a supermarket aisle, a stairwell. '
+        'NOT a blurred backdrop: no creamy background blur, no city skyline, no waterfront, no beach, no landmark, no tree-lined avenue, no charming cafe terrace, no postcard or travel-photo scenery. '
+        'The person is simply standing or sitting where they happen to be, not posed in front of a view. '
         'Square 1:1. No text, no watermark, no logo, no frame. '
         'Each image must show a clearly different person (different face, age look, hairstyle, outfit and background). Person: ')
 OUT = os.path.expanduser('~/chatlish-data/avatars/raw')
@@ -34,8 +38,8 @@ def group_desc(g):
     age = f"{lo}" if lo == hi else f"between {lo} and {hi}"
     place = b.get('countryEn') or 'the United States'
     if b.get('kind') == 'coach':
-        return f"a {who} from {place}, {age} years old, a language teacher, plain work clothes, an ordinary classroom, office or living room behind."
-    return f"a {who} from {place}, {age} years old, an ordinary everyday place in {place} (home, street, office, cafe), nothing scenic."
+        return f"a {who} from {place}, {age} years old, a language teacher, plain work clothes, in an ordinary classroom, small office or living room with everyday clutter in focus behind; each of the four in a different room."
+    return f"a {who} from {place}, {age} years old, photographed indoors or on a dull ordinary side street in {place}; each of the four in a different mundane place."
 
 
 CL = "['pointerdown','pointerup'].forEach(t=>b.dispatchEvent(new PointerEvent(t,{bubbles:true})));b.click()"
