@@ -6,24 +6,20 @@
 한 번에 4장씩 받는다(사용자 "4명정도를 한번에 요청해"): 같은 나라·성별의 봇을 나이순으로 4명씩 묶어 한 요청에 서로 다른 사람 4명을 받고 한 장씩 나눠 준다. 4장에 약 1분.
 전제: 이 세션 전용 크롬(--remote-debugging-port=9244 --user-data-dir=~/chrome-grok-chatlish)에 Grok 로그인. 끝나면 크롬을 끈다.
 모두 지어낸 사람이다. 실제 인물 이름을 프롬프트에 넣지 않는다. 앱에서는 항상 "AI" 표시와 함께 보인다."""
-import os, sys, time, base64, json
+import os, sys, time, base64, json, hashlib
 os.environ['GROK_CDP_PORT'] = '9244'
 sys.path.insert(0, os.path.expanduser('~/Hanja/tools'))
 import grok_cdp as G
 
-# 2026-11-30 사용자 "사진을 더 인간처럼 만들자 예쁘고 밝게 말고 평범하게" — 예전의 "미남미녀·인플루언서" 지시를 뒤집었다.
-BASE = ('An ordinary, unposed snapshot of a fictional everyday person, the kind of photo a friend takes on a mid-range phone and never edits. '
-        'Plain average looks: an ordinary face you would pass on the street, not a model, not an influencer, not glamorous. '
-        'Real unretouched skin with pores, small blemishes, uneven tone and slight under-eye shadows; ordinary slightly messy hair; little or no makeup; plain everyday clothes. '
-        'Relaxed neutral expression or only a faint, slightly awkward smile, eyes roughly toward the camera. '
-        'Flat ordinary indoor or overcast light, muted natural colors, no golden-hour glow, no studio or ring light, no bokeh showcase, no beauty filter, no smoothing. '
-        'Slightly off-center amateur framing, head and shoulders. '
-        'Background: a mundane, cluttered real place shot at phone depth of field, so the background stays mostly IN FOCUS with ordinary detail visible - '
-        'a plain apartment wall with a shelf or a door, a kitchen, a hallway, an office desk, a bus stop, a parked-car street, a supermarket aisle, a stairwell. '
-        'NOT a blurred backdrop: no creamy background blur, no city skyline, no waterfront, no beach, no landmark, no tree-lined avenue, no charming cafe terrace, no postcard or travel-photo scenery. '
-        'The person is simply standing or sitting where they happen to be, not posed in front of a view. '
-        'Square 1:1. No text, no watermark, no logo, no frame. '
-        'Each image must show a clearly different person (different face, age look, hairstyle, outfit and background). Person: ')
+# 2026-12-01 사용자 "D(셀카)가 제일 자연스럽네 · 최대한 간단하게 용모에 대해서 이야기안해야 자연스러운것 같아":
+# 지시문은 한 줄 — 누가(나이·나라) 어디서 찍은 셀카인지만. 생김새·피부·표정·조명 품질·금지어는 쓰지 않는다(예전의 긴 지시문·"미남미녀" 지시 모두 폐기, 다시 넣지 말 것).
+PLACES = ['in {p} bedroom, ceiling light on', 'in the kitchen in the evening', 'on the couch at home, lamp on', 'in a parked car, daytime',
+          'at {p} desk at work', 'on a bus, window seat', 'in an apartment stairwell', 'on a small balcony, overcast day',
+          'in a supermarket aisle', 'in a university library', 'on a residential street, cloudy day', 'in an elevator',
+          'at a laundromat', 'in the living room, TV on', 'in a hallway at home', 'at a bus stop in the morning',
+          'in a small office break room', 'in a dorm room', 'at a kitchen table, breakfast time', 'in a train carriage']
+COACH_PLACES = ['in an empty classroom', 'in a staff room', 'at a home office desk', 'in a classroom after class', 'in a small tutoring room', 'at {p} desk at home, bookshelf behind']
+ANGLES = ['slightly bad angle', "arm's length", 'phone held a bit low', 'a bit too close', 'slightly off-center']
 OUT = os.path.expanduser('~/chatlish-data/avatars/raw')
 HERE = os.path.dirname(os.path.abspath(__file__))
 bots = json.load(open(os.path.join(HERE, '../../assets/data/personas.json'), encoding='utf-8'))
@@ -33,28 +29,29 @@ IMG = "[...document.querySelectorAll('img')].filter(i=>i.naturalWidth>=1000&&(i.
 
 def group_desc(g):
     b = g[0]
-    who = 'woman' if b['gender'] == 'F' else 'man'
-    lo, hi = min(x['age'] for x in g), max(x['age'] for x in g)
-    age = f"{lo}" if lo == hi else f"between {lo} and {hi}"
+    who, p = ('woman', 'her') if b['gender'] == 'F' else ('man', 'his')
+    age = sorted(x['age'] for x in g)[len(g) // 2]
     place = b.get('countryEn') or 'the United States'
+    h = int(hashlib.md5(b['id'].encode()).hexdigest(), 16)
     if b.get('kind') == 'coach':
-        return f"a {who} from {place}, {age} years old, a language teacher, plain work clothes, in an ordinary classroom, small office or living room with everyday clutter in focus behind; each of the four in a different room."
-    return f"a {who} from {place}, {age} years old, photographed indoors or on a dull ordinary side street in {place}; each of the four in a different mundane place."
+        age = 22 + (h >> 16) % 29      # 사용자 2026-12-01 "선생님 나이는 다양하게" — 사진 나이만 22~50 으로 흩는다(앱에 코치 나이는 안 보임)
+        return f"Front camera selfie of a {age} year old {who} from {place}, a language teacher, {COACH_PLACES[h % len(COACH_PLACES)].format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."
+    return f"Front camera selfie of a {age} year old {who} from {place} {PLACES[h % len(PLACES)].format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."
 
 
 CL = "['pointerdown','pointerup'].forEach(t=>b.dispatchEvent(new PointerEvent(t,{bubbles:true})));b.click()"
 
 
-def set_count4(c):
+def set_count4(c, N='×4'):
     """이미지 개수를 ×4 로(설정이 남아 있으면 그대로)."""
     c.ev("(()=>{const b=[...document.querySelectorAll('button')].find(x=>(x.getAttribute('aria-label')||'')=='Image options');if(b){%s}})()" % CL); time.sleep(1.5)
     cur = c.ev("(()=>{const m=[...document.querySelectorAll('[role=menuitem]')].find(x=>/^Counts/.test((x.innerText||'').trim()));return m?m.innerText:''})()")
-    if '×4' not in str(cur):
+    if N not in str(cur):
         c.ev("(()=>{const b=[...document.querySelectorAll('[role=menuitem]')].find(x=>/^Counts/.test((x.innerText||'').trim()));if(b){%s;b.focus()}})()" % CL); time.sleep(1)
         for t in ('keyDown', 'keyUp'):
             c.call('Input.dispatchKeyEvent', type=t, key='ArrowRight', code='ArrowRight', windowsVirtualKeyCode=39)
         time.sleep(1.2)
-        c.ev("(()=>{const b=[...document.querySelectorAll('[role=menuitemradio],[role=menuitem],[role=option]')].find(x=>(x.innerText||'').trim()=='×4');if(b){%s}})()" % CL); time.sleep(1)
+        c.ev("(()=>{const b=[...document.querySelectorAll('[role=menuitemradio],[role=menuitem],[role=option]')].find(x=>(x.innerText||'').trim()=='%s');if(b){%s}})()" % (N, CL)); time.sleep(1)
     # 메뉴 닫기: Escape 가 안 먹을 때가 있어(메뉴가 열린 채면 Enter 가 메뉴로 가서 요청이 안 나간다) 빈 곳을 실제로 누른다.
     for _ in range(4):
         if c.ev("document.querySelectorAll('[role=menuitem]').length") in (0, '0'):
@@ -130,9 +127,9 @@ for g in groups:
         print('이미지 모드가 아님:', mode, flush=True); fails += 1
         if fails >= 3: break
         continue
-    set_count4(c)
+    set_count4(c, '×%d' % len(g))   # 묶음 크기만큼만 받는다(한도 아끼기)
     c.ev("(()=>{const e=%s;e.focus();return 1})()" % G.FIND)
-    c.call('Input.insertText', text=BASE + group_desc(g)); time.sleep(1)
+    c.call('Input.insertText', text=group_desc(g)); time.sleep(1)
     for t in ('keyDown', 'keyUp'):
         c.call('Input.dispatchKeyEvent', type=t, key='Enter', code='Enter', windowsVirtualKeyCode=13, nativeVirtualKeyCode=13)
     time.sleep(3)
