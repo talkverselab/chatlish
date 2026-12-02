@@ -105,6 +105,49 @@ def grab(c, url, path):
         c.call('Target.closeTarget', targetId=tid)
 
 
+DATA = "[...document.querySelectorAll('img')].filter(i=>i.naturalWidth>=600&&(i.currentSrc||i.src).startsWith('data:image/jpeg'))"
+
+
+def imagine_v2(c, g):
+    """새 Imagine 화면: 이미지 모드로 한 줄 지시문을 보내면 서로 다른 사람이 여러 장 나온다(data: 주소라 바로 저장). 세로 2:3 이라 위쪽 정사각형으로 자른다."""
+    c.ev("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&(x.innerText||'').trim()=='이미지');if(b&&b.getAttribute('aria-pressed')!='true'){%s}})()" % CL); time.sleep(1.5)
+    if c.ev("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&(x.innerText||'').trim()=='이미지');return b&&b.getAttribute('aria-pressed')=='true'?1:0})()") != 1:
+        print('이미지 모드로 못 바꿈', flush=True); return False      # 동영상 모드로는 절대 보내지 않는다
+    c.ev("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&(x.innerText||'').trim().startsWith('품질'));if(b&&b.getAttribute('aria-pressed')!='true'){%s}})()" % CL); time.sleep(1.5)   # 속도 모델은 흑백·화보처럼 들쭉날쭉 → 품질 모델
+    c.ev("(()=>{const e=document.querySelector('[aria-label=\"Grok에게 아무거나 물어보세요\"]');e.focus();return 1})()")
+    c.call('Input.insertText', text=group_desc(g)); time.sleep(1)
+    for t in ('keyDown', 'keyUp'):
+        c.call('Input.dispatchKeyEvent', type=t, key='Enter', code='Enter', windowsVirtualKeyCode=13, nativeVirtualKeyCode=13)
+    t0 = time.time(); n = 0; prev = None
+    while time.time() - t0 < 170:      # 3분 한도
+        time.sleep(6)
+        try:
+            sig = json.loads(c.ev("JSON.stringify(" + DATA + ".slice(0,%d).map(i=>i.src.length))" % len(g)))
+        except Exception:
+            sig = []
+        n = len(sig)
+        # 품질 모델은 흐린 미리보기가 먼저 뜬다 — 필요한 장수가 모두 다 그려지고(충분히 크고) 두 번 연속 같을 때까지 기다린다
+        if n >= len(g) and min(sig) > 80000 and sig == prev:
+            break
+        prev = sig
+    if n < 1:
+        body = str(c.ev("document.body.innerText"))
+        if any(k in body for k in ('out of image generations', '한도', 'limit reached', 'Upgrade to')) and 'Front camera' not in body[-200:]:
+            return 'quota'
+        print([b['id'] for b in g], '실패', body[-120:].replace('\n', ' '), flush=True); return False
+    done = []
+    for k, b in enumerate(g[:n]):
+        u = c.ev(DATA + "[%d].src" % k)
+        if not u or ',' not in u:
+            continue
+        path = f"{OUT}/{b['id']}.jpg"
+        open(path, 'wb').write(base64.b64decode(u.split(',', 1)[1]))
+        os.system(f"w=$(sips -g pixelWidth '{path}' | awk '/pixelWidth/{{print $2}}'); h=$(sips -g pixelHeight '{path}' | awk '/pixelHeight/{{print $2}}'); [ \"$h\" -gt \"$w\" ] && sips -c $w $w --cropOffset $(( (h-w)/4 )) 0 '{path}' >/dev/null 2>&1")
+        done.append(b['id'])
+    print(' '.join(done), '|', n, '장', int(time.time() - t0), 's', flush=True)
+    return bool(done)
+
+
 sel = [b for b in bots if (('coach' in want and b.get('kind') == 'coach') or (b.get('kind') != 'coach' and b['lang'] in want))
        and not os.path.exists(f"{OUT}/{b['id']}.jpg")]
 # 같은 종류·나라·성별끼리 나이순으로 4명씩
@@ -124,6 +167,17 @@ for g in groups:
     c = main_tab()
     c.call('Page.bringToFront')
     c.call('Page.navigate', url='https://grok.com/imagine'); time.sleep(11)
+    if c.ev("document.querySelector('[aria-label=\"Grok에게 아무거나 물어보세요\"]')?1:0") == 1:   # 2026-12-02 새 Imagine 화면(계정에 따라 이 화면이 나온다)
+        r = imagine_v2(c, g)
+        if r == 'quota':
+            print('Grok 이미지 한도 소진 — 초기화 뒤 다시 돌릴 것', flush=True); raise SystemExit(0)
+        if not r:
+            fails += 1
+            if fails >= 4: break
+            time.sleep(60)
+        else:
+            fails = 0
+        continue
     mode = c.ev("(()=>{const e=document.querySelector('[aria-label=\"Grok에게 메시지 보내기\"]');return e?e.innerText.slice(0,40):'-'})()")
     if 'Image' not in str(mode):
         print('이미지 모드가 아님:', mode, flush=True); fails += 1
