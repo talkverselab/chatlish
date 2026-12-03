@@ -246,6 +246,8 @@ def transcribe(body):
         d = json.loads(r.read())
     text, lang = str(d.get("text", ""))[:1200], str(d.get("lang", ""))
     out = {"text": text, "lang": lang, "sec": d.get("sec", 0), "model": "whisper-large-v3"}
+    if body.get("raw"):   # 사람 방 음성 메시지: 말한 그대로의 글만(번역·발음 점수 없음) — 올리기 전 거르기와 말풍선 글에 쓴다
+        return out
     conf = d.get("conf")
     # 학습 언어가 아닌 말(모국어)로 말했으면 학습 언어로 옮겨서 올린다(사용자 지시 2026-11-26). 원문은 original 로 같이 준다.
     base = lambda c: {"tw": "zh"}.get(str(c or "").lower().split("-")[0], str(c or "").lower().split("-")[0])

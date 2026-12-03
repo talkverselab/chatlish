@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../state/progress_state.dart';
@@ -82,14 +83,19 @@ class PeopleMsg {
   final int id, at;
   final bool mine;
   final String text, kind;
+  final int sec; // 음성 메시지 길이(초). 글 메시지는 0
   String? translation;
-  PeopleMsg({required this.id, required this.at, required this.mine, required this.text, this.kind = 'text'});
+  PeopleMsg({required this.id, required this.at, required this.mine, required this.text, this.kind = 'text', this.sec = 0});
+  /// 음성 파일이 있는 메시지. audiohold = 받아쓰지 못해 운영자 확인을 기다리는 내 음성(상대에게는 아직 안 감).
+  bool get isAudio => kind == 'audio' || kind == 'audiohold';
+  bool get held => kind == 'audiohold';
   PeopleMsg.fromJson(Map<String, dynamic> m)
       : id = (m['id'] as num).toInt(),
         at = (m['at'] as num?)?.toInt() ?? 0,
         mine = m['mine'] == true,
         text = '${m['text'] ?? ''}',
-        kind = '${m['kind'] ?? 'text'}';
+        kind = '${m['kind'] ?? 'text'}',
+        sec = (m['sec'] as num?)?.toInt() ?? 0;
 }
 
 class MapCell {
@@ -169,6 +175,9 @@ class PeopleService extends ChangeNotifier {
         'suspended' => 'suspended',
         'banned' => 'banned',
         'room closed' => 'closed',
+        'blocked text' => 'blocked',
+        'voice unavailable' => 'voicebusy',
+        'too many voice messages' => 'voicemax',
         _ => '',
       };
       throw PeopleError(status, limit, _say(limit, err));
@@ -188,6 +197,8 @@ class PeopleService extends ChangeNotifier {
         'blocked' => '이용 규칙에 맞지 않는 표현이 있어 보내지 않았어요',
         'noface' => '얼굴이 잘 보이는 본인 사진만 올릴 수 있어요',
         'busy' => '사진 확인 서버가 바빠요 — 잠시 뒤 다시 해 주세요',
+        'voicebusy' => '지금은 음성 메시지를 보낼 수 없어요 — 잠시 뒤 다시 해 주세요',
+        'voicemax' => '오늘 보낼 수 있는 음성 메시지를 모두 보냈어요',
         _ => err == 'bad photo' ? '이 사진은 올릴 수 없어요' : '처리하지 못했어요 — 다시 해 주세요',
       };
 
@@ -406,6 +417,39 @@ class PeopleService extends ChangeNotifier {
     final r = await _post('send', {'match': matchId, 'text': text, if (voice) 'kind': 'voice'});
     return PeopleMsg(
         id: (r['id'] as num).toInt(), at: (r['at'] as num).toInt(), mine: true, text: '${r['text']}', kind: voice ? 'voice' : 'text');
+  }
+
+  /// 음성 메시지 보내기. 서버가 받아쓴 글로 먼저 거른 뒤 올린다(금지 표현 = 거절, 받아쓰지 못함 = 운영자 확인 대기).
+  Future<PeopleMsg> sendVoice(String matchId, String path, int sec) async {
+    final bytes = await File(path).readAsBytes();
+    final r = await _post('voice/send', {'match': matchId, 'audio': base64Encode(bytes), 'sec': sec}, 60);
+    final m = PeopleMsg(
+        id: (r['id'] as num).toInt(), at: (r['at'] as num).toInt(), mine: true, text: '${r['text'] ?? ''}', kind: '${r['kind'] ?? 'audio'}', sec: sec);
+    try {
+      await File(path).rename(await _voicePath(m.id));
+    } catch (_) {}
+    return m;
+  }
+
+  Future<String> _voicePath(int id) async {
+    final dir = Directory('${(await getTemporaryDirectory()).path}/pvoice');
+    await dir.create(recursive: true);
+    return '${dir.path}/$id.m4a';
+  }
+
+  /// 음성 파일(폰에 없으면 서버에서 받아 임시 폴더에 둔다). 못 받으면 null.
+  Future<String?> voiceFile(int id) async {
+    final path = await _voicePath(id);
+    if (File(path).existsSync()) return path;
+    try {
+      final r = await _post('voice/get', {'id': id}, 30);
+      final a = r['audio'];
+      if (a is! String || a.isEmpty) return null;
+      await File(path).writeAsBytes(base64Decode(a));
+      return path;
+    } on PeopleError {
+      return null;
+    }
   }
 
   Future<void> leave(String matchId) async {
