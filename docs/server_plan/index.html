@@ -61,7 +61,7 @@ code{font-family:var(--mono);font-size:.9em}
 <header>
   <div class="date">2026-12-03 정리 · 12-04 고침(3090 뺌, 리포트 학습셋, 장애 대비) · 숫자는 실측 전 추정</div>
   <h1>챗리쉬 서버 운영 계획</h1>
-  <p class="lead">M5 Ultra가 대화를, GB10이 리포트(출시 초기에는 Sonnet이 쓰고 GB10은 학습용 비교본)를 맡고, 번역과 넘치는 대화는 Haiku로 보냅니다. 이 구성으로 월 이용자 약 12,000~15,000명까지 받고, 그 위는 기계를 더 사지 않고 Haiku 넘침으로 이어 갑니다.</p>
+  <p class="lead">M5 Ultra가 대화를, GB10이 리포트(출시 초기에는 Sonnet이 쓰고 GB10은 학습용 비교본)를 맡고, 번역은 처음에 GB10이 맡다가 기준을 넘으면 Haiku로, 넘치는 대화도 Haiku로 보냅니다. 이 구성으로 월 이용자 약 12,000~15,000명까지 받고, 그 위는 기계를 더 사지 않고 Haiku 넘침으로 이어 갑니다.</p>
   <p class="sub">게이트웨이는 이 배치로 바꿀 수 있게 미리 고쳐 두었습니다. 지금은 꺼져 있고, 운영 중인 서비스는 전과 똑같이 돕니다.</p>
 </header>
 
@@ -71,7 +71,7 @@ code{font-family:var(--mono);font-size:.9em}
   <div class="roles">
     <div class="role"><div class="machine">M5 Ultra 맥 스튜디오 · 96GB</div><h3>대화, AI 추천</h3><ul><li>사용자가 기다리는 작업이라 가장 빠른 기계에</li><li>젬마 31B 초당 약 31토큰 (GB10의 약 2.6배, 외부 측정 자료)</li></ul></div>
     <div class="role"><div class="machine">GB10 · 128GB</div><h3>리포트, 받아쓰기, 얼굴 검사, 학습</h3><ul><li>출시 초기에는 리포트를 Sonnet이 쓰고 GB10은 같은 입력으로 비교본만 만듦(아래 "리포트 학습셋")</li><li>LoRA 뒤 리포트 한 장 약 50초, 분당 약 4장</li><li>리포트가 밀리면 M5가 남는 힘으로 받음</li><li>M5가 멈추면 대화도 받음</li></ul></div>
-    <div class="role cloud"><div class="machine">Claude Haiku 5.5</div><h3>번역, 넘치는 대화</h3><ul><li>번역: 평균 0.8초, 말투를 가장 잘 살림</li><li>대화: 로컬이 찼을 때만, 쓴 만큼만 비용</li></ul></div>
+    <div class="role cloud"><div class="machine">Claude Haiku 5.5</div><h3>번역(기준을 넘은 뒤), 넘치는 대화</h3><ul><li>번역: 평균 0.8초, 말투를 가장 잘 살림</li><li>대화: 로컬이 찼을 때만, 쓴 만큼만 비용</li></ul></div>
   </div>
 </section>
 
@@ -83,7 +83,7 @@ code{font-family:var(--mono);font-size:.9em}
     <thead><tr><th>일</th><th>모델</th><th>장비</th><th>왜</th></tr></thead>
     <tbody>
       <tr><td>AI 친구·코치 대화, AI 추천</td><td>젬마 4 31B</td><td>M5 Ultra (예비 GB10, 넘치면 Haiku)</td><td>사용자가 기다리는 일. 25낱말 제한을 가장 잘 지키고 코치 채점도 정확(12-03 비교)</td></tr>
-      <tr><td>번역</td><td>Haiku 5.5</td><td>클라우드 (예비 로컬 번역 모델)</td><td>평균 0.8초, 말투를 가장 잘 살림. 버튼 누를 때만. 방침 위탁 항목 확인 뒤 전환</td></tr>
+      <tr><td>번역</td><td>처음 TranslateGemma 12B·27B → 기준을 넘으면 Haiku 5.5</td><td>GB10 → 클라우드</td><td>아래 "번역을 Haiku로 넘기는 기준"</td></tr>
       <tr><td>학습 리포트</td><td>출시 초기 Sonnet 5.5 → 뒤에 젬마 31B + LoRA</td><td>Sonnet은 클라우드, 젬마는 GB10</td><td>리포트는 구독을 붙잡는 기능이라 처음부터 가장 좋은 품질로. 만 장이 쌓이면 우리 모델로</td></tr>
       <tr><td>음성 받아쓰기, 발음 점수</td><td>Whisper large-v3</td><td>GB10</td><td>엔비디아 GPU용 컨테이너로 만들어 둠</td></tr>
       <tr><td>사진인증, 얼굴 검출</td><td>YuNet + SFace</td><td>GB10 (CPU)</td><td>상업 이용 가능한 모델</td></tr>
@@ -91,6 +91,31 @@ code{font-family:var(--mono);font-size:.9em}
     </tbody>
   </table></div>
   <p class="sub" style="margin-top:10px">PC 3090은 서비스에 쓰지 않습니다(12-04 결정, "너무 많은 곳에 나누는 것은 맞지 않아"). 서비스는 M5 · GB10 · Claude API 세 곳으로만 돕니다.</p>
+</section>
+
+<section>
+  <h2>번역을 Haiku로 넘기는 기준</h2>
+  <p>12-04 결정: 출시 초기에는 번역을 GB10의 TranslateGemma가 맡고, 사용자가 늘면 Haiku로 바꿉니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>시점</th><th>번역</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>출시 ~ 월 이용자 약 2,000명</td><td>GB10 TranslateGemma (빠르게 12B 1.0초, 정확하게 27B 2.1초)</td><td>GB10에 여유가 있음. 번역 글이 밖으로 나가지 않음</td></tr>
+      <tr><td>아래 셋 중 하나가 먼저 오면</td><td>Haiku 5.5 (0.8초)</td><td>GB10을 대화·리포트·받아쓰기에 돌려줌</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:14px">바꾸는 신호</h3>
+  <ul class="plain">
+    <li><b>번역이 느려짐</b>: 저녁 피크에 번역 응답의 95%가 2초를 넘는 날이 일주일에 사흘 이상. 사용자가 실제로 느끼는 기준이라 가장 정확합니다.</li>
+    <li><b>사용자 수</b>: 월 이용자 약 2,000~3,000명. GB10 한 대가 대화만 할 때 4,000~5,000명을 받는다는 실측에서, 대화·번역을 같이 하면 그 절반쯤으로 어림한 값입니다(실측 아님).</li>
+    <li><b>M5가 오기 전에 GB10이 대화까지 맡는 동안</b>: 대화가 느려지기 시작하면 번역을 먼저 Haiku로 넘깁니다.</li>
+  </ul>
+  <h3 style="margin-top:14px">비용은 거의 문제가 안 됩니다</h3>
+  <p class="sub">번역 한 번에 입력 약 150토큰·출력 약 50토큰 → Haiku로 약 $0.00004(약 0.05원). 한 사람이 한 달에 100번 번역해도 월 이용자 2,000명이면 월 약 $8, 2만 명이면 약 $80입니다(번역 횟수는 가정). 그래서 기준은 돈이 아니라 GB10의 여유와 방침 준비입니다.</p>
+  <h3 style="margin-top:14px">바꾸기 전에 할 것</h3>
+  <ul class="plain">
+    <li>개인정보처리방침의 처리 위탁 항목에 Anthropic(번역)을 넣습니다. 지금 방침은 "번역은 우리 서버에서"에 가깝게 쓰여 있는지 다시 확인해야 합니다.</li>
+    <li>게이트웨이에 "GB10 번역이 밀리면 그 요청만 Haiku로" 자동 넘김을 만들어 두면, 기준 시점을 정확히 맞추지 않아도 됩니다.</li>
+  </ul>
 </section>
 
 <section>
@@ -153,7 +178,7 @@ code{font-family:var(--mono);font-size:.9em}
       <tr><td>대화</td><td>M5 Ultra</td><td class="n">월 7,000~13,000명</td><td>GB10 실측(대화만 하면 4,000~5,000명) × 속도 2.6배. 동시 처리 효율을 몰라 폭이 넓음</td></tr>
       <tr><td>대화 보조</td><td>GB10</td><td class="n">약 2,000명분</td><td>리포트를 하고 남는 힘</td></tr>
       <tr><td>리포트</td><td>GB10 (밀리면 M5)</td><td class="n">분당 약 4장</td><td>2만 명 저녁 피크가 분당 약 5장 — 넘는 만큼 M5로</td></tr>
-      <tr><td>번역</td><td>Haiku</td><td class="n">제한 없음</td><td>버튼을 누를 때만 번역</td></tr>
+      <tr><td>번역</td><td>GB10 → Haiku</td><td class="n">GB10 단독 약 2,000~3,000명</td><td>기준을 넘으면 Haiku(제한 없음)</td></tr>
     </tbody>
   </table></div>
   <p class="sub" style="margin-top:10px">한계를 정하는 것은 월 이용자 수가 아니라 저녁 피크의 동시 접속입니다.</p>
@@ -189,7 +214,7 @@ export BACKEND_NAMES="&lt;M5 주소&gt;:11434=m5"</pre>
     <thead><tr><th>일</th><th>누가</th><th>언제</th></tr></thead>
     <tbody>
       <tr><td>Anthropic에 리포트 학습(증류) 승인 받기 — 만 장이 차기 전에</td><td><span class="pill you">사용자</span></td><td>학습 전</td></tr>
-      <tr><td>번역을 Haiku로 바꾸기. 개인정보처리방침의 위탁 항목 확인이 먼저</td><td><span class="pill todo">세션</span></td><td>지시하시면</td></tr>
+      <tr><td>번역 Haiku 전환 준비: 개인정보처리방침 위탁 항목, 게이트웨이의 "GB10이 밀리면 Haiku로" 자동 넘김</td><td><span class="pill todo">세션</span></td><td>월 이용자 1,500명쯤</td></tr>
       <tr><td>문장 10개가 차면 리포트를 자동으로 만들기, 만들어지는 대로 보여 주기</td><td><span class="pill todo">세션</span></td><td>지시하시면</td></tr>
       <tr><td>Haiku 대화 고치기: 친구 방 25낱말 제한, 코치 방에 준비된 문제 전달</td><td><span class="pill todo">세션</span></td><td>넘침을 켜기 전</td></tr>
       <tr><td>M5 동시 처리량 재기, 이 문서의 용량 표 다시 뽑기</td><td><span class="pill todo">세션</span></td><td>M5 도착 직후</td></tr>
