@@ -105,12 +105,13 @@ code{font-family:var(--mono);font-size:.9em}
     <div class="role"><div class="machine">M5 Ultra · 맥 96GB</div><h3>바로 답해야 하는 대화</h3>
       <ul>
         <li>AI 친구·코치 대화, AI 추천 문장</li>
-        <li>사람 방 메시지 번역의 로컬 예비(주력은 Haiku)</li>
+
       </ul></div>
     <div class="role cloud"><div class="machine">Cloudflare · 기계 없음</div><h3>사람 방 자체</h3>
       <ul>
         <li>프로필·매칭·메시지 저장(D1), 사진·음성 파일(R2)</li>
         <li>금지 표현 거르기, 신고 접수, 슬랙 알림</li>
+        <li>사람 방 번역은 Haiku(12-04부터 앱 전체 번역이 Haiku)</li>
       </ul></div>
   </div>
   <h3 style="margin-top:16px">왜 이렇게 나누나</h3>
@@ -121,7 +122,7 @@ code{font-family:var(--mono);font-size:.9em}
     <li><b>사람 방은 기계가 꺼져도 살아 있어야 합니다.</b> 메시지와 파일은 Cloudflare 에 있어서 GB10·M5·M6 가 모두 꺼져도 글 메시지는 오갑니다.</li>
     <li><b>대신 GB10 이 꺼지면 막히는 것이 있습니다.</b> 음성 메시지와 사진 올리기·사진인증은 검사를 못 하면 받지 않도록 만들었습니다(거르지 못한 것은 내보내지 않음). 지도도 안 나옵니다. 지도는 R2 로 옮기면(월 약 2,700원) GB10 과 무관해집니다.</li>
   </ul>
-  <p class="note" style="margin-top:12px">PC 3090 은 서비스에 쓰지 않습니다(2026-12-04 결정 — 나누는 곳을 줄임). "사람 방 번역의 로컬 예비를 M5 에 둔다"는 제 제안입니다. 번역을 Haiku 로 바꾸는 것도 개인정보처리방침의 위탁 항목을 확인한 뒤로 미뤄 둔 상태입니다.</p>
+  <p class="note" style="margin-top:12px">PC 3090 은 서비스에 쓰지 않습니다(2026-12-04 결정 — 나누는 곳을 줄임). 번역은 12-04부터 처음부터 Haiku로 정했고, GB10·2060의 번역 모델은 지웠습니다(방침에 위탁 반영).</p>
 </section>
 
 <section>
@@ -167,6 +168,24 @@ code{font-family:var(--mono);font-size:.9em}
     <div class="step"><div class="who">본인확인</div><p>본인확인 대행사와 계약합니다. 법인 사업자등록증이 필요합니다.</p></div>
     <div class="step"><div class="who">원아웃 기준</div><p>한 번에 영구 정지할 행위와 경고부터 시작할 행위를 정해 주시면 커뮤니티 가이드와 운영자 화면에 반영합니다.</p></div>
   </div>
+</section>
+
+<section>
+  <h2>AI 친구 얼굴 사진 진행</h2>
+  <p class="sub">사람 방과는 별개지만 함께 보는 진행표입니다. 이 숫자는 페이지를 고친 시각의 것이라 저절로 바뀌지 않습니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>항목</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>전체 AI 친구·코치</td><td class="n">1,866명</td></tr>
+      <tr><td>그록으로 받아 서버에 올린 사진</td><td class="n">813장</td></tr>
+      <tr><td>PC 3090에서 그리는 중 (FLUX.2 klein 4B, 20단계)</td><td class="n">47 / 1,053장 (4%) · 12-04 01:27 기준</td></tr>
+      <tr><td>한 장 시간 · 끝날 예정</td><td class="n">약 26초 · 12-04 오전 8시 45분쯤</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain" style="margin-top:12px">
+    <li>16장 시험에서 전에 닮았던 사우디·인도 남자 10명이 서로 다르게 나와, 겉모습(얼굴형·머리·수염·체형·특징)과 옷 16가지를 지시문에 직접 적는 방식으로 전체를 돌리고 있습니다.</li>
+    <li>끝나면 나라별로 모아 보고 너무 닮았거나 어색한 사진을 다시 그린 뒤 보여 드립니다. 서버에는 보신 뒤에 올립니다.</li>
+  </ul>
 </section>
 
 <section>

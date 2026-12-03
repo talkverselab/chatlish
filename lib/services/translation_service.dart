@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../l10n/tr.dart';
-import '../state/app_state.dart';
 import '../state/progress_state.dart';
 import 'chatlish_api.dart';
 
