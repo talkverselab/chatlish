@@ -24,11 +24,18 @@ HAIR_M = ['buzz cut', 'short messy hair', 'curly hair', 'wavy medium-length hair
 HAIR_F = ['long straight hair', 'shoulder-length wavy hair', 'short bob', 'curly hair', 'hair in a ponytail', 'hair in a messy bun', 'pixie cut', 'long hair with bangs', 'braided hair', 'chin-length hair tucked behind the ears']
 BEARD = ['clean-shaven', 'clean-shaven', 'light stubble', 'a full beard', 'a moustache', 'a goatee', 'clean-shaven', 'a patchy beard']
 EXTRA = ['', '', '', 'glasses', 'round glasses', '', 'freckles', '', 'a small mole on the cheek', 'thick eyebrows', '', 'glasses', 'dimples', '', 'a gap between the front teeth', '']
+# 옷(2026-12-04 시험에서 거의 다 검은 티셔츠로 나와 넣음). 봇 id 해시의 다른 자리로 고른다.
+CLOTHES = ['a grey hoodie', 'a white t-shirt', 'a striped shirt', 'a denim jacket', 'a knit sweater', 'a plaid shirt', 'a green t-shirt',
+           'a beige cardigan', 'a polo shirt', 'a red sweatshirt', 'a button-up shirt', 'a navy jacket', 'a patterned blouse', 'a sports jersey',
+           'a yellow t-shirt', 'a light blue shirt']
 def looks(b, h):
     g = h >> 40
     parts = [FACE[g % 8], (HAIR_F if b['gender'] == 'F' else HAIR_M)[(g >> 3) % 10]]
     if b['gender'] != 'F': parts.append(BEARD[(g >> 8) % 8])
     if EXTRA[(g >> 12) % 16]: parts.append(EXTRA[(g >> 12) % 16])
+    cl = CLOTHES[(g >> 20) % 16]
+    if b['gender'] != 'F' and cl == 'a patterned blouse': cl = 'a patterned shirt'
+    parts.append('wearing ' + cl)
     bd = BUILD[(g >> 17) % 8]
     return ('short' if bd == 'petite' and b['gender'] != 'F' else bd), ', '.join(parts)
 ANGLES = ['slightly bad angle', "arm's length", 'a bit too close', 'slightly off-center']
