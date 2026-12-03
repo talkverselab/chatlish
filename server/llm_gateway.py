@@ -94,6 +94,25 @@ CARD_PROMPT = ("From this {target} practice chat, pick at most {n} expressions a
   "Return only JSON: {{\"cards\":[{{\"front\":\"\",\"back\":\"\",\"example\":\"\"}}]}}\n\nCHAT:\n{chat}")
 
 
+def haiku(system, user, max_tokens=1200, timeout=30):
+    """Claude Haiku 5.5 (2026-12-04 사용자 "처음부터 Haiku로 맡기고 돌리고 GB10에 번역모델은 지우자" — 번역·카드 추출은 Haiku).
+    표준 라이브러리만 쓰는 게이트웨이라 SDK 대신 HTTP 로 부른다. Haiku 5.5 는 temperature 를 받지 않는다."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not key:
+        raise RuntimeError("no anthropic key")
+    req = json.dumps({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
+                      "system": system, "messages": [{"role": "user", "content": user}]}).encode()
+    with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", req, {
+            "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=timeout) as r:
+        d = json.load(r)
+    return "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").strip()
+
+
+HAIKU_TR_SYSTEM = ("You translate chat messages in a language-learning app. Translate the user's message {src}into {to}. "
+                   "Keep the tone, politeness level, slang and emoji of the original. Do not explain, do not add notes, "
+                   "do not answer the message. Output only the translation.")
+
+
 def card_extract(body):
     target = LANG.get(str(body.get("targetLang") or "en"), "English")
     native = LANG.get(str(body.get("nativeLang") or "ko"), "Korean")
@@ -101,21 +120,11 @@ def card_extract(body):
     n = max(1, min(int(body.get("max") or 6), 10))
     turns = [t for t in (body.get("history") or [])[-60:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
     chat = "\n".join(("LEARNER: " if t.get("mine") else "PARTNER: ") + str(t["text"]).strip()[:600] for t in turns)
-    d, err = None, None
-    for url, mdl in (TR, TR_BACKUP):  # GB10 27B 가 안 되면 2060 4B
-        req = json.dumps({"model": mdl, "stream": False, "format": "json", "keep_alive": -1,
-                          "options": {"temperature": 0.2, "num_predict": 800, "num_ctx": ctx(url, 6144)},
-                          "messages": [{"role": "user", "content": CARD_PROMPT.format(target=target, native=native, lv=lv, n=n, chat=chat)}]}).encode()
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=60) as r:
-                d = json.load(r)
-            CARD_USED[0] = mdl
-            break
-        except Exception as e:
-            err = e
-    if d is None:
-        raise err
-    raw = json.loads((d.get("message") or {}).get("content") or "{}")
+    text = haiku("Return JSON only.", CARD_PROMPT.format(target=target, native=native, lv=lv, n=n, chat=chat), 2000, 60)
+    CARD_USED[0] = "claude-haiku-5-5"
+    a, b = text.find("{"), text.rfind("}")
+    a2, b2 = text.find("["), text.rfind("]")
+    raw = json.loads(text[a:b + 1] if a >= 0 and (a2 < 0 or a < a2) else text[a2:b2 + 1])
     cards = raw.get("cards", []) if isinstance(raw, dict) else raw
     out = []
     for c in cards if isinstance(cards, list) else []:
@@ -583,40 +592,9 @@ def translate_text(body):
             return {"text": TEXT_CACHE[key], "model": "cache", "cached": True}
         if fast and key + ("fast",) in TEXT_CACHE:
             return {"text": TEXT_CACHE[key + ("fast",)], "model": "cache", "cached": True}
-    prompt = (f"You are a professional translator into {to}. Accurately convey the meaning and nuances of the original text "
-              f"while adhering to {to} grammar, vocabulary, and cultural sensitivities. Produce only the {to} translation, "
-              f"without any additional explanations or commentary. Please translate the following text from {src} into {to}:\n\n\n{text}")
-    order = ((TR_FAST, 10), (TR, 20), (TR_BACKUP, 12)) if fast else ((TR, 20), (TR_FAST, 10), (TR_BACKUP, 12))
-    for (url, mdl), limit in order:
-        if (url, mdl) not in LOADED:
-            continue
-        req = json.dumps({"model": mdl, "stream": False, "keep_alive": -1,
-                          "options": {"temperature": 0.1, "num_predict": 600, "num_ctx": ctx(url)},
-                          "messages": [{"role": "user", "content": prompt}]}).encode()
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=limit) as r:
-                out = ((json.load(r).get("message") or {}).get("content") or "").strip()
-            if out:
-                with TR_LOCK:
-                    if len(TEXT_CACHE) > 4000:
-                        TEXT_CACHE.clear()
-                    TEXT_CACHE[key if (url, mdl) == TR else key + ("fast",)] = out
-                return {"text": out, "model": mdl}
-        except Exception:
-            pass
-    # 마지막 수단(2026-11-28): 번역 모델이 하나도 올라와 있지 않을 때(GB10 을 꺼 둔 밤 등) 2060 에 올라와 있는 대화 보조 모델로 옮긴다.
-    # 2060 은 한 번에 한 모델이라 번역 4B 를 부르면 대화 모델이 밀려나 서로 다시 올리게 된다 — 그래서 올라와 있는 것을 쓴다.
-    url, mdl = CHAT_BACKUP
-    try:
-        req = json.dumps({"model": mdl, "stream": False, "keep_alive": -1,
-                          "options": {"temperature": 0.1, "num_predict": 600, "num_ctx": ctx(url)},
-                          "messages": [{"role": "user", "content": prompt}]}).encode()
-        with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=25) as r:
-            out = ((json.load(r).get("message") or {}).get("content") or "").strip()
-        if out:
-            return {"text": out, "model": mdl}
-    except Exception:
-        pass
+    out = haiku(HAIKU_TR_SYSTEM.format(src="" if src == "the source language" else f"from {src} ", to=to), text, 1200, 25)   # 2026-12-04 부터 Haiku
+    if out:
+        return {"text": out, "model": "claude-haiku-5-5"}
     raise RuntimeError("no translation")
 
 
@@ -798,18 +776,10 @@ def translate_to_target(text, native, target, limits=(3, 2)):
               f"while adhering to {target} grammar, vocabulary, and cultural sensitivities. Produce only the {target} translation, "
               f"without any additional explanations or commentary. Please translate the following text from {src} into {target}:\n\n\n{text}")
     out = ""
-    for (url, mdl), limit in ((TR, limits[0]), (TR_BACKUP, limits[1])):  # 대화 전체가 8초 한도 — 오래 기다리지 않는다
-        if (url, mdl) not in LOADED:
-            continue
-        req = json.dumps({"model": mdl, "stream": False, "keep_alive": -1, "options": {"temperature": 0.1, "num_predict": 200, "num_ctx": ctx(url)},
-                          "messages": [{"role": "user", "content": prompt}]}).encode()
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url + "/api/chat", req, {"Content-Type": "application/json"}), timeout=limit) as r:
-                out = " ".join(((json.load(r).get("message") or {}).get("content") or "").split())
-            if out:
-                break
-        except Exception:
-            pass
+    try:   # 2026-12-04 부터 Haiku(로컬 번역 모델은 지웠다). 대화 전체가 8초 한도 — 오래 기다리지 않는다
+        out = " ".join(haiku(HAIKU_TR_SYSTEM.format(src=f"from {src} " if src != "the source language" else "", to=target), text, 600, limits[0]).split())
+    except Exception:
+        pass
     if not out:
         raise RuntimeError("no translation")
     with TR_LOCK:
@@ -1228,7 +1198,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise RuntimeError("empty")
               self._send(200, {"reply": reply, "model": model[1], "backend": name_of(model[0]), "tokens": d.get("eval_count", 0), "translated": translated,
                              "ms": int((time.time() - t0) * 1000)})
-            threading.Thread(target=pretranslate, args=(reply, native, not body.get("pro")), daemon=True).start()
+            pass   # 미리 번역은 2026-12-04 끔 — 번역이 Haiku(0.8초)라 버튼을 누를 때 만든다
             if PRESUGGEST and not coach:
                 threading.Thread(target=presuggest, args=(system, messages, reply, lang, native), daemon=True).start()
             if original:  # 파서 라우팅·룩업 수집 — 응답을 보낸 뒤 뒤에서(대화 지연 없음)
@@ -1243,7 +1213,7 @@ if __name__ == "__main__":
     if not KEY:
         sys.exit("CHATLISH_LLM_KEY 가 없음 — Doppler keys/prd 에서 주입해 실행")
     warm = {}   # 서버 주소 → 올려 둘 모델들(서버마다 스레드 하나)
-    for h in [CHAT, CHAT_SECOND, TR, TR_FAST] + [r["h"] for r in REPORT_HANDLES]:
+    for h in [CHAT, CHAT_SECOND] + [r["h"] for r in REPORT_HANDLES]:   # 번역 모델은 2026-12-04 지움(Haiku)
         if h and h[0] != BACKUP_UPSTREAM and h not in warm.setdefault(h[0], []):
             warm[h[0]].append(h)
     for url, hs in warm.items():

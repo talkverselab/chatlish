@@ -71,11 +71,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (picked != null) appState.setMyMbti(picked);
               },
             ),
-            _divider(),
-            _toggleRow(tr('번역 빠르게 (끄면 정확한 번역 · 무료는 하루 한도 있음)', 'Faster translation (off = more accurate · daily limit on free)',
-                ja: '翻訳を速く（オフで高精度翻訳 · 無料は1日の上限あり）',
-                zh: '快速翻译（关闭则为精准翻译 · 免费版每日有限额）',
-                tw: '快速翻譯（關閉則為精準翻譯 · 免費版每日有上限）'), appState.translateFast, appState.setTranslateFast),
+
             const SizedBox(height: 26),
 
             _sectionHeader(tr('구독', 'Subscription', ja: 'サブスクリプション', zh: '订阅', tw: '訂閱')),
