@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>언어교류앱 준비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 배치: 한 단 문서. 위에 결론 → 역할 그림 → 규모별 표 → 미리 만든 것 → 남은 일. 색은 앱의 틸·코랄. */
+:root{
+  --bg:#F3F6F6; --panel:#FFFFFF; --ink:#18242A; --muted:#5C6B72; --line:#D5DEDF;
+  --teal:#0C8B80; --teal-soft:#DDF1EE; --coral:#D8405B; --coral-soft:#FBE4E8; --amber:#9A6A00; --amber-soft:#F8EDCF;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10181B; --panel:#182226; --ink:#E6EEEE; --muted:#9AAAB0; --line:#2C3A3F;
+  --teal:#4FD1C2; --teal-soft:#143A37; --coral:#FF8096; --coral-soft:#44202A; --amber:#E9BE55; --amber-soft:#3B3017; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#10181B; --panel:#182226; --ink:#E6EEEE; --muted:#9AAAB0; --line:#2C3A3F;
+  --teal:#4FD1C2; --teal-soft:#143A37; --coral:#FF8096; --coral-soft:#44202A; --amber:#E9BE55; --amber-soft:#3B3017; color-scheme:dark; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px;display:flex;flex-direction:column;gap:44px}
+header .date{font-family:var(--mono);font-size:13px;color:var(--muted)}
+h1{font-size:30px;line-height:1.25;margin:6px 0 14px;font-weight:700;text-wrap:balance}
+h2{font-size:20px;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h3{font-size:15px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:17px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+section{display:flex;flex-direction:column}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-top:4px solid var(--teal)}
+.role.cloud{border-top-color:var(--coral)} .role.wait{border-top-color:var(--amber)}
+.role .machine{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.role ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--teal-soft)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.pill.done{background:var(--teal-soft);color:var(--teal)} .pill.todo{background:var(--amber-soft);color:var(--amber)} .pill.you{background:var(--coral-soft);color:var(--coral)}
+ul.plain{margin:0;padding-left:20px;max-width:68ch} ul.plain li{margin-bottom:6px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65;margin:8px 0 0}
+code{font-family:var(--mono);font-size:.9em}
+.note{border-left:4px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14.5px;max-width:72ch}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.step .who{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal)}
+.step p{margin:0;font-size:14.5px}
+@media (max-width:520px){ .step{grid-template-columns:1fr;gap:2px} h1{font-size:25px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="date">2026-12-03 · 챗리쉬</div>
+  <h1>언어교류앱 준비</h1>
+  <p class="lead">사람끼리 하는 언어 교환은 앱에 이미 들어 있고 서버 스위치로 꺼 둔 상태입니다. 켜려면 사람 수와 본인확인 계약이 필요하고, 나머지는 미리 만들어 둘 수 있는 일입니다.</p>
+  <p class="sub">표의 표시: <span class="pill done">끝남</span> 실서버에 있음 · <span class="pill todo">남음</span> 만들면 되는 일 · <span class="pill you">대표님</span> 직접 하셔야 하는 일</p>
+</header>
+
+<section>
+  <h2>켜는 조건</h2>
+  <p class="sub">이 네 가지가 차기 전에는 스위치를 켜지 않습니다.</p>
+  <div class="tablewrap"><table>
+    <tr><th>조건</th><th>지금</th><th></th></tr>
+    <tr><td>월 이용자 2,000명 이상</td><td>출시 전. 사람이 적으면 찾기 목록이 빕니다.</td><td><span class="pill todo">남음</span></td></tr>
+    <tr><td>휴대전화 본인확인 계약</td><td>지정 기관만 할 수 있어 대행사 계약이 필요합니다. 지금은 생년월을 자기 신고로 받습니다.</td><td><span class="pill you">대표님</span></td></tr>
+    <tr><td>신고를 24시간 안에 검토</td><td>운영자 화면은 있습니다. 슬랙 알림 코드를 넣었고 웹훅 주소만 등록하면 켜집니다.</td><td><span class="pill you">대표님</span></td></tr>
+    <tr><td>스토어 데이터 안전 양식·연령 등급</td><td>지금은 AI 대화 앱 기준으로 준비돼 있습니다. 켜기 전에 다시 냅니다.</td><td><span class="pill todo">남음</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>미리 만들어 둔 것</h2>
+  <p class="sub">2026-12-03에 실서버에 넣고 확인한 것입니다.</p>
+  <div class="tablewrap"><table>
+    <tr><th>항목</th><th>내용</th><th>확인</th></tr>
+    <tr><td>사진 저장소</td><td>프로필 사진을 비공개 저장소(R2 <code>chatlish-people</code>)에 둡니다. 공개 주소가 없고 서버가 권한을 확인한 뒤에만 내줍니다. 사진·프로필·계정을 지우면 파일도 같이 지웁니다.</td><td>쓰기·읽기·지우기 통과. 앱에서 올려 보는 것은 아직</td></tr>
+    <tr><td>사진인증 검토 화면</td><td>자동 비교가 판단하지 못한 건만 프로필 사진과 정면 셀카 한 장씩을 운영자가 볼 때까지 둡니다. 통과·거절을 누르면 바로 지우고, 안 눌러도 14일 뒤 지웁니다. 개인정보처리방침에 한 줄 넣었습니다(시행일 12-03).</td><td>시험 건으로 보기·거절·삭제 통과</td></tr>
+    <tr><td>올린 사진 대기열</td><td>자동 검사가 "모르겠다"고 한 사진은 다른 사람에게 보이지 않고 운영자 화면의 대기열로 갑니다. 허용하면 보이고, 지우면 삭제됩니다.</td><td>화면·경로 있음. 노출을 가리는 검사 모델은 아직 없음</td></tr>
+    <tr><td>슬랙 알림</td><td>신고 접수, AI 답변 신고, 사진인증 검토, 올린 사진 검토가 생기면 슬랙으로 한 줄을 보냅니다. 신고 내용과 이름은 보내지 않고 종류와 건수만 보냅니다.</td><td>코드 배포됨. 웹훅 주소가 없어 아직 안 보냄</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>자동 검사의 원칙</h2>
+  <p>모델이 분명히 판단한 것만 자동으로 처리하고, 판단하지 못한 것은 운영자에게 보냅니다. 제재는 한 번에 이용 정지(원아웃)이므로, 잘못 걸린 사람이 이의를 낼 수 있어야 합니다.</p>
+  <div class="tablewrap"><table>
+    <tr><th>대상</th><th>자동 검사</th><th>판단 못 하면</th><th></th></tr>
+    <tr><td>글 메시지·프로필 글</td><td>금지 표현 목록으로 올리기 전에 거릅니다.</td><td>지금은 통과. 신고가 들어오면 운영자가 봅니다.</td><td><span class="pill done">끝남</span></td></tr>
+    <tr><td>프로필 사진</td><td>얼굴이 있는지 검사합니다. 노출 검사 모델을 붙일 자리를 만들어 두었습니다.</td><td>대기열로 가고 운영자가 허용·삭제합니다.</td><td><span class="pill todo">모델 남음</span></td></tr>
+    <tr><td>사진인증</td><td>프로필 사진과 셀카를 비교합니다.</td><td>검토 화면으로 갑니다.</td><td><span class="pill done">끝남</span></td></tr>
+    <tr><td>음성 메시지(사람 방)</td><td>받아쓰기로 글로 바꾼 뒤 글과 같은 검사를 합니다. 받아쓰기 서버는 AI 방에서 이미 쓰는 것입니다.</td><td>받아쓴 글과 함께 운영자에게 보냅니다.</td><td><span class="pill todo">남음</span></td></tr>
+    <tr><td>사진 전송(사람 방)</td><td>프로필 사진과 같은 노출 검사를 씁니다.</td><td>상대에게 보내지 않고 운영자에게 보냅니다.</td><td><span class="pill todo">남음</span></td></tr>
+  </table></div>
+  <p class="note" style="margin-top:14px">자동 검사는 틀릴 수 있습니다. 노출 검사 모델은 수영복, 운동복, 아기 사진 같은 것을 잘못 잡는 일이 흔해서, 처음에는 "분명한 것만 거절, 나머지는 운영자"로 넓게 잡고 실제 오판 비율을 본 뒤 좁히는 것이 안전합니다.</p>
+</section>
+
+<section>
+  <h2>원아웃과 이의 제기</h2>
+  <ul class="plain">
+    <li><b>지금 있는 것</b>: 운영자가 신고를 처리할 때 경고·기간 정지·영구 정지를 고를 수 있고, 이용약관에 "이의 제기는 14일 안에 답변"이 적혀 있습니다. 이의는 메일로 받습니다.</li>
+    <li><b>남은 것</b>: 정지된 사람이 앱 안에서 바로 이의를 낼 수 있는 단추와, 운영자 화면에서 이의를 보고 정지를 풀거나 유지하는 칸이 없습니다. <span class="pill todo">남음</span></li>
+    <li><b>원아웃의 범위를 정해야 합니다</b>: 어떤 행위가 한 번에 영구 정지인지(예: 미성년자 대상 성적 접근, 성적 사진 전송, 금전 요구), 어떤 행위가 경고부터인지 커뮤니티 가이드에 적어야 합니다. <span class="pill you">대표님</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>켜기 전에 고칠 임시 구현</h2>
+  <div class="tablewrap"><table>
+    <tr><th>항목</th><th>지금</th><th>할 일</th></tr>
+    <tr><td>사진인증 필수</td><td>인증을 안 한 성인도 목록에 보입니다.</td><td>설정값 하나를 바꿉니다.</td></tr>
+    <tr><td>실시간 대화·알림</td><td>3초마다 서버에 묻고 푸시 알림이 없습니다.</td><td>실시간 연결과 푸시 알림을 넣습니다.</td></tr>
+    <tr><td>사람 방</td><td>글만 됩니다.</td><td>음성 먼저, 사진은 노출 검사 뒤에 엽니다.</td></tr>
+    <tr><td>노출 검사 모델</td><td>없습니다.</td><td>상업 이용이 되는 모델을 골라 GX10의 얼굴 검사 서버에 붙입니다.</td></tr>
+    <tr><td>지도</td><td>GX10 한 대에서만 나옵니다.</td><td>R2로 올립니다(전체 131GB, 월 약 2,700원).</td></tr>
+    <tr><td>GX10 서비스</td><td>사진인증·얼굴 검사·받아쓰기가 꺼져 있습니다.</td><td>말씀하시면 다시 올립니다.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>대표님이 하실 일</h2>
+  <div class="steps">
+    <div class="step"><div class="who">슬랙 알림</div><p>슬랙에서 받을 채널을 정하고 수신 웹훅(Incoming Webhook) 주소를 하나 만듭니다. 그 주소를 Doppler <code>keys/prd</code>에 <code>CHATLISH_SLACK_REPORT_WEBHOOK</code> 이름으로 넣어 주시면 서버에 등록하고 시험 알림을 보내겠습니다.</p></div>
+    <div class="step"><div class="who">본인확인</div><p>본인확인 대행사와 계약합니다. 법인 사업자등록증이 필요합니다.</p></div>
+    <div class="step"><div class="who">원아웃 기준</div><p>한 번에 영구 정지할 행위와 경고부터 시작할 행위를 정해 주시면 커뮤니티 가이드와 운영자 화면에 반영합니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>확인하지 못한 것</h2>
+  <ul class="plain">
+    <li>실제 폰에서 사진 올리기, 사진인증 배지, 대략적 위치만으로 지도가 되는지</li>
+    <li>실제 셀카로 사진인증이 통과되는지(지금 기준은 공개 초상 사진으로만 맞춘 것)</li>
+    <li>아이폰에서의 언어 교환 화면 전체</li>
+    <li>언어 교환·지도·사진인증 화면의 영어·일본어·중국어 문구(아직 한국어만)</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>
