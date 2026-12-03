@@ -64,7 +64,13 @@ class _ChatsScreenState extends State<ChatsScreen> {
     final mine = reportService.waitingCount(lang);
     if (r == null && !reportService.running && mine < ReportService.minTurns) return const SizedBox.shrink();
     final String text;
-    if (reportService.running) {
+    if (reportService.arrived && r != null) {
+      text = tr('새 대화 리포트가 도착했어요 · 눌러서 보기', 'Your new conversation report is ready · tap to view',
+          ja: '新しい会話レポートが届きました · タップして見る', zh: '新的对话报告已生成 · 点击查看', tw: '新的對話報告已產生 · 點一下查看');
+    } else if (reportService.queued) {
+      text = tr('대화 리포트 대기 중 · 만들어지면 알려 드려요', 'Report in line · we’ll let you know when it’s ready',
+          ja: '会話レポートは順番待ち · できたらお知らせします', zh: '对话报告排队中 · 生成后会通知你', tw: '對話報告排隊中 · 產生後會通知你');
+    } else if (reportService.running) {
       text = tr('대화 리포트 만드는 중… ${reportService.elapsed}초', 'Making your conversation report… ${reportService.elapsed}s',
           ja: '会話レポートを作成中… ${reportService.elapsed}秒',
           zh: '正在生成对话报告… ${reportService.elapsed} 秒',
@@ -90,6 +96,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
       child: Tappable(
         scale: 0.985,
         onTap: () {
+          reportService.ackArrived();
           if (r == null && !reportService.running && !reportService.needsUpgrade(lang)) reportService.generate(lang);
           Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportScreen()));
         },

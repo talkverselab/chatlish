@@ -852,6 +852,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
       animation: reportService,
       builder: (context, _) {
         final r = reportService.saved(widget.lang);
+        if (reportService.arrived) Future.microtask(reportService.ackArrived); // 이 화면에서 보고 있으면 도착 표시는 끈다
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -913,7 +914,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
     final s = reportService;
     final mine = s.waitingCount(widget.lang); // 아직 리포트에 쓰지 않은, 직접 쓴 문장
     final String sub;
-    if (s.running) {
+    if (s.queued) {
+      final min = (s.eta / 60).ceil();
+      sub = tr('차례를 기다리는 중이에요(앞에 ${s.ahead}장, 약 $min분). 만들어지면 알려 드려요 — 다른 화면을 쓰거나 앱을 닫아도 됩니다. chatlish+ 는 기다리지 않고 바로 받아요.',
+          'Your report is in line (${s.ahead} ahead, about $min min). We’ll let you know when it’s ready — you can use other screens or close the app. chatlish+ reports skip the line.',
+          ja: '順番待ちです（前に${s.ahead}件、約$min分）。できたらお知らせします — ほかの画面を使ってもアプリを閉じても大丈夫です。chatlish+ は待たずにすぐ受け取れます。',
+          zh: '正在排队（前面还有 ${s.ahead} 份，约 $min 分钟）。生成后会通知你 — 可以去用别的页面，也可以关闭应用。chatlish+ 无需排队，立即生成。',
+          tw: '正在排隊（前面還有 ${s.ahead} 份，約 $min 分鐘）。產生後會通知你 — 可以使用其他頁面，也可以關閉 App。chatlish+ 不必排隊，立即產生。');
+    } else if (s.running) {
       sub = tr('대화를 분석하는 중… ${s.elapsed}초 (보통 1~3분. 앱을 나갔다 와도 이어서 받아요)',
           'Analyzing your chats… ${s.elapsed}s (usually 1–3 min. You can leave the app and come back.)',
               ja: '会話を分析中… ${s.elapsed}秒(通常1〜3分。アプリを離れても続きを受け取れます)',

@@ -380,7 +380,15 @@ Limits: corrections at most 5 (most useful first), weaknesses at most 4 (pattern
 CHAT:
 {chat}"""
 REPORT_MIN = 10
-REPORTS = {}                          # id → {"t": 시각, "status": running|done|error, "result": …} — 메모리에만, 1시간 뒤 지움
+REPORTS = {}                          # id → {"t": 시각, "status": queued|running|done|error, "result": …} — 메모리에만, 끝난 뒤 24시간(대기 중인 것은 끝날 때까지)
+# 유료는 즉시, 무료는 줄(2026-12-04 사용자 "만들어지면 알려드려요로 바꾸고 유료는 즉시 받아볼 수 있게 하자").
+# 유료(pro) 리포트는 받는 즉시 만든다. 무료는 FREE_REPORT_WORKERS 건까지만 동시에 만들고 나머지는 차례를 기다린다.
+# 로컬 모델이 한 자리뿐일 때(REPORT_UPSTREAMS 없음·Sonnet 교사 꺼짐)는 유료가 만들어지는 동안 무료가 새로 시작하지 않는다.
+FREE_REPORT_WORKERS = max(1, int(os.environ.get("FREE_REPORT_WORKERS", "2")))
+FREE_Q = []                           # [(rid, body)] 선입선출
+FREE_CV = threading.Condition()
+PRO_ACTIVE = [0]
+REPORT_AVG = [60.0]                   # 리포트 한 장 평균 초(대기 시간 어림용)
 REPORT_SLOT = threading.Semaphore(1)  # 리포트는 길다(수백 토큰) — 한 번에 한 건(REPORT_UPSTREAMS 가 없을 때)
 REPORT_PICK = threading.Lock()
 
@@ -474,8 +482,24 @@ def _shadow_local(prompt, rec):
     save_pair(rec)
 
 
+def _free_worker():
+    while True:
+        with FREE_CV:
+            while not FREE_Q or (PRO_ACTIVE[0] > 0 and not REPORT_TEACHER and not REPORT_HANDLES):
+                FREE_CV.wait(5)
+            rid, body = FREE_Q.pop(0)
+        _report_run(rid, body)
+
+
 def _report_run(rid, body):
     spot = None
+    pro = bool(body.get("pro"))
+    t_run = time.time()
+    if rid in REPORTS:
+        REPORTS[rid]["status"] = "running"
+    if pro:
+        with FREE_CV:
+            PRO_ACTIVE[0] += 1
     try:
         tcode, ncode = str(body.get("targetLang") or "en"), str(body.get("nativeLang") or "ko")
         target = LANG.get(tcode) or ALL_LANG.get(tcode) or "English"
@@ -547,9 +571,15 @@ def _report_run(rid, body):
                "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "backend": "claude" if model[0].startswith("https://api.anthropic") else name_of(model[0]), "ms": int((time.time() - t0) * 1000)}
         if not out["summary"]:
             raise RuntimeError("empty")
-        REPORTS[rid].update(status="done", result=out)
+        REPORTS[rid].update(status="done", result=out, t=time.time())
+        REPORT_AVG[0] = REPORT_AVG[0] * 0.8 + (time.time() - t_run) * 0.2
     except Exception as e:
-        REPORTS[rid].update(status="error", error=type(e).__name__)
+        REPORTS[rid].update(status="error", error=type(e).__name__, t=time.time())
+    finally:
+        if pro:
+            with FREE_CV:
+                PRO_ACTIVE[0] -= 1
+                FREE_CV.notify_all()
 
 
 def report_start(body):
@@ -561,19 +591,32 @@ def report_start(body):
     if len(turns) < REPORT_MIN:
         raise ValueError("too few")
     now = time.time()
-    for k in [k for k, v in REPORTS.items() if now - v["t"] > 3600]:
+    for k in [k for k, v in REPORTS.items() if v["status"] in ("done", "error") and now - v["t"] > 86400]:
         REPORTS.pop(k, None)
     rid = os.urandom(8).hex()
-    REPORTS[rid] = {"t": now, "status": "running"}
-    threading.Thread(target=_report_run, args=(rid, body), daemon=True).start()
-    return {"id": rid, "status": "running"}
+    if body.get("pro"):
+        REPORTS[rid] = {"t": now, "t0": now, "status": "running", "pro": True}
+        threading.Thread(target=_report_run, args=(rid, body), daemon=True).start()
+        return {"id": rid, "status": "running"}
+    REPORTS[rid] = {"t": now, "t0": now, "status": "queued"}
+    with FREE_CV:
+        FREE_Q.append((rid, body))
+        FREE_CV.notify()
+    return dict(report_get({"id": rid}), id=rid)
 
 
 def report_get(body):
     r = REPORTS.get(str(body.get("id") or ""))
     if not r:
         return {"status": "gone"}
-    return {"status": r["status"], "result": r.get("result"), "error": r.get("error"), "sec": int(time.time() - r["t"])}
+    out = {"status": r["status"], "result": r.get("result"), "error": r.get("error"), "sec": int(time.time() - r.get("t0", r["t"]))}
+    if r["status"] == "queued":   # 앞에 몇 장이 있는지와 어림 대기 시간(앱이 "만들어지면 알려 드려요"에 같이 보여 준다)
+        rid = str(body.get("id") or "")
+        with FREE_CV:
+            ahead = next((i for i, (k, _) in enumerate(FREE_Q) if k == rid), 0)
+        out["ahead"] = ahead
+        out["eta"] = int((ahead / FREE_REPORT_WORKERS + 1) * REPORT_AVG[0])
+    return out
 
 
 def translate_text(body):
@@ -1212,6 +1255,8 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not KEY:
         sys.exit("CHATLISH_LLM_KEY 가 없음 — Doppler keys/prd 에서 주입해 실행")
+    for _ in range(FREE_REPORT_WORKERS):
+        threading.Thread(target=_free_worker, daemon=True).start()
     warm = {}   # 서버 주소 → 올려 둘 모델들(서버마다 스레드 하나)
     for h in [CHAT, CHAT_SECOND] + [r["h"] for r in REPORT_HANDLES]:   # 번역 모델은 2026-12-04 지움(Haiku)
         if h and h[0] != BACKUP_UPSTREAM and h not in warm.setdefault(h[0], []):

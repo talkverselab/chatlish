@@ -44,6 +44,18 @@ class ReportService extends ChangeNotifier {
   static const batch = 10;
   static const _seenKey = 'conv_report_seen_v1';
   bool running = false;
+  /// 무료 리포트가 서버에서 차례를 기다리는 중(2026-12-04 "만들어지면 알려 드려요" — 유료는 줄 없이 바로 만든다).
+  bool queued = false;
+  int ahead = 0; // 앞에 있는 리포트 수
+  int eta = 0; // 어림 대기 초
+  /// 기다리던 리포트가 방금 도착함 — 화면이 한 번 알리고 [ackArrived] 로 끈다.
+  bool arrived = false;
+  void ackArrived() {
+    if (!arrived) return;
+    arrived = false;
+    notifyListeners();
+  }
+
   int elapsed = 0; // 만드는 중 경과 초
   String? error;
   SharedPreferences? _prefs;
@@ -238,6 +250,7 @@ class ReportService extends ChangeNotifier {
           'targetLang': lang,
           'nativeLang': appState.nativeLang,
           'level': appState.level,
+          'pro': progress.tier.atLeast(Tier.pro),
           'turns': turns,
           'tz': DateTime.now().timeZoneOffset.inMinutes, // 서버가 '오늘'을 내 날짜로 센다
         }, timeout: const Duration(seconds: 20));
@@ -251,7 +264,7 @@ class ReportService extends ChangeNotifier {
       var first = true;
       while (true) {
         // 먼저 묻고, 그다음에 기다린다 — 앱이 한참 멈췄다 돌아와도 이미 끝난 결과를 바로 받는다.
-        if (!first) await Future<void>.delayed(const Duration(seconds: 4));
+        if (!first) await Future<void>.delayed(Duration(seconds: queued ? 12 : 4));
         first = false;
         elapsed = DateTime.now().difference(t0).inSeconds;
         notifyListeners();
@@ -262,7 +275,14 @@ class ReportService extends ChangeNotifier {
           g = null; // 잠깐 끊긴 것 — 다음에 다시 묻는다
         }
         final st = g?['status'];
+        final wasQueued = queued;
+        queued = st == 'queued';
+        if (queued) {
+          ahead = (g?['ahead'] as num?)?.toInt() ?? 0;
+          eta = (g?['eta'] as num?)?.toInt() ?? 0;
+        }
         if (st == 'done' && g!['result'] is Map) {
+          if (wasQueued || elapsed > 45) arrived = true; // 기다리게 한 리포트만 도착을 알린다
           await _prefs?.setString(_key(lang),
               jsonEncode({'at': DateTime.now().toIso8601String(), 'r': g['result']}));
           await _markSeen(_pendingIds(lang)); // 이번에 분석한 문장은 다음 리포트에 다시 쓰지 않는다
@@ -273,7 +293,7 @@ class ReportService extends ChangeNotifier {
           await _prefs?.remove(_pendingKey(lang));
           throw StateError('${g?['error'] ?? st}');
         }
-        if (elapsed > 3300) {
+        if (elapsed > (queued ? 86000 : 3300)) {
           await _prefs?.remove(_pendingKey(lang));
           throw TimeoutException('report');
         }
@@ -291,6 +311,7 @@ class ReportService extends ChangeNotifier {
             zh: '今天的免费报告已经生成过了，chatlish+ 可以生成更多',
             tw: '今天的免費報告已經產生過了，chatlish+ 可以產生更多');
         running = false;
+        queued = false;
         notifyListeners();
         return;
       }
@@ -301,6 +322,7 @@ class ReportService extends ChangeNotifier {
           tw: '無法產生報告（${m != null ? '伺服器 ${m.group(1)}' : '連線或分析錯誤'}），請重新產生');
     } finally {
       running = false;
+      queued = false;
       notifyListeners();
     }
   }
