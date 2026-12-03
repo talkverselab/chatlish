@@ -16,6 +16,20 @@ for name in ('PLACES', 'COACH_PLACES'):
 # 성격 한 낱말(MBTI 에서) — 사용자 2026-12-03 "나이와 지역 성격 이렇게 3개만 넣어도 다양할것 같은데"
 MOOD = {'INTJ': 'serious', 'INTP': 'thoughtful', 'ENTJ': 'confident', 'ENTP': 'witty', 'INFJ': 'gentle', 'INFP': 'dreamy', 'ENFJ': 'warm', 'ENFP': 'bubbly',
         'ISTJ': 'reserved', 'ISFJ': 'kind', 'ESTJ': 'no-nonsense', 'ESFJ': 'friendly', 'ISTP': 'laid-back', 'ISFP': 'shy', 'ESTP': 'bold', 'ESFP': 'playful'}
+# 겉모습 직접 적기 — 사용자 2026-12-03 "겉모습을 직접 적기 - 이방법밖에 없네"(나이·도시·성격만으로는 같은 나라 얼굴이 그대로 닮았다).
+# 예쁘다/잘생겼다 같은 평가는 넣지 않고, 봇 id 로 고른 중립적인 특징만 붙인다. 머리쓰개는 적지 않는다(모델이 나라에 맞춰 알아서 그림).
+FACE = ['a round face', 'a long narrow face', 'a square jaw', 'a soft chubby face', 'a thin angular face', 'a wide face with full cheeks', 'an oval face', 'a heart-shaped face']
+BUILD = ['slim', 'average build', 'stocky', 'heavyset', 'lanky', 'broad-shouldered', 'petite' , 'average build']
+HAIR_M = ['buzz cut', 'short messy hair', 'curly hair', 'wavy medium-length hair', 'receding hairline', 'side-parted hair', 'shaved head', 'thick hair pushed back', 'short hair with a fringe', 'long hair tied back']
+HAIR_F = ['long straight hair', 'shoulder-length wavy hair', 'short bob', 'curly hair', 'hair in a ponytail', 'hair in a messy bun', 'pixie cut', 'long hair with bangs', 'braided hair', 'chin-length hair tucked behind the ears']
+BEARD = ['clean-shaven', 'clean-shaven', 'light stubble', 'a full beard', 'a moustache', 'a goatee', 'clean-shaven', 'a patchy beard']
+EXTRA = ['', '', '', 'glasses', 'round glasses', '', 'freckles', '', 'a small mole on the cheek', 'thick eyebrows', '', 'glasses', 'dimples', '', 'a gap between the front teeth', '']
+def looks(b, h):
+    g = h >> 40
+    parts = [FACE[g % 8], (HAIR_F if b['gender'] == 'F' else HAIR_M)[(g >> 3) % 10]]
+    if b['gender'] != 'F': parts.append(BEARD[(g >> 8) % 8])
+    if EXTRA[(g >> 12) % 16]: parts.append(EXTRA[(g >> 12) % 16])
+    return BUILD[(g >> 17) % 8], ', '.join(parts)
 ANGLES = ['slightly bad angle', "arm's length", 'a bit too close', 'slightly off-center']
 RAW = os.path.expanduser('~/chatlish-data/avatars/raw')
 CITY = json.load(open(os.path.join(HERE, 'city_en.json'), encoding='utf-8'))
@@ -31,4 +45,6 @@ for b in bots:
     if b.get('kind') == 'coach':
         age = 22 + (h >> 16) % 29
         if (h >> 24) % 4 == 0: pl = ns['COACH_PLACES'][h % len(ns['COACH_PLACES'])]
-    w.writerow([b['id'], f"Front camera selfie of {'an' if False else 'a'} {(MOOD.get(b.get('mbti', '')) + ' ') if MOOD.get(b.get('mbti', '')) else ''}{age} year old {who} from {(city + ', ') if city else ''}{(b.get('countryEn') or 'the United States')if city else (b.get('countryEn') or 'the United States')} {pl.format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."])
+    build, lk = looks(b, h)
+    mood = MOOD.get(b.get('mbti', ''), '')
+    w.writerow([b['id'], f"Front camera selfie of a {(mood + ' ') if mood else ''}{build} {age} year old {who} with {lk}, from {(city + ', ') if city else ''}{(b.get('countryEn') or 'the United States')if city else (b.get('countryEn') or 'the United States')} {pl.format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."])
