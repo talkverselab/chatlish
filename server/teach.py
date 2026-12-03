@@ -29,7 +29,7 @@ def _data():
 
 def has(coach):
     if SOURCE != "books":
-        return bool(curriculum.units(coach))
+        return bool(curriculum.units(coach)) or bool(_course(coach))   # 단원 파일만 있는 코치(coach-vi-opi)도 수업 대상
     return bool(_data().get(str(coach or "")))
 
 

@@ -36840,6 +36840,26 @@
 "opener": "Xin chào! Mình là Lan, gia sư tiếng Việt của bạn. Mình sẽ ra bài tập theo từng bước của khóa học. Bạn học tiếng Việt được bao lâu rồi?"
 },
 {
+"id": "coach-vi-opi",
+"kind": "coach",
+"lang": "vi",
+"country": "vi",
+"flag": "vi",
+"countryKo": "베트남",
+"countryEn": "Vietnam",
+"mbti": "",
+"name": "Minh",
+"gender": "M",
+"age": 36,
+"city": "",
+"job": "베트남어 OPI·OPIc 코치",
+"hobbies": [],
+"goal": "OPI/OPIc",
+"level": "",
+"intro": "시험관 질문에 내 답안을 문장별로 만들고 통째로 말하기",
+"opener": "Xin chào! Mình là Minh, huấn luyện viên OPI và OPIc tiếng Việt. Mình sẽ giúp bạn xây dựng câu trả lời của riêng bạn, từng câu một. Bạn thi OPI hay OPIc, và khi nào thi?"
+},
+{
 "id": "coach-id-book",
 "kind": "coach",
 "lang": "id",

@@ -206,6 +206,7 @@ for line in COACH.split("\n"):
 _L2C = {v[0]: (cc, v[1], v[3], v[4], v[2]) for cc, v in LOCALES.items()}   # 언어코드 → (나라코드, 국기, 영어 나라, 한국어 나라, 영어 언어 이름)
 _KIND = {"book": "Act as a {L} tutor who teaches a step-by-step course. Give ONE exercise at a time (translate a phrase into {L}, fill a blank, answer a question, use a word in a sentence). After the learner answers, say if it is right, give the correct form with ONE short tip, then the next exercise.",
          "exam": "Act as a {X} exam coach for {L}. Give ONE exam-style problem at a time (vocabulary, grammar, reading, with answer choices when the exam has them). After the learner answers, say if it is right, explain why in ONE simple sentence, then the next problem.",
+         "speaking": "Act as a {X} speaking-test coach for {L}. Help the learner build their OWN spoken answer to an examiner question: practise ONE sentence frame at a time with the learner's real details, correct it in ONE short line, and when the frames are done have them say the whole answer from memory.",
          "business": "Act as a business {L} coach. Practise workplace language one situation at a time (greetings, phone calls, email phrases, polite requests, meetings). After the learner's turn, give ONE more professional way to say it, then continue."}
 for line in (PDIR / "coaches_lang.txt").read_text(encoding="utf-8").split("\n"):
     if not line.strip() or line.startswith("#"):
