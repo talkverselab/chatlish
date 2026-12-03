@@ -23,10 +23,19 @@ BACKUP_UPSTREAM = os.environ.get("LLM_BACKUP_UPSTREAM", "http://100.127.143.37:1
 # llama3.3:70b 는 중앙값 7.2초·8초 초과 8/20·5.0 tok/s·칸나다어 잘림 → 대화는 Gemma 4 31B.
 CHAT = (UPSTREAM, os.environ.get("LLM_MODEL", "gemma4:31b-it-qat"))              # 주력 대화
 CHAT_BACKUP = (BACKUP_UPSTREAM, os.environ.get("LLM_BACKUP_MODEL", "gemma3:4b"))  # 보조 대화(전 언어)
-TR = (UPSTREAM, os.environ.get("TR_MODEL", "translategemma:27b"))                 # 주력 번역·플래시카드
+# 2026-12-03 기계 나누기 준비(M5 Ultra 1월 도착): 번역·리포트·대화 둘째 상대를 대화 주력과 다른 서버로 돌릴 수 있게 했다.
+# 아래 환경변수를 주지 않으면 예전과 똑같이 전부 LLM_UPSTREAM 한 곳으로 간다.
+#   TR_UPSTREAM           번역·플래시카드 서버(기본 = LLM_UPSTREAM)
+#   LLM_SECOND_UPSTREAM   대화 둘째 상대 — 주력이 답을 못 하면 여기로, 그다음이 2060 보조
+#   REPORT_UPSTREAMS      리포트 서버 목록 "주소[=모델][#동시][@ctx]" 를 쉼표로. 예: http://100.84.94.23:11434#4,http://100.127.143.37:11435@4096
+#                         덜 바쁜 쪽으로 보내고, 하나도 못 쓰면 예전처럼 대화 모델로 한 번에 한 장.
+TR_UPSTREAM = os.environ.get("TR_UPSTREAM") or UPSTREAM
+SECOND_UPSTREAM = os.environ.get("LLM_SECOND_UPSTREAM", "")
+CHAT_SECOND = (SECOND_UPSTREAM, os.environ.get("LLM_SECOND_MODEL") or CHAT[1]) if SECOND_UPSTREAM else None
+TR = (TR_UPSTREAM, os.environ.get("TR_MODEL", "translategemma:27b"))                 # 주력 번역·플래시카드
 TR_BACKUP = (BACKUP_UPSTREAM, os.environ.get("TR_BACKUP_MODEL", "translategemma:4b"))
 # 빠른 번역(2026-11-28 3종 비교): GB10 12B — 2060 4B 와 속도가 같고(평균 1.0초) 품질은 더 낫다. 27B 는 평균 2.1초.
-TR_FAST = (UPSTREAM, os.environ.get("TR_FAST_MODEL", "translategemma:12b"))
+TR_FAST = (TR_UPSTREAM, os.environ.get("TR_FAST_MODEL", "translategemma:12b"))
 CJK = {"ko", "ja", "zh", "tw"}
 GB10_CTX = int(os.environ.get("LLM_CTX", "8192"))  # GB10 Ollama 의 OLLAMA_CONTEXT_LENGTH 와 같아야 한다
 
@@ -34,7 +43,34 @@ GB10_CTX = int(os.environ.get("LLM_CTX", "8192"))  # GB10 Ollama 의 OLLAMA_CONT
 def ctx(url, backup=4096):
     """컨텍스트 크기. Ollama 는 요청의 num_ctx 가 올라와 있는 것과 다르면 모델을 통째로 다시 올린다(2026-11-25 GB10 하루 22회).
     GB10 은 앱 번역·TaxQA 가 서버 기본값(8192)으로 부르므로 게이트웨이도 전부 그 값에 맞춘다. 2060 은 메모리가 작아 예전 값 유지."""
-    return GB10_CTX if url == UPSTREAM else backup
+    return CTX_BY_URL.get(url, backup)
+
+
+def _report_specs(raw):
+    out = []
+    for part in [x.strip() for x in (raw or "").split(",") if x.strip()]:
+        m = re.match(r"^(https?://[^=#@]+)(?:=([^#@]+))?(?:#(\d+))?(?:@(\d+))?$", part)
+        if not m:
+            sys.stderr.write("REPORT_UPSTREAMS: 못 읽는 항목 %r\n" % part)
+            continue
+        url = m.group(1).rstrip("/")
+        out.append({"h": (url, m.group(2) or CHAT[1]), "par": max(1, int(m.group(3) or 1)), "ctx": int(m.group(4) or 0), "busy": 0})
+    return out
+
+
+REPORT_HANDLES = _report_specs(os.environ.get("REPORT_UPSTREAMS", ""))
+for _r in REPORT_HANDLES:
+    _r["sem"] = threading.BoundedSemaphore(_r["par"])
+CTX_BY_URL = {u: GB10_CTX for u in (UPSTREAM, TR_UPSTREAM, SECOND_UPSTREAM) if u}
+for _r in REPORT_HANDLES:   # 같은 서버를 대화·번역과 같이 쓰면 그 값(다르면 모델이 다시 올라간다), 따로 쓰면 적은 값 또는 4096
+    CTX_BY_URL.setdefault(_r["h"][0], _r["ctx"] or 4096)
+NAMES = {"100.84.94.23:11434": "gb10", "100.127.143.37:11434": "2060", "100.127.143.37:11435": "3090"}
+NAMES.update(dict(x.split("=", 1) for x in os.environ.get("BACKEND_NAMES", "").split(",") if "=" in x))   # 예: 100.x.y.z:11434=m5
+
+
+def name_of(url):
+    host = re.sub(r"^https?://", "", url or "").rstrip("/")
+    return NAMES.get(host) or ("gb10" if url == UPSTREAM and not os.environ.get("BACKEND_NAMES") else host)
 
 
 PORT = int(os.environ.get("LLM_PORT", "8791"))
@@ -334,10 +370,29 @@ CHAT:
 {chat}"""
 REPORT_MIN = 10
 REPORTS = {}                          # id → {"t": 시각, "status": running|done|error, "result": …} — 메모리에만, 1시간 뒤 지움
-REPORT_SLOT = threading.Semaphore(1)  # 리포트는 길다(수백 토큰) — 한 번에 한 건
+REPORT_SLOT = threading.Semaphore(1)  # 리포트는 길다(수백 토큰) — 한 번에 한 건(REPORT_UPSTREAMS 가 없을 때)
+REPORT_PICK = threading.Lock()
+
+
+def pick_report(lang=None):
+    """리포트 상대와 그 자리(세마포어). REPORT_UPSTREAMS 가 있으면 올라와 답하는 것 가운데 덜 바쁜 쪽,
+    없거나 전부 못 쓰면 예전처럼 대화 모델(pick)로 한 번에 한 장."""
+    ok = []
+    for r in REPORT_HANDLES:
+        if time.time() - LOADED_AT.get(r["h"][0], 0) > 20:
+            refresh(r["h"][0])
+        if usable(r["h"]):
+            ok.append(r)
+    if ok:
+        with REPORT_PICK:
+            r = min(ok, key=lambda x: x["busy"] / x["par"])
+            r["busy"] += 1
+        return r["h"], r
+    return pick(lang), None
 
 
 def _report_run(rid, body):
+    spot = None
     try:
         tcode, ncode = str(body.get("targetLang") or "en"), str(body.get("nativeLang") or "ko")
         target = LANG.get(tcode) or ALL_LANG.get(tcode) or "English"
@@ -355,16 +410,31 @@ def _report_run(rid, body):
             return ("SUGGESTED: " if t.get("sug") else "LEARNER: ") + one(t["text"])
         chat = "\n".join(line(t) for t in turns)
         chat = chat[-5500:]            # num_ctx 4096 에 들어가게(프롬프트 + 답 900 토큰)
-        with REPORT_SLOT:
-            model = pick(tcode)
+        prompt = REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)
+        raw = None
+        for attempt in range(3):   # 고른 서버가 방금 죽었으면(연결 실패) 1분 빼 두고 다른 서버로 다시
+            model, spot = pick_report(tcode)
             if model is None:
                 raise RuntimeError("warming up")
-            req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
-                              "options": {"temperature": 0.2, "num_predict": 1000, "num_ctx": ctx(model[0])},
-                              "messages": [{"role": "user", "content": REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)}]})).encode()
-            t0 = time.time()
-            with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=420) as r:
-                raw = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
+            try:
+                with (spot["sem"] if spot else REPORT_SLOT):
+                    req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                                      "options": {"temperature": 0.2, "num_predict": 1000, "num_ctx": ctx(model[0])},
+                                      "messages": [{"role": "user", "content": prompt}]})).encode()
+                    t0 = time.time()
+                    with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=420) as r:
+                        raw = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
+                break
+            except (urllib.error.URLError, ConnectionError) as e:
+                if isinstance(e, urllib.error.HTTPError) or attempt == 2 or not spot:
+                    raise
+                BAD[model] = time.time() + 60
+                sys.stderr.write("%s report: %s 연결 실패 -> 다른 서버로\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), name_of(model[0])))
+            finally:
+                if spot:
+                    with REPORT_PICK:
+                        spot["busy"] -= 1
+                    spot = None
         txt = lambda v, n: " ".join(str(v or "").split())[:n]
         ax = raw.get("axes") or {}
         num = lambda v: max(0, min(100, int(float(v)))) if str(v).replace(".", "", 1).isdigit() else 0
@@ -379,7 +449,7 @@ def _report_run(rid, body):
                "wanted": [{"native": txt(w.get("native"), 240), "target": txt(w.get("target"), 240), "tip": txt(w.get("tip"), 200)}
                           for w in (raw.get("wanted") or [])[:4] if isinstance(w, dict) and txt(w.get("target"), 240)],
                "next": [txt(x, 200) for x in (raw.get("next") or [])[:3] if txt(x, 200)],
-               "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "ms": int((time.time() - t0) * 1000)}
+               "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "backend": name_of(model[0]), "ms": int((time.time() - t0) * 1000)}
         if not out["summary"]:
             raise RuntimeError("empty")
         REPORTS[rid].update(status="done", result=out)
@@ -788,7 +858,9 @@ def pick(lang=None):
     """대화·메모 모델. GB10 주력이 올라와 답하면 그것, 아니면 2060 보조, 둘 다 없으면 None(→ 503).
     이미 올라와 있는 모델로만 보낸다 — 안 올라온 모델로 보내면 요청이 끊길 때 Ollama 가 진행 중인 로딩까지 취소한다(2026-11-22 사고).
     로딩은 warmer 만 길게 기다리며 한다."""
-    for h in (CHAT, CHAT_BACKUP):
+    for h in (CHAT, CHAT_SECOND, CHAT_BACKUP):
+        if h is None:
+            continue
         if time.time() - LOADED_AT.get(h[0], 0) > 20:
             refresh(h[0])  # 실패하면 마지막으로 본 목록을 그대로 쓴다
         if usable(h):
@@ -798,7 +870,7 @@ def pick(lang=None):
 
 def warmer(url, handles):
     """2분마다 이 서버에 모델이 올라와 있는지 보고, 없으면 올린다(서버마다 스레드 하나). 로딩은 15분까지 기다리고 실패하면 5분 뒤 다시."""
-    tag = "gb10" if url == UPSTREAM else "2060"
+    tag = name_of(url)
     while True:
         try:
             if refresh(url, 10):
@@ -844,6 +916,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             return self._send(200, {"ok": True})
+        if self.path == "/v1/backends":   # 어느 일이 어느 서버로 가는지와 지금 상태(운영 점검용)
+            if not self._authed():
+                return self._send(401, {"error": "unauthorized"})
+            row = lambda h: {"server": name_of(h[0]), "model": h[1], "loaded": h in LOADED, "usable": usable(h), "ctx": ctx(h[0])}
+            return self._send(200, {
+                "chat": [row(h) for h in (CHAT, CHAT_SECOND, CHAT_BACKUP) if h],
+                "translate": [row(h) for h in (TR, TR_FAST, TR_BACKUP)],
+                "report": [dict(row(r["h"]), par=r["par"], busy=r["busy"]) for r in REPORT_HANDLES] or "chat 모델로 한 번에 한 장"})
         # 지도 타일(2026-11-26, 직접 운영): /v1/tiles/z/x/y.
         #   먼저 GB10 의 전 세계 전체 지도(planet.pmtiles, 줌 0~15, pmtiles serve 100.84.94.23:8796)를 보고,
         #   없거나 실패하면 줌 11 까지는 M6 의 world_z11(127.0.0.1:8794)로 대신한다. 없는 타일은 204.
@@ -1060,7 +1140,7 @@ class Handler(BaseHTTPRequestHandler):
               reply = " ".join((d.get("message") or {}).get("content", "").split())  # 줄바꿈·겹공백 정리
               if not reply:
                 raise RuntimeError("empty")
-              self._send(200, {"reply": reply, "model": model[1], "backend": "gb10" if model[0] == UPSTREAM else "2060", "tokens": d.get("eval_count", 0), "translated": translated,
+              self._send(200, {"reply": reply, "model": model[1], "backend": name_of(model[0]), "tokens": d.get("eval_count", 0), "translated": translated,
                              "ms": int((time.time() - t0) * 1000)})
             threading.Thread(target=pretranslate, args=(reply, native, not body.get("pro")), daemon=True).start()
             if PRESUGGEST and not coach:
@@ -1076,7 +1156,12 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not KEY:
         sys.exit("CHATLISH_LLM_KEY 가 없음 — Doppler keys/prd 에서 주입해 실행")
-    threading.Thread(target=warmer, args=(UPSTREAM, (CHAT, TR, TR_FAST)), daemon=True).start()
+    warm = {}   # 서버 주소 → 올려 둘 모델들(서버마다 스레드 하나)
+    for h in [CHAT, CHAT_SECOND, TR, TR_FAST] + [r["h"] for r in REPORT_HANDLES]:
+        if h and h[0] != BACKUP_UPSTREAM and h not in warm.setdefault(h[0], []):
+            warm[h[0]].append(h)
+    for url, hs in warm.items():
+        threading.Thread(target=warmer, args=(url, tuple(hs)), daemon=True).start()
     # 2060 은 6GB 라 한 번에 한 모델만 올라간다(2026-11-27 재설치, MAX_LOADED_MODELS=1) — 대화 보조만 올려 두고,
     # 번역 보조는 쓸 때 올라온다(그때 대화 보조가 밀려나고, 2분 안에 warmer 가 다시 올린다).
     # 2026-11-28: 평소에는 빠른 번역용 translategemma:4b 를 올려 두고, GB10 대화 모델이 안 될 때만 대화 보조(gemma3:4b)로 바꿔 올린다.
