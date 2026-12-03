@@ -7,6 +7,7 @@ export PATH=/opt/homebrew/bin:/usr/bin:/bin
 export TR_MODEL=translategemma:12b   # TaxQA 학습용으로 27B 를 내려 둠 — 사용자가 말하면 이 줄을 지운다
 # GB10-OFF: 사용자 지시(2026-11-29 14:30, TaxQA 세션 경유) "챗리쉬는 10일 동안 아무것도 안 써" — 12-09 까지 GB10 미사용, 대화·번역은 2060 gemma3:4b → Haiku
 export LLM_UPSTREAM=http://127.0.0.1:9
+export REPORT_TEACHER=1   # 2026-12-04 사용자: 만 장이 쌓일 때까지 리포트는 Sonnet, 젬마는 뒤에서 비교용(GB10 이 켜져 있을 때만)
 # 기계 나누기(2026-12-03 준비, M5 Ultra 도착 뒤 켠다 — 지금은 전부 주석). 켜려면 주소를 넣고 주석을 풀어 게이트웨이 재시작:
 #   export LLM_UPSTREAM=http://<M5 Tailscale 주소>:11434          # 대화·AI 추천 = M5
 #   export LLM_SECOND_UPSTREAM=http://100.84.94.23:11434           # M5 가 답을 못 하면 GB10 이 대화도 받음
@@ -15,4 +16,4 @@ export LLM_UPSTREAM=http://127.0.0.1:9
 #   export BACKEND_NAMES="<M5 주소>:11434=m5"
 # 상태 보기: curl -s -H "Authorization: Bearer $CHATLISH_LLM_KEY" localhost:8791/v1/backends
 cd "$(dirname "$0")"
-exec doppler run -p keys -c prd --no-check-version --only-secrets CHATLISH_LLM_KEY -- /usr/bin/python3 llm_gateway.py
+exec doppler run -p keys -c prd --no-check-version --only-secrets CHATLISH_LLM_KEY,ANTHROPIC_API_KEY -- /usr/bin/python3 llm_gateway.py

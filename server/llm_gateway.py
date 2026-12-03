@@ -393,6 +393,78 @@ def pick_report(lang=None):
     return pick(lang), None
 
 
+# ---- 리포트를 Sonnet 으로(2026-12-04 사용자 "초기 출시때 만개의 DATA가 나올때까지는 그냥 입력은 GB10과 API둘다 넣고
+# 출력은 sonnet으로 하고, 학습하고 Lora가 구축되면 우리 모델로만 가자") ----
+# REPORT_TEACHER=1 이면 사용자에게는 Sonnet 리포트를 주고, GB10 젬마(gemma4)가 올라와 있으면 같은 입력으로 뒤에서 하나 더 만든다.
+# 둘을 REPORT_PAIRS_DIR 에 한 줄씩 남긴다(계정 번호 없음, 메일·링크·긴 숫자 가림). 학습에 쓰기 전에 Anthropic 승인 확인 필요
+# (이용 정책: 사전 승인 없는 출력 학습 금지). 표준 라이브러리만 쓰는 게이트웨이라 SDK 대신 HTTP 로 부른다.
+REPORT_TEACHER = os.environ.get("REPORT_TEACHER") == "1"
+REPORT_TEACHER_MODEL = os.environ.get("REPORT_TEACHER_MODEL", "claude-sonnet-5-5")
+REPORT_PAIRS_DIR = os.path.expanduser(os.environ.get("REPORT_PAIRS_DIR", "~/chatlish-data/report_pairs"))
+PAIRS_LOCK = threading.Lock()
+_SCRUB = [(re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[메일]"), (re.compile(r"https?://\S+|www\.\S+"), "[링크]"),
+          (re.compile(r"\+?\d[\d\s().-]{6,}\d"), "[숫자]"), (re.compile(r"@\w{3,}"), "[아이디]")]
+
+
+def scrub(t):
+    for rx, sub in _SCRUB:
+        t = rx.sub(sub, t)
+    return t
+
+
+def sonnet_report(prompt):
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not key:
+        raise RuntimeError("no anthropic key")
+    req = json.dumps({"model": REPORT_TEACHER_MODEL, "max_tokens": 4000, "output_config": {"effort": "medium"},
+                      "messages": [{"role": "user", "content": prompt + "\n\nReturn only the JSON object, no other text."}]}).encode()
+    with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", req, {
+            "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=180) as r:
+        d = json.load(r)
+    if d.get("stop_reason") == "max_tokens":
+        raise RuntimeError("report cut off")
+    text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
+    a, b = text.find("{"), text.rfind("}")
+    if a < 0 or b <= a:
+        raise RuntimeError("no json")
+    return json.loads(text[a:b + 1]), d.get("model", REPORT_TEACHER_MODEL), d.get("usage") or {}
+
+
+def save_pair(rec):
+    try:
+        os.makedirs(REPORT_PAIRS_DIR, exist_ok=True)
+        with PAIRS_LOCK, open(os.path.join(REPORT_PAIRS_DIR, time.strftime("%Y-%m") + ".jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception as e:
+        sys.stderr.write("report pair save: %s\n" % e)
+
+
+def _shadow_local(prompt, rec):
+    """GB10 젬마가 올라와 있을 때만 같은 입력으로 하나 더 만든다(2060 의 작은 모델은 비교 가치가 없어 건너뜀)."""
+    try:
+        model, spot = pick_report()
+        if model is None or "gemma4" not in model[1]:
+            if spot:
+                with REPORT_PICK:
+                    spot["busy"] -= 1
+            return save_pair(rec)
+        try:
+            with (spot["sem"] if spot else REPORT_SLOT):
+                req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                                  "options": {"temperature": 0.2, "num_predict": 1000, "num_ctx": ctx(model[0])},
+                                  "messages": [{"role": "user", "content": prompt}]})).encode()
+                with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=420) as r:
+                    rec["local"] = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
+                    rec["local_model"] = model[1]
+        finally:
+            if spot:
+                with REPORT_PICK:
+                    spot["busy"] -= 1
+    except Exception as e:
+        rec["local_error"] = type(e).__name__
+    save_pair(rec)
+
+
 def _report_run(rid, body):
     spot = None
     try:
@@ -414,7 +486,19 @@ def _report_run(rid, body):
         chat = chat[-5500:]            # num_ctx 4096 에 들어가게(프롬프트 + 답 900 토큰)
         prompt = REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)
         raw = None
-        for attempt in range(3):   # 고른 서버가 방금 죽었으면(연결 실패) 1분 빼 두고 다른 서버로 다시
+        model = None
+        if REPORT_TEACHER:
+            try:
+                t0 = time.time()
+                raw, mname, usage = sonnet_report(prompt)
+                model = ("https://api.anthropic.com", mname)
+                rec = {"t": time.strftime("%Y-%m-%d %H:%M"), "target": tcode, "native": ncode, "level": str(body.get("level") or "")[:4],
+                       "prompt": scrub(prompt), "teacher": raw, "teacher_model": mname, "usage": usage}
+                threading.Thread(target=_shadow_local, args=(scrub(prompt), rec), daemon=True).start()
+            except Exception as e:
+                raw = None
+                sys.stderr.write("%s report: Sonnet 실패(%s) -> 로컬\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), e))
+        for attempt in range(0 if raw is not None else 3):   # 고른 서버가 방금 죽었으면(연결 실패) 1분 빼 두고 다른 서버로 다시
             model, spot = pick_report(tcode)
             if model is None:
                 raise RuntimeError("warming up")
@@ -451,7 +535,7 @@ def _report_run(rid, body):
                "wanted": [{"native": txt(w.get("native"), 240), "target": txt(w.get("target"), 240), "tip": txt(w.get("tip"), 200)}
                           for w in (raw.get("wanted") or [])[:4] if isinstance(w, dict) and txt(w.get("target"), 240)],
                "next": [txt(x, 200) for x in (raw.get("next") or [])[:3] if txt(x, 200)],
-               "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "backend": name_of(model[0]), "ms": int((time.time() - t0) * 1000)}
+               "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "backend": "claude" if model[0].startswith("https://api.anthropic") else name_of(model[0]), "ms": int((time.time() - t0) * 1000)}
         if not out["summary"]:
             raise RuntimeError("empty")
         REPORTS[rid].update(status="done", result=out)
