@@ -6,6 +6,7 @@ export PATH=/opt/homebrew/bin:/usr/bin:/bin
 # 다시 4096 으로 맞춰야 하면: export LLM_CTX=4096
 # GB10-OFF: 사용자 지시(2026-11-29 14:30, TaxQA 세션 경유) "챗리쉬는 10일 동안 아무것도 안 써" — 12-09 까지 GB10 미사용, 대화·번역은 2060 gemma3:4b → Haiku
 export LLM_UPSTREAM=http://127.0.0.1:9
+export LLM_BACKUP_UPSTREAM=http://127.0.0.1:9   # 2026-12-04 사용자 "2060에는 대화 보조 모델 gemma3:4b 지우자" — 2060 보조 없음(로컬이 없으면 Worker 가 Haiku 로)
 export REPORT_TEACHER=1   # 2026-12-04 사용자: 만 장이 쌓일 때까지 리포트는 Sonnet, 젬마는 뒤에서 비교용(GB10 이 켜져 있을 때만)
 # 기계 나누기(2026-12-03 준비, M5 Ultra 도착 뒤 켠다 — 지금은 전부 주석). 켜려면 주소를 넣고 주석을 풀어 게이트웨이 재시작:
 #   export LLM_UPSTREAM=http://<M5 Tailscale 주소>:11434          # 대화·AI 추천 = M5
