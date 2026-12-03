@@ -29,11 +29,13 @@ def looks(b, h):
     parts = [FACE[g % 8], (HAIR_F if b['gender'] == 'F' else HAIR_M)[(g >> 3) % 10]]
     if b['gender'] != 'F': parts.append(BEARD[(g >> 8) % 8])
     if EXTRA[(g >> 12) % 16]: parts.append(EXTRA[(g >> 12) % 16])
-    return BUILD[(g >> 17) % 8], ', '.join(parts)
+    bd = BUILD[(g >> 17) % 8]
+    return ('short' if bd == 'petite' and b['gender'] != 'F' else bd), ', '.join(parts)
 ANGLES = ['slightly bad angle', "arm's length", 'a bit too close', 'slightly off-center']
 RAW = os.path.expanduser('~/chatlish-data/avatars/raw')
 CITY = json.load(open(os.path.join(HERE, 'city_en.json'), encoding='utf-8'))
 bots = json.load(open(os.path.join(HERE, '../../assets/data/personas.json'), encoding='utf-8'))
+SALT = os.environ.get('SEED_SALT', '')   # 다시 그릴 때 다른 얼굴이 나오게 시드를 바꾼다(실행 스크립트가 id+salt 로 시드를 만든다)
 w = csv.writer(sys.stdout); w.writerow(['id', 'prompt'])
 for b in bots:
     if os.path.exists(f"{RAW}/{b['id']}.jpg"): continue
