@@ -26,6 +26,7 @@ import '../../state/progress_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/lang_flag.dart';
+import '../../widgets/pron_thumbs.dart';
 import '../../widgets/bot_avatar.dart';
 import '../../widgets/smart_image.dart';
 import '../../widgets/ui_kit.dart';
@@ -1908,16 +1909,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  for (var k = 1; k <= 5; k++)
-                    Icon(k <= m.pron ? Icons.star_rounded : Icons.star_outline_rounded,
-                        size: 13, color: m.pron >= 4 ? AppColors.teal : AppColors.coral),
-                  const SizedBox(width: 4),
-                  Text(tr('발음 ${m.pron}/5', 'Pronunciation ${m.pron}/5',
-                      ja: '発音 ${m.pron}/5',
-                      zh: '发音 ${m.pron}/5',
-                      tw: '發音 ${m.pron}/5'),
-                      style: TextStyle(
-                          fontSize: 10.5, fontWeight: FontWeight.w700, color: m.pron >= 4 ? AppColors.teal : AppColors.coral)),
+                  PronThumbs(m.pron),
                 ],
               ),
             ),

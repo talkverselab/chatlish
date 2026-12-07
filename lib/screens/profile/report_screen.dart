@@ -4,6 +4,7 @@ import '../../data/nuance_data.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/pron_service.dart';
+import '../../widgets/pron_thumbs.dart';
 import '../../services/report_service.dart';
 import '../../state/app_state.dart';
 import '../../state/progress_state.dart';
@@ -301,18 +302,15 @@ class ReportScreen extends StatelessWidget {
                         if (it.heard.isNotEmpty && it.heard != it.text)
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Text(tr('들린 말: ${it.heard} · 발음 ${it.score}/5', 'Heard: ${it.heard} · pronunciation ${it.score}/5',
-                                ja: '聞こえた言葉: ${it.heard} · 発音 ${it.score}/5',
-                                zh: '听到的:${it.heard} · 发音 ${it.score}/5',
-                                tw: '聽到的:${it.heard} · 發音 ${it.score}/5'), style: AppType.micro),
+                            child: Text(tr('들린 말: ${it.heard} · ${pronLabel(it.score)}', 'Heard: ${it.heard} · ${pronLabel(it.score)}',
+                                ja: '聞こえた言葉: ${it.heard} · ${pronLabel(it.score)}',
+                                zh: '听到的:${it.heard} · ${pronLabel(it.score)}',
+                                tw: '聽到的:${it.heard} · ${pronLabel(it.score)}'), style: AppType.micro),
                           )
                         else
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Text(tr('발음 ${it.score}/5', 'Pronunciation ${it.score}/5',
-                                ja: '発音 ${it.score}/5',
-                                zh: '发音 ${it.score}/5',
-                                tw: '發音 ${it.score}/5'), style: AppType.micro),
+                            child: Text(pronLabel(it.score), style: AppType.micro),
                           ),
                       ],
                     ),
