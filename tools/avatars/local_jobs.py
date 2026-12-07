@@ -26,11 +26,18 @@ BEARD = ['clean-shaven', 'clean-shaven', 'light stubble', 'a full beard', 'a mou
 EXTRA = ['', '', '', 'glasses', 'round glasses', '', 'freckles', '', 'a small mole on the cheek', 'thick eyebrows', '', 'glasses', 'dimples', '', 'a gap between the front teeth', '']
 # 옷(2026-12-04 시험에서 거의 다 검은 티셔츠로 나와 넣음). 봇 id 해시의 다른 자리로 고른다.
 CLOTHES = ['a grey hoodie', 'a white t-shirt', 'a striped shirt', 'a denim jacket', 'a knit sweater', 'a plaid shirt', 'a green t-shirt',
-           'a beige cardigan', 'a polo shirt', 'a red sweatshirt', 'a button-up shirt', 'a navy jacket', 'a patterned blouse', 'a sports jersey',
+           'a beige cardigan', 'a polo shirt', 'a plain red sweatshirt', 'a button-up shirt', 'a navy jacket', 'a patterned blouse', 'a plain navy sweatshirt',
            'a yellow t-shirt', 'a light blue shirt']
+# 2026-12-07 검토: 'a sports jersey'·'a red sweatshirt' 가 깨진 글자·가짜 상표가 찍힌 옷으로 나와(41장) 무늬 없는 옷으로 바꿈.
+# 나라 이름만으로는 모델이 그 나라 사람을 못 그리는 곳(2026-12-04 1차 1,053장 검토: 케냐·탄자니아·남아공 96장이 거의 다 라틴계·지중해계로 나옴)
+# — 그 나라 사람으로 적는다. 다른 나라는 지금처럼 나라 이름만.
+PEOPLE = {'Kenya': 'Black Kenyan', 'Tanzania': 'Black Tanzanian', 'South Africa': 'Black South African'}
+# 케냐·탄자니아·남아공 남자는 곧은·물결 머리를 적으면 남아시아계로 그려졌다(2026-12-04 다시 그린 96장 중 9장) — 곱슬 머리 목록을 쓴다.
+HAIR_M_AFR = ['buzz cut', 'short afro', 'shaved head', 'short twists', 'fade haircut', 'short dreadlocks', 'close-cropped hair', 'high-top fade', 'short curly afro', 'receding hairline']
 def looks(b, h):
     g = h >> 40
-    parts = [FACE[g % 8], (HAIR_F if b['gender'] == 'F' else HAIR_M)[(g >> 3) % 10]]
+    hm = HAIR_M_AFR if b.get('countryEn') in PEOPLE else HAIR_M
+    parts = [FACE[g % 8], (HAIR_F if b['gender'] == 'F' else hm)[(g >> 3) % 10]]
     if b['gender'] != 'F': parts.append(BEARD[(g >> 8) % 8])
     if EXTRA[(g >> 12) % 16]: parts.append(EXTRA[(g >> 12) % 16])
     cl = CLOTHES[(g >> 20) % 16]
@@ -43,9 +50,12 @@ RAW = os.path.expanduser('~/chatlish-data/avatars/raw')
 CITY = json.load(open(os.path.join(HERE, 'city_en.json'), encoding='utf-8'))
 bots = json.load(open(os.path.join(HERE, '../../assets/data/personas.json'), encoding='utf-8'))
 SALT = os.environ.get('SEED_SALT', '')   # 다시 그릴 때 다른 얼굴이 나오게 시드를 바꾼다(실행 스크립트가 id+salt 로 시드를 만든다)
+ONLY = set(open(os.environ['ONLY']).read().split()) if os.environ.get('ONLY') else None   # 다시 그릴 봇 id 목록 파일
 w = csv.writer(sys.stdout); w.writerow(['id', 'prompt'])
 for b in bots:
-    if os.path.exists(f"{RAW}/{b['id']}.jpg"): continue
+    if ONLY is not None:
+        if b['id'] not in ONLY: continue
+    elif os.path.exists(f"{RAW}/{b['id']}.jpg"): continue
     who, p = ('woman', 'her') if b['gender'] == 'F' else ('man', 'his')
     h = int(hashlib.md5(b['id'].encode()).hexdigest(), 16)
     age, pl = b.get('age'), ns['PLACES'][h % len(ns['PLACES'])]
@@ -56,4 +66,5 @@ for b in bots:
         if (h >> 24) % 4 == 0: pl = ns['COACH_PLACES'][h % len(ns['COACH_PLACES'])]
     build, lk = looks(b, h)
     mood = MOOD.get(b.get('mbti', ''), '')
-    w.writerow([b['id'], f"Front camera selfie of a {(mood + ' ') if mood else ''}{build} {age} year old {who} with {lk}, from {(city + ', ') if city else ''}{(b.get('countryEn') or 'the United States')if city else (b.get('countryEn') or 'the United States')} {pl.format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."])
+    nat = PEOPLE.get(b.get('countryEn'), '')
+    w.writerow([b['id'], f"Front camera selfie of a {(mood + ' ') if mood else ''}{build} {age} year old {(nat + ' ') if nat else ''}{who} with {lk}, from {(city + ', ') if city else ''}{(b.get('countryEn') or 'the United States')if city else (b.get('countryEn') or 'the United States')} {pl.format(p=p)}, {ANGLES[(h >> 8) % len(ANGLES)]}."])
