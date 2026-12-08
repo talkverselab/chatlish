@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/tr.dart';
 import '../../services/chatlish_api.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/purchase_service.dart';
 import '../../state/progress_state.dart';
@@ -170,8 +171,31 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                   style: AppType.micro.copyWith(
                       color: purchases.error != null ? AppColors.coralDeep : null)),
             ),
+            // 구독 화면에는 이용약관·개인정보처리방침 링크가 있어야 한다(App Store 3.1.2).
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
+              child: Row(
+                children: [
+                  _legalLink(tr('이용약관', 'Terms of Use', ja: '利用規約', zh: '使用条款', tw: '使用條款'), 'terms'),
+                  const SizedBox(width: 16),
+                  _legalLink(tr('개인정보처리방침', 'Privacy Policy', ja: 'プライバシーポリシー', zh: '隐私政策', tw: '隱私權政策'), 'privacy'),
+                ],
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _legalLink(String label, String page) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => launchUrl(Uri.parse('https://talkverse.uk/chatlish/$page/'), mode: LaunchMode.externalApplication),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text(label,
+            style: AppType.micro.copyWith(decoration: TextDecoration.underline, color: AppColors.inkSoft)),
       ),
     );
   }

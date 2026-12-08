@@ -398,7 +398,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
               decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(30)),
-              child: Text(t == Tier.free ? tr('Upgrade', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級') : t.label,
+              child: Text(t == Tier.free ? tr('구독하기', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級') : t.label,
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.purple)),
             ),
           ),

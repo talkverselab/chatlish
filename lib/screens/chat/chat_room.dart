@@ -735,6 +735,7 @@ class _ChatRoomState extends State<ChatRoom> {
   }
 
   Widget _headerAvatar() {
+    if (widget.bot != null) return BotAvatar(botId: widget.bot!.id, size: 36, radius: 12);
     if (widget.isPersona) {
       return Container(
         width: 36,
@@ -746,7 +747,6 @@ class _ChatRoomState extends State<ChatRoom> {
         child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 18),
       );
     }
-    if (widget.bot != null) return BotAvatar(botId: widget.bot!.id, size: 36, radius: 12);
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: SmartImage(
@@ -770,10 +770,12 @@ class _ChatRoomState extends State<ChatRoom> {
       padding: const EdgeInsets.fromLTRB(16, 7, 10, 7),
       child: Row(
         children: [
-          LangFlag(lang: widget.partnerNative, size: 15, ring: false),
-          const SizedBox(width: 3),
-          Icon(Icons.arrow_right_alt_rounded, size: 14, color: AppColors.inkFaint),
-          const SizedBox(width: 3),
+          if (widget.partnerNative != widget.myTarget) ...[
+            LangFlag(lang: widget.partnerNative, size: 15, ring: false),
+            const SizedBox(width: 3),
+            Icon(Icons.arrow_right_alt_rounded, size: 14, color: AppColors.inkFaint),
+            const SizedBox(width: 3),
+          ],
           LangFlag(lang: widget.myTarget, size: 15, ring: false),
           const SizedBox(width: 9),
           Expanded(
