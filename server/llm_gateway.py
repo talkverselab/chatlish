@@ -108,6 +108,32 @@ def haiku(system, user, max_tokens=1200, timeout=30):
     return "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").strip()
 
 
+def haiku_chat(system, messages, max_tokens=120, timeout=20):
+    """로컬 대화 모델이 없거나 꽉 찼을 때의 대화 예비(2026-12-08). 게이트웨이가 붙인 코치 단원·연습 초점이 그대로 들어간다."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not key:
+        raise RuntimeError("no anthropic key")
+    msgs = [{"role": m["role"], "content": m["content"] or "."} for m in messages]
+    if msgs and msgs[0]["role"] != "user":   # 봇 첫인사로 시작하는 방 — 첫 메시지는 user 여야 한다
+        msgs.insert(0, {"role": "user", "content": "(The chat begins.)"})
+    req = json.dumps({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
+                      "system": system, "messages": msgs}).encode()
+    with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", req, {
+            "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=timeout) as r:
+        d = json.load(r)
+    return " ".join("".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").split())
+
+
+def haiku_json(prompt, max_tokens=600, timeout=30):
+    """JSON 을 내는 작업(추천·기억 추출)의 예비 — 로컬 모델이 없을 때."""
+    text = haiku("Return one JSON object only. No prose, no code fences.", prompt, max_tokens, timeout)
+    a, b = text.find("{"), text.rfind("}")
+    return json.loads(text[a:b + 1])
+
+
+FRIEND_CLOUD_RULE = "\n\nHARD LIMIT: reply in 25 words or fewer, one or two short sentences, like a text message. No lists, no explanations."
+
+
 HAIKU_TR_SYSTEM = ("You translate chat messages in a language-learning app. Translate the user's message {src}into {to}. "
                    "Keep the tone, politeness level, slang and emoji of the original. Do not explain, do not add notes, "
                    "do not answer the message. Output only the translation.")
@@ -184,14 +210,16 @@ def memory_extract(body):
     old = ("priority: " + (json.dumps(old_key, ensure_ascii=False) if old_key else "(none)") +
            "\nevents: " + ("; ".join(old_events) or "(none)") + "\nfacts: " + ("; ".join(old_facts) or "(none)"))
     model = pick(body.get("lang"))
-    if model is None:
-        raise RuntimeError("warming up")
-    req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
-                      "options": {"temperature": 0.2, "num_predict": 380, "num_ctx": ctx(model[0])},
-                      "messages": [{"role": "user", "content": MEMORY_PROMPT.format(today=time.strftime("%B %Y"), old=old, chat=chat)}]})).encode()
-    with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=40) as r:
-        d = json.load(r)
-    raw = json.loads((d.get("message") or {}).get("content") or "{}")
+    prompt = MEMORY_PROMPT.format(today=time.strftime("%B %Y"), old=old, chat=chat)
+    if model is None:   # 로컬 모델이 없으면 Haiku(2026-12-08)
+        raw, model = haiku_json(prompt, 700), ("cloud", "claude-haiku-5-5")
+    else:
+        req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                          "options": {"temperature": 0.2, "num_predict": 380, "num_ctx": ctx(model[0])},
+                          "messages": [{"role": "user", "content": prompt}]})).encode()
+        with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=40) as r:
+            d = json.load(r)
+        raw = json.loads((d.get("message") or {}).get("content") or "{}")
     if not isinstance(raw, dict):
         raw = {}
     pr = raw.get("priority") if isinstance(raw.get("priority"), dict) else {}
@@ -706,13 +734,15 @@ def _suggest_make(body, target, native, lv, turns, ckey, last_bot):
     d = str(body.get("draft") or "").strip()[:300]
     draft = ('The learner started typing (possibly in their own language): "%s". Build the ladder for THAT meaning.\n' % d.replace('"', "'")) if d else ""
     model = pick(body.get("targetLang"))
-    if model is None:
-        raise RuntimeError("warming up")
-    req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
-                      "options": {"temperature": 0.7, "num_predict": 220, "num_ctx": ctx(model[0])},
-                      "messages": [{"role": "user", "content": SUGGEST_PROMPT.format(target=target, native=native, level=lv, chat=chat, draft=draft)}]})).encode()
-    with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=40) as r:
-        raw = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
+    prompt = SUGGEST_PROMPT.format(target=target, native=native, level=lv, chat=chat, draft=draft)
+    if model is None:   # 로컬 모델이 없으면 Haiku(2026-12-08)
+        raw, model = haiku_json(prompt, 400), ("cloud", "claude-haiku-5-5")
+    else:
+        req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
+                          "options": {"temperature": 0.7, "num_predict": 220, "num_ctx": ctx(model[0])},
+                          "messages": [{"role": "user", "content": prompt}]})).encode()
+        with urllib.request.urlopen(urllib.request.Request(model[0] + "/api/chat", req, {"Content-Type": "application/json"}), timeout=40) as r:
+            raw = json.loads((json.load(r).get("message") or {}).get("content") or "{}")
     rungs = []
     for x in (raw.get("rungs") or [])[:3]:
         band, text = str((x or {}).get("band") or "")[:2].upper(), " ".join(str((x or {}).get("text") or "").split())[:200]
@@ -1197,10 +1227,31 @@ class Handler(BaseHTTPRequestHandler):
                 system += teach.focus_block(str(body.get("focus"))[:60], str(body.get("seed") or "")[:120], body.get("turns"), target or "English", system)
         except Exception:
             return self._send(400, {"error": "bad request"})
-        if model is None:
-            return self._send(503, {"error": "warming up"})
-        if not SLOTS.acquire(timeout=4):  # 잠깐 줄 서게 하고(대부분 1~2초 안에 빈다), 4초 넘게 밀리면 503 → Worker 가 Claude 로
-            return self._send(503, {"error": "busy"})
+        if model is None or not SLOTS.acquire(timeout=4):
+            # 로컬 모델이 없거나 4초 넘게 밀리면 여기서 바로 Haiku 로(2026-12-08) — 코치 단원·연습 초점이 붙은 지시문 그대로 간다.
+            # (전에는 503 을 돌려 Worker 가 Haiku 를 불렀는데, 그 길에는 단원이 없어 코치가 즉석 문제를 냈다.) 실패하면 예전처럼 503.
+            t0 = time.time()
+            try:
+                reply = haiku_chat(system + ("" if coach and teach.has(coach) else FRIEND_CLOUD_RULE), messages, max(max_tokens, 120) if not coach else 400)
+                if not reply:
+                    raise RuntimeError("empty")
+            except Exception as e:
+                sys.stderr.write("%s cloud chat failed: %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), type(e).__name__))
+                return self._send(503, {"error": "warming up" if model is None else "busy"})
+            out = {"reply": reply, "model": "claude-haiku-5-5", "backend": "cloud", "translated": False, "ms": int((time.time() - t0) * 1000)}
+            if body.get("stream"):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                try:
+                    for o in ({"d": reply}, dict(out, done=True)):
+                        self.wfile.write(b"data: " + json.dumps(o, ensure_ascii=False).encode() + b"\n\n")
+                    self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+                return
+            return self._send(200, out)
         t0 = time.time()
         try:
             original = messages[-1]["content"] if messages[-1]["role"] == "user" else ""
