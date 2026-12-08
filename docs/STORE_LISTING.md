@@ -44,14 +44,14 @@ Chatlish(챗리쉬)는 배우는 언어로만 말하는 AI 친구와 대화하�
 ■ AI 친구와 대화
 나라도 성격도 다른 AI 친구가 일상 이야기로 말을 겁니다. 글로 써도 되고 말로 해도 됩니다.
 
-■ 막히면 ✦ 추천 문장
+■ 막히면 추천 문장
 다음에 할 말을 A2·B1·B2 세 단계로 보여 줍니다. 쓰다 만 글이 있으면 그 뜻으로 만들어 줍니다.
 
 ■ 말풍선마다 번역
 모르는 문장은 눌러서 내 언어로 봅니다.
 
 ■ 음성 메시지와 발음 점수
-마이크로 말하면 글로 바뀌어 대화에 들어가고, 발음을 5점 만점으로 보여 줍니다.
+마이크로 말하면 글로 바뀌어 대화에 들어가고, 얼마나 또렷하게 들렸는지 엄지로 알려 줍니다.
 
 ■ 학습 리포트
 내가 쓴 문장 10개가 모이면 수준, 교정, 약점, 다음 연습을 정리해 줍니다.
@@ -66,7 +66,7 @@ Chatlish(챗리쉬)는 배우는 언어로만 말하는 AI 친구와 대화하�
 화면 언어: 한국어, 영어, 일본어, 중국어(간체·번체).
 
 ■ chatlish+ (구독)
-기본 기능은 무료입니다. chatlish+ 는 추천 문장 전 단계, 리포트 무제한, 정확한 번역 무제한을 엽니다.
+기본 기능은 무료입니다. chatlish+ 는 추천 문장 전 단계와 리포트 무제한을 엽니다.
 구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신되며, 스토어의 구독 관리에서 언제든 해지할 수 있습니다.
 
 AI 친구와 AI 코치는 사람이 아니며 답이 틀릴 수 있습니다. AI 와 나눈 대화 글은 앱의 품질을 높이는 데 쓰입니다(개인정보처리방침). 시험 이름은 각 권리자의 상표이고, 이 앱은 해당 기관과 관계가 없습니다.
@@ -87,14 +87,14 @@ Chatlish is a conversation app for language learners: you chat with AI friends w
 • Talk with AI friends
 Friends from different countries, each with their own personality, start everyday conversations with you. Type or speak.
 
-• Stuck? Tap ✦
+• Stuck? Tap for a suggestion
 See your next line at three levels (A2, B1, B2). If you have started typing, it builds on what you meant.
 
 • Translate any message
 Tap under a message to read it in your language.
 
 • Voice messages with a pronunciation score
-Speak into the microphone: your words go into the chat as text and you get a score out of 5.
+Speak into the microphone: your words go into the chat as text, with a thumbs-up or thumbs-down for how clearly you came across.
 
 • Learning report
 Every ten sentences you write become a report: your level, corrections, weak points and what to practise next.
@@ -109,7 +109,7 @@ Learn 50+ languages, including English, Japanese, Chinese, Korean, Spanish, Fren
 App languages: English, Korean, Japanese, Chinese (Simplified and Traditional).
 
 • chatlish+ (subscription)
-Core features are free. chatlish+ unlocks all suggestion levels, unlimited reports and unlimited accurate translation.
+Core features are free. chatlish+ unlocks all suggestion levels and unlimited reports.
 Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period; cancel any time in your store's subscription settings.
 
 AI friends and AI coaches are not real people and can be wrong. The text of your chats with AI is used to improve the quality of the app (see the Privacy Policy). Test names are trademarks of their owners; this app is not affiliated with them.
@@ -128,14 +128,14 @@ Chatlish(チャットリッシュ)は、学習中の言語だけで話すAIフ�
 ■ AIフレンドと会話
 国も性格もちがうAIフレンドが、日常の話題で話しかけてきます。文字でも声でもOK。
 
-■ 困ったら ✦ おすすめ文
+■ 困ったら おすすめ文
 次に言うことを A2・B1・B2 の3段階で表示します。書きかけの文があれば、その意味で作ります。
 
 ■ どのメッセージも翻訳
 わからない文はタップして自分の言語で読めます。
 
 ■ 音声メッセージと発音スコア
-マイクに話すと文字になって会話に入り、発音を5点満点で表示します。
+マイクに話すと文字になって会話に入り、どれだけはっきり聞き取れたかをサムズアップで表示します。
 
 ■ 学習レポート
 自分で書いた文が10個たまると、レベル・添削・弱点・次の練習をまとめます。
@@ -150,7 +150,7 @@ Chatlish(チャットリッシュ)は、学習中の言語だけで話すAIフ�
 表示言語：日本語、英語、韓国語、中国語(簡体字・繁体字)。
 
 ■ chatlish+(サブスクリプション)
-基本機能は無料です。chatlish+ では、おすすめ文の全レベル、レポート無制限、高精度翻訳の無制限が使えます。
+基本機能は無料です。chatlish+ では、おすすめ文の全レベルとレポート無制限が使えます。
 期間終了の24時間前までに解約しない限り自動更新されます。ストアのサブスクリプション管理からいつでも解約できます。
 
 AIフレンドとAIコーチは人間ではなく、回答が間違っていることがあります。AIとの会話文はアプリの品質向上に利用します(プライバシーポリシー参照)。試験名は各権利者の商標であり、本アプリは各団体と関係ありません。
@@ -169,14 +169,14 @@ Chatlish 是一款口语应用：和只说你所学语言的 AI 朋友聊天，�
 ■ 和 AI 朋友聊天
 来自不同国家、性格各异的 AI 朋友会用日常话题和你聊。打字、语音都可以。
 
-■ 卡住了就点 ✦ 推荐句
+■ 卡住了就点 推荐句
 用 A2、B1、B2 三个级别给出你下一句可以说的话。如果你已经写了一半，会按你的意思来生成。
 
 ■ 每条消息都能翻译
 看不懂的句子，点一下就能用你的语言阅读。
 
 ■ 语音消息和发音评分
-对着麦克风说话，语音会转成文字进入对话，并给出满分 5 分的发音评分。
+对着麦克风说话，语音会转成文字进入对话，并用点赞或点踩告诉你说得是否清楚。
 
 ■ 学习报告
 每写满 10 个句子，就会整理出你的水平、纠错、弱点和下一步练习。
@@ -191,7 +191,7 @@ Chatlish 是一款口语应用：和只说你所学语言的 AI 朋友聊天，�
 界面语言：简体中文、繁体中文、英语、韩语、日语。
 
 ■ chatlish+（订阅）
-基本功能免费。chatlish+ 可解锁全部级别的推荐句、无限次报告和无限次精准翻译。
+基本功能免费。chatlish+ 可解锁全部级别的推荐句和无限次报告。
 订阅会自动续订，除非在当前周期结束前至少 24 小时取消。可随时在商店的订阅管理中取消。
 
 AI 朋友和 AI 教练不是真人，回答可能有误。你与 AI 的对话文字会用于提升应用质量（见隐私政策）。考试名称为各权利人的商标，本应用与相关机构无关。
@@ -210,14 +210,14 @@ Chatlish 是一款會話 App：和只說你所學語言的 AI 朋友聊天，在
 ■ 和 AI 朋友聊天
 來自不同國家、個性各異的 AI 朋友會用日常話題和你聊。打字、語音都可以。
 
-■ 卡住了就點 ✦ 推薦句
+■ 卡住了就點 推薦句
 用 A2、B1、B2 三個等級列出你下一句可以說的話。如果你已經寫了一半，會依你的意思來產生。
 
 ■ 每則訊息都能翻譯
 看不懂的句子，點一下就能用你的語言閱讀。
 
 ■ 語音訊息和發音評分
-對著麥克風說話，語音會轉成文字進入對話，並給出滿分 5 分的發音評分。
+對著麥克風說話，語音會轉成文字進入對話，並用讚或倒讚告訴你說得是否清楚。
 
 ■ 學習報告
 每寫滿 10 個句子，就會整理出你的程度、訂正、弱點和下一步練習。
@@ -232,7 +232,7 @@ Chatlish 是一款會話 App：和只說你所學語言的 AI 朋友聊天，在
 介面語言：繁體中文、簡體中文、英語、韓語、日語。
 
 ■ chatlish+（訂閱）
-基本功能免費。chatlish+ 可解鎖全部等級的推薦句、無限次報告和無限次精準翻譯。
+基本功能免費。chatlish+ 可解鎖全部等級的推薦句和無限次報告。
 訂閱會自動續訂，除非在目前週期結束前至少 24 小時取消。可隨時在商店的訂閱管理中取消。
 
 AI 朋友和 AI 教練不是真人，回答可能有誤。你與 AI 的對話文字會用於提升 App 品質（見隱私權政策）。檢定名稱為各權利人的商標，本 App 與相關機構無關。
@@ -292,7 +292,7 @@ Chatlish is a language-learning app. No login is needed.
 Please try:
 1. Onboarding: pick your native language and the language you are learning.
 2. "학습" tab > a coach: answer an exercise and check that feedback and the next exercise appear.
-3. "대화" tab > an AI friend: send a text message, then hold the microphone and speak in the learning language. A pronunciation score (out of 5) should appear under your message.
+3. "대화" tab > an AI friend: send a text message, then hold the microphone and speak in the learning language. A thumbs-up / thumbs-down pronunciation indicator should appear under your message.
 4. Tap "번역 보기" under an AI message.
 5. "프로필" tab > 학습 리포트 (after writing 10 sentences).
 
@@ -311,7 +311,7 @@ Contact: talkverse.lab@gmail.com
 
 ## 8. 스크린샷 목록(찍을 화면)
 
-회화 중심 순서: 1. AI 친구 대화 + 번역 2. 대화 상대 목록(얼굴 사진) 3. ✦ 표현 사다리 4. 학습 리포트 5. 플래시카드 6. 코치 수업. 언어별(한·영·일·중)로 찍는다. **얼굴 사진(12-01 이후 그록)과 GB10(리포트 품질)이 돌아온 뒤에 찍을 것** — 지금 찍으면 풍경 그림과 2060 의 틀린 리포트가 들어간다. 크기: App Store 6.9형 1320×2868(또는 1290×2796), Play 는 긴 변이 짧은 변의 2배 이하(1242×2208).
+회화 중심 순서: 1. AI 친구 대화 + 번역 2. 대화 상대 목록(얼굴 사진) 3. 표현 사다리 4. 학습 리포트 5. 플래시카드 6. 코치 수업. 언어별(한·영·일·중)로 찍는다. **얼굴 사진(12-01 이후 그록)과 GB10(리포트 품질)이 돌아온 뒤에 찍을 것** — 지금 찍으면 풍경 그림과 2060 의 틀린 리포트가 들어간다. 크기: App Store 6.9형 1320×2868(또는 1290×2796), Play 는 긴 변이 짧은 변의 2배 이하(1242×2208).
 
 하트·"매칭"·"만남" 문구가 보이는 화면은 쓰지 않는다. 언어 교환 화면을 넣는다면 목록 화면(언어 표시)만.
 
