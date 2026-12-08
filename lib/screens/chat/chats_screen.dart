@@ -10,6 +10,7 @@ import '../../services/flashcard_service.dart';
 import '../../services/memory_service.dart';
 import '../flashcards/flashcard_screen.dart';
 import '../../state/app_state.dart';
+import '../../widgets/two_pane.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/lang_flag.dart';
 import '../../widgets/smart_image.dart';
@@ -98,7 +99,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
         onTap: () {
           reportService.ackArrived();
           if (r == null && !reportService.running && !reportService.needsUpgrade(lang)) reportService.generate(lang);
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportScreen()));
+          openScreen(context, (_) => const ReportScreen());
         },
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -132,7 +133,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
       padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
       child: Tappable(
         scale: 0.985,
-        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashcardScreen())),
+        onTap: () => openScreen(context, (_) => const FlashcardScreen()),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(14)),
@@ -294,7 +295,7 @@ class _HumanRow extends StatelessWidget {
     final p = match.person;
     return Tappable(
       scale: 0.99,
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PeopleChatScreen(match: match))),
+      onTap: () => openScreen(context, (_) => PeopleChatScreen(match: match)),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
@@ -365,8 +366,7 @@ class _ThreadRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tappable(
       scale: 0.99,
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => BotRepository.byId(thread.botId) != null
+      onTap: () => openScreen(context, (_) => BotRepository.byId(thread.botId) != null
             ? botChatRoom(BotRepository.byId(thread.botId)!)
             : ChatRoom(
           title: thread.name,
@@ -375,8 +375,7 @@ class _ThreadRow extends StatelessWidget {
           partnerNative: thread.nativeLang,
           myTarget: thread.learningLang,
           online: thread.online,
-        ),
-      )),
+        )),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(

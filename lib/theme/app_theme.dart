@@ -46,6 +46,7 @@ class AppTheme {
       ),
       iconTheme: const IconThemeData(color: AppColors.ink, size: 22),
       bottomSheetTheme: const BottomSheetThemeData(
+        constraints: BoxConstraints(maxWidth: 640), // 태블릿에서 시트가 화면 끝까지 늘어나지 않게
         backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(

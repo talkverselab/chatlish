@@ -13,6 +13,7 @@ import '../../services/account_service.dart';
 import '../../models/models.dart';
 import '../../state/app_state.dart';
 import '../../state/progress_state.dart';
+import '../../widgets/two_pane.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/lang_flag.dart';
@@ -97,14 +98,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ja: '人と言語交換するにはプロフィールを作成しましょう',
                         zh: '创建资料，和真人交换语言',
                         tw: '建立個人檔案，和真人交換語言'),
-                onTap: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const ProfileEditScreen())).then((_) => setState(() {}))),
+                onTap: () => openScreen(context, (_) => const ProfileEditScreen()).then((_) => setState(() {}))),
             _divider(),
             _menuRow(context, Icons.shield_outlined, tr('안전 센터', 'Safety center', ja: '安全センター', zh: '安全中心', tw: '安全中心'), tr('이용 규칙 · 차단 목록 · 신고 내역', 'Rules · blocked list · your reports',
                 ja: '利用ルール · ブロックリスト · 通報履歴',
                 zh: '使用规则 · 屏蔽列表 · 举报记录',
                 tw: '使用規則 · 封鎖名單 · 檢舉紀錄'),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyScreen()))),
+                onTap: () => openScreen(context, (_) => const SafetyScreen())),
             _divider(),
             _menuRow(context, Icons.verified_user_outlined, tr('사진인증', 'Photo verification', ja: '写真認証', zh: '照片认证', tw: '照片認證'),
                 photoVerify.verified
@@ -119,8 +119,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ja: 'プロフィール写真が本人かセルフィーで確認 · 言語交換に必要です',
                                 zh: '用自拍确认头像是本人 · 语言交换需要',
                                 tw: '用自拍確認大頭貼是本人 · 語言交換需要'),
-                onTap: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const PhotoVerifyScreen())).then((_) => setState(() {}))),
+                onTap: () => openScreen(context, (_) => const PhotoVerifyScreen()).then((_) => setState(() {}))),
             _divider(),
             ],
             _menuRow(context, Icons.bar_chart_rounded, tr('학습 리포트', 'Learning report', ja: '学習レポート', zh: '学习报告', tw: '學習報告'),
@@ -128,8 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ja: '会話の分析 · 添削 · 弱点 · 次の練習',
                     zh: '对话分析 · 纠错 · 弱点 · 下一步练习',
                     tw: '對話分析 · 糾錯 · 弱點 · 下一步練習'),
-                onTap: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const ReportScreen()))),
+                onTap: () => openScreen(context, (_) => const ReportScreen())),
             _divider(),
             _menuRow(context, Icons.style_rounded, tr('플래시카드', 'Flashcards', ja: 'フラッシュカード', zh: '闪卡', tw: '單字卡'),
                 tr('대화에서 뽑힌 표현 복습 · 오늘 ${flashcards.due.length}장',
@@ -137,8 +135,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ja: '会話から抽出した表現を復習 · 今日 ${flashcards.due.length}枚',
                         zh: '复习对话中提取的表达 · 今天 ${flashcards.due.length} 张',
                         tw: '複習對話中擷取的表達 · 今天 ${flashcards.due.length} 張'),
-                onTap: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const FlashcardScreen())).then((_) => setState(() {}))),
+                onTap: () => openScreen(context, (_) => const FlashcardScreen()).then((_) => setState(() {}))),
             _divider(),
             _menuRow(context, Icons.psychology_alt_outlined, tr('AI 친구의 기억', "AI friend's memory", ja: 'AIフレンドの記憶', zh: 'AI朋友的记忆', tw: 'AI朋友的記憶'),
                 chatMemory.isEmpty
@@ -267,8 +264,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _scoreCard(BuildContext context) {
     return Tappable(
       scale: 0.99,
-      onTap: () => Navigator.push(
-          context, MaterialPageRoute(builder: (_) => const ReportScreen())),
+      onTap: () => openScreen(context, (_) => const ReportScreen()),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/two_pane.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../widgets/smart_image.dart';
@@ -81,7 +82,7 @@ class WelcomeScreen extends StatelessWidget {
                     label: tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始'),
                     icon: Icons.arrow_forward_rounded,
                     onTap: () => Navigator.of(context).push(
-                      _fade(const OnboardingFlow()),
+                      _fade(const CenterColumn(child: OnboardingFlow())),
                     ),
                   ),
                   const SizedBox(height: 14),

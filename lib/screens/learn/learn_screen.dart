@@ -7,6 +7,7 @@ import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
 import '../../state/app_state.dart';
+import '../../widgets/two_pane.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/lang_flag.dart';
 import '../../widgets/bot_avatar.dart';
@@ -70,7 +71,7 @@ class _LearnScreenState extends State<LearnScreen> {
 
   void _open(Bot bot) {
     appState.addMatchedBot(bot.id); // 대화 탭 목록에 방이 남는다
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => botChatRoom(bot)));
+    openScreen(context, (_) => botChatRoom(bot));
   }
 
   Future<void> _preview(Bot bot) async {
@@ -153,7 +154,7 @@ class _LearnScreenState extends State<LearnScreen> {
                   ja: '今日の復習完了',
                   zh: '今日复习完成',
                   tw: '今日複習完成'),
-                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashcardScreen())).then((_) => _changed())),
+                  () => openScreen(context, (_) => const FlashcardScreen()).then((_) => _changed())),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -161,7 +162,7 @@ class _LearnScreenState extends State<LearnScreen> {
                   ja: '添削 · 弱点 · 次の練習',
                   zh: '纠错 · 弱点 · 下一步练习',
                   tw: '糾錯 · 弱點 · 下一步練習'),
-                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportScreen()))),
+                  () => openScreen(context, (_) => const ReportScreen())),
             ),
           ]),
           const SizedBox(height: 26),

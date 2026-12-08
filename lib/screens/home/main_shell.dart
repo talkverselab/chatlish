@@ -4,6 +4,7 @@ import '../../l10n/tr.dart';
 
 import '../../services/account_service.dart';
 
+import '../../widgets/two_pane.dart';
 import '../../theme/app_colors.dart';
 import '../people/people_screen.dart';
 import '../../services/people_service.dart';
@@ -55,16 +56,14 @@ class _MainShellState extends State<MainShell> {
     final p = appState.persona;
     // 일상대화 친구는 자기 언어로 말한다 — 그 방의 학습언어 = 친구의 언어.
     final lang = p.id == 'coach' ? appState.targetLang : p.targetLang;
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => ChatRoom(
+    openScreen(context, (_) => ChatRoom(
         title: '${p.name} · ${p.tagline}',
         photoSeed: p.avatarSeed,
         isPersona: true,
         partnerNative: lang,
         myTarget: lang,
         online: true,
-      ),
-    ));
+      ));
   }
 
   static const _tabs = [
@@ -86,7 +85,7 @@ class _MainShellState extends State<MainShell> {
     ];
     final tabs = [_tabs[0], _tabs[1], if (withPeople) _tabs[2], _tabs[3]];
     final index = _index.clamp(0, pages.length - 1);
-    return Scaffold(
+    return TwoPane(master: Scaffold(
       backgroundColor: AppColors.bg,
       // 화면 언어(한국어 ↔ 영어)가 바뀌면 탭 화면을 새로 만든다 — 탭들이 const 라 그대로 두면 글자가 안 바뀐다.
       body: ListenableBuilder(
@@ -104,7 +103,7 @@ class _MainShellState extends State<MainShell> {
         likesAt: withPeople ? 2 : -1,
         onTap: (i) => setState(() => _index = i),
       ),
-    );
+    ));
   }
 }
 
