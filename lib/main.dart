@@ -15,7 +15,6 @@ import 'state/app_state.dart';
 import 'state/progress_state.dart';
 import 'theme/app_theme.dart';
 import 'screens/home/main_shell.dart';
-import 'widgets/two_pane.dart';
 import 'screens/onboarding/welcome_screen.dart';
 
 Future<void> main() async {
@@ -62,9 +61,7 @@ class TalkverseApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         // 온보딩은 1회 — 이후 실행은 저장된 설정으로 메인 셸 직행.
-        home: _startOnboarded
-            ? const MainShell()
-            : const CenterColumn(color: Color(0xFF14161B), child: WelcomeScreen()), // 태블릿: 가운데 한 기둥
+        home: _startOnboarded ? const MainShell() : const WelcomeScreen(),
       ),
     );
   }

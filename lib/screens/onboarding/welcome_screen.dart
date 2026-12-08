@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../widgets/two_pane.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../widgets/smart_image.dart';
 import '../../l10n/tr.dart';
 import '../../state/app_state.dart';
 import '../../widgets/ui_kit.dart';
@@ -24,7 +23,8 @@ class WelcomeScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // City-at-dusk hero.
-          const SmartImage(url: 'https://picsum.photos/seed/tv_city_hero/1200/2200', seed: 'cityhero'),
+          // 앱에 넣어 둔 그림(전에는 외부 주소에서 받았다 — 2026-12-08 번들로).
+          Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.cover),
           // Legibility gradient.
           Container(
             decoration: const BoxDecoration(
@@ -43,7 +43,12 @@ class WelcomeScreen extends StatelessWidget {
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
-              child: Column(
+              // 태블릿·가로 화면: 그림은 화면 가득, 글과 단추는 왼쪽 520 안에.
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const BrandMark(size: 30, onDark: true),
@@ -82,7 +87,7 @@ class WelcomeScreen extends StatelessWidget {
                     label: tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始'),
                     icon: Icons.arrow_forward_rounded,
                     onTap: () => Navigator.of(context).push(
-                      _fade(const CenterColumn(child: OnboardingFlow())),
+                      _fade(const HeroSplit(child: OnboardingFlow())),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -104,6 +109,8 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                 ],
+              ),
+              ),
               ),
             ),
           ),

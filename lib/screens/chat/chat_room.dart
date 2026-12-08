@@ -634,7 +634,8 @@ class _ChatRoomState extends State<ChatRoom> {
                   return _MessageBubble(
                       msg: m,
                       onReport: ai ? () => _reportAi(i - 1) : null,
-                      onPickCandidate: m.candidates.isEmpty ? null : (c) => _pickCandidate(m, c));
+                      onPickCandidate: m.candidates.isEmpty ? null : (c) => _pickCandidate(m, c),
+                      practiceLang: (m.mine && m.audioPath != null && (m.translation ?? '').isNotEmpty) ? widget.myTarget : null);
                 },
               ),
             ),
@@ -1712,7 +1713,10 @@ class _SparkleButtonState extends State<_SparkleButton> with SingleTickerProvide
 }
 
 class _MessageBubble extends StatefulWidget {
-  const _MessageBubble({required this.msg, this.onReport, this.onPickCandidate});
+  const _MessageBubble({required this.msg, this.onReport, this.onPickCandidate, this.practiceLang});
+
+  /// 모국어로 말해 학습 언어로 옮겨진 음성 메시지에 "발음 연습에 넣기" 단추를 보일 때의 학습 언어(없으면 안 보임).
+  final String? practiceLang;
 
   /// 발음 후보 고르기(null = 둘 다 아님).
   final void Function(String?)? onPickCandidate;
@@ -1913,6 +1917,48 @@ class _MessageBubbleState extends State<_MessageBubble> {
                 ],
               ),
             ),
+          if (mine && widget.practiceLang != null && m.text.isNotEmpty)
+            Builder(builder: (context) {
+              // 모국어로 말한 것을 학습 언어로 옮겨 준 문장 — 발음 연습 목록(학습 리포트)에 넣어 따라 말해 보게 한다.
+              final lang = widget.practiceLang!;
+              final added = pron.items.any((x) => x.lang == lang && x.text == m.text);
+              final color = added ? AppColors.inkFaint : AppColors.teal;
+              return Padding(
+                padding: const EdgeInsets.only(top: 4, right: 2),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: added
+                      ? null
+                      : () {
+                          pron.add(PronItem(lang, m.text, m.translation ?? '', 0, DateTime.now().millisecondsSinceEpoch));
+                          setState(() {});
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                              behavior: SnackBarBehavior.floating,
+                              duration: const Duration(seconds: 2),
+                              content: Text(tr('발음 연습에 넣었어요 · 학습 리포트에서 듣고 따라 해 보세요', 'Added to pronunciation practice · listen and repeat in your report',
+                                  ja: '発音練習に追加しました · 学習レポートで聞いて練習できます',
+                                  zh: '已加入发音练习 · 可在学习报告中跟读',
+                                  tw: '已加入發音練習 · 可在學習報告中跟讀'))));
+                        },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: added ? AppColors.surfaceAlt : AppColors.tealSoft,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(added ? Icons.check_rounded : Icons.record_voice_over_rounded, size: 13, color: color),
+                      const SizedBox(width: 4),
+                      Text(
+                          added
+                              ? tr('발음 연습에 넣음', 'In pronunciation practice', ja: '発音練習に追加済み', zh: '已在发音练习中', tw: '已在發音練習中')
+                              : tr('발음 연습에 넣기', 'Add to pronunciation practice', ja: '発音練習に追加', zh: '加入发音练习', tw: '加入發音練習'),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+                    ]),
+                  ),
+                ),
+              );
+            }),
           if (mine && widget.onPickCandidate != null && m.candidates.isNotEmpty)
             Container(
               margin: const EdgeInsets.only(top: 6),

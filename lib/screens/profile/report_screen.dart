@@ -302,7 +302,9 @@ class ReportScreen extends StatelessWidget {
                         if (it.heard.isNotEmpty && it.heard != it.text)
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Text(tr('들린 말: ${it.heard} · ${pronLabel(it.score)}', 'Heard: ${it.heard} · ${pronLabel(it.score)}',
+                            child: Text(it.score == 0
+                                ? tr('내가 한 말: ${it.heard}', 'You said: ${it.heard}', ja: '言ったこと: ${it.heard}', zh: '你说的:${it.heard}', tw: '你說的:${it.heard}')
+                                : tr('들린 말: ${it.heard} · ${pronLabel(it.score)}', 'Heard: ${it.heard} · ${pronLabel(it.score)}',
                                 ja: '聞こえた言葉: ${it.heard} · ${pronLabel(it.score)}',
                                 zh: '听到的:${it.heard} · ${pronLabel(it.score)}',
                                 tw: '聽到的:${it.heard} · ${pronLabel(it.score)}'), style: AppType.micro),

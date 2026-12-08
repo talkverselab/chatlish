@@ -127,3 +127,60 @@ class _EmptyDetail extends StatelessWidget {
     );
   }
 }
+
+
+/// 온보딩처럼 한 기둥짜리 화면을 넓은 가로 화면에 맞춘다: 왼쪽은 그림과 한 줄 소개, 오른쪽은 내용.
+/// 세로 태블릿(900 미만)은 가운데 한 기둥, 폰은 그대로.
+class HeroSplit extends StatelessWidget {
+  final Widget child;
+  const HeroSplit({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final w = mq.size.width;
+    if (w < 900 || w < mq.size.height) return CenterColumn(child: child);
+    final right = (w * 0.5).clamp(480.0, 640.0);
+    return Material(
+      color: AppColors.bg,
+      child: Row(
+      children: [
+        Expanded(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.cover),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x33000000), Color(0x66101018), Color(0xF20E0F14)],
+                    stops: [0.0, 0.45, 0.9],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(32 + mq.padding.left, 32 + mq.padding.top, 32, 40 + mq.padding.bottom),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      tr('그냥 대화하세요.\n말하면서 늡니다.', 'Just talk.\nLearn as you go.',
+                          ja: 'とにかく話そう。\n話すほど上達します。', zh: '尽管聊吧。\n边说边进步。', tw: '盡管聊吧。\n邊說邊進步。'),
+                      style: const TextStyle(
+                          color: Colors.white, fontSize: 34, height: 1.18, fontWeight: FontWeight.w800, letterSpacing: -0.8),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(width: right, child: _pane(mq, right, 0, mq.padding.right, child)),
+      ],
+    ),
+    );
+  }
+}
