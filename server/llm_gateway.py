@@ -603,6 +603,11 @@ def _report_run(rid, body):
                 model = ("https://api.anthropic.com", mname)
                 rec = {"t": time.strftime("%Y-%m-%d %H:%M"), "target": tcode, "native": ncode, "level": str(body.get("level") or "")[:4],
                        "prompt": scrub(prompt), "teacher": raw, "teacher_model": mname, "usage": usage}
+                if not body.get("nolog"):      # Claude 출력 보관(2026-12-10 — Haiku 가 아닌 출력은 DB 에). 빼 달라는 계정은 Worker 가 nolog 로 알린다
+                    threading.Thread(target=lambda: _try(_spend_post, "claudelog-add", {
+                        "kind": "report", "model": mname, "lang": tcode, "native": ncode, "level": rec["level"], "input": rec["prompt"],
+                        "output": json.dumps(raw, ensure_ascii=False), "tout": usage.get("output_tokens", 0),
+                        "tin": usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) + usage.get("cache_read_input_tokens", 0)}, 20), daemon=True).start()
                 threading.Thread(target=_shadow_local, args=(scrub(prompt), rec), daemon=True).start()
             except Exception as e:
                 raw = None

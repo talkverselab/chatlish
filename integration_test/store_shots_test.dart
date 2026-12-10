@@ -240,7 +240,11 @@ void main() {
         await idle(2500);
         await shot(name);
         if (!wide) {
-          await tester.pageBack();
+          if (back.evaluate().isNotEmpty) {
+            await tester.tap(back.last, warnIfMissed: false);
+          } else {
+            tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          }
           await idle(1200);
         }
       } else {
