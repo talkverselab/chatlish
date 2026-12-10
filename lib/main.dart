@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n/tr.dart';
 import 'package:flutter/services.dart';
 
 import 'data/bot_repository.dart';
@@ -60,6 +61,8 @@ class TalkverseApp extends StatelessWidget {
         title: 'Chatlish',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
+        // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(2026-12-10).
+        builder: (context, child) => Directionality(textDirection: uiRtl ? TextDirection.rtl : TextDirection.ltr, child: child ?? const SizedBox.shrink()),
         // 온보딩은 1회 — 이후 실행은 저장된 설정으로 메인 셸 직행.
         home: _startOnboarded ? const MainShell() : const WelcomeScreen(),
       ),

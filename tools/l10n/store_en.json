@@ -1,0 +1,26 @@
+{
+ "appInfoId": "e041dc70-90be-4a40-b8e6-f8a7f44a6746",
+ "en": {
+  "description": "Just talk. Learn as you go.\n\nChatlish is a conversation app for language learners: you chat with AI friends who only speak the language you are learning.\n\n• Talk with AI friends\nFriends from different countries, each with their own personality, start everyday conversations with you. Type or speak.\n\n• Stuck? Tap for a suggestion\nSee your next line at three levels (A2, B1, B2). If you have started typing, it builds on what you meant.\n\n• Translate any message\nTap under a message to read it in your language.\n\n• Voice messages with a pronunciation score\nSpeak into the microphone: your words go into the chat as text, with a thumbs-up or thumbs-down for how clearly you came across.\n\n• Learning report\nEvery ten sentences you write become a report: your level, corrections, weak points and what to practise next.\n\n• Flashcards\nExpressions from your chats become cards that come back at spaced intervals.\n\n• Lessons when you want them\nCoaches for business, travel and interviews, and tutors by level, give you one thing to practise at a time and grade it on the spot. There are also practice coaches for well-known language tests.\n\nLearn 50+ languages, including English, Japanese, Chinese, Korean, Spanish, French and German.\nApp languages: English, Korean, Japanese, Chinese (Simplified and Traditional).\n\n• chatlish+ (subscription)\nCore features are free. chatlish+ unlocks all suggestion levels and unlimited reports.\nSubscriptions renew automatically unless cancelled at least 24 hours before the end of the period; cancel any time in your store's subscription settings.\n\nAI friends and AI coaches are not real people and can be wrong. The text of your chats with AI is used to improve the quality of the app (see the Privacy Policy). Test names are trademarks of their owners; this app is not affiliated with them.\n\nTerms https://talkverse.uk/chatlish/terms/\nPrivacy https://talkverse.uk/chatlish/privacy/",
+  "keywords": "language,speaking,conversation,AI tutor,chat,English,Korean,Japanese,Spanish,pronunciation,translate",
+  "promotionalText": null,
+  "whatsNew": null,
+  "supportUrl": "https://chatlish.talkverse.uk/",
+  "marketingUrl": "https://chatlish.talkverse.uk/",
+  "name": "Chatlish - AI Language Chat",
+  "subtitle": "Just talk. Learn as you go.",
+  "privacyPolicyUrl": "https://talkverse.uk/chatlish/privacy/",
+  "sub_6844383290": {
+   "name": "chatlish+ Yearly",
+   "description": "All suggestion levels, unlimited reports"
+  },
+  "sub_6844383334": {
+   "name": "chatlish+ Monthly",
+   "description": "All suggestion levels, unlimited reports"
+  },
+  "group": {
+   "name": "chatlish+",
+   "customAppName": null
+  }
+ }
+}

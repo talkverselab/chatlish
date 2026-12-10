@@ -134,7 +134,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     'Review expressions from your chats · ${flashcards.due.length} due today',
                         ja: '会話から抽出した表現を復習 · 今日 ${flashcards.due.length}枚',
                         zh: '复习对话中提取的表达 · 今天 ${flashcards.due.length} 张',
-                        tw: '複習對話中擷取的表達 · 今天 ${flashcards.due.length} 張'),
+                        tw: '複習對話中擷取的表達 · 今天 ${flashcards.due.length} 張', /*L10N*/ x: {'ar': 'راجع تعابير من محادثاتك · ${flashcards.due.length} مستحقة اليوم', 'de': 'Ausdrücke aus deinen Chats wiederholen · ${flashcards.due.length} heute fällig', 'el': 'Επανάληψη εκφράσεων από τις συνομιλίες σου · ${flashcards.due.length} για σήμερα', 'es': 'Repasa expresiones de tus chats · ${flashcards.due.length} para hoy', 'fa': 'مرور عبارت‌های گفت‌وگوهایتان · ${flashcards.due.length} کارت برای امروز', 'fil': 'I-review ang mga expression mula sa mga chat mo · ${flashcards.due.length} ang due ngayon', 'fr': 'Révise les expressions de tes discussions · ${flashcards.due.length} à revoir aujourd’hui', 'hi': 'अपनी चैट के एक्सप्रेशन रिव्यू करें · आज ${flashcards.due.length} बाक़ी', 'hu': 'Ismételd át a beszélgetéseid kifejezéseit · ma ${flashcards.due.length} esedékes', 'id': 'Ulang ekspresi dari obrolanmu · ${flashcards.due.length} jatuh tempo hari ini', 'it': 'Ripassa le espressioni delle tue chat · ${flashcards.due.length} da fare oggi', 'pl': 'Powtarzaj wyrażenia ze swoich rozmów · na dziś: ${flashcards.due.length}', 'pt': 'Revise expressões das suas conversas · ${flashcards.due.length} para hoje', 'ru': 'Повторяй выражения из своих чатов · на сегодня: ${flashcards.due.length}', 'th': 'ทบทวนสำนวนจากแชตของคุณ · ครบกำหนดวันนี้ ${flashcards.due.length} ใบ', 'tr': 'Sohbetlerindeki ifadeleri tekrar et · bugün ${flashcards.due.length} kart', 'vi': 'Ôn các cách diễn đạt từ cuộc trò chuyện của bạn · ${flashcards.due.length} thẻ cần ôn hôm nay'} /*END*/),
                 onTap: () => openScreen(context, (_) => const FlashcardScreen()).then((_) => setState(() {}))),
             _divider(),
             _menuRow(context, Icons.psychology_alt_outlined, tr('AI 친구의 기억', "AI friend's memory", ja: 'AIフレンドの記憶', zh: 'AI朋友的记忆', tw: 'AI朋友的記憶'),
@@ -191,7 +191,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Center(
               child: Text(
                   '${tr('AI 코치와 AI 친구는 사람이 아니며 답이 틀릴 수 있어요.', 'AI coaches and AI friends are not people, and their answers can be wrong.', ja: 'AIコーチとAIフレンドは人間ではなく、答えが間違っていることがあります。', zh: 'AI教练和AI朋友不是真人，回答可能有误。', tw: 'AI教練和AI朋友不是真人，回答可能有誤。')}\n'
-                  '${account.id == null ? '' : tr('계정 번호 ${account.id} · ', 'Account no. ${account.id} · ', ja: 'アカウント番号 ${account.id} · ', zh: '账号编号 ${account.id} · ', tw: '帳號編號 ${account.id} · ')}Chatlish',
+                  '${account.id == null ? '' : tr('계정 번호 ${account.id} · ', 'Account no. ${account.id} · ', ja: 'アカウント番号 ${account.id} · ', zh: '账号编号 ${account.id} · ', tw: '帳號編號 ${account.id} · ', /*L10N*/ x: {'ar': 'رقم الحساب ${account.id} · ', 'de': 'Konto-Nr. ${account.id} · ', 'el': 'Αρ. λογαριασμού ${account.id} · ', 'es': 'Cuenta n.º ${account.id} · ', 'fa': 'شمارهٔ حساب ${account.id} · ', 'fil': 'Account no. ${account.id} · ', 'fr': 'Compte n° ${account.id} · ', 'hi': 'अकाउंट नं. ${account.id} · ', 'hu': 'Fiókszám: ${account.id} · ', 'id': 'No. akun ${account.id} · ', 'it': 'Account n. ${account.id} · ', 'pl': 'Konto nr ${account.id} · ', 'pt': 'Conta nº ${account.id} · ', 'ru': 'Аккаунт № ${account.id} · ', 'th': 'บัญชีเลขที่ ${account.id} · ', 'tr': 'Hesap no. ${account.id} · ', 'vi': 'Số tài khoản ${account.id} · '} /*END*/)}Chatlish',
                   textAlign: TextAlign.center,
                   style: AppType.micro.copyWith(color: AppColors.inkFaint, height: 1.6)),
             ),
@@ -415,7 +415,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         "You're on ${t.label} — ${t.price}/mo · change your plan here",
                         ja: '現在 ${t.label} プラン — ${t.price}/月 · プランの変更はこちら',
                         zh: '当前为 ${t.label} 方案 — ${t.price}/月 · 在这里更改方案',
-                        tw: '目前為 ${t.label} 方案 — ${t.price}/月 · 在這裡變更方案'),
+                        tw: '目前為 ${t.label} 方案 — ${t.price}/月 · 在這裡變更方案', /*L10N*/ x: {'ar': 'أنت على ${t.label} — ${t.price}/شهريًا · غيّر خطتك من هنا', 'de': 'Du nutzt ${t.label} — ${t.price}/Monat · hier kannst du deinen Tarif ändern', 'el': 'Έχεις το ${t.label} — ${t.price}/μήνα · άλλαξε το πρόγραμμά σου εδώ', 'es': 'Tienes ${t.label} — ${t.price}/mes · cambia tu plan aquí', 'fa': 'طرح شما ${t.label} است — ماهی ${t.price} · طرحتان را از اینجا تغییر دهید', 'fil': 'Naka-${t.label} ka — ${t.price}/buwan · palitan ang plan mo rito', 'fr': 'Tu as ${t.label} — ${t.price}/mois · change d’offre ici', 'hi': 'आप ${t.label} पर हैं — ${t.price}/माह · यहाँ अपना प्लान बदलें', 'hu': 'Jelenlegi csomagod: ${t.label} — ${t.price}/hó · itt módosíthatod', 'id': 'Kamu memakai ${t.label} — ${t.price}/bln · ubah paketmu di sini', 'it': 'Hai ${t.label} — ${t.price}/mese · cambia piano qui', 'pl': 'Masz plan ${t.label} — ${t.price}/mies. · tutaj zmienisz plan', 'pt': 'Você está no ${t.label} — ${t.price}/mês · mude seu plano aqui', 'ru': 'У тебя ${t.label} — ${t.price}/мес. · изменить план можно здесь', 'th': 'คุณใช้ ${t.label} อยู่ — ${t.price}/เดือน · เปลี่ยนแพ็กเกจได้ที่นี่', 'tr': 'Planın: ${t.label} — aylık ${t.price} · planını buradan değiştir', 'vi': 'Bạn đang dùng ${t.label} — ${t.price}/tháng · đổi gói tại đây'} /*END*/),
                 style: const TextStyle(fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w500, color: AppColors.ink)),
           ),
         ],
@@ -485,7 +485,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           behavior: SnackBarBehavior.floating, content: Text(tr('talkverse.uk/chatlish/$page 를 브라우저에서 열어 주세요', 'Please open talkverse.uk/chatlish/$page in your browser',
               ja: 'ブラウザで talkverse.uk/chatlish/$page を開いてください',
               zh: '请在浏览器中打开 talkverse.uk/chatlish/$page',
-              tw: '請在瀏覽器中開啟 talkverse.uk/chatlish/$page'))));
+              tw: '請在瀏覽器中開啟 talkverse.uk/chatlish/$page', /*L10N*/ x: {'ar': 'يُرجى فتح talkverse.uk/chatlish/$page في متصفحك', 'de': 'Bitte öffne talkverse.uk/chatlish/$page in deinem Browser', 'el': 'Άνοιξε το talkverse.uk/chatlish/$page στον browser σου', 'es': 'Abre talkverse.uk/chatlish/$page en tu navegador', 'fa': 'لطفاً talkverse.uk/chatlish/$page را در مرورگرتان باز کنید', 'fil': 'Pakibuksan ang talkverse.uk/chatlish/$page sa browser mo', 'fr': 'Ouvre talkverse.uk/chatlish/$page dans ton navigateur', 'hi': 'कृपया अपने ब्राउज़र में talkverse.uk/chatlish/$page खोलें', 'hu': 'Nyisd meg a böngésződben: talkverse.uk/chatlish/$page', 'id': 'Buka talkverse.uk/chatlish/$page di browsermu', 'it': 'Apri talkverse.uk/chatlish/$page nel browser', 'pl': 'Otwórz talkverse.uk/chatlish/$page w przeglądarce', 'pt': 'Abra talkverse.uk/chatlish/$page no seu navegador', 'ru': 'Открой в браузере talkverse.uk/chatlish/$page', 'th': 'โปรดเปิด talkverse.uk/chatlish/$page ในเบราว์เซอร์', 'tr': 'Lütfen tarayıcında talkverse.uk/chatlish/$page adresini aç', 'vi': 'Bạn vui lòng mở talkverse.uk/chatlish/$page trong trình duyệt'} /*END*/))));
     }
   }
 
@@ -556,7 +556,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   if (chatMemory.key.isNotEmpty || chatMemory.events.isNotEmpty) tr('★ 항상 기억하는 것', '★ Always remembered', ja: '★ いつも覚えていること', zh: '★ 一直记住的事', tw: '★ 一直記住的事'),
                   for (final s in ChatMemory.slots)
                     if (chatMemory.key[s.$1] != null) '• ${s.$2}: ${chatMemory.key[s.$1]}',
-                  for (final e in chatMemory.events) tr('• 큰 일: $e', '• Big event: $e', ja: '• 大きな出来事: $e', zh: '• 大事: $e', tw: '• 大事: $e'),
+                  for (final e in chatMemory.events) tr('• 큰 일: $e', '• Big event: $e', ja: '• 大きな出来事: $e', zh: '• 大事: $e', tw: '• 大事: $e', /*L10N*/ x: {'ar': '• حدث مهم: $e', 'de': '• Großes Ereignis: $e', 'el': '• Σημαντικό γεγονός: $e', 'es': '• Gran acontecimiento: $e', 'fa': '• رویداد مهم: $e', 'fil': '• Malaking pangyayari: $e', 'fr': '• Grand événement : $e', 'hi': '• बड़ी घटना: $e', 'hu': '• Fontos esemény: $e', 'id': '• Peristiwa besar: $e', 'it': '• Evento importante: $e', 'pl': '• Ważne wydarzenie: $e', 'pt': '• Grande acontecimento: $e', 'ru': '• Важное событие: $e', 'th': '• เหตุการณ์สำคัญ: $e', 'tr': '• Önemli olay: $e', 'vi': '• Sự kiện lớn: $e'} /*END*/),
                   if (chatMemory.facts.isNotEmpty) tr('\n그 밖에', '\nOther things', ja: '\nその他', zh: '\n其他', tw: '\n其他'),
                   for (final f in chatMemory.facts) '• $f',
                   tr('\n이 메모와 대화 기록은 이 폰에만 저장돼요.', '\nThese notes and your chat history are stored only on this phone.',

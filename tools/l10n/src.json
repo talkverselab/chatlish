@@ -1,0 +1,4598 @@
+[
+{
+"en": "Calm",
+"ko": "차분",
+"vars": false,
+"id": 0
+},
+{
+"en": "Easygoing",
+"ko": "보통",
+"vars": false,
+"id": 1
+},
+{
+"en": "Outgoing",
+"ko": "적극",
+"vars": false,
+"id": 2
+},
+{
+"en": "AI coach · $job",
+"ko": "AI 코치 · $job",
+"vars": true,
+"id": 3
+},
+{
+"en": "AI friend · $mbti · $place",
+"ko": "AI 친구 · $mbti · $countryKo $city",
+"vars": true,
+"id": 4
+},
+{
+"en": "AI coach",
+"ko": "AI 코치",
+"vars": false,
+"id": 5
+},
+{
+"en": "First hello",
+"ko": "첫 인사",
+"vars": false,
+"id": 6
+},
+{
+"en": "Make friends",
+"ko": "친구만들기",
+"vars": false,
+"id": 7
+},
+{
+"en": "Improve my speaking",
+"ko": "회화실력늘리기",
+"vars": false,
+"id": 8
+},
+{
+"en": "Everyday conversation",
+"ko": "일상대화하기",
+"vars": false,
+"id": 9
+},
+{
+"en": "Business",
+"ko": "비즈니스",
+"vars": false,
+"id": 10
+},
+{
+"en": "Safe",
+"ko": "안전",
+"vars": false,
+"id": 11
+},
+{
+"en": "Careful",
+"ko": "주의",
+"vars": false,
+"id": 12
+},
+{
+"en": "Risky",
+"ko": "위험",
+"vars": false,
+"id": 13
+},
+{
+"en": "Very risky",
+"ko": "매우 위험",
+"vars": false,
+"id": 14
+},
+{
+"en": "Beginner",
+"ko": "초급",
+"vars": false,
+"id": 15
+},
+{
+"en": "Intermediate",
+"ko": "중급",
+"vars": false,
+"id": 16
+},
+{
+"en": "Advanced",
+"ko": "고급",
+"vars": false,
+"id": 17
+},
+{
+"en": "English",
+"ko": "한국어",
+"vars": false,
+"id": 18
+},
+{
+"en": "Native",
+"ko": "모국어",
+"vars": false,
+"id": 19
+},
+{
+"en": "empty reply",
+"ko": "답이 비어 있음",
+"vars": false,
+"id": 20
+},
+{
+"en": "AI suggestion",
+"ko": "AI 추천",
+"vars": false,
+"id": 21
+},
+{
+"en": "no reply within 60 seconds",
+"ko": "60초 안에 답이 없음",
+"vars": false,
+"id": 22
+},
+{
+"en": "server ${m.group(1)}",
+"ko": "서버 ${m.group(1)}",
+"vars": true,
+"id": 23
+},
+{
+"en": "connection error",
+"ko": "연결 오류",
+"vars": false,
+"id": 24
+},
+{
+"en": "Couldn't make a suggestion ($why) — tap ↻ to try again",
+"ko": "추천을 만들지 못했어요($why) — ↻ 로 다시 시도",
+"vars": true,
+"id": 25
+},
+{
+"en": "Nice work! Tap Model answers above to compare with answers at each level. Key expressions link to the ladder 🎯",
+"ko": "잘했어! 위의 모범답안 버튼으로 레벨별 답안과 비교해봐. 핵심 표현은 사다리로 이어져 🎯",
+"vars": false,
+"id": 26
+},
+{
+"en": "AI suggestion · writing sentences…",
+"ko": "AI 추천 · 문장을 만드는 중…",
+"vars": false,
+"id": 27
+},
+{
+"en": "AI suggestion · tap ↻ to get one",
+"ko": "AI 추천 · ↻ 를 누르면 만들어요",
+"vars": false,
+"id": 28
+},
+{
+"en": "${rung.level} expressions open with chatlish+ — unlock every ladder level",
+"ko": "${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제",
+"vars": true,
+"id": 29
+},
+{
+"en": "Practice points +$pts · ${progress.usePoints} total",
+"ko": "실전 점수 +$pts · 총 ${progress.usePoints}점",
+"vars": true,
+"id": 30
+},
+{
+"en": "(Couldn't reach your AI friend — please send it again in a moment. ${e.runtimeType})",
+"ko": "(AI 친구 연결에 실패했어요 — 잠시 후 다시 보내 주세요. ${e.runtimeType})",
+"vars": true,
+"id": 31
+},
+{
+"en": "AI friend · ${appState.mbti} · change personality",
+"ko": "AI 친구 · ${appState.mbti} · 성격 바꾸기",
+"vars": true,
+"id": 32
+},
+{
+"en": "● Online",
+"ko": "● 온라인",
+"vars": false,
+"id": 33
+},
+{
+"en": "Offline",
+"ko": "오프라인",
+"vars": false,
+"id": 34
+},
+{
+"en": "Make flashcards from this chat",
+"ko": "지금까지 대화에서 카드 만들기",
+"vars": false,
+"id": 35
+},
+{
+"en": "${Language.byCode(widget.myTarget).native} learning mode — only this language is scored",
+"ko": "${Language.byCode(widget.myTarget).native} 학습 모드 — 이 언어 발화만 평가",
+"vars": true,
+"id": 36
+},
+{
+"en": "Casual chat — not scored",
+"ko": "일반 대화 — 평가하지 않음",
+"vars": false,
+"id": 37
+},
+{
+"en": "Exam mode",
+"ko": "시험모드",
+"vars": false,
+"id": 38
+},
+{
+"en": "Model answers",
+"ko": "모범답안",
+"vars": false,
+"id": 39
+},
+{
+"en": "Next question",
+"ko": "다음 문제",
+"vars": false,
+"id": 40
+},
+{
+"en": "Today",
+"ko": "오늘",
+"vars": false,
+"id": 41
+},
+{
+"en": "Type a message…",
+"ko": "메시지 입력…",
+"vars": false,
+"id": 42
+},
+{
+"en": "Microphone permission is needed",
+"ko": "마이크 권한이 필요해요",
+"vars": false,
+"id": 43
+},
+{
+"en": "Couldn't start recording",
+"ko": "녹음을 시작하지 못했어요",
+"vars": false,
+"id": 44
+},
+{
+"en": "Too short — speak for at least a second",
+"ko": "너무 짧아요 — 1초 이상 말해 주세요",
+"vars": false,
+"id": 45
+},
+{
+"en": "Cancel",
+"ko": "취소",
+"vars": false,
+"id": 46
+},
+{
+"en": "Recording ${_mmss(_recSec)}",
+"ko": "녹음 중 ${_mmss(_recSec)}",
+"vars": true,
+"id": 47
+},
+{
+"en": "Max ${_mmss(_maxVoiceSec)}",
+"ko": "최대 ${_mmss(_maxVoiceSec)}",
+"vars": true,
+"id": 48
+},
+{
+"en": "Speech recognition isn't available on this device (check microphone permission)",
+"ko": "이 기기에서 음성 인식을 쓸 수 없어요 (마이크 권한을 확인해 주세요)",
+"vars": false,
+"id": 49
+},
+{
+"en": "Chat a little more first — flashcards need at least 2 of your messages",
+"ko": "조금 더 대화한 뒤에 카드를 만들 수 있어요 (내 메시지 2개 이상)",
+"vars": false,
+"id": 50
+},
+{
+"en": "No new expressions to save",
+"ko": "새로 저장할 표현이 없었어요",
+"vars": false,
+"id": 51
+},
+{
+"en": "Couldn't make flashcards (${e.runtimeType})",
+"ko": "카드 만들기에 실패했어요 (${e.runtimeType})",
+"vars": true,
+"id": 52
+},
+{
+"en": "Added to pronunciation practice in your learning report",
+"ko": "학습 리포트의 발음 연습에 넣었어요",
+"vars": false,
+"id": 53
+},
+{
+"en": "Offensive or hateful",
+"ko": "불쾌하거나 혐오스러운 말",
+"vars": false,
+"id": 54
+},
+{
+"en": "Sexual content",
+"ko": "성적인 내용",
+"vars": false,
+"id": 55
+},
+{
+"en": "Dangerous or harmful advice",
+"ko": "위험하거나 해로운 안내",
+"vars": false,
+"id": 56
+},
+{
+"en": "Wrong explanation or correction",
+"ko": "틀린 설명·잘못된 교정",
+"vars": false,
+"id": 57
+},
+{
+"en": "Something else",
+"ko": "그 밖의 문제",
+"vars": false,
+"id": 58
+},
+{
+"en": "Report AI reply",
+"ko": "AI 답변 신고",
+"vars": false,
+"id": 59
+},
+{
+"en": "Only this reply and your message just before it are sent. We'll review it and use it to improve.",
+"ko": "이 답과 바로 앞의 내 말만 전송돼요. 검토해서 서비스에 반영합니다.",
+"vars": false,
+"id": 60
+},
+{
+"en": "Report received. Thank you.",
+"ko": "신고가 접수됐어요. 고맙습니다.",
+"vars": false,
+"id": 61
+},
+{
+"en": "Couldn't send the report. Please try again in a moment.",
+"ko": "신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+"vars": false,
+"id": 62
+},
+{
+"en": "Couldn't load the translation",
+"ko": "번역을 불러오지 못했어요",
+"vars": false,
+"id": 63
+},
+{
+"en": "Used a ${m.usedLevel} ladder expression",
+"ko": "사다리 ${m.usedLevel} 표현 사용",
+"vars": true,
+"id": 64
+},
+{
+"en": "Transcribing…",
+"ko": "받아쓰는 중…",
+"vars": false,
+"id": 65
+},
+{
+"en": "(Couldn't transcribe)",
+"ko": "(받아쓰지 못했어요)",
+"vars": false,
+"id": 66
+},
+{
+"en": "Hide translation",
+"ko": "번역 숨기기",
+"vars": false,
+"id": 67
+},
+{
+"en": "Show translation",
+"ko": "번역 보기",
+"vars": false,
+"id": 68
+},
+{
+"en": "Added to pronunciation practice · listen and repeat in your report",
+"ko": "발음 연습에 넣었어요 · 학습 리포트에서 듣고 따라 해 보세요",
+"vars": false,
+"id": 69
+},
+{
+"en": "In pronunciation practice",
+"ko": "발음 연습에 넣음",
+"vars": false,
+"id": 70
+},
+{
+"en": "Add to pronunciation practice",
+"ko": "발음 연습에 넣기",
+"vars": false,
+"id": 71
+},
+{
+"en": "Did you mean one of these?",
+"ko": "이 문장을 말하신 건가요?",
+"vars": false,
+"id": 72
+},
+{
+"en": "Neither",
+"ko": "둘 다 아니에요",
+"vars": false,
+"id": 73
+},
+{
+"en": "Original and translation copied",
+"ko": "원문과 번역을 복사했어요",
+"vars": false,
+"id": 74
+},
+{
+"en": "Translating…",
+"ko": "번역 중…",
+"vars": false,
+"id": 75
+},
+{
+"en": "Copy both",
+"ko": "원문+번역 복사",
+"vars": false,
+"id": 76
+},
+{
+"en": "Your new conversation report is ready · tap to view",
+"ko": "새 대화 리포트가 도착했어요 · 눌러서 보기",
+"vars": false,
+"id": 77
+},
+{
+"en": "Report in line · we’ll let you know when it’s ready",
+"ko": "대화 리포트 대기 중 · 만들어지면 알려 드려요",
+"vars": false,
+"id": 78
+},
+{
+"en": "Making your conversation report… ${reportService.elapsed}s",
+"ko": "대화 리포트 만드는 중… ${reportService.elapsed}초",
+"vars": true,
+"id": 79
+},
+{
+"en": "My conversation report · $mine new sentences (next report ready)",
+"ko": "내 대화 리포트 · 새 문장 $mine개(다음 리포트 가능)",
+"vars": true,
+"id": 80
+},
+{
+"en": "View my conversation report · ${r.at.month}/${r.at.day}",
+"ko": "내 대화 리포트 보기 · ${r.at.month}월 ${r.at.day}일",
+"vars": true,
+"id": 81
+},
+{
+"en": "Make a report from my chats · $mine sentences",
+"ko": "내 대화로 리포트 만들기 · 문장 $mine개",
+"vars": true,
+"id": 82
+},
+{
+"en": "Want to try a practice question today? 🎯",
+"ko": "오늘 실전 문제 하나 풀어볼까? 🎯",
+"vars": false,
+"id": 83
+},
+{
+"en": "Shall we review 3 expressions from today? ✨",
+"ko": "오늘 연습한 표현 3개 복습할까? ✨",
+"vars": false,
+"id": 84
+},
+{
+"en": "All",
+"ko": "전체",
+"vars": false,
+"id": 85
+},
+{
+"en": "Unread",
+"ko": "안 읽음",
+"vars": false,
+"id": 86
+},
+{
+"en": "Person",
+"ko": "사람",
+"vars": false,
+"id": 87
+},
+{
+"en": "You both said hi — send the first message",
+"ko": "서로 인사했어요 — 첫 메시지를 보내 보세요",
+"vars": false,
+"id": 88
+},
+{
+"en": "You: ",
+"ko": "나: ",
+"vars": false,
+"id": 89
+},
+{
+"en": "Key expressions",
+"ko": "핵심 표현",
+"vars": false,
+"id": 90
+},
+{
+"en": "Green chips open the expression ladder",
+"ko": "초록 칩은 표현 사다리로 이어져요",
+"vars": false,
+"id": 91
+},
+{
+"en": "Go-to templates",
+"ko": "만능 템플릿",
+"vars": false,
+"id": 92
+},
+{
+"en": "Ready-made frames for when you get stuck",
+"ko": "막힐 때 그대로 가져다 쓰는 뼈대",
+"vars": false,
+"id": 93
+},
+{
+"en": "Hide",
+"ko": "접기",
+"vars": false,
+"id": 94
+},
+{
+"en": "See answer structure",
+"ko": "답안 설계 보기",
+"vars": false,
+"id": 95
+},
+{
+"en": "Why this level",
+"ko": "왜 이 레벨인가",
+"vars": false,
+"id": 96
+},
+{
+"en": "Reviewed",
+"ko": "검수됨",
+"vars": false,
+"id": 97
+},
+{
+"en": "Position",
+"ko": "입장",
+"vars": false,
+"id": 98
+},
+{
+"en": "Reason 1",
+"ko": "이유 1",
+"vars": false,
+"id": 99
+},
+{
+"en": "Reason 2",
+"ko": "이유 2",
+"vars": false,
+"id": 100
+},
+{
+"en": "Example",
+"ko": "예시",
+"vars": false,
+"id": 101
+},
+{
+"en": "Conclusion",
+"ko": "결론",
+"vars": false,
+"id": 102
+},
+{
+"en": "Text type",
+"ko": "텍스트 유형",
+"vars": false,
+"id": 103
+},
+{
+"en": "Functions",
+"ko": "언어 기능",
+"vars": false,
+"id": 104
+},
+{
+"en": "Context",
+"ko": "맥락",
+"vars": false,
+"id": 105
+},
+{
+"en": "Accuracy",
+"ko": "정확성",
+"vars": false,
+"id": 106
+},
+{
+"en": "Discourse",
+"ko": "담화",
+"vars": false,
+"id": 107
+},
+{
+"en": "Extravert",
+"ko": "외향",
+"vars": false,
+"id": 108
+},
+{
+"en": "Introvert",
+"ko": "내향",
+"vars": false,
+"id": 109
+},
+{
+"en": "Sensing",
+"ko": "감각",
+"vars": false,
+"id": 110
+},
+{
+"en": "Intuitive",
+"ko": "직관",
+"vars": false,
+"id": 111
+},
+{
+"en": "Thinking",
+"ko": "사고",
+"vars": false,
+"id": 112
+},
+{
+"en": "Feeling",
+"ko": "감정",
+"vars": false,
+"id": 113
+},
+{
+"en": "Judging",
+"ko": "판단",
+"vars": false,
+"id": 114
+},
+{
+"en": "Perceiving",
+"ko": "인식",
+"vars": false,
+"id": 115
+},
+{
+"en": "AI friend personality",
+"ko": "AI 친구 성격",
+"vars": false,
+"id": 116
+},
+{
+"en": "Only the personality changes. Your friend still speaks only the language you're learning.",
+"ko": "성격만 바뀌고, 친구는 계속 학습 언어로만 말해요.",
+"vars": false,
+"id": 117
+},
+{
+"en": "Chat with this personality",
+"ko": "이 성격으로 대화하기",
+"vars": false,
+"id": 118
+},
+{
+"en": "Expression ladder",
+"ko": "표현 사다리",
+"vars": false,
+"id": 119
+},
+{
+"en": "Polite",
+"ko": "존대",
+"vars": false,
+"id": 120
+},
+{
+"en": "Casual",
+"ko": "반말",
+"vars": false,
+"id": 121
+},
+{
+"en": "Couldn't reach the translation server. Please try again in a moment.",
+"ko": "번역 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
+"vars": false,
+"id": 122
+},
+{
+"en": "Translate",
+"ko": "번역",
+"vars": false,
+"id": 123
+},
+{
+"en": "Swap direction",
+"ko": "방향 바꾸기",
+"vars": false,
+"id": 124
+},
+{
+"en": "Type in ${Language.byCode(_from).native}",
+"ko": "${Language.byCode(_from).native}로 입력하세요",
+"vars": true,
+"id": 125
+},
+{
+"en": "Original",
+"ko": "원문",
+"vars": false,
+"id": 126
+},
+{
+"en": "Translation",
+"ko": "번역",
+"vars": false,
+"id": 127
+},
+{
+"en": "Copy original",
+"ko": "원문 복사",
+"vars": false,
+"id": 128
+},
+{
+"en": "Original copied",
+"ko": "원문을 복사했어요",
+"vars": false,
+"id": 129
+},
+{
+"en": "Copy translation",
+"ko": "번역 복사",
+"vars": false,
+"id": 130
+},
+{
+"en": "Translation copied",
+"ko": "번역을 복사했어요",
+"vars": false,
+"id": 131
+},
+{
+"en": "Both copied",
+"ko": "원문과 번역을 복사했어요",
+"vars": false,
+"id": 132
+},
+{
+"en": "Use in chat",
+"ko": "입력창에 넣기",
+"vars": false,
+"id": 133
+},
+{
+"en": "You matched with ${bot.name} 🎉",
+"ko": "${bot.name}님과 매칭됐어요 🎉",
+"vars": true,
+"id": 134
+},
+{
+"en": "You'll be chatting with an AI, not a real person.",
+"ko": "AI가 대화 상대가 되어 줘요. 실제 사람이 아니에요.",
+"vars": false,
+"id": 135
+},
+{
+"en": "Keep browsing",
+"ko": "계속 둘러보기",
+"vars": false,
+"id": 136
+},
+{
+"en": "Start chatting",
+"ko": "대화 시작",
+"vars": false,
+"id": 137
+},
+{
+"en": "You've met all 3 free matches for today — matching is unlimited from Basic",
+"ko": "오늘의 무료 매칭 3명을 모두 만났어요 — Basic부터 매칭 무제한이에요",
+"vars": false,
+"id": 138
+},
+{
+"en": "Free matching is 3 a day — unlimited from Basic",
+"ko": "무료 매칭은 하루 3명 — Basic부터 무제한이에요",
+"vars": false,
+"id": 139
+},
+{
+"en": "Language",
+"ko": "학습 언어",
+"vars": false,
+"id": 140
+},
+{
+"en": "Level",
+"ko": "레벨",
+"vars": false,
+"id": 141
+},
+{
+"en": "Age",
+"ko": "나이",
+"vars": false,
+"id": 142
+},
+{
+"en": "Activity",
+"ko": "활동",
+"vars": false,
+"id": 143
+},
+{
+"en": "Say hi",
+"ko": "인사하기",
+"vars": false,
+"id": 144
+},
+{
+"en": "Later",
+"ko": "다음에",
+"vars": false,
+"id": 145
+},
+{
+"en": "Learning · ${profile.level}",
+"ko": "학습 · ${profile.level}",
+"vars": true,
+"id": 146
+},
+{
+"en": "About",
+"ko": "소개",
+"vars": false,
+"id": 147
+},
+{
+"en": "Interests",
+"ko": "관심사",
+"vars": false,
+"id": 148
+},
+{
+"en": "● Online now",
+"ko": "● 지금 온라인",
+"vars": false,
+"id": 149
+},
+{
+"en": "Fluent",
+"ko": "유창",
+"vars": false,
+"id": 150
+},
+{
+"en": "Flashcards",
+"ko": "플래시카드",
+"vars": false,
+"id": 151
+},
+{
+"en": "All cards · ${all.length}",
+"ko": "전체 ${all.length}장",
+"vars": true,
+"id": 152
+},
+{
+"en": "No cards yet",
+"ko": "아직 카드가 없어요",
+"vars": false,
+"id": 153
+},
+{
+"en": "When you finish a chat with an AI friend,\nuseful expressions turn into cards automatically.",
+"ko": "AI 친구와 대화를 마치면 외울 만한 표현이\n자동으로 카드가 돼요.",
+"vars": false,
+"id": 154
+},
+{
+"en": "Review today",
+"ko": "오늘 복습",
+"vars": false,
+"id": 155
+},
+{
+"en": "You're done with today's review. Chat more to get new cards.",
+"ko": "오늘 복습할 카드를 다 봤어요. 대화를 더 하면 새 카드가 생겨요.",
+"vars": false,
+"id": 156
+},
+{
+"en": "Meaning · usage",
+"ko": "뜻 · 용법",
+"vars": false,
+"id": 157
+},
+{
+"en": "Tap to flip",
+"ko": "탭해서 뒤집기",
+"vars": false,
+"id": 158
+},
+{
+"en": "Again",
+"ko": "다시",
+"vars": false,
+"id": 159
+},
+{
+"en": "Got it",
+"ko": "알아요",
+"vars": false,
+"id": 160
+},
+{
+"en": "Review",
+"ko": "복습",
+"vars": false,
+"id": 161
+},
+{
+"en": "Box ${c.box + 1}",
+"ko": "상자 ${c.box + 1}",
+"vars": true,
+"id": 162
+},
+{
+"en": "Start lesson",
+"ko": "수업 시작",
+"vars": false,
+"id": 163
+},
+{
+"en": "All done today",
+"ko": "오늘 복습 끝",
+"vars": false,
+"id": 164
+},
+{
+"en": "Learning report",
+"ko": "학습 리포트",
+"vars": false,
+"id": 165
+},
+{
+"en": "Fixes · weak spots · next steps",
+"ko": "교정 · 약점 · 다음 연습",
+"vars": false,
+"id": 166
+},
+{
+"en": "Lessons with a coach",
+"ko": "코치와 수업",
+"vars": false,
+"id": 167
+},
+{
+"en": "Answer questions and get corrected right away",
+"ko": "문제를 풀고 바로 교정받아요",
+"vars": false,
+"id": 168
+},
+{
+"en": "No coaches for this language yet. Start with a chat below.",
+"ko": "이 언어는 아직 코치가 없어요. 아래 대화 연습으로 시작해 보세요.",
+"vars": false,
+"id": 169
+},
+{
+"en": "See all ${coaches.length} coaches",
+"ko": "코치 ${coaches.length}명 모두 보기",
+"vars": true,
+"id": 170
+},
+{
+"en": "Chat practice",
+"ko": "대화 연습",
+"vars": false,
+"id": 171
+},
+{
+"en": "Talk with AI friends like a real conversation",
+"ko": "AI 상대와 실제 대화처럼 말해 봐요",
+"vars": false,
+"id": 172
+},
+{
+"en": "Show more",
+"ko": "더 보기",
+"vars": false,
+"id": 173
+},
+{
+"en": "Continue",
+"ko": "이어 하기",
+"vars": false,
+"id": 174
+},
+{
+"en": "Get started",
+"ko": "시작하기",
+"vars": false,
+"id": 175
+},
+{
+"en": "What's your language?",
+"ko": "모국어가 무엇인가요?",
+"vars": false,
+"id": 176
+},
+{
+"en": "Which language do you want to learn?",
+"ko": "어떤 언어를 배우고 싶나요?",
+"vars": false,
+"id": 177
+},
+{
+"en": "The app and translations will use this language.",
+"ko": "UI와 번역이 이 언어로 맞춰져요.",
+"vars": false,
+"id": 178
+},
+{
+"en": "Each chat shows the language you're learning. Only what you say in that language is reviewed and saved.",
+"ko": "채팅방마다 학습 언어를 명시해요. 이 언어로 입력한 발화만 평가·기록돼요.",
+"vars": false,
+"id": 179
+},
+{
+"en": "What are you learning for?",
+"ko": "무엇을 위해 배우나요?",
+"vars": false,
+"id": 180
+},
+{
+"en": "Exams and goals for ${lang.native}. Pick 1 to 3 and we'll match your coaches and suggestions.",
+"ko": "${lang.native} 학습에 맞는 시험·목적이에요. 1~3개 선택하면 코치와 추천이 맞춰져요.",
+"vars": true,
+"id": 181
+},
+{
+"en": "Beginner · NL–NH",
+"ko": "입문 · NL~NH",
+"vars": false,
+"id": 182
+},
+{
+"en": "Basic words and short phrases",
+"ko": "기초 단어와 짧은 표현 위주",
+"vars": false,
+"id": 183
+},
+{
+"en": "Elementary · IL–IM2",
+"ko": "초급 · IL~IM2",
+"vars": false,
+"id": 184
+},
+{
+"en": "You answer in sentences on everyday topics",
+"ko": "익숙한 일상 주제를 문장으로 답해요",
+"vars": false,
+"id": 185
+},
+{
+"en": "Intermediate · IM3–IH",
+"ko": "중급 · IM3~IH",
+"vars": false,
+"id": 186
+},
+{
+"en": "You can narrate and describe in paragraphs",
+"ko": "문단 단위로 서사·묘사가 가능해요",
+"vars": false,
+"id": 187
+},
+{
+"en": "Advanced · IH–AL",
+"ko": "고급 · IH~AL",
+"vars": false,
+"id": 188
+},
+{
+"en": "Fluent even in complex situations — top OPIc range",
+"ko": "복잡한 상황도 유창하게 — OPIc 최고 등급대",
+"vars": false,
+"id": 189
+},
+{
+"en": "Words and short sentences",
+"ko": "단어와 짧은 문장 위주",
+"vars": false,
+"id": 190
+},
+{
+"en": "Elementary",
+"ko": "초급",
+"vars": false,
+"id": 191
+},
+{
+"en": "Simple talk on familiar topics",
+"ko": "익숙한 주제로 간단히",
+"vars": false,
+"id": 192
+},
+{
+"en": "You can handle everyday conversation",
+"ko": "일상 대화가 가능해요",
+"vars": false,
+"id": 193
+},
+{
+"en": "B2 and above",
+"ko": "B2 이상",
+"vars": false,
+"id": 194
+},
+{
+"en": "You follow complex topics and talk naturally with native speakers",
+"ko": "복잡한 주제도 이해하고 원어민과 자연스럽고 유창하게 소통",
+"vars": false,
+"id": 195
+},
+{
+"en": "What's your level right now?",
+"ko": "현재 실력은 어느 정도인가요?",
+"vars": false,
+"id": 196
+},
+{
+"en": "Based on OPIc levels. A rough guess is fine — a 30-second check will adjust it.",
+"ko": "OPIc 등급 기준이에요. 지금 대충 골라도 30초 진단으로 자동 보정돼요.",
+"vars": false,
+"id": 197
+},
+{
+"en": "A rough guess is fine — a 30-second check will adjust it.",
+"ko": "지금 대충 골라도 30초 진단으로 자동 보정돼요.",
+"vars": false,
+"id": 198
+},
+{
+"en": "What’s your MBTI?",
+"ko": "MBTI를 알려 주세요",
+"vars": false,
+"id": 199
+},
+{
+"en": "Your chat partners use it to pick topics and a tone that suit you. Not sure? You can skip this.",
+"ko": "대화 상대가 나에게 맞는 화제와 말투를 고르는 데 써요. 몰라도 괜찮아요 — 건너뛸 수 있어요.",
+"vars": false,
+"id": 200
+},
+{
+"en": "Not sure · Skip",
+"ko": "잘 모르겠어요 · 건너뛰기",
+"vars": false,
+"id": 201
+},
+{
+"en": "Pick your first chat partner",
+"ko": "첫 대화 연습 상대를 골라보세요",
+"vars": false,
+"id": 202
+},
+{
+"en": "Coaches set questions and guide you. Friends just chat about everyday life in their language.",
+"ko": "코치는 시험을 출제·코칭하고, 친구들은 자기 언어로 일상 수다를 떨어요.",
+"vars": false,
+"id": 203
+},
+{
+"en": "Just talk.\nLearn as you go.",
+"ko": "그냥 대화하세요.\n말하면서 늡니다.",
+"vars": false,
+"id": 204
+},
+{
+"en": "Chat with AI friends who only speak the language you're learning.",
+"ko": "배우는 언어로만 말하는 AI 친구와 대화하며 배우는 외국어 회화 앱.",
+"vars": false,
+"id": 205
+},
+{
+"en": "By starting, you agree to the Terms and Privacy Policy\nand confirm you are 14 or older. View terms ›",
+"ko": "시작하면 이용약관·개인정보처리방침에 동의하고\n만 14세 이상임을 확인하는 것으로 봅니다. 약관 보기 ›",
+"vars": false,
+"id": 206
+},
+{
+"en": "No ads",
+"ko": "광고 제거",
+"vars": false,
+"id": 207
+},
+{
+"en": "Unlimited translation",
+"ko": "번역 무제한",
+"vars": false,
+"id": 208
+},
+{
+"en": "Unlimited flashcards",
+"ko": "플래시카드 무제한",
+"vars": false,
+"id": 209
+},
+{
+"en": "Unlock all AI suggested sentences at B1 and B2",
+"ko": "AI 추천 문장 B1·B2 전부 열기",
+"vars": false,
+"id": 210
+},
+{
+"en": "Unlimited conversation reports · every weak point shown",
+"ko": "대화 리포트 무제한 · 약점 전체 공개",
+"vars": false,
+"id": 211
+},
+{
+"en": "Free features (chat, translation, voice messages, coaches) stay free",
+"ko": "무료 기능(대화·번역·음성 메시지·코치)은 그대로",
+"vars": false,
+"id": 212
+},
+{
+"en": "Opus-powered deep analysis",
+"ko": "Opus 기반 심층 분석",
+"vars": false,
+"id": 213
+},
+{
+"en": "Native-level usage tips (Level 4–5)",
+"ko": "원어민급 Level 4–5 용법 추천",
+"vars": false,
+"id": 214
+},
+{
+"en": "Monthly learning consultation report",
+"ko": "월간 학습 컨설팅 리포트",
+"vars": false,
+"id": 215
+},
+{
+"en": "Role-play with an AI native speaker",
+"ko": "AI 원어민 모의 역할극",
+"vars": false,
+"id": 216
+},
+{
+"en": "Yearly $44.99 — $3.75/mo, 37% off · 3-day free trial on yearly",
+"ko": "연간 $44.99 — 월 $3.75, 37% 할인 · 연간은 3일 무료 체험",
+"vars": false,
+"id": 217
+},
+{
+"en": "Subscriptions are billed to your store account. Cancel anytime in your store settings.",
+"ko": "구독은 스토어 계정으로 결제되고, 스토어 설정에서 언제든 해지할 수 있어요",
+"vars": false,
+"id": 218
+},
+{
+"en": "Test build — no store products yet, so you switch without paying",
+"ko": "시험 빌드 — 스토어 상품이 없어 결제 없이 전환됩니다",
+"vars": false,
+"id": 219
+},
+{
+"en": "Store billing is coming soon",
+"ko": "스토어 결제를 준비하고 있어요",
+"vars": false,
+"id": 220
+},
+{
+"en": "Terms of Use",
+"ko": "이용약관",
+"vars": false,
+"id": 221
+},
+{
+"en": "Privacy Policy",
+"ko": "개인정보처리방침",
+"vars": false,
+"id": 222
+},
+{
+"en": "Recommended",
+"ko": "추천",
+"vars": false,
+"id": 223
+},
+{
+"en": " /mo",
+"ko": " /월",
+"vars": false,
+"id": 224
+},
+{
+"en": "or ${purchases.price(PurchaseService.yearly)} a year",
+"ko": "또는 연 ${purchases.price(PurchaseService.yearly)}",
+"vars": true,
+"id": 225
+},
+{
+"en": "or $44.99 a year ($3.75/mo)",
+"ko": "또는 연 $44.99 (월 $3.75)",
+"vars": false,
+"id": 226
+},
+{
+"en": "Current plan",
+"ko": "사용 중",
+"vars": false,
+"id": 227
+},
+{
+"en": "${t.label} is on. Everything is unlocked ✨",
+"ko": "${t.label} 시작! 잠금이 해제됐어요 ✨",
+"vars": true,
+"id": 228
+},
+{
+"en": "I'd like this at launch",
+"ko": "출시되면 쓰고 싶어요",
+"vars": false,
+"id": 229
+},
+{
+"en": "Thanks! Billing isn't open yet. We've noted your interest.",
+"ko": "고마워요! 아직 결제는 열리지 않았어요. 관심을 기록해 둘게요.",
+"vars": false,
+"id": 230
+},
+{
+"en": "Start ${t.label} (test)",
+"ko": "${t.label} 시작하기 (시험)",
+"vars": true,
+"id": 231
+},
+{
+"en": "Yearly · start 3 days free",
+"ko": "연간 · 3일 무료로 시작",
+"vars": false,
+"id": 232
+},
+{
+"en": "Yearly ${purchases.price(PurchaseService.yearly)}",
+"ko": "연간 ${purchases.price(PurchaseService.yearly)}",
+"vars": true,
+"id": 233
+},
+{
+"en": "Monthly ${purchases.price(PurchaseService.monthly)}",
+"ko": "월간 ${purchases.price(PurchaseService.monthly)}",
+"vars": true,
+"id": 234
+},
+{
+"en": "Restore purchases",
+"ko": "구매 복원",
+"vars": false,
+"id": 235
+},
+{
+"en": "Contact details and links are hidden for the first 3 days",
+"ko": "처음 3일 동안은 연락처·링크가 가려져요",
+"vars": false,
+"id": 236
+},
+{
+"en": "We couldn't make out the speech, so it will be delivered after a check",
+"ko": "말소리를 알아듣지 못해 확인한 뒤 전달돼요",
+"vars": false,
+"id": 237
+},
+{
+"en": "Couldn't translate",
+"ko": "번역하지 못했어요",
+"vars": false,
+"id": 238
+},
+{
+"en": "Leave this chat?",
+"ko": "대화방을 나갈까요?",
+"vars": false,
+"id": 239
+},
+{
+"en": "The chat closes and disappears from your list.",
+"ko": "방이 닫히고 목록에서 사라집니다.",
+"vars": false,
+"id": 240
+},
+{
+"en": "Leave",
+"ko": "나가기",
+"vars": false,
+"id": 241
+},
+{
+"en": "View profile",
+"ko": "프로필 보기",
+"vars": false,
+"id": 242
+},
+{
+"en": "Report",
+"ko": "신고",
+"vars": false,
+"id": 243
+},
+{
+"en": "Block",
+"ko": "차단",
+"vars": false,
+"id": 244
+},
+{
+"en": "Leave chat",
+"ko": "대화방 나가기",
+"vars": false,
+"id": 245
+},
+{
+"en": "This chat is closed",
+"ko": "닫힌 대화방이에요",
+"vars": false,
+"id": 246
+},
+{
+"en": "This is a chat with a real person — not an AI.\nTap a bubble to translate it. Chats are kept on our server for 90 days so reports can be reviewed.\nIf someone asks for money or personal information, report them right away.",
+"ko": "사람과의 대화예요 — AI 가 아닙니다.\n말풍선을 누르면 번역돼요. 대화는 신고 확인을 위해 서버에 90일 동안 보관됩니다.\n돈·개인정보를 요구하면 바로 신고해 주세요.",
+"vars": false,
+"id": 247
+},
+{
+"en": "Delivered after a check",
+"ko": "확인한 뒤 전달돼요",
+"vars": false,
+"id": 248
+},
+{
+"en": "Read",
+"ko": "읽음",
+"vars": false,
+"id": 249
+},
+{
+"en": "Write a message",
+"ko": "메시지 쓰기",
+"vars": false,
+"id": 250
+},
+{
+"en": "Voice message",
+"ko": "음성 메시지",
+"vars": false,
+"id": 251
+},
+{
+"en": "Couldn't load the voice message",
+"ko": "음성을 불러오지 못했어요",
+"vars": false,
+"id": 252
+},
+{
+"en": "No one to show right now",
+"ko": "지금은 볼 수 있는 사람이 없어요",
+"vars": false,
+"id": 253
+},
+{
+"en": "People in other areas are available with Pro",
+"ko": "다른 지역의 사람은 Pro 에서 볼 수 있어요",
+"vars": false,
+"id": 254
+},
+{
+"en": "Moving the map to see other areas is a Pro feature",
+"ko": "지도를 옮겨 다른 지역을 보는 것은 Pro 기능이에요",
+"vars": false,
+"id": 255
+},
+{
+"en": "Free shows only your area — Pro shows anywhere",
+"ko": "무료는 내 주변만 볼 수 있어요 — Pro 는 어느 지역이든",
+"vars": false,
+"id": 256
+},
+{
+"en": "No one to show in this area yet (shown from 3 people per zone)",
+"ko": "이 지역에는 아직 표시할 사람이 없어요(한 구역에 3명부터 보여요)",
+"vars": false,
+"id": 257
+},
+{
+"en": "Circle = number of people in that zone · Exact locations are never shown",
+"ko": "원 = 그 구역의 사람 수 · 정확한 위치는 표시하지 않아요",
+"vars": false,
+"id": 258
+},
+{
+"en": "Find language partners",
+"ko": "언어 친구 찾기",
+"vars": false,
+"id": 259
+},
+{
+"en": "Meet people who are learning your native language and people who speak the language you're learning, and teach each other.",
+"ko": "내 모국어를 배우는 사람과, 내가 배우는 언어를 쓰는 사람을 만나 서로 가르쳐 주는 곳이에요.",
+"vars": false,
+"id": 260
+},
+{
+"en": "A chat opens when you both say hi",
+"ko": "서로 인사하면 대화방이 열려요",
+"vars": false,
+"id": 261
+},
+{
+"en": "You can't send messages if only one of you has said hi",
+"ko": "한쪽만 인사해서는 메시지를 보낼 수 없어요",
+"vars": false,
+"id": 262
+},
+{
+"en": "For ages 18 and over only",
+"ko": "만 18세 이상만 쓸 수 있어요",
+"vars": false,
+"id": 263
+},
+{
+"en": "This menu isn't shown to anyone under 18",
+"ko": "18세 미만에게는 이 메뉴가 보이지 않아요",
+"vars": false,
+"id": 264
+},
+{
+"en": "Photo verification confirms the photo is really you",
+"ko": "사진인증으로 본인 사진을 확인해요",
+"vars": false,
+"id": 265
+},
+{
+"en": "Checked automatically with two selfies; the photos are not stored",
+"ko": "셀카 두 장으로 자동 확인, 사진은 저장하지 않아요",
+"vars": false,
+"id": 266
+},
+{
+"en": "Report or block from anywhere in two taps",
+"ko": "신고·차단은 어디서나 두 번이면 돼요",
+"vars": false,
+"id": 267
+},
+{
+"en": "Chats are kept for 90 days so reports can be checked",
+"ko": "대화는 신고 확인을 위해 90일 동안 보관돼요",
+"vars": false,
+"id": 268
+},
+{
+"en": "Couldn't connect — try again",
+"ko": "연결하지 못했어요 — 다시 시도",
+"vars": false,
+"id": 269
+},
+{
+"en": "Create profile",
+"ko": "프로필 만들기",
+"vars": false,
+"id": 270
+},
+{
+"en": "View the rules",
+"ko": "이용 규칙 보기",
+"vars": false,
+"id": 271
+},
+{
+"en": "Find",
+"ko": "찾기",
+"vars": false,
+"id": 272
+},
+{
+"en": "Map",
+"ko": "지도",
+"vars": false,
+"id": 273
+},
+{
+"en": "Hellos ${people.likesMe}",
+"ko": "받은 인사 ${people.likesMe}",
+"vars": true,
+"id": 274
+},
+{
+"en": "Hellos",
+"ko": "받은 인사",
+"vars": false,
+"id": 275
+},
+{
+"en": "Language partners",
+"ko": "언어 친구",
+"vars": false,
+"id": 276
+},
+{
+"en": "Teen zone",
+"ko": "청소년 구역",
+"vars": false,
+"id": 277
+},
+{
+"en": "Hellos today ${people.hellosLeft}/${people.hellosPerDay}",
+"ko": "오늘 인사 ${people.hellosLeft}/${people.hellosPerDay}",
+"vars": true,
+"id": 278
+},
+{
+"en": "This account has been banned.",
+"ko": "이용이 정지된 계정이에요.",
+"vars": false,
+"id": 279
+},
+{
+"en": "Your access is paused for now. You can use it again when the period ends.",
+"ko": "이용이 잠시 멈춰 있어요. 기간이 끝나면 다시 쓸 수 있습니다.",
+"vars": false,
+"id": 280
+},
+{
+"en": "A report was filed, so you're hidden from others while our team reviews it.",
+"ko": "신고가 접수되어 운영자가 확인하는 동안 다른 사람에게 보이지 않아요.",
+"vars": false,
+"id": 281
+},
+{
+"en": "Filters on",
+"ko": "필터 적용 중",
+"vars": false,
+"id": 282
+},
+{
+"en": "Filters",
+"ko": "필터",
+"vars": false,
+"id": 283
+},
+{
+"en": "Add a photo to get more hellos ›",
+"ko": "사진을 올리면 더 많이 인사받아요 ›",
+"vars": false,
+"id": 284
+},
+{
+"en": "Verify your photo to be shown to others ›",
+"ko": "사진인증을 해야 남에게 보여요 ›",
+"vars": false,
+"id": 285
+},
+{
+"en": "No one else to show right now",
+"ko": "지금은 더 볼 사람이 없어요",
+"vars": false,
+"id": 286
+},
+{
+"en": "Try widening your filters.",
+"ko": "필터를 넓혀 보세요.",
+"vars": false,
+"id": 287
+},
+{
+"en": "New language partners will show up here.\nMeanwhile, practice with AI in the Learn tab.",
+"ko": "새 언어 친구가 오면 여기에 보여요.\n그동안 학습 탭에서 AI 와 연습해 보세요.",
+"vars": false,
+"id": 288
+},
+{
+"en": "Search again",
+"ko": "다시 찾기",
+"vars": false,
+"id": 289
+},
+{
+"en": "Any",
+"ko": "모두",
+"vars": false,
+"id": 290
+},
+{
+"en": "City, age, native-speakers-only and verified-only filters are Pro features",
+"ko": "도시·나이·원어민만·인증된 사람만 필터는 Pro 기능이에요",
+"vars": false,
+"id": 291
+},
+{
+"en": "Their native language",
+"ko": "상대의 모국어",
+"vars": false,
+"id": 292
+},
+{
+"en": "Language they're learning",
+"ko": "상대가 배우는 언어",
+"vars": false,
+"id": 293
+},
+{
+"en": "Their level",
+"ko": "상대의 수준",
+"vars": false,
+"id": 294
+},
+{
+"en": "Country: Any",
+"ko": "나라: 모두",
+"vars": false,
+"id": 295
+},
+{
+"en": "Pro filters",
+"ko": "Pro 필터",
+"vars": false,
+"id": 296
+},
+{
+"en": "City (e.g. Tokyo)",
+"ko": "도시(예: Tokyo)",
+"vars": false,
+"id": 297
+},
+{
+"en": "Only native speakers of the language I'm learning",
+"ko": "내가 배우는 언어의 원어민만",
+"vars": false,
+"id": 298
+},
+{
+"en": "Photo-verified people only",
+"ko": "사진인증된 사람만",
+"vars": false,
+"id": 299
+},
+{
+"en": "Apply",
+"ko": "적용",
+"vars": false,
+"id": 300
+},
+{
+"en": "Location is off",
+"ko": "위치가 꺼져 있어요",
+"vars": false,
+"id": 301
+},
+{
+"en": "Only people who have turned on location can see the map.\nWe keep only an approx. 1 km grid cell number on the server, not your exact coordinates.",
+"ko": "위치를 켠 사람끼리만 지도를 볼 수 있어요.\n정확한 좌표가 아니라 약 1km 칸 번호만 서버에 둡니다.",
+"vars": false,
+"id": 302
+},
+{
+"en": "Turn on my location",
+"ko": "내 위치 켜기",
+"vars": false,
+"id": 303
+},
+{
+"en": "Location permission is off — please allow it in Settings",
+"ko": "위치 권한이 꺼져 있어요 — 설정에서 허용해 주세요",
+"vars": false,
+"id": 304
+},
+{
+"en": "Your phone's location services are off",
+"ko": "폰의 위치 기능이 꺼져 있어요",
+"vars": false,
+"id": 305
+},
+{
+"en": "Couldn't get your location",
+"ko": "위치를 읽지 못했어요",
+"vars": false,
+"id": 306
+},
+{
+"en": "No hellos yet",
+"ko": "아직 받은 인사가 없어요",
+"vars": false,
+"id": 307
+},
+{
+"en": "Fill in your profile and say hi first.",
+"ko": "프로필을 채우고 먼저 인사해 보세요.",
+"vars": false,
+"id": 308
+},
+{
+"en": "When you meet in Find and both say hi, a chat opens.",
+"ko": "찾기에서 만나 서로 인사하면 대화방이 열려요.",
+"vars": false,
+"id": 309
+},
+{
+"en": "Seeing who said hi is a Pro feature.\nWhen you meet in Find and both say hi, a chat opens.",
+"ko": "누가 인사했는지 보는 것은 Pro 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.",
+"vars": false,
+"id": 310
+},
+{
+"en": "See all with Pro",
+"ko": "Pro 로 모두 보기",
+"vars": false,
+"id": 311
+},
+{
+"en": "Seeing who said hi to you is a Pro feature",
+"ko": "나에게 인사한 사람 보기는 Pro 기능이에요",
+"vars": false,
+"id": 312
+},
+{
+"en": "Active now",
+"ko": "지금 활동 중",
+"vars": false,
+"id": 313
+},
+{
+"en": "Active today",
+"ko": "오늘 활동",
+"vars": false,
+"id": 314
+},
+{
+"en": "Greeted",
+"ko": "인사함",
+"vars": false,
+"id": 315
+},
+{
+"en": "You said hello to ${p.name} — a chat opens if they say hello back",
+"ko": "${p.name}님에게 인사했어요 — 상대도 인사하면 대화방이 열려요",
+"vars": true,
+"id": 316
+},
+{
+"en": "You and ${p.name} are now language partners",
+"ko": "${p.name}님과 언어 친구가 됐어요",
+"vars": true,
+"id": 317
+},
+{
+"en": "You both said hello. Your chat is now open.\nFor the first 3 days, phone numbers, links, and messenger IDs are hidden.",
+"ko": "서로 인사했어요. 대화방이 열렸습니다.\n처음 3일 동안은 전화번호·링크·메신저 아이디가 가려져요.",
+"vars": false,
+"id": 318
+},
+{
+"en": "Free accounts can say hello to ${people.hellosPerDay} people a day — Pro is unlimited",
+"ko": "무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — Pro 는 무제한이에요",
+"vars": true,
+"id": 319
+},
+{
+"en": "Harassment or abusive language",
+"ko": "괴롭힘·욕설",
+"vars": false,
+"id": 320
+},
+{
+"en": "Sexual content or requests",
+"ko": "성적인 내용·요구",
+"vars": false,
+"id": 321
+},
+{
+"en": "Child safety concern",
+"ko": "미성년자 보호 문제",
+"vars": false,
+"id": 322
+},
+{
+"en": "Ads, scams, or asking for money",
+"ko": "광고·사기·돈 요구",
+"vars": false,
+"id": 323
+},
+{
+"en": "Fake profile or stolen photos",
+"ko": "가짜 프로필·사진 도용",
+"vars": false,
+"id": 324
+},
+{
+"en": "Not here for language exchange",
+"ko": "언어 교환이 아닌 목적",
+"vars": false,
+"id": 325
+},
+{
+"en": "Report ${p.name}",
+"ko": "${p.name}님 신고",
+"vars": true,
+"id": 326
+},
+{
+"en": "After you report, you no longer see each other, and our team reviews the chat history.",
+"ko": "신고하면 서로 보이지 않게 되고, 운영자가 대화 기록을 확인합니다.",
+"vars": false,
+"id": 327
+},
+{
+"en": "Add details (optional)",
+"ko": "덧붙일 말(선택)",
+"vars": false,
+"id": 328
+},
+{
+"en": "Report received. You won't see this person anymore.",
+"ko": "신고가 접수됐어요. 이 사람은 더 보이지 않습니다.",
+"vars": false,
+"id": 329
+},
+{
+"en": "Block ${p.name}?",
+"ko": "${p.name}님을 차단할까요?",
+"vars": true,
+"id": 330
+},
+{
+"en": "You no longer see each other and the chat closes. You can unblock in the Safety center.",
+"ko": "서로 보이지 않게 되고 대화방이 닫힙니다. 안전 센터에서 풀 수 있어요.",
+"vars": false,
+"id": 331
+},
+{
+"en": "Blocked",
+"ko": "차단했어요",
+"vars": false,
+"id": 332
+},
+{
+"en": "Photo verified",
+"ko": "사진인증",
+"vars": false,
+"id": 333
+},
+{
+"en": "Fluent in ${Language.byCode(f).native}",
+"ko": "${Language.byCode(f).native} 유창",
+"vars": true,
+"id": 334
+},
+{
+"en": "Say hello",
+"ko": "인사하기",
+"vars": false,
+"id": 335
+},
+{
+"en": "You already said hello — waiting for them to say hello back",
+"ko": "이미 인사했어요 — 상대의 인사를 기다리는 중",
+"vars": false,
+"id": 336
+},
+{
+"en": "South Korea",
+"ko": "대한민국",
+"vars": false,
+"id": 337
+},
+{
+"en": "United States",
+"ko": "미국",
+"vars": false,
+"id": 338
+},
+{
+"en": "Japan",
+"ko": "일본",
+"vars": false,
+"id": 339
+},
+{
+"en": "China",
+"ko": "중국",
+"vars": false,
+"id": 340
+},
+{
+"en": "Taiwan",
+"ko": "대만",
+"vars": false,
+"id": 341
+},
+{
+"en": "Hong Kong",
+"ko": "홍콩",
+"vars": false,
+"id": 342
+},
+{
+"en": "Vietnam",
+"ko": "베트남",
+"vars": false,
+"id": 343
+},
+{
+"en": "Thailand",
+"ko": "태국",
+"vars": false,
+"id": 344
+},
+{
+"en": "Indonesia",
+"ko": "인도네시아",
+"vars": false,
+"id": 345
+},
+{
+"en": "Philippines",
+"ko": "필리핀",
+"vars": false,
+"id": 346
+},
+{
+"en": "Malaysia",
+"ko": "말레이시아",
+"vars": false,
+"id": 347
+},
+{
+"en": "Singapore",
+"ko": "싱가포르",
+"vars": false,
+"id": 348
+},
+{
+"en": "India",
+"ko": "인도",
+"vars": false,
+"id": 349
+},
+{
+"en": "United Kingdom",
+"ko": "영국",
+"vars": false,
+"id": 350
+},
+{
+"en": "Canada",
+"ko": "캐나다",
+"vars": false,
+"id": 351
+},
+{
+"en": "Australia",
+"ko": "호주",
+"vars": false,
+"id": 352
+},
+{
+"en": "New Zealand",
+"ko": "뉴질랜드",
+"vars": false,
+"id": 353
+},
+{
+"en": "Germany",
+"ko": "독일",
+"vars": false,
+"id": 354
+},
+{
+"en": "France",
+"ko": "프랑스",
+"vars": false,
+"id": 355
+},
+{
+"en": "Spain",
+"ko": "스페인",
+"vars": false,
+"id": 356
+},
+{
+"en": "Italy",
+"ko": "이탈리아",
+"vars": false,
+"id": 357
+},
+{
+"en": "Netherlands",
+"ko": "네덜란드",
+"vars": false,
+"id": 358
+},
+{
+"en": "Sweden",
+"ko": "스웨덴",
+"vars": false,
+"id": 359
+},
+{
+"en": "Poland",
+"ko": "폴란드",
+"vars": false,
+"id": 360
+},
+{
+"en": "Russia",
+"ko": "러시아",
+"vars": false,
+"id": 361
+},
+{
+"en": "Ukraine",
+"ko": "우크라이나",
+"vars": false,
+"id": 362
+},
+{
+"en": "Türkiye",
+"ko": "튀르키예",
+"vars": false,
+"id": 363
+},
+{
+"en": "Saudi Arabia",
+"ko": "사우디아라비아",
+"vars": false,
+"id": 364
+},
+{
+"en": "United Arab Emirates",
+"ko": "아랍에미리트",
+"vars": false,
+"id": 365
+},
+{
+"en": "Egypt",
+"ko": "이집트",
+"vars": false,
+"id": 366
+},
+{
+"en": "Brazil",
+"ko": "브라질",
+"vars": false,
+"id": 367
+},
+{
+"en": "Mexico",
+"ko": "멕시코",
+"vars": false,
+"id": 368
+},
+{
+"en": "Argentina",
+"ko": "아르헨티나",
+"vars": false,
+"id": 369
+},
+{
+"en": "Colombia",
+"ko": "콜롬비아",
+"vars": false,
+"id": 370
+},
+{
+"en": "Mongolia",
+"ko": "몽골",
+"vars": false,
+"id": 371
+},
+{
+"en": "Kazakhstan",
+"ko": "카자흐스탄",
+"vars": false,
+"id": 372
+},
+{
+"en": "Uzbekistan",
+"ko": "우즈베키스탄",
+"vars": false,
+"id": 373
+},
+{
+"en": "South Africa",
+"ko": "남아프리카공화국",
+"vars": false,
+"id": 374
+},
+{
+"en": "Kenya",
+"ko": "케냐",
+"vars": false,
+"id": 375
+},
+{
+"en": "Nigeria",
+"ko": "나이지리아",
+"vars": false,
+"id": 376
+},
+{
+"en": "Enter a name with at least 2 characters",
+"ko": "이름을 두 글자 이상 적어 주세요",
+"vars": false,
+"id": 377
+},
+{
+"en": "Choose your birth year and month",
+"ko": "태어난 해와 달을 골라 주세요",
+"vars": false,
+"id": 378
+},
+{
+"en": "Choose your country",
+"ko": "나라를 골라 주세요",
+"vars": false,
+"id": 379
+},
+{
+"en": "Please agree to the rules",
+"ko": "이용 규칙에 동의해 주세요",
+"vars": false,
+"id": 380
+},
+{
+"en": "Profile created",
+"ko": "프로필을 만들었어요",
+"vars": false,
+"id": 381
+},
+{
+"en": "Saved",
+"ko": "저장했어요",
+"vars": false,
+"id": 382
+},
+{
+"en": "Couldn't load the photo",
+"ko": "사진을 불러오지 못했어요",
+"vars": false,
+"id": 383
+},
+{
+"en": "Location permission is off — allow it in Settings",
+"ko": "위치 권한이 꺼져 있어요 — 설정에서 허용해 주세요",
+"vars": false,
+"id": 384
+},
+{
+"en": "Create your language partner profile",
+"ko": "언어 친구 프로필 만들기",
+"vars": false,
+"id": 385
+},
+{
+"en": "My profile",
+"ko": "내 프로필",
+"vars": false,
+"id": 386
+},
+{
+"en": "You need a profile to exchange languages with people. AI friends and coaches work without one.",
+"ko": "사람과 언어를 교환하려면 프로필이 필요해요. AI 친구·코치는 프로필 없이 그대로 쓸 수 있습니다.",
+"vars": false,
+"id": 387
+},
+{
+"en": "Name (shown to others)",
+"ko": "이름(남에게 보이는 이름)",
+"vars": false,
+"id": 388
+},
+{
+"en": "e.g. Alex",
+"ko": "예: 민수",
+"vars": false,
+"id": 389
+},
+{
+"en": "Birth year and month",
+"ko": "태어난 해와 달",
+"vars": false,
+"id": 390
+},
+{
+"en": "Year",
+"ko": "해",
+"vars": false,
+"id": 391
+},
+{
+"en": "$y",
+"ko": "$y년",
+"vars": true,
+"id": 392
+},
+{
+"en": "Month",
+"ko": "달",
+"vars": false,
+"id": 393
+},
+{
+"en": "Language exchange is for ages 18 and up. This can't be changed once set, and others only see your age.",
+"ko": "언어 교환은 만 18세부터 쓸 수 있어요. 한 번 정하면 바꿀 수 없고, 남에게는 나이만 보입니다.",
+"vars": false,
+"id": 394
+},
+{
+"en": "Language exchange is for ages 18 and up. If you are under 18, please learn with AI friends and coaches.",
+"ko": "언어 교환은 만 18세부터 쓸 수 있어요. 18세 미만은 AI 친구·코치와의 학습을 이용해 주세요.",
+"vars": false,
+"id": 395
+},
+{
+"en": "Native language → learning",
+"ko": "모국어 → 배우는 언어",
+"vars": false,
+"id": 396
+},
+{
+"en": "Native language",
+"ko": "모국어",
+"vars": false,
+"id": 397
+},
+{
+"en": "Language you are learning",
+"ko": "배우는 언어",
+"vars": false,
+"id": 398
+},
+{
+"en": "Level in the language you are learning",
+"ko": "배우는 언어 수준",
+"vars": false,
+"id": 399
+},
+{
+"en": "Country",
+"ko": "나라",
+"vars": false,
+"id": 400
+},
+{
+"en": "Choose a country",
+"ko": "나라 고르기",
+"vars": false,
+"id": 401
+},
+{
+"en": "City (optional)",
+"ko": "도시(선택)",
+"vars": false,
+"id": 402
+},
+{
+"en": "e.g. Seoul",
+"ko": "예: Seoul",
+"vars": false,
+"id": 403
+},
+{
+"en": "About me",
+"ko": "소개",
+"vars": false,
+"id": 404
+},
+{
+"en": "What kind of language partner you want and what you would like to talk about",
+"ko": "어떤 언어 친구를 찾는지, 무엇을 이야기하고 싶은지",
+"vars": false,
+"id": 405
+},
+{
+"en": "Interests (comma-separated, up to 8)",
+"ko": "관심사(쉼표로 나눠서, 8개까지)",
+"vars": false,
+"id": 406
+},
+{
+"en": "e.g. movies, hiking, cooking",
+"ko": "예: 영화, 등산, 요리",
+"vars": false,
+"id": 407
+},
+{
+"en": "Avatar",
+"ko": "아바타",
+"vars": false,
+"id": 408
+},
+{
+"en": "Avatar (used when you have no photo)",
+"ko": "아바타(사진이 없을 때)",
+"vars": false,
+"id": 409
+},
+{
+"en": "Use my location on the map",
+"ko": "지도에 내 위치 쓰기",
+"vars": false,
+"id": 410
+},
+{
+"en": "Read only once when you open the app. The server keeps just the number of a roughly 1 km grid cell, not your exact coordinates.",
+"ko": "앱을 열 때 한 번만 읽고, 정확한 좌표가 아니라 약 1km 칸 번호만 서버에 둡니다.",
+"vars": false,
+"id": 411
+},
+{
+"en": "Show me on the map",
+"ko": "지도에 나를 표시",
+"vars": false,
+"id": 412
+},
+{
+"en": "If you turn this off, you can't see the map either.",
+"ko": "끄면 나도 지도를 볼 수 없어요.",
+"vars": false,
+"id": 413
+},
+{
+"en": "Rules\n· This is a place for language exchange. Asking for dates or meetups, sexual content, asking for money, and ads are not allowed.\n· Chats with people are kept on our server for 90 days after the last message so reports can be reviewed (AI chats stay only on your phone).\n· For the first 3 days, phone numbers, links, and messenger IDs are hidden.\n· Breaking the rules leads to a warning, a temporary suspension, or a permanent ban.",
+"ko": "이용 규칙\n· 언어 교환을 위한 곳입니다. 데이트·만남 요구, 성적인 내용, 돈 요구, 광고는 금지입니다.\n· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 90일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 규칙을 어기면 경고·기간 정지·영구 정지됩니다.",
+"vars": false,
+"id": 414
+},
+{
+"en": "I agree to the rules and to chats being stored",
+"ko": "이용 규칙과 대화 보관에 동의합니다",
+"vars": false,
+"id": 415
+},
+{
+"en": "Working…",
+"ko": "처리 중…",
+"vars": false,
+"id": 416
+},
+{
+"en": "Save",
+"ko": "저장",
+"vars": false,
+"id": 417
+},
+{
+"en": "Photos (1–${people.maxPhotos}) — the first is your main photo",
+"ko": "사진(1~${people.maxPhotos}장) — 첫 장이 대표 사진",
+"vars": true,
+"id": 418
+},
+{
+"en": "Photo verified — your profile shows a verified badge",
+"ko": "사진인증 완료 — 프로필에 인증 표시가 보여요",
+"vars": false,
+"id": 419
+},
+{
+"en": "Photo verification under review",
+"ko": "사진인증 검토 중",
+"vars": false,
+"id": 420
+},
+{
+"en": "Upload a main photo, then verify it",
+"ko": "대표 사진을 올린 뒤 사진인증을 해 주세요",
+"vars": false,
+"id": 421
+},
+{
+"en": "Verify your photo to be shown to others",
+"ko": "사진인증을 해야 다른 사람에게 보여요",
+"vars": false,
+"id": 422
+},
+{
+"en": "Verify your photo to get a verified badge",
+"ko": "사진인증을 하면 인증 표시가 붙어요",
+"vars": false,
+"id": 423
+},
+{
+"en": "Delete your language partner profile?",
+"ko": "언어 친구 프로필을 지울까요?",
+"vars": false,
+"id": 424
+},
+{
+"en": "Your profile, photos, hellos and chats will all be deleted (chats under a report are deleted after the report is handled). Your chats with AI friends stay.",
+"ko": "프로필·사진·인사·대화방이 모두 지워집니다(신고가 걸린 대화는 처리 뒤 지워집니다). AI 친구와의 대화는 그대로 남아요.",
+"vars": false,
+"id": 425
+},
+{
+"en": "Delete",
+"ko": "지우기",
+"vars": false,
+"id": 426
+},
+{
+"en": "Profile deleted",
+"ko": "프로필을 지웠어요",
+"vars": false,
+"id": 427
+},
+{
+"en": "Safety Center",
+"ko": "안전 센터",
+"vars": false,
+"id": 428
+},
+{
+"en": "Rules",
+"ko": "이용 규칙",
+"vars": false,
+"id": 429
+},
+{
+"en": "· Meeting people on Chatlish is for language exchange.\n· Asking for dates or meetups, sexual content, asking for money or gifts, advertising and harassment are not allowed.\n· Language exchange is for ages 18 and over only.\n· For the first 3 days, phone numbers, links and messenger IDs are hidden.\n· Chats with people are kept on our servers for 90 days after the last message so reports can be checked.\n· To report, tap twice from the menu on a profile or in a chat. Once you report someone, you no longer see each other.\n· Breaking the rules leads to a warning → temporary suspension → permanent ban.",
+"ko": "· 챗리쉬의 사람 만나기는 언어 교환을 위한 곳입니다.\n· 데이트·만남 요구, 성적인 내용, 돈·선물 요구, 광고, 괴롭힘은 금지입니다.\n· 언어 교환은 만 18세 이상만 쓸 수 있습니다.\n· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 사람과의 대화는 신고 확인을 위해 마지막 메시지 후 90일 동안 서버에 보관됩니다.\n· 신고는 프로필·대화방의 메뉴에서 두 번 누르면 접수됩니다. 신고하면 서로 보이지 않게 됩니다.\n· 규칙을 어기면 경고 → 기간 정지 → 영구 정지됩니다.",
+"vars": false,
+"id": 430
+},
+{
+"en": "Blocked people",
+"ko": "차단한 사람",
+"vars": false,
+"id": 431
+},
+{
+"en": "You haven't blocked anyone",
+"ko": "차단한 사람이 없어요",
+"vars": false,
+"id": 432
+},
+{
+"en": "Unblock",
+"ko": "풀기",
+"vars": false,
+"id": 433
+},
+{
+"en": "My reports",
+"ko": "내 신고 내역",
+"vars": false,
+"id": 434
+},
+{
+"en": "You haven't reported anyone",
+"ko": "신고한 내역이 없어요",
+"vars": false,
+"id": 435
+},
+{
+"en": "Resolved",
+"ko": "처리됨",
+"vars": false,
+"id": 436
+},
+{
+"en": "In review",
+"ko": "확인 중",
+"vars": false,
+"id": 437
+},
+{
+"en": "Delete language partner profile",
+"ko": "언어 친구 프로필 지우기",
+"vars": false,
+"id": 438
+},
+{
+"en": "Learning settings",
+"ko": "학습 설정",
+"vars": false,
+"id": 439
+},
+{
+"en": "Your language",
+"ko": "모국어",
+"vars": false,
+"id": 440
+},
+{
+"en": "Language you're learning",
+"ko": "학습 언어",
+"vars": false,
+"id": 441
+},
+{
+"en": "Learning goals",
+"ko": "학습 목표",
+"vars": false,
+"id": 442
+},
+{
+"en": "Not set",
+"ko": "미설정",
+"vars": false,
+"id": 443
+},
+{
+"en": "My MBTI",
+"ko": "내 MBTI",
+"vars": false,
+"id": 444
+},
+{
+"en": "Subscription",
+"ko": "구독",
+"vars": false,
+"id": 445
+},
+{
+"en": "AI suggested sentences B1·B2",
+"ko": "AI 추천 문장 B1·B2",
+"vars": false,
+"id": 446
+},
+{
+"en": "All levels unlocked",
+"ko": "전 레벨 잠금 해제",
+"vars": false,
+"id": 447
+},
+{
+"en": "Conversation reports",
+"ko": "대화 리포트",
+"vars": false,
+"id": 448
+},
+{
+"en": "Unlimited · all weak points",
+"ko": "무제한 · 약점 전체",
+"vars": false,
+"id": 449
+},
+{
+"en": "Safety",
+"ko": "안전",
+"vars": false,
+"id": 450
+},
+{
+"en": "Language partner profile",
+"ko": "언어 친구 프로필",
+"vars": false,
+"id": 451
+},
+{
+"en": "Your profile, photos, and location that people see",
+"ko": "사람에게 보이는 내 프로필 · 사진 · 위치 설정",
+"vars": false,
+"id": 452
+},
+{
+"en": "Create a profile to exchange languages with people",
+"ko": "사람과 언어를 교환하려면 프로필을 만들어요",
+"vars": false,
+"id": 453
+},
+{
+"en": "Safety center",
+"ko": "안전 센터",
+"vars": false,
+"id": 454
+},
+{
+"en": "Rules · blocked list · your reports",
+"ko": "이용 규칙 · 차단 목록 · 신고 내역",
+"vars": false,
+"id": 455
+},
+{
+"en": "Photo verification",
+"ko": "사진인증",
+"vars": false,
+"id": 456
+},
+{
+"en": "Verified · verify again if you change your profile photo",
+"ko": "인증됨 · 프로필 사진을 바꾸면 다시 인증해요",
+"vars": false,
+"id": 457
+},
+{
+"en": "Confirm your profile photo is you with a selfie · needed for language exchange",
+"ko": "프로필 사진이 본인인지 셀카로 확인 · 언어 교환에 필요해요",
+"vars": false,
+"id": 458
+},
+{
+"en": "Chat analysis · corrections · weak points · what to practice next",
+"ko": "내 대화 분석 · 교정 · 약점 · 다음 연습",
+"vars": false,
+"id": 459
+},
+{
+"en": "Review expressions from your chats · ${flashcards.due.length} due today",
+"ko": "대화에서 뽑힌 표현 복습 · 오늘 ${flashcards.due.length}장",
+"vars": true,
+"id": 460
+},
+{
+"en": "AI friend's memory",
+"ko": "AI 친구의 기억",
+"vars": false,
+"id": 461
+},
+{
+"en": "Nothing remembered yet · stored only on this phone",
+"ko": "아직 기억한 내용이 없어요 · 이 폰에만 저장돼요",
+"vars": false,
+"id": 462
+},
+{
+"en": "Terms · account",
+"ko": "약관 · 계정",
+"vars": false,
+"id": 463
+},
+{
+"en": "Terms of service",
+"ko": "이용약관",
+"vars": false,
+"id": 464
+},
+{
+"en": "AI features · subscription · rules",
+"ko": "AI 기능 안내 · 구독 · 이용 규칙",
+"vars": false,
+"id": 465
+},
+{
+"en": "Privacy policy",
+"ko": "개인정보처리방침",
+"vars": false,
+"id": 466
+},
+{
+"en": "What we process and where it is stored",
+"ko": "무엇을 처리하고 어디에 저장하는지",
+"vars": false,
+"id": 467
+},
+{
+"en": "Community guidelines",
+"ko": "커뮤니티 가이드",
+"vars": false,
+"id": 468
+},
+{
+"en": "Rules for language exchange · how to stay safe",
+"ko": "언어 교환에서 지킬 것 · 나를 지키는 방법",
+"vars": false,
+"id": 469
+},
+{
+"en": "Child safety standards",
+"ko": "아동 안전 기준",
+"vars": false,
+"id": 470
+},
+{
+"en": "How we protect minors · how to report",
+"ko": "미성년자 보호 원칙 · 신고 방법",
+"vars": false,
+"id": 471
+},
+{
+"en": "Delete account",
+"ko": "계정 삭제",
+"vars": false,
+"id": 472
+},
+{
+"en": "Erases all your data on the server and this phone · can't be undone",
+"ko": "서버와 이 폰의 내 자료를 모두 지워요 · 되돌릴 수 없어요",
+"vars": false,
+"id": 473
+},
+{
+"en": "AI coaches and AI friends are not people, and their answers can be wrong.",
+"ko": "AI 코치와 AI 친구는 사람이 아니며 답이 틀릴 수 있어요.",
+"vars": false,
+"id": 474
+},
+{
+"en": "Account no. ${account.id} · ",
+"ko": "계정 번호 ${account.id} · ",
+"vars": true,
+"id": 475
+},
+{
+"en": "Learning score",
+"ko": "학습 점수",
+"vars": false,
+"id": 476
+},
+{
+"en": "Real-use score",
+"ko": "실전 점수",
+"vars": false,
+"id": 477
+},
+{
+"en": "Streak",
+"ko": "연속 학습",
+"vars": false,
+"id": 478
+},
+{
+"en": "Required",
+"ko": "필수",
+"vars": false,
+"id": 479
+},
+{
+"en": "Upgrade",
+"ko": "구독하기",
+"vars": false,
+"id": 480
+},
+{
+"en": "Get chatlish+ to unlock every level of AI suggested sentences and unlimited reports",
+"ko": "chatlish+ 로 AI 추천 문장 전 단계와 리포트 무제한을 열어요",
+"vars": false,
+"id": 481
+},
+{
+"en": "You're on ${t.label} — ${t.price}/mo · change your plan here",
+"ko": "현재 ${t.label} 플랜 — ${t.price}/월 · 플랜 변경은 여기서",
+"vars": true,
+"id": 482
+},
+{
+"en": "Community safety",
+"ko": "커뮤니티 안전",
+"vars": false,
+"id": 483
+},
+{
+"en": "Contact info hidden for the first 3 days · report · block · zero tolerance",
+"ko": "대화 첫 3일 연락처 가림 · 신고 · 차단 · 무관용 정책",
+"vars": false,
+"id": 484
+},
+{
+"en": "Please open talkverse.uk/chatlish/$page in your browser",
+"ko": "talkverse.uk/chatlish/$page 를 브라우저에서 열어 주세요",
+"vars": true,
+"id": 485
+},
+{
+"en": "Delete your account?",
+"ko": "계정을 삭제할까요?",
+"vars": false,
+"id": 486
+},
+{
+"en": "What gets deleted\n• Server: your account and usage records\n• This phone: AI chat history and memory, review cards, learning reports, settings\n\nThis can't be undone. If you have a subscription, cancel it separately in the store.",
+"ko": "삭제되는 것\n• 서버: 계정과 사용 기록\n• 이 폰: AI 대화 기록과 기억, 복습 카드, 학습 리포트, 설정\n\n되돌릴 수 없어요. 구독 중이라면 스토어에서 따로 해지해야 해요.",
+"vars": false,
+"id": 487
+},
+{
+"en": "We couldn't delete your account. Check your connection and try again.",
+"ko": "삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+"vars": false,
+"id": 488
+},
+{
+"en": "Nothing remembered yet.\nAfter you chat and leave the room, your AI friend jots down a few things it learned about you.",
+"ko": "아직 기억한 내용이 없어요.\n대화를 나누고 방을 나가면 AI 친구가 나에 대해 알게 된 것을 짧게 적어 둬요.",
+"vars": false,
+"id": 489
+},
+{
+"en": "★ Always remembered",
+"ko": "★ 항상 기억하는 것",
+"vars": false,
+"id": 490
+},
+{
+"en": "• Big event: $e",
+"ko": "• 큰 일: $e",
+"vars": true,
+"id": 491
+},
+{
+"en": "\nOther things",
+"ko": "\n그 밖에",
+"vars": false,
+"id": 492
+},
+{
+"en": "\nThese notes and your chat history are stored only on this phone.",
+"ko": "\n이 메모와 대화 기록은 이 폰에만 저장돼요.",
+"vars": false,
+"id": 493
+},
+{
+"en": "Clear memory and chat history",
+"ko": "기억·대화 기록 지우기",
+"vars": false,
+"id": 494
+},
+{
+"en": "Close",
+"ko": "닫기",
+"vars": false,
+"id": 495
+},
+{
+"en": "Your account is deleted",
+"ko": "계정이 삭제됐어요",
+"vars": false,
+"id": 496
+},
+{
+"en": "Everything on the server and this phone has been erased.\nOpen the app again to start over.",
+"ko": "서버와 이 폰의 자료를 모두 지웠어요.\n다시 쓰려면 앱을 새로 열어 주세요.",
+"vars": false,
+"id": 497
+},
+{
+"en": "Everything on the server and this phone has been erased.\nClose the app completely and reopen it to start fresh.",
+"ko": "서버와 이 폰의 자료를 모두 지웠어요.\n앱을 완전히 닫았다가 다시 열면 처음부터 시작해요.",
+"vars": false,
+"id": 498
+},
+{
+"en": "Close app",
+"ko": "앱 닫기",
+"vars": false,
+"id": 499
+},
+{
+"en": "Articles a/the",
+"ko": "관사 a/the",
+"vars": false,
+"id": 500
+},
+{
+"en": "Often missing — a tough one if your language has no articles",
+"ko": "한국어에 없는 개념이라 거의 모든 문장에서 빠져요",
+"vars": false,
+"id": 501
+},
+{
+"en": "Tense combinations",
+"ko": "시제 조합",
+"vars": false,
+"id": 502
+},
+{
+"en": "You tend to avoid perfect + progressive forms like \"have been -ing\"",
+"ko": "have been -ing 같은 완료+진행 결합을 피하는 패턴이 보여요",
+"vars": false,
+"id": 503
+},
+{
+"en": "Prepositions in/on/at",
+"ko": "전치사 in/on/at",
+"vars": false,
+"id": 504
+},
+{
+"en": "Time and place prepositions often get swapped",
+"ko": "시간·장소 전치사를 서로 바꿔 쓰는 실수가 잦아요",
+"vars": false,
+"id": 505
+},
+{
+"en": "Avoiding phrasal verbs",
+"ko": "구동사 회피",
+"vars": false,
+"id": 506
+},
+{
+"en": "You pick stiff words (tolerate) instead of \"put up with\"",
+"ko": "put up with 대신 딱딱한 단어(tolerate)만 골라요",
+"vars": false,
+"id": 507
+},
+{
+"en": "Register",
+"ko": "어휘 레지스터",
+"vars": false,
+"id": 508
+},
+{
+"en": "Formal and casual words blur — bookish wording slips into friendly chats",
+"ko": "격식/일상 어휘 구분이 흐려요 — 친구챗에 문어체가 섞여요",
+"vars": false,
+"id": 509
+},
+{
+"en": "Topic vs subject — the number one trap, in every sentence",
+"ko": "주제와 주어의 구분 — 모든 문장에 나오는 1순위 함정",
+"vars": false,
+"id": 510
+},
+{
+"en": "SOV word order",
+"ko": "어순 SOV",
+"vars": false,
+"id": 511
+},
+{
+"en": "Putting the verb at the end is not a habit yet",
+"ko": "동사를 문장 끝에 두는 습관이 아직 안 잡혔어요",
+"vars": false,
+"id": 512
+},
+{
+"en": "Speech levels",
+"ko": "경어 단계",
+"vars": false,
+"id": 513
+},
+{
+"en": "해요 and 합쇼 styles get mixed in one conversation",
+"ko": "해요체와 합쇼체가 한 대화 안에서 섞여요",
+"vars": false,
+"id": 514
+},
+{
+"en": "Final consonants",
+"ko": "받침 발음",
+"vars": false,
+"id": 515
+},
+{
+"en": "ㄱ/ㅂ/ㄷ endings and linking sounds are weak",
+"ko": "ㄱ/ㅂ/ㄷ 받침과 연음 규칙이 약해요",
+"vars": false,
+"id": 516
+},
+{
+"en": "Sino-Korean vs native words",
+"ko": "한자어/고유어",
+"vars": false,
+"id": 517
+},
+{
+"en": "Native words in formal settings, Sino-Korean words in casual ones",
+"ko": "격식 맥락에서 고유어를, 일상에서 한자어를 골라요",
+"vars": false,
+"id": 518
+},
+{
+"en": "Particles は/が",
+"ko": "조사 は/が",
+"vars": false,
+"id": 519
+},
+{
+"en": "Topic vs subject — one of the biggest traps",
+"ko": "주제·주어 구분이 은/는 vs 이/가와 같은 급의 함정이에요",
+"vars": false,
+"id": 520
+},
+{
+"en": "Keigo (humble/respectful)",
+"ko": "경어(겸양/존경)",
+"vars": false,
+"id": 521
+},
+{
+"en": "謙譲語 and 尊敬語 often point the wrong way",
+"ko": "謙譲語와 尊敬語의 방향이 자주 뒤집혀요",
+"vars": false,
+"id": 522
+},
+{
+"en": "Kanji readings",
+"ko": "한자 음독/훈독",
+"vars": false,
+"id": 523
+},
+{
+"en": "Choosing between on and kun readings is shaky",
+"ko": "음독·훈독 선택이 불안정해요",
+"vars": false,
+"id": 524
+},
+{
+"en": "Giving and receiving",
+"ko": "수수표현",
+"vars": false,
+"id": 525
+},
+{
+"en": "The direction of あげる/くれる/もらう is unclear",
+"ko": "あげる/くれる/もらう의 방향 감각이 약해요",
+"vars": false,
+"id": 526
+},
+{
+"en": "You miss the state meaning that is not simply \"be -ing\"",
+"ko": "~고 있다와 1:1이 아닌 상태 용법을 놓쳐요",
+"vars": false,
+"id": 527
+},
+{
+"en": "Tones",
+"ko": "성조",
+"vars": false,
+"id": 528
+},
+{
+"en": "Telling tone 2 from tone 3 is the weak spot",
+"ko": "2성과 3성의 구분이 특히 약해요",
+"vars": false,
+"id": 529
+},
+{
+"en": "Word order",
+"ko": "어순 전환",
+"vars": false,
+"id": 530
+},
+{
+"en": "Word order from your own language slips in",
+"ko": "SOV 습관이 남아 목적어가 동사 뒤로 늦게 와요",
+"vars": false,
+"id": 531
+},
+{
+"en": "Measure words",
+"ko": "분류사",
+"vars": false,
+"id": 532
+},
+{
+"en": "Leaning on 个 — 张/条/件 need sorting out",
+"ko": "个에 몰아 쓰는 패턴 — 张/条/件 구분이 필요해요",
+"vars": false,
+"id": 533
+},
+{
+"en": "Uses of 了",
+"ko": "了의 용법",
+"vars": false,
+"id": 534
+},
+{
+"en": "Completion 了 and change 了 get mixed up",
+"ko": "완료와 변화의 了를 혼용해요",
+"vars": false,
+"id": 535
+},
+{
+"en": "False friends",
+"ko": "한자어 간극",
+"vars": false,
+"id": 536
+},
+{
+"en": "Words that look familiar from your language but mean something else",
+"ko": "같은 한자인데 한국어와 뜻이 다른 단어에서 실수해요",
+"vars": false,
+"id": 537
+},
+{
+"en": "Conversation report",
+"ko": "대화 리포트",
+"vars": false,
+"id": 538
+},
+{
+"en": "Pronunciation practice",
+"ko": "발음 연습",
+"vars": false,
+"id": 539
+},
+{
+"en": "3-axis rating (sample)",
+"ko": "3축 평가 (예시)",
+"vars": false,
+"id": 540
+},
+{
+"en": "Expression coverage",
+"ko": "표현 축 커버리지",
+"vars": false,
+"id": 541
+},
+{
+"en": "Kinds of expression you have tried on the expression ladder — filled in from real use",
+"ko": "사다리에서 실제로 올라본 델타 축 — 실사용 기록으로 채워져요",
+"vars": false,
+"id": 542
+},
+{
+"en": "Common weak points (sample)",
+"ko": "자주 나오는 약점 (예시)",
+"vars": false,
+"id": 543
+},
+{
+"en": "Common traps for ${Language.byCode(target).native} learners — make a report above to see weak points from your own chats",
+"ko": "${Language.byCode(target).native} 학습자에게 흔한 함정이에요 — 위에서 리포트를 만들면 내 대화에서 찾은 약점으로 바뀌어요",
+"vars": true,
+"id": 544
+},
+{
+"en": "Real meaning cards",
+"ko": "진짜 의미 카드",
+"vars": false,
+"id": 545
+},
+{
+"en": "Expressions that mean more than they say — suggested review this week",
+"ko": "표면 뜻과 진짜 의미가 다른 표현 — 이번 주 복습 추천",
+"vars": false,
+"id": 546
+},
+{
+"en": "These were hard to make out. Tap ▶ to listen, then say it again.",
+"ko": "발음이 잘 안 들렸던 문장이에요. ▶ 로 듣고 따라 말해 보세요.",
+"vars": false,
+"id": 547
+},
+{
+"en": "You said: ${it.heard}",
+"ko": "내가 한 말: ${it.heard}",
+"vars": true,
+"id": 548
+},
+{
+"en": "Heard: ${it.heard} · ${pronLabel(it.score)}",
+"ko": "들린 말: ${it.heard} · ${pronLabel(it.score)}",
+"vars": true,
+"id": 549
+},
+{
+"en": "Listen",
+"ko": "듣기",
+"vars": false,
+"id": 550
+},
+{
+"en": "Your phone has no voice for this language — download one in your phone's text-to-speech settings",
+"ko": "이 언어의 음성이 폰에 없어요 — 폰 설정의 음성 출력에서 받을 수 있어요",
+"vars": false,
+"id": 551
+},
+{
+"en": "Remove",
+"ko": "지우기",
+"vars": false,
+"id": 552
+},
+{
+"en": "Ladder use by level",
+"ko": "레벨별 사다리 사용",
+"vars": false,
+"id": 553
+},
+{
+"en": "Naturalness",
+"ko": "자연스러움",
+"vars": false,
+"id": 554
+},
+{
+"en": "Do native speakers really say it this way?",
+"ko": "Naturalness — 원어민이 실제 쓰는 표현인가",
+"vars": false,
+"id": 555
+},
+{
+"en": "Usefulness",
+"ko": "활용도",
+"vars": false,
+"id": 556
+},
+{
+"en": "Can you use it often, in many situations?",
+"ko": "Utility — 자주, 여러 맥락에서 쓸 수 있는가",
+"vars": false,
+"id": 557
+},
+{
+"en": "Learning value",
+"ko": "학습 가치",
+"vars": false,
+"id": 558
+},
+{
+"en": "Does it lead you to the next level?",
+"ko": "Learning value — 다음 단계로 이어지는가",
+"vars": false,
+"id": 559
+},
+{
+"en": "We found 3 more weak points — see the full analysis and how to fix them with chatlish+",
+"ko": "약점 3가지가 더 발견됐어요 — Pro에서 전체 분석과 보강 경로를 확인하세요",
+"vars": false,
+"id": 560
+},
+{
+"en": "See with chatlish+",
+"ko": "Pro에서 확인",
+"vars": false,
+"id": 561
+},
+{
+"en": "Frequency $severity%",
+"ko": "빈도 $severity%",
+"vars": true,
+"id": 562
+},
+{
+"en": "Literal",
+"ko": "사전 뜻",
+"vars": false,
+"id": 563
+},
+{
+"en": "Implied",
+"ko": "진짜 의미",
+"vars": false,
+"id": 564
+},
+{
+"en": "Better ways to say it",
+"ko": "이렇게 말하면 더 좋아요",
+"vars": false,
+"id": 565
+},
+{
+"en": "Weak points from your chats",
+"ko": "내 대화에서 찾은 약점",
+"vars": false,
+"id": 566
+},
+{
+"en": "What you wanted to say (from voice messages)",
+"ko": "말하고 싶었던 표현 (음성으로 한 말)",
+"vars": false,
+"id": 567
+},
+{
+"en": "What to practice next",
+"ko": "다음에 연습할 것",
+"vars": false,
+"id": 568
+},
+{
+"en": "Your report is in line (${s.ahead} ahead, about $min min). We’ll let you know when it’s ready — you can use other screens or close the app. chatlish+ reports skip the line.",
+"ko": "차례를 기다리는 중이에요(앞에 ${s.ahead}장, 약 $min분). 만들어지면 알려 드려요 — 다른 화면을 쓰거나 앱을 닫아도 됩니다. chatlish+ 는 기다리지 않고 바로 받아요.",
+"vars": true,
+"id": 569
+},
+{
+"en": "Analyzing your chats… ${s.elapsed}s (usually 1–3 min. You can leave the app and come back.)",
+"ko": "대화를 분석하는 중… ${s.elapsed}초 (보통 1~3분. 앱을 나갔다 와도 이어서 받아요)",
+"vars": true,
+"id": 570
+},
+{
+"en": "$mine new sentences waiting — the oldest $n go into your next report",
+"ko": "새 문장 $mine개 대기 — 오래된 $n개로 다음 리포트를 만들어요",
+"vars": true,
+"id": 571
+},
+{
+"en": "You've made today's free report — get chatlish+ for more\n$wait",
+"ko": "오늘 무료 1개를 만들었어요 — 더 만들려면 Pro\n$wait",
+"vars": true,
+"id": 572
+},
+{
+"en": "${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} sentences analyzed\n$wait",
+"ko": "${r.at.month}월 ${r.at.day}일 $hm · 문장 ${r.turns}개 분석\n$wait",
+"vars": true,
+"id": 573
+},
+{
+"en": "Each report is made from $n sentences you wrote yourself\n$wait",
+"ko": "리포트 한 장은 내가 직접 쓴 문장 $n개로 만들어요\n$wait",
+"vars": true,
+"id": 574
+},
+{
+"en": "Make a report from your chats",
+"ko": "내 대화로 리포트 만들기",
+"vars": false,
+"id": 575
+},
+{
+"en": "Your conversation report",
+"ko": "내 대화 리포트",
+"vars": false,
+"id": 576
+},
+{
+"en": "One conversation report a day is free — get chatlish+ for more",
+"ko": "대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro",
+"vars": false,
+"id": 577
+},
+{
+"en": "Create",
+"ko": "만들기",
+"vars": false,
+"id": 578
+},
+{
+"en": "Next report",
+"ko": "다음 리포트",
+"vars": false,
+"id": 579
+},
+{
+"en": "Are you moving past the easy forms?",
+"ko": "쉬운 형태를 넘어 다음 단계로 가고 있는가",
+"vars": false,
+"id": 580
+},
+{
+"en": "Level from your chats: ${r.level}",
+"ko": "대화로 본 수준 ${r.level}",
+"vars": true,
+"id": 581
+},
+{
+"en": "3-axis rating",
+"ko": "3축 평가",
+"vars": false,
+"id": 582
+},
+{
+"en": "Scores are an AI estimate based only on these chats",
+"ko": "점수는 AI 가 이 대화만 보고 매긴 참고값이에요",
+"vars": false,
+"id": 583
+},
+{
+"en": "Make a new report to see the 3-axis rating",
+"ko": "3축 평가는 \"다시 만들기\"를 누르면 나와요",
+"vars": false,
+"id": 584
+},
+{
+"en": "We found more weak points — see the full analysis with chatlish+",
+"ko": "약점이 더 발견됐어요 — Pro에서 전체 분석을 확인하세요",
+"vars": false,
+"id": 585
+},
+{
+"en": "Couldn’t open the camera",
+"ko": "카메라를 열지 못했어요",
+"vars": false,
+"id": 586
+},
+{
+"en": "Couldn’t load the photo",
+"ko": "사진을 불러오지 못했어요",
+"vars": false,
+"id": 587
+},
+{
+"en": "Confirm your profile photo is really you",
+"ko": "프로필 사진이 본인인지 확인해요",
+"vars": false,
+"id": 588
+},
+{
+"en": "Your two selfies are used only for this check and are never stored. If you change your profile photo, you’ll need to verify again.",
+"ko": "셀카 두 장은 확인에만 쓰고 저장하지 않아요. 프로필 사진을 바꾸면 다시 인증해야 해요.",
+"vars": false,
+"id": 589
+},
+{
+"en": "Profile photo",
+"ko": "프로필 사진",
+"vars": false,
+"id": 590
+},
+{
+"en": "Make sure your face is clearly visible",
+"ko": "얼굴이 잘 보이는 사진인지 확인해 주세요",
+"vars": false,
+"id": 591
+},
+{
+"en": "Choose a photo where your face is clearly visible",
+"ko": "얼굴이 잘 보이는 사진을 골라 주세요",
+"vars": false,
+"id": 592
+},
+{
+"en": "Change",
+"ko": "바꾸기",
+"vars": false,
+"id": 593
+},
+{
+"en": "Choose",
+"ko": "고르기",
+"vars": false,
+"id": 594
+},
+{
+"en": "Verified",
+"ko": "인증됨",
+"vars": false,
+"id": 595
+},
+{
+"en": "Front selfie",
+"ko": "정면 셀카",
+"vars": false,
+"id": 596
+},
+{
+"en": "Face the camera in good light, with only you in the shot",
+"ko": "밝은 곳에서 정면을 보고, 혼자만 나오게",
+"vars": false,
+"id": 597
+},
+{
+"en": "Take",
+"ko": "찍기",
+"vars": false,
+"id": 598
+},
+{
+"en": "Retake",
+"ko": "다시 찍기",
+"vars": false,
+"id": 599
+},
+{
+"en": "Selfie with your head turned",
+"ko": "고개를 옆으로 돌린 셀카",
+"vars": false,
+"id": 600
+},
+{
+"en": "Keep the phone still and turn only your head left or right, just far enough that both eyes still show",
+"ko": "폰은 그대로 두고 고개만 왼쪽이나 오른쪽으로. 두 눈이 다 보이는 만큼만",
+"vars": false,
+"id": 601
+},
+{
+"en": "Verify",
+"ko": "인증하기",
+"vars": false,
+"id": 602
+},
+{
+"en": "Name",
+"ko": "이름",
+"vars": false,
+"id": 603
+},
+{
+"en": "Work or school",
+"ko": "일·학교",
+"vars": false,
+"id": 604
+},
+{
+"en": "Where you live",
+"ko": "사는 곳",
+"vars": false,
+"id": 605
+},
+{
+"en": "Goal you’re working on",
+"ko": "준비 중인 목표",
+"vars": false,
+"id": 606
+},
+{
+"en": "People and pets close to you",
+"ko": "가까운 사람·반려동물",
+"vars": false,
+"id": 607
+},
+{
+"en": "Topics to avoid",
+"ko": "꺼내지 않을 주제",
+"vars": false,
+"id": 608
+},
+{
+"en": "Over 100 km",
+"ko": "100km 이상",
+"vars": false,
+"id": 609
+},
+{
+"en": "Within ${km} km",
+"ko": "${km}km 이내",
+"vars": true,
+"id": 610
+},
+{
+"en": "Couldn’t connect. Please try again in a moment.",
+"ko": "연결하지 못했어요 — 잠시 뒤 다시 해 주세요",
+"vars": false,
+"id": 611
+},
+{
+"en": "Language exchange is for ages 18 and up",
+"ko": "언어 교환은 만 18세부터 쓸 수 있어요",
+"vars": false,
+"id": 612
+},
+{
+"en": "You’ve used all of today’s hellos",
+"ko": "오늘 인사할 수 있는 사람을 모두 만났어요",
+"vars": false,
+"id": 613
+},
+{
+"en": "Available with Pro",
+"ko": "Pro 에서 쓸 수 있어요",
+"vars": false,
+"id": 614
+},
+{
+"en": "Turn on location to see this",
+"ko": "위치를 켜야 볼 수 있어요",
+"vars": false,
+"id": 615
+},
+{
+"en": "This feature isn’t available for your account",
+"ko": "이 구역에서는 쓸 수 없는 기능이에요",
+"vars": false,
+"id": 616
+},
+{
+"en": "Your account is temporarily suspended",
+"ko": "이용이 잠시 멈춰 있어요",
+"vars": false,
+"id": 617
+},
+{
+"en": "This account has been banned",
+"ko": "이용이 정지된 계정이에요",
+"vars": false,
+"id": 618
+},
+{
+"en": "Create your profile first",
+"ko": "프로필을 먼저 만들어 주세요",
+"vars": false,
+"id": 619
+},
+{
+"en": "Not sent: it contains language that breaks our guidelines",
+"ko": "이용 규칙에 맞지 않는 표현이 있어 보내지 않았어요",
+"vars": false,
+"id": 620
+},
+{
+"en": "You can only upload photos of yourself with your face clearly visible",
+"ko": "얼굴이 잘 보이는 본인 사진만 올릴 수 있어요",
+"vars": false,
+"id": 621
+},
+{
+"en": "Photo checking is busy. Please try again in a moment.",
+"ko": "사진 확인 서버가 바빠요 — 잠시 뒤 다시 해 주세요",
+"vars": false,
+"id": 622
+},
+{
+"en": "Voice messages can’t be sent right now. Please try again in a moment.",
+"ko": "지금은 음성 메시지를 보낼 수 없어요 — 잠시 뒤 다시 해 주세요",
+"vars": false,
+"id": 623
+},
+{
+"en": "You’ve reached today’s voice message limit",
+"ko": "오늘 보낼 수 있는 음성 메시지를 모두 보냈어요",
+"vars": false,
+"id": 624
+},
+{
+"en": "This photo can’t be uploaded",
+"ko": "이 사진은 올릴 수 없어요",
+"vars": false,
+"id": 625
+},
+{
+"en": "Something went wrong. Please try again.",
+"ko": "처리하지 못했어요 — 다시 해 주세요",
+"vars": false,
+"id": 626
+},
+{
+"en": "Choose a profile photo first",
+"ko": "프로필 사진을 먼저 골라 주세요",
+"vars": false,
+"id": 627
+},
+{
+"en": "No more tries today. Please try again tomorrow.",
+"ko": "오늘은 더 시도할 수 없어요 — 내일 다시 해 주세요",
+"vars": false,
+"id": 628
+},
+{
+"en": "Couldn’t check your photos. Check your connection and try again.",
+"ko": "확인하지 못했어요 — 연결을 확인하고 다시 해 주세요",
+"vars": false,
+"id": 629
+},
+{
+"en": "You’re verified",
+"ko": "인증됐어요",
+"vars": false,
+"id": 630
+},
+{
+"en": "We couldn’t confirm automatically. We’ll review it and let you know.",
+"ko": "자동으로 확신하지 못했어요 — 검토 뒤 알려 드릴게요",
+"vars": false,
+"id": 631
+},
+{
+"en": "We couldn’t find a face in your profile photo. Use one where your face is clear.",
+"ko": "프로필 사진에서 얼굴을 찾지 못했어요 — 얼굴이 잘 보이는 사진으로 바꿔 주세요",
+"vars": false,
+"id": 632
+},
+{
+"en": "Your face is hard to see in the front selfie. Move closer and find better light.",
+"ko": "정면 셀카에서 얼굴이 잘 안 보여요 — 밝은 곳에서 가까이 찍어 주세요",
+"vars": false,
+"id": 633
+},
+{
+"en": "We couldn’t find a face in the second selfie. Turn a little less and retake it.",
+"ko": "두 번째 셀카에서 얼굴을 찾지 못했어요 — 너무 많이 돌리지 말고 다시 찍어 주세요",
+"vars": false,
+"id": 634
+},
+{
+"en": "Make sure you’re the only one in the selfie",
+"ko": "셀카에는 혼자만 나오게 찍어 주세요",
+"vars": false,
+"id": 635
+},
+{
+"en": "Look straight at the camera for the first selfie",
+"ko": "첫 번째 셀카는 정면을 보고 찍어 주세요",
+"vars": false,
+"id": 636
+},
+{
+"en": "Turn your head further to the side for the second selfie",
+"ko": "두 번째 셀카는 고개를 옆으로 더 돌려서 찍어 주세요",
+"vars": false,
+"id": 637
+},
+{
+"en": "The two selfies don’t look like the same person. Please retake them.",
+"ko": "두 셀카가 같은 사람으로 보이지 않아요 — 다시 찍어 주세요",
+"vars": false,
+"id": 638
+},
+{
+"en": "Your profile photo and selfie don’t look like the same person",
+"ko": "프로필 사진과 셀카가 같은 사람으로 보이지 않아요",
+"vars": false,
+"id": 639
+},
+{
+"en": "Couldn’t verify you. Please try again.",
+"ko": "인증하지 못했어요 — 다시 해 주세요",
+"vars": false,
+"id": 640
+},
+{
+"en": "Something went wrong with the payment",
+"ko": "결제 중 오류가 났어요",
+"vars": false,
+"id": 641
+},
+{
+"en": "Couldn’t start the purchase",
+"ko": "결제를 시작하지 못했어요",
+"vars": false,
+"id": 642
+},
+{
+"en": "Couldn’t load your purchases",
+"ko": "구매 내역을 불러오지 못했어요",
+"vars": false,
+"id": 643
+},
+{
+"en": "The purchase didn’t go through",
+"ko": "결제가 끝나지 않았어요",
+"vars": false,
+"id": 644
+},
+{
+"en": "Payment went through, but confirming it is taking a while. Tap \"Restore purchases\" in a moment.",
+"ko": "결제는 됐는데 확인이 늦어지고 있어요 — 잠시 뒤 \"구매 복원\"을 눌러 주세요",
+"vars": false,
+"id": 645
+},
+{
+"en": "Write $minTurns sentences of your own (3+ words each) to get a report. You have ${ids.length} so far.",
+"ko": "직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)",
+"vars": true,
+"id": 646
+},
+{
+"en": "The report didn’t finish. Please try again.",
+"ko": "서버에서 끝나지 않았어요 — 다시 만들어 주세요",
+"vars": false,
+"id": 647
+},
+{
+"en": "You’ve used today’s free report. Get more with chatlish+.",
+"ko": "오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요",
+"vars": false,
+"id": 648
+},
+{
+"en": "Me",
+"ko": "나",
+"vars": false,
+"id": 649
+},
+{
+"en": "Very clear",
+"ko": "발음이 아주 또렷해요",
+"vars": false,
+"id": 650
+},
+{
+"en": "Clear",
+"ko": "발음이 잘 들려요",
+"vars": false,
+"id": 651
+},
+{
+"en": "A bit unclear",
+"ko": "발음이 조금 흐려요",
+"vars": false,
+"id": 652
+},
+{
+"en": "Hard to understand",
+"ko": "알아듣기 어려워요",
+"vars": false,
+"id": 653
+},
+{
+"en": "Pick a chat or lesson on the left",
+"ko": "왼쪽에서 대화나 수업을 골라 주세요",
+"vars": false,
+"id": 654
+},
+{
+"en": "OPIc coach",
+"ko": "",
+"vars": false,
+"id": 655
+},
+{
+"en": "Asks like a real OPIc interview, with one line of feedback on each answer",
+"ko": "",
+"vars": false,
+"id": 656
+},
+{
+"en": "TOEIC Speaking coach",
+"ko": "",
+"vars": false,
+"id": 657
+},
+{
+"en": "Questions for each part and answer frameworks",
+"ko": "",
+"vars": false,
+"id": 658
+},
+{
+"en": "TOEIC (LC·RC) coach",
+"ko": "",
+"vars": false,
+"id": 659
+},
+{
+"en": "Part 5 grammar and vocabulary quizzes, plus business expressions",
+"ko": "",
+"vars": false,
+"id": 660
+},
+{
+"en": "TOEFL Speaking coach",
+"ko": "",
+"vars": false,
+"id": 661
+},
+{
+"en": "How to structure independent and integrated answers",
+"ko": "",
+"vars": false,
+"id": 662
+},
+{
+"en": "IELTS Speaking coach",
+"ko": "",
+"vars": false,
+"id": 663
+},
+{
+"en": "Part 1–3 questions and tips to raise your band",
+"ko": "",
+"vars": false,
+"id": 664
+},
+{
+"en": "Job interview coach",
+"ko": "",
+"vars": false,
+"id": 665
+},
+{
+"en": "Real interview questions and help polishing your answers",
+"ko": "",
+"vars": false,
+"id": 666
+},
+{
+"en": "Business English coach",
+"ko": "",
+"vars": false,
+"id": 667
+},
+{
+"en": "Role-plays for meetings, emails and small talk",
+"ko": "",
+"vars": false,
+"id": 668
+},
+{
+"en": "Travel English coach",
+"ko": "",
+"vars": false,
+"id": 669
+},
+{
+"en": "Role-plays at the airport, hotel and restaurant",
+"ko": "",
+"vars": false,
+"id": 670
+},
+{
+"en": "Beginner (A1) tutor",
+"ko": "",
+"vars": false,
+"id": 671
+},
+{
+"en": "Slow and simple — very easy words and short sentences only",
+"ko": "",
+"vars": false,
+"id": 672
+},
+{
+"en": "Elementary (A2) tutor",
+"ko": "",
+"vars": false,
+"id": 673
+},
+{
+"en": "Easy everyday talk, with past and future practice",
+"ko": "",
+"vars": false,
+"id": 674
+},
+{
+"en": "Intermediate (B1) tutor",
+"ko": "",
+"vars": false,
+"id": 675
+},
+{
+"en": "Giving opinions and reasons, with linking words",
+"ko": "",
+"vars": false,
+"id": 676
+},
+{
+"en": "Upper-intermediate (B2) tutor",
+"ko": "",
+"vars": false,
+"id": 677
+},
+{
+"en": "Native speed, idioms and nuance",
+"ko": "",
+"vars": false,
+"id": 678
+},
+{
+"en": "Vietnamese OPI & OPIc coach",
+"ko": "",
+"vars": false,
+"id": 679
+},
+{
+"en": "Builds your own answer to examiner questions sentence by sentence, then you say it in full",
+"ko": "",
+"vars": false,
+"id": 680
+},
+{
+"en": "JLPT coach",
+"ko": "",
+"vars": false,
+"id": 681
+},
+{
+"en": "JLPT grammar, vocabulary and reading questions",
+"ko": "",
+"vars": false,
+"id": 682
+},
+{
+"en": "Business Japanese coach",
+"ko": "",
+"vars": false,
+"id": 683
+},
+{
+"en": "Workplace Japanese and keigo practice",
+"ko": "",
+"vars": false,
+"id": 684
+},
+{
+"en": "HSK coach",
+"ko": "",
+"vars": false,
+"id": 685
+},
+{
+"en": "HSK vocabulary, grammar and reading questions",
+"ko": "",
+"vars": false,
+"id": 686
+},
+{
+"en": "Bangladesh",
+"ko": "",
+"vars": false,
+"id": 687
+},
+{
+"en": "Bulgaria",
+"ko": "",
+"vars": false,
+"id": 688
+},
+{
+"en": "Canada (Québec)",
+"ko": "",
+"vars": false,
+"id": 689
+},
+{
+"en": "Czechia",
+"ko": "",
+"vars": false,
+"id": 690
+},
+{
+"en": "Denmark",
+"ko": "",
+"vars": false,
+"id": 691
+},
+{
+"en": "Estonia",
+"ko": "",
+"vars": false,
+"id": 692
+},
+{
+"en": "the United States",
+"ko": "",
+"vars": false,
+"id": 693
+},
+{
+"en": "Spain (Catalonia)",
+"ko": "",
+"vars": false,
+"id": 694
+},
+{
+"en": "Finland",
+"ko": "",
+"vars": false,
+"id": 695
+},
+{
+"en": "the United Kingdom",
+"ko": "",
+"vars": false,
+"id": 696
+},
+{
+"en": "Greece",
+"ko": "",
+"vars": false,
+"id": 697
+},
+{
+"en": "Croatia",
+"ko": "",
+"vars": false,
+"id": 698
+},
+{
+"en": "Hungary",
+"ko": "",
+"vars": false,
+"id": 699
+},
+{
+"en": "Israel",
+"ko": "",
+"vars": false,
+"id": 700
+},
+{
+"en": "Iran",
+"ko": "",
+"vars": false,
+"id": 701
+},
+{
+"en": "Iceland",
+"ko": "",
+"vars": false,
+"id": 702
+},
+{
+"en": "Lithuania",
+"ko": "",
+"vars": false,
+"id": 703
+},
+{
+"en": "Latvia",
+"ko": "",
+"vars": false,
+"id": 704
+},
+{
+"en": "the Netherlands",
+"ko": "",
+"vars": false,
+"id": 705
+},
+{
+"en": "Norway",
+"ko": "",
+"vars": false,
+"id": 706
+},
+{
+"en": "the Philippines",
+"ko": "",
+"vars": false,
+"id": 707
+},
+{
+"en": "Pakistan",
+"ko": "",
+"vars": false,
+"id": 708
+},
+{
+"en": "Portugal",
+"ko": "",
+"vars": false,
+"id": 709
+},
+{
+"en": "Romania",
+"ko": "",
+"vars": false,
+"id": 710
+},
+{
+"en": "Serbia",
+"ko": "",
+"vars": false,
+"id": 711
+},
+{
+"en": "Slovenia",
+"ko": "",
+"vars": false,
+"id": 712
+},
+{
+"en": "Slovakia",
+"ko": "",
+"vars": false,
+"id": 713
+},
+{
+"en": "Tanzania",
+"ko": "",
+"vars": false,
+"id": 714
+},
+{
+"en": "Arabic course tutor",
+"ko": "",
+"vars": false,
+"id": 715
+},
+{
+"en": "Bengali course tutor",
+"ko": "",
+"vars": false,
+"id": 716
+},
+{
+"en": "Bulgarian course tutor",
+"ko": "",
+"vars": false,
+"id": 717
+},
+{
+"en": "Catalan course tutor",
+"ko": "",
+"vars": false,
+"id": 718
+},
+{
+"en": "Chinese course tutor",
+"ko": "",
+"vars": false,
+"id": 719
+},
+{
+"en": "Croatian course tutor",
+"ko": "",
+"vars": false,
+"id": 720
+},
+{
+"en": "Czech course tutor",
+"ko": "",
+"vars": false,
+"id": 721
+},
+{
+"en": "Danish course tutor",
+"ko": "",
+"vars": false,
+"id": 722
+},
+{
+"en": "Dutch course tutor",
+"ko": "",
+"vars": false,
+"id": 723
+},
+{
+"en": "English course tutor",
+"ko": "",
+"vars": false,
+"id": 724
+},
+{
+"en": "Estonian course tutor",
+"ko": "",
+"vars": false,
+"id": 725
+},
+{
+"en": "Filipino course tutor",
+"ko": "",
+"vars": false,
+"id": 726
+},
+{
+"en": "Finnish course tutor",
+"ko": "",
+"vars": false,
+"id": 727
+},
+{
+"en": "French course tutor",
+"ko": "",
+"vars": false,
+"id": 728
+},
+{
+"en": "German course tutor",
+"ko": "",
+"vars": false,
+"id": 729
+},
+{
+"en": "Greek course tutor",
+"ko": "",
+"vars": false,
+"id": 730
+},
+{
+"en": "Gujarati course tutor",
+"ko": "",
+"vars": false,
+"id": 731
+},
+{
+"en": "Hebrew course tutor",
+"ko": "",
+"vars": false,
+"id": 732
+},
+{
+"en": "Hindi course tutor",
+"ko": "",
+"vars": false,
+"id": 733
+},
+{
+"en": "Hungarian course tutor",
+"ko": "",
+"vars": false,
+"id": 734
+},
+{
+"en": "Icelandic course tutor",
+"ko": "",
+"vars": false,
+"id": 735
+},
+{
+"en": "Indonesian course tutor",
+"ko": "",
+"vars": false,
+"id": 736
+},
+{
+"en": "Italian course tutor",
+"ko": "",
+"vars": false,
+"id": 737
+},
+{
+"en": "Japanese course tutor",
+"ko": "",
+"vars": false,
+"id": 738
+},
+{
+"en": "Kannada course tutor",
+"ko": "",
+"vars": false,
+"id": 739
+},
+{
+"en": "Korean course tutor",
+"ko": "",
+"vars": false,
+"id": 740
+},
+{
+"en": "Latvian course tutor",
+"ko": "",
+"vars": false,
+"id": 741
+},
+{
+"en": "Lithuanian course tutor",
+"ko": "",
+"vars": false,
+"id": 742
+},
+{
+"en": "Malayalam course tutor",
+"ko": "",
+"vars": false,
+"id": 743
+},
+{
+"en": "Marathi course tutor",
+"ko": "",
+"vars": false,
+"id": 744
+},
+{
+"en": "Norwegian course tutor",
+"ko": "",
+"vars": false,
+"id": 745
+},
+{
+"en": "Persian course tutor",
+"ko": "",
+"vars": false,
+"id": 746
+},
+{
+"en": "Polish course tutor",
+"ko": "",
+"vars": false,
+"id": 747
+},
+{
+"en": "Portuguese course tutor",
+"ko": "",
+"vars": false,
+"id": 748
+},
+{
+"en": "Punjabi course tutor",
+"ko": "",
+"vars": false,
+"id": 749
+},
+{
+"en": "Romanian course tutor",
+"ko": "",
+"vars": false,
+"id": 750
+},
+{
+"en": "Russian course tutor",
+"ko": "",
+"vars": false,
+"id": 751
+},
+{
+"en": "Serbian course tutor",
+"ko": "",
+"vars": false,
+"id": 752
+},
+{
+"en": "Slovak course tutor",
+"ko": "",
+"vars": false,
+"id": 753
+},
+{
+"en": "Slovenian course tutor",
+"ko": "",
+"vars": false,
+"id": 754
+},
+{
+"en": "Spanish course tutor",
+"ko": "",
+"vars": false,
+"id": 755
+},
+{
+"en": "Swahili course tutor",
+"ko": "",
+"vars": false,
+"id": 756
+},
+{
+"en": "Swedish course tutor",
+"ko": "",
+"vars": false,
+"id": 757
+},
+{
+"en": "Tamil course tutor",
+"ko": "",
+"vars": false,
+"id": 758
+},
+{
+"en": "Telugu course tutor",
+"ko": "",
+"vars": false,
+"id": 759
+},
+{
+"en": "Thai course tutor",
+"ko": "",
+"vars": false,
+"id": 760
+},
+{
+"en": "Turkish course tutor",
+"ko": "",
+"vars": false,
+"id": 761
+},
+{
+"en": "Ukrainian course tutor",
+"ko": "",
+"vars": false,
+"id": 762
+},
+{
+"en": "Urdu course tutor",
+"ko": "",
+"vars": false,
+"id": 763
+},
+{
+"en": "Vietnamese course tutor",
+"ko": "",
+"vars": false,
+"id": 764
+},
+{
+"en": "Zulu course tutor",
+"ko": "",
+"vars": false,
+"id": 765
+}
+]

@@ -51,7 +51,7 @@ class Person {
 
   bool get minor => zone == 'minor';
   String get place => [if (city.isNotEmpty) city, if (country.isNotEmpty) country].join(', ');
-  String get distance => km == null ? '' : (km == 0 ? tr('100km 이상', 'Over 100 km', ja: '100km以上', zh: '100公里以上', tw: '100公里以上') : tr('${km}km 이내', 'Within ${km} km', ja: '${km}km以内', zh: '${km}公里以内', tw: '${km}公里以內'));
+  String get distance => km == null ? '' : (km == 0 ? tr('100km 이상', 'Over 100 km', ja: '100km以上', zh: '100公里以上', tw: '100公里以上') : tr('${km}km 이내', 'Within ${km} km', ja: '${km}km以内', zh: '${km}公里以内', tw: '${km}公里以內', /*L10N*/ x: {'ar': 'ضمن ${km} كم', 'de': 'Im Umkreis von ${km} km', 'el': 'Έως ${km} km', 'es': 'A menos de ${km} km', 'fa': 'تا ${km} کیلومتر', 'fil': 'Sa loob ng ${km} km', 'fr': 'À moins de ${km} km', 'hi': '${km} km के अंदर', 'hu': '${km} km-en belül', 'id': 'Dalam ${km} km', 'it': 'Entro ${km} km', 'pl': 'Do ${km} km', 'pt': 'Até ${km} km', 'ru': 'В пределах ${km} км', 'th': 'ภายใน ${km} กม.', 'tr': '${km} km içinde', 'vi': 'Trong vòng ${km} km'} /*END*/));
 }
 
 class MyProfile extends Person {

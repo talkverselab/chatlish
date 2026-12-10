@@ -1,0 +1,5322 @@
+[
+{
+"ko": "차분",
+"en": "Calm",
+"interp": false,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "보통",
+"en": "Easygoing",
+"interp": false,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "적극",
+"en": "Outgoing",
+"interp": false,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "AI 코치 · $job",
+"en": "AI coach · $job",
+"interp": true,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "AI 친구 · $mbti · $countryKo $city",
+"en": "AI friend · $mbti · $place",
+"interp": true,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "AI 코치",
+"en": "AI coach",
+"interp": false,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "첫 인사",
+"en": "First hello",
+"interp": false,
+"files": [
+"bot_repository.dart"
+]
+},
+{
+"ko": "친구만들기",
+"en": "Make friends",
+"interp": false,
+"files": [
+"mock_data.dart"
+]
+},
+{
+"ko": "회화실력늘리기",
+"en": "Improve my speaking",
+"interp": false,
+"files": [
+"mock_data.dart"
+]
+},
+{
+"ko": "일상대화하기",
+"en": "Everyday conversation",
+"interp": false,
+"files": [
+"mock_data.dart"
+]
+},
+{
+"ko": "비즈니스",
+"en": "Business",
+"interp": false,
+"files": [
+"mock_data.dart"
+]
+},
+{
+"ko": "안전",
+"en": "Safe",
+"interp": false,
+"files": [
+"nuance_data.dart"
+]
+},
+{
+"ko": "주의",
+"en": "Careful",
+"interp": false,
+"files": [
+"nuance_data.dart"
+]
+},
+{
+"ko": "위험",
+"en": "Risky",
+"interp": false,
+"files": [
+"nuance_data.dart"
+]
+},
+{
+"ko": "매우 위험",
+"en": "Very risky",
+"interp": false,
+"files": [
+"nuance_data.dart"
+]
+},
+{
+"ko": "초급",
+"en": "Beginner",
+"interp": false,
+"files": [
+"testprep_repository.dart",
+"models.dart",
+"exam_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "중급",
+"en": "Intermediate",
+"interp": false,
+"files": [
+"testprep_repository.dart",
+"models.dart",
+"exam_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "고급",
+"en": "Advanced",
+"interp": false,
+"files": [
+"testprep_repository.dart",
+"models.dart",
+"exam_sheet.dart"
+]
+},
+{
+"ko": "한국어",
+"en": "English",
+"interp": false,
+"files": [
+"tr.dart"
+]
+},
+{
+"ko": "모국어",
+"en": "Native",
+"interp": false,
+"files": [
+"models.dart",
+"discover_screen.dart",
+"profile_sheet.dart"
+]
+},
+{
+"ko": "답이 비어 있음",
+"en": "empty reply",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "AI 추천",
+"en": "AI suggestion",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "60초 안에 답이 없음",
+"en": "no reply within 60 seconds",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "서버 ${m.group(1)}",
+"en": "server ${m.group(1)}",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "연결 오류",
+"en": "connection error",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "추천을 만들지 못했어요($why) — ↻ 로 다시 시도",
+"en": "Couldn't make a suggestion ($why) — tap ↻ to try again",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "잘했어! 위의 모범답안 버튼으로 레벨별 답안과 비교해봐. 핵심 표현은 사다리로 이어져 🎯",
+"en": "Nice work! Tap Model answers above to compare with answers at each level. Key expressions link to the ladder 🎯",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "AI 추천 · 문장을 만드는 중…",
+"en": "AI suggestion · writing sentences…",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "AI 추천 · ↻ 를 누르면 만들어요",
+"en": "AI suggestion · tap ↻ to get one",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제",
+"en": "${rung.level} expressions open with chatlish+ — unlock every ladder level",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "실전 점수 +$pts · 총 ${progress.usePoints}점",
+"en": "Practice points +$pts · ${progress.usePoints} total",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "(AI 친구 연결에 실패했어요 — 잠시 후 다시 보내 주세요. ${e.runtimeType})",
+"en": "(Couldn't reach your AI friend — please send it again in a moment. ${e.runtimeType})",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "AI 친구 · ${appState.mbti} · 성격 바꾸기",
+"en": "AI friend · ${appState.mbti} · change personality",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "● 온라인",
+"en": "● Online",
+"interp": false,
+"files": [
+"chat_room.dart",
+"discover_screen.dart"
+]
+},
+{
+"ko": "오프라인",
+"en": "Offline",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "지금까지 대화에서 카드 만들기",
+"en": "Make flashcards from this chat",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "${Language.byCode(widget.myTarget).native} 학습 모드 — 이 언어 발화만 평가",
+"en": "${Language.byCode(widget.myTarget).native} learning mode — only this language is scored",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "일반 대화 — 평가하지 않음",
+"en": "Casual chat — not scored",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "시험모드",
+"en": "Exam mode",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "모범답안",
+"en": "Model answers",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "다음 문제",
+"en": "Next question",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "오늘",
+"en": "Today",
+"interp": false,
+"files": [
+"chat_room.dart",
+"learn_screen.dart"
+]
+},
+{
+"ko": "메시지 입력…",
+"en": "Type a message…",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "마이크 권한이 필요해요",
+"en": "Microphone permission is needed",
+"interp": false,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "녹음을 시작하지 못했어요",
+"en": "Couldn't start recording",
+"interp": false,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "너무 짧아요 — 1초 이상 말해 주세요",
+"en": "Too short — speak for at least a second",
+"interp": false,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "취소",
+"en": "Cancel",
+"interp": false,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart",
+"people_chat_screen.dart",
+"person_widgets.dart",
+"safety_screen.dart",
+"profile_screen.dart"
+]
+},
+{
+"ko": "녹음 중 ${_mmss(_recSec)}",
+"en": "Recording ${_mmss(_recSec)}",
+"interp": true,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "최대 ${_mmss(_maxVoiceSec)}",
+"en": "Max ${_mmss(_maxVoiceSec)}",
+"interp": true,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "이 기기에서 음성 인식을 쓸 수 없어요 (마이크 권한을 확인해 주세요)",
+"en": "Speech recognition isn't available on this device (check microphone permission)",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "조금 더 대화한 뒤에 카드를 만들 수 있어요 (내 메시지 2개 이상)",
+"en": "Chat a little more first — flashcards need at least 2 of your messages",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "새로 저장할 표현이 없었어요",
+"en": "No new expressions to save",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "카드 만들기에 실패했어요 (${e.runtimeType})",
+"en": "Couldn't make flashcards (${e.runtimeType})",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "학습 리포트의 발음 연습에 넣었어요",
+"en": "Added to pronunciation practice in your learning report",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "불쾌하거나 혐오스러운 말",
+"en": "Offensive or hateful",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "성적인 내용",
+"en": "Sexual content",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "위험하거나 해로운 안내",
+"en": "Dangerous or harmful advice",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "틀린 설명·잘못된 교정",
+"en": "Wrong explanation or correction",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "그 밖의 문제",
+"en": "Something else",
+"interp": false,
+"files": [
+"chat_room.dart",
+"person_widgets.dart"
+]
+},
+{
+"ko": "AI 답변 신고",
+"en": "Report AI reply",
+"interp": false,
+"files": [
+"chat_room.dart",
+"chat_room.dart"
+]
+},
+{
+"ko": "이 답과 바로 앞의 내 말만 전송돼요. 검토해서 서비스에 반영합니다.",
+"en": "Only this reply and your message just before it are sent. We'll review it and use it to improve.",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "신고가 접수됐어요. 고맙습니다.",
+"en": "Report received. Thank you.",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+"en": "Couldn't send the report. Please try again in a moment.",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "번역을 불러오지 못했어요",
+"en": "Couldn't load the translation",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "사다리 ${m.usedLevel} 표현 사용",
+"en": "Used a ${m.usedLevel} ladder expression",
+"interp": true,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "받아쓰는 중…",
+"en": "Transcribing…",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "(받아쓰지 못했어요)",
+"en": "(Couldn't transcribe)",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "번역 숨기기",
+"en": "Hide translation",
+"interp": false,
+"files": [
+"chat_room.dart",
+"exam_sheet.dart"
+]
+},
+{
+"ko": "번역 보기",
+"en": "Show translation",
+"interp": false,
+"files": [
+"chat_room.dart",
+"exam_sheet.dart"
+]
+},
+{
+"ko": "발음 연습에 넣었어요 · 학습 리포트에서 듣고 따라 해 보세요",
+"en": "Added to pronunciation practice · listen and repeat in your report",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "발음 연습에 넣음",
+"en": "In pronunciation practice",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "발음 연습에 넣기",
+"en": "Add to pronunciation practice",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "이 문장을 말하신 건가요?",
+"en": "Did you mean one of these?",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "둘 다 아니에요",
+"en": "Neither",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "원문과 번역을 복사했어요",
+"en": "Original and translation copied",
+"interp": false,
+"files": [
+"chat_room.dart"
+]
+},
+{
+"ko": "번역 중…",
+"en": "Translating…",
+"interp": false,
+"files": [
+"chat_room.dart",
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "원문+번역 복사",
+"en": "Copy both",
+"interp": false,
+"files": [
+"chat_room.dart",
+"translate_sheet.dart"
+]
+},
+{
+"ko": "새 대화 리포트가 도착했어요 · 눌러서 보기",
+"en": "Your new conversation report is ready · tap to view",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "대화 리포트 대기 중 · 만들어지면 알려 드려요",
+"en": "Report in line · we’ll let you know when it’s ready",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "대화 리포트 만드는 중… ${reportService.elapsed}초",
+"en": "Making your conversation report… ${reportService.elapsed}s",
+"interp": true,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "내 대화 리포트 · 새 문장 $mine개(다음 리포트 가능)",
+"en": "My conversation report · $mine new sentences (next report ready)",
+"interp": true,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "내 대화 리포트 보기 · ${r.at.month}월 ${r.at.day}일",
+"en": "View my conversation report · ${r.at.month}/${r.at.day}",
+"interp": true,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "내 대화로 리포트 만들기 · 문장 $mine개",
+"en": "Make a report from my chats · $mine sentences",
+"interp": true,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "오늘 실전 문제 하나 풀어볼까? 🎯",
+"en": "Want to try a practice question today? 🎯",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "오늘 연습한 표현 3개 복습할까? ✨",
+"en": "Shall we review 3 expressions from today? ✨",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "전체",
+"en": "All",
+"interp": false,
+"files": [
+"chats_screen.dart",
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "안 읽음",
+"en": "Unread",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "사람",
+"en": "Person",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "서로 인사했어요 — 첫 메시지를 보내 보세요",
+"en": "You both said hi — send the first message",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "나: ",
+"en": "You: ",
+"interp": false,
+"files": [
+"chats_screen.dart"
+]
+},
+{
+"ko": "핵심 표현",
+"en": "Key expressions",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "초록 칩은 표현 사다리로 이어져요",
+"en": "Green chips open the expression ladder",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "만능 템플릿",
+"en": "Go-to templates",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "막힐 때 그대로 가져다 쓰는 뼈대",
+"en": "Ready-made frames for when you get stuck",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "접기",
+"en": "Hide",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "답안 설계 보기",
+"en": "See answer structure",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "왜 이 레벨인가",
+"en": "Why this level",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "검수됨",
+"en": "Reviewed",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "입장",
+"en": "Position",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "이유 1",
+"en": "Reason 1",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "이유 2",
+"en": "Reason 2",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "예시",
+"en": "Example",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "결론",
+"en": "Conclusion",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "텍스트 유형",
+"en": "Text type",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "언어 기능",
+"en": "Functions",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "맥락",
+"en": "Context",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "정확성",
+"en": "Accuracy",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "담화",
+"en": "Discourse",
+"interp": false,
+"files": [
+"exam_sheet.dart"
+]
+},
+{
+"ko": "외향",
+"en": "Extravert",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "내향",
+"en": "Introvert",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "감각",
+"en": "Sensing",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "직관",
+"en": "Intuitive",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "사고",
+"en": "Thinking",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "감정",
+"en": "Feeling",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "판단",
+"en": "Judging",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "인식",
+"en": "Perceiving",
+"interp": false,
+"files": [
+"mbti_sheet.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "AI 친구 성격",
+"en": "AI friend personality",
+"interp": false,
+"files": [
+"mbti_sheet.dart"
+]
+},
+{
+"ko": "성격만 바뀌고, 친구는 계속 학습 언어로만 말해요.",
+"en": "Only the personality changes. Your friend still speaks only the language you're learning.",
+"interp": false,
+"files": [
+"mbti_sheet.dart"
+]
+},
+{
+"ko": "이 성격으로 대화하기",
+"en": "Chat with this personality",
+"interp": false,
+"files": [
+"mbti_sheet.dart"
+]
+},
+{
+"ko": "표현 사다리",
+"en": "Expression ladder",
+"interp": false,
+"files": [
+"suggestion_panel.dart"
+]
+},
+{
+"ko": "존대",
+"en": "Polite",
+"interp": false,
+"files": [
+"suggestion_panel.dart"
+]
+},
+{
+"ko": "반말",
+"en": "Casual",
+"interp": false,
+"files": [
+"suggestion_panel.dart"
+]
+},
+{
+"ko": "번역 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
+"en": "Couldn't reach the translation server. Please try again in a moment.",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "번역",
+"en": "Translate",
+"interp": false,
+"files": [
+"translate_sheet.dart",
+"translate_sheet.dart"
+]
+},
+{
+"ko": "방향 바꾸기",
+"en": "Swap direction",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "${Language.byCode(_from).native}로 입력하세요",
+"en": "Type in ${Language.byCode(_from).native}",
+"interp": true,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "원문",
+"en": "Original",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "번역",
+"en": "Translation",
+"interp": false,
+"files": [
+"translate_sheet.dart",
+"translation_service.dart"
+]
+},
+{
+"ko": "원문 복사",
+"en": "Copy original",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "원문을 복사했어요",
+"en": "Original copied",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "번역 복사",
+"en": "Copy translation",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "번역을 복사했어요",
+"en": "Translation copied",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "원문과 번역을 복사했어요",
+"en": "Both copied",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "입력창에 넣기",
+"en": "Use in chat",
+"interp": false,
+"files": [
+"translate_sheet.dart"
+]
+},
+{
+"ko": "${bot.name}님과 매칭됐어요 🎉",
+"en": "You matched with ${bot.name} 🎉",
+"interp": true,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "AI가 대화 상대가 되어 줘요. 실제 사람이 아니에요.",
+"en": "You'll be chatting with an AI, not a real person.",
+"interp": false,
+"files": [
+"discover_screen.dart",
+"learn_screen.dart"
+]
+},
+{
+"ko": "계속 둘러보기",
+"en": "Keep browsing",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "대화 시작",
+"en": "Start chatting",
+"interp": false,
+"files": [
+"discover_screen.dart",
+"learn_screen.dart",
+"person_widgets.dart"
+]
+},
+{
+"ko": "오늘의 무료 매칭 3명을 모두 만났어요 — Basic부터 매칭 무제한이에요",
+"en": "You've met all 3 free matches for today — matching is unlimited from Basic",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "무료 매칭은 하루 3명 — Basic부터 무제한이에요",
+"en": "Free matching is 3 a day — unlimited from Basic",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "학습 언어",
+"en": "Language",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "레벨",
+"en": "Level",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "나이",
+"en": "Age",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "활동",
+"en": "Activity",
+"interp": false,
+"files": [
+"discover_screen.dart"
+]
+},
+{
+"ko": "인사하기",
+"en": "Say hi",
+"interp": false,
+"files": [
+"discover_screen.dart",
+"profile_sheet.dart"
+]
+},
+{
+"ko": "다음에",
+"en": "Later",
+"interp": false,
+"files": [
+"discover_screen.dart",
+"person_widgets.dart"
+]
+},
+{
+"ko": "학습 · ${profile.level}",
+"en": "Learning · ${profile.level}",
+"interp": true,
+"files": [
+"discover_screen.dart",
+"profile_sheet.dart"
+]
+},
+{
+"ko": "소개",
+"en": "About",
+"interp": false,
+"files": [
+"profile_sheet.dart"
+]
+},
+{
+"ko": "관심사",
+"en": "Interests",
+"interp": false,
+"files": [
+"profile_sheet.dart"
+]
+},
+{
+"ko": "● 지금 온라인",
+"en": "● Online now",
+"interp": false,
+"files": [
+"profile_sheet.dart"
+]
+},
+{
+"ko": "유창",
+"en": "Fluent",
+"interp": false,
+"files": [
+"profile_sheet.dart"
+]
+},
+{
+"ko": "플래시카드",
+"en": "Flashcards",
+"interp": false,
+"files": [
+"flashcard_screen.dart",
+"profile_screen.dart"
+]
+},
+{
+"ko": "전체 ${all.length}장",
+"en": "All cards · ${all.length}",
+"interp": true,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "아직 카드가 없어요",
+"en": "No cards yet",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "AI 친구와 대화를 마치면 외울 만한 표현이\n자동으로 카드가 돼요.",
+"en": "When you finish a chat with an AI friend,\nuseful expressions turn into cards automatically.",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "오늘 복습",
+"en": "Review today",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "오늘 복습할 카드를 다 봤어요. 대화를 더 하면 새 카드가 생겨요.",
+"en": "You're done with today's review. Chat more to get new cards.",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "뜻 · 용법",
+"en": "Meaning · usage",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "탭해서 뒤집기",
+"en": "Tap to flip",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "다시",
+"en": "Again",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "알아요",
+"en": "Got it",
+"interp": false,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "복습",
+"en": "Review",
+"interp": false,
+"files": [
+"flashcard_screen.dart",
+"learn_screen.dart"
+]
+},
+{
+"ko": "상자 ${c.box + 1}",
+"en": "Box ${c.box + 1}",
+"interp": true,
+"files": [
+"flashcard_screen.dart"
+]
+},
+{
+"ko": "수업 시작",
+"en": "Start lesson",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "오늘 복습 끝",
+"en": "All done today",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "학습 리포트",
+"en": "Learning report",
+"interp": false,
+"files": [
+"learn_screen.dart",
+"profile_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "교정 · 약점 · 다음 연습",
+"en": "Fixes · weak spots · next steps",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "코치와 수업",
+"en": "Lessons with a coach",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "문제를 풀고 바로 교정받아요",
+"en": "Answer questions and get corrected right away",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "이 언어는 아직 코치가 없어요. 아래 대화 연습으로 시작해 보세요.",
+"en": "No coaches for this language yet. Start with a chat below.",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "코치 ${coaches.length}명 모두 보기",
+"en": "See all ${coaches.length} coaches",
+"interp": true,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "대화 연습",
+"en": "Chat practice",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "AI 상대와 실제 대화처럼 말해 봐요",
+"en": "Talk with AI friends like a real conversation",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "더 보기",
+"en": "Show more",
+"interp": false,
+"files": [
+"learn_screen.dart"
+]
+},
+{
+"ko": "이어 하기",
+"en": "Continue",
+"interp": false,
+"files": [
+"learn_screen.dart",
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "시작하기",
+"en": "Get started",
+"interp": false,
+"files": [
+"onboarding_flow.dart",
+"welcome_screen.dart"
+]
+},
+{
+"ko": "모국어가 무엇인가요?",
+"en": "What's your language?",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "어떤 언어를 배우고 싶나요?",
+"en": "Which language do you want to learn?",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "UI와 번역이 이 언어로 맞춰져요.",
+"en": "The app and translations will use this language.",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "채팅방마다 학습 언어를 명시해요. 이 언어로 입력한 발화만 평가·기록돼요.",
+"en": "Each chat shows the language you're learning. Only what you say in that language is reviewed and saved.",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "무엇을 위해 배우나요?",
+"en": "What are you learning for?",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "${lang.native} 학습에 맞는 시험·목적이에요. 1~3개 선택하면 코치와 추천이 맞춰져요.",
+"en": "Exams and goals for ${lang.native}. Pick 1 to 3 and we'll match your coaches and suggestions.",
+"interp": true,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "입문 · NL~NH",
+"en": "Beginner · NL–NH",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "기초 단어와 짧은 표현 위주",
+"en": "Basic words and short phrases",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "초급 · IL~IM2",
+"en": "Elementary · IL–IM2",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "익숙한 일상 주제를 문장으로 답해요",
+"en": "You answer in sentences on everyday topics",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "중급 · IM3~IH",
+"en": "Intermediate · IM3–IH",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "문단 단위로 서사·묘사가 가능해요",
+"en": "You can narrate and describe in paragraphs",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "고급 · IH~AL",
+"en": "Advanced · IH–AL",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "복잡한 상황도 유창하게 — OPIc 최고 등급대",
+"en": "Fluent even in complex situations — top OPIc range",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "단어와 짧은 문장 위주",
+"en": "Words and short sentences",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "초급",
+"en": "Elementary",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "익숙한 주제로 간단히",
+"en": "Simple talk on familiar topics",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "일상 대화가 가능해요",
+"en": "You can handle everyday conversation",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "B2 이상",
+"en": "B2 and above",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "복잡한 주제도 이해하고 원어민과 자연스럽고 유창하게 소통",
+"en": "You follow complex topics and talk naturally with native speakers",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "현재 실력은 어느 정도인가요?",
+"en": "What's your level right now?",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "OPIc 등급 기준이에요. 지금 대충 골라도 30초 진단으로 자동 보정돼요.",
+"en": "Based on OPIc levels. A rough guess is fine — a 30-second check will adjust it.",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "지금 대충 골라도 30초 진단으로 자동 보정돼요.",
+"en": "A rough guess is fine — a 30-second check will adjust it.",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "MBTI를 알려 주세요",
+"en": "What’s your MBTI?",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "대화 상대가 나에게 맞는 화제와 말투를 고르는 데 써요. 몰라도 괜찮아요 — 건너뛸 수 있어요.",
+"en": "Your chat partners use it to pick topics and a tone that suit you. Not sure? You can skip this.",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "잘 모르겠어요 · 건너뛰기",
+"en": "Not sure · Skip",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "첫 대화 연습 상대를 골라보세요",
+"en": "Pick your first chat partner",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "코치는 시험을 출제·코칭하고, 친구들은 자기 언어로 일상 수다를 떨어요.",
+"en": "Coaches set questions and guide you. Friends just chat about everyday life in their language.",
+"interp": false,
+"files": [
+"onboarding_flow.dart"
+]
+},
+{
+"ko": "그냥 대화하세요.\n말하면서 늡니다.",
+"en": "Just talk.\nLearn as you go.",
+"interp": false,
+"files": [
+"welcome_screen.dart",
+"two_pane.dart"
+]
+},
+{
+"ko": "배우는 언어로만 말하는 AI 친구와 대화하며 배우는 외국어 회화 앱.",
+"en": "Chat with AI friends who only speak the language you're learning.",
+"interp": false,
+"files": [
+"welcome_screen.dart"
+]
+},
+{
+"ko": "시작하면 이용약관·개인정보처리방침에 동의하고\n만 14세 이상임을 확인하는 것으로 봅니다. 약관 보기 ›",
+"en": "By starting, you agree to the Terms and Privacy Policy\nand confirm you are 14 or older. View terms ›",
+"interp": false,
+"files": [
+"welcome_screen.dart"
+]
+},
+{
+"ko": "광고 제거",
+"en": "No ads",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "번역 무제한",
+"en": "Unlimited translation",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "플래시카드 무제한",
+"en": "Unlimited flashcards",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "AI 추천 문장 B1·B2 전부 열기",
+"en": "Unlock all AI suggested sentences at B1 and B2",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "대화 리포트 무제한 · 약점 전체 공개",
+"en": "Unlimited conversation reports · every weak point shown",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "무료 기능(대화·번역·음성 메시지·코치)은 그대로",
+"en": "Free features (chat, translation, voice messages, coaches) stay free",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "Opus 기반 심층 분석",
+"en": "Opus-powered deep analysis",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "원어민급 Level 4–5 용법 추천",
+"en": "Native-level usage tips (Level 4–5)",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "월간 학습 컨설팅 리포트",
+"en": "Monthly learning consultation report",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "AI 원어민 모의 역할극",
+"en": "Role-play with an AI native speaker",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "연간 $44.99 — 월 $3.75, 37% 할인 · 연간은 3일 무료 체험",
+"en": "Yearly $44.99 — $3.75/mo, 37% off · 3-day free trial on yearly",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "구독은 스토어 계정으로 결제되고, 스토어 설정에서 언제든 해지할 수 있어요",
+"en": "Subscriptions are billed to your store account. Cancel anytime in your store settings.",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "시험 빌드 — 스토어 상품이 없어 결제 없이 전환됩니다",
+"en": "Test build — no store products yet, so you switch without paying",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "스토어 결제를 준비하고 있어요",
+"en": "Store billing is coming soon",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "이용약관",
+"en": "Terms of Use",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "개인정보처리방침",
+"en": "Privacy Policy",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "추천",
+"en": "Recommended",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": " /월",
+"en": " /mo",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "또는 연 ${purchases.price(PurchaseService.yearly)}",
+"en": "or ${purchases.price(PurchaseService.yearly)} a year",
+"interp": true,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "또는 연 $44.99 (월 $3.75)",
+"en": "or $44.99 a year ($3.75/mo)",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "사용 중",
+"en": "Current plan",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "${t.label} 시작! 잠금이 해제됐어요 ✨",
+"en": "${t.label} is on. Everything is unlocked ✨",
+"interp": true,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "출시되면 쓰고 싶어요",
+"en": "I'd like this at launch",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "고마워요! 아직 결제는 열리지 않았어요. 관심을 기록해 둘게요.",
+"en": "Thanks! Billing isn't open yet. We've noted your interest.",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "${t.label} 시작하기 (시험)",
+"en": "Start ${t.label} (test)",
+"interp": true,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "연간 · 3일 무료로 시작",
+"en": "Yearly · start 3 days free",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "연간 ${purchases.price(PurchaseService.yearly)}",
+"en": "Yearly ${purchases.price(PurchaseService.yearly)}",
+"interp": true,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "월간 ${purchases.price(PurchaseService.monthly)}",
+"en": "Monthly ${purchases.price(PurchaseService.monthly)}",
+"interp": true,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "구매 복원",
+"en": "Restore purchases",
+"interp": false,
+"files": [
+"upgrade_sheet.dart"
+]
+},
+{
+"ko": "처음 3일 동안은 연락처·링크가 가려져요",
+"en": "Contact details and links are hidden for the first 3 days",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "말소리를 알아듣지 못해 확인한 뒤 전달돼요",
+"en": "We couldn't make out the speech, so it will be delivered after a check",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "번역하지 못했어요",
+"en": "Couldn't translate",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "대화방을 나갈까요?",
+"en": "Leave this chat?",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "방이 닫히고 목록에서 사라집니다.",
+"en": "The chat closes and disappears from your list.",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "나가기",
+"en": "Leave",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "프로필 보기",
+"en": "View profile",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "신고",
+"en": "Report",
+"interp": false,
+"files": [
+"people_chat_screen.dart",
+"person_widgets.dart",
+"person_widgets.dart"
+]
+},
+{
+"ko": "차단",
+"en": "Block",
+"interp": false,
+"files": [
+"people_chat_screen.dart",
+"person_widgets.dart",
+"person_widgets.dart"
+]
+},
+{
+"ko": "대화방 나가기",
+"en": "Leave chat",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "닫힌 대화방이에요",
+"en": "This chat is closed",
+"interp": false,
+"files": [
+"people_chat_screen.dart",
+"people_service.dart"
+]
+},
+{
+"ko": "사람과의 대화예요 — AI 가 아닙니다.\n말풍선을 누르면 번역돼요. 대화는 신고 확인을 위해 서버에 90일 동안 보관됩니다.\n돈·개인정보를 요구하면 바로 신고해 주세요.",
+"en": "This is a chat with a real person — not an AI.\nTap a bubble to translate it. Chats are kept on our server for 90 days so reports can be reviewed.\nIf someone asks for money or personal information, report them right away.",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "확인한 뒤 전달돼요",
+"en": "Delivered after a check",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "읽음",
+"en": "Read",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "메시지 쓰기",
+"en": "Write a message",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "음성 메시지",
+"en": "Voice message",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "음성을 불러오지 못했어요",
+"en": "Couldn't load the voice message",
+"interp": false,
+"files": [
+"people_chat_screen.dart"
+]
+},
+{
+"ko": "지금은 볼 수 있는 사람이 없어요",
+"en": "No one to show right now",
+"interp": false,
+"files": [
+"people_map_view.dart"
+]
+},
+{
+"ko": "다른 지역의 사람은 Pro 에서 볼 수 있어요",
+"en": "People in other areas are available with Pro",
+"interp": false,
+"files": [
+"people_map_view.dart"
+]
+},
+{
+"ko": "지도를 옮겨 다른 지역을 보는 것은 Pro 기능이에요",
+"en": "Moving the map to see other areas is a Pro feature",
+"interp": false,
+"files": [
+"people_map_view.dart"
+]
+},
+{
+"ko": "무료는 내 주변만 볼 수 있어요 — Pro 는 어느 지역이든",
+"en": "Free shows only your area — Pro shows anywhere",
+"interp": false,
+"files": [
+"people_map_view.dart"
+]
+},
+{
+"ko": "이 지역에는 아직 표시할 사람이 없어요(한 구역에 3명부터 보여요)",
+"en": "No one to show in this area yet (shown from 3 people per zone)",
+"interp": false,
+"files": [
+"people_map_view.dart"
+]
+},
+{
+"ko": "원 = 그 구역의 사람 수 · 정확한 위치는 표시하지 않아요",
+"en": "Circle = number of people in that zone · Exact locations are never shown",
+"interp": false,
+"files": [
+"people_map_view.dart"
+]
+},
+{
+"ko": "언어 친구 찾기",
+"en": "Find language partners",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "내 모국어를 배우는 사람과, 내가 배우는 언어를 쓰는 사람을 만나 서로 가르쳐 주는 곳이에요.",
+"en": "Meet people who are learning your native language and people who speak the language you're learning, and teach each other.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "서로 인사하면 대화방이 열려요",
+"en": "A chat opens when you both say hi",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "한쪽만 인사해서는 메시지를 보낼 수 없어요",
+"en": "You can't send messages if only one of you has said hi",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "만 18세 이상만 쓸 수 있어요",
+"en": "For ages 18 and over only",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "18세 미만에게는 이 메뉴가 보이지 않아요",
+"en": "This menu isn't shown to anyone under 18",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "사진인증으로 본인 사진을 확인해요",
+"en": "Photo verification confirms the photo is really you",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "셀카 두 장으로 자동 확인, 사진은 저장하지 않아요",
+"en": "Checked automatically with two selfies; the photos are not stored",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "신고·차단은 어디서나 두 번이면 돼요",
+"en": "Report or block from anywhere in two taps",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "대화는 신고 확인을 위해 90일 동안 보관돼요",
+"en": "Chats are kept for 90 days so reports can be checked",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "연결하지 못했어요 — 다시 시도",
+"en": "Couldn't connect — try again",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "프로필 만들기",
+"en": "Create profile",
+"interp": false,
+"files": [
+"people_screen.dart",
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이용 규칙 보기",
+"en": "View the rules",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "찾기",
+"en": "Find",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "지도",
+"en": "Map",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "받은 인사 ${people.likesMe}",
+"en": "Hellos ${people.likesMe}",
+"interp": true,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "받은 인사",
+"en": "Hellos",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "언어 친구",
+"en": "Language partners",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "청소년 구역",
+"en": "Teen zone",
+"interp": false,
+"files": [
+"people_screen.dart",
+"person_widgets.dart"
+]
+},
+{
+"ko": "오늘 인사 ${people.hellosLeft}/${people.hellosPerDay}",
+"en": "Hellos today ${people.hellosLeft}/${people.hellosPerDay}",
+"interp": true,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "이용이 정지된 계정이에요.",
+"en": "This account has been banned.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "이용이 잠시 멈춰 있어요. 기간이 끝나면 다시 쓸 수 있습니다.",
+"en": "Your access is paused for now. You can use it again when the period ends.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "신고가 접수되어 운영자가 확인하는 동안 다른 사람에게 보이지 않아요.",
+"en": "A report was filed, so you're hidden from others while our team reviews it.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "필터 적용 중",
+"en": "Filters on",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "필터",
+"en": "Filters",
+"interp": false,
+"files": [
+"people_screen.dart",
+"people_screen.dart"
+]
+},
+{
+"ko": "사진을 올리면 더 많이 인사받아요 ›",
+"en": "Add a photo to get more hellos ›",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "사진인증을 해야 남에게 보여요 ›",
+"en": "Verify your photo to be shown to others ›",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "지금은 더 볼 사람이 없어요",
+"en": "No one else to show right now",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "필터를 넓혀 보세요.",
+"en": "Try widening your filters.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "새 언어 친구가 오면 여기에 보여요.\n그동안 학습 탭에서 AI 와 연습해 보세요.",
+"en": "New language partners will show up here.\nMeanwhile, practice with AI in the Learn tab.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "다시 찾기",
+"en": "Search again",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "모두",
+"en": "Any",
+"interp": false,
+"files": [
+"people_screen.dart",
+"people_screen.dart"
+]
+},
+{
+"ko": "도시·나이·원어민만·인증된 사람만 필터는 Pro 기능이에요",
+"en": "City, age, native-speakers-only and verified-only filters are Pro features",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "상대의 모국어",
+"en": "Their native language",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "상대가 배우는 언어",
+"en": "Language they're learning",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "상대의 수준",
+"en": "Their level",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "나라: 모두",
+"en": "Country: Any",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "Pro 필터",
+"en": "Pro filters",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "도시(예: Tokyo)",
+"en": "City (e.g. Tokyo)",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "내가 배우는 언어의 원어민만",
+"en": "Only native speakers of the language I'm learning",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "사진인증된 사람만",
+"en": "Photo-verified people only",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "적용",
+"en": "Apply",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "위치가 꺼져 있어요",
+"en": "Location is off",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "위치를 켠 사람끼리만 지도를 볼 수 있어요.\n정확한 좌표가 아니라 약 1km 칸 번호만 서버에 둡니다.",
+"en": "Only people who have turned on location can see the map.\nWe keep only an approx. 1 km grid cell number on the server, not your exact coordinates.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "내 위치 켜기",
+"en": "Turn on my location",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "위치 권한이 꺼져 있어요 — 설정에서 허용해 주세요",
+"en": "Location permission is off — please allow it in Settings",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "폰의 위치 기능이 꺼져 있어요",
+"en": "Your phone's location services are off",
+"interp": false,
+"files": [
+"people_screen.dart",
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "위치를 읽지 못했어요",
+"en": "Couldn't get your location",
+"interp": false,
+"files": [
+"people_screen.dart",
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "아직 받은 인사가 없어요",
+"en": "No hellos yet",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "프로필을 채우고 먼저 인사해 보세요.",
+"en": "Fill in your profile and say hi first.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "찾기에서 만나 서로 인사하면 대화방이 열려요.",
+"en": "When you meet in Find and both say hi, a chat opens.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "누가 인사했는지 보는 것은 Pro 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.",
+"en": "Seeing who said hi is a Pro feature.\nWhen you meet in Find and both say hi, a chat opens.",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "Pro 로 모두 보기",
+"en": "See all with Pro",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "나에게 인사한 사람 보기는 Pro 기능이에요",
+"en": "Seeing who said hi to you is a Pro feature",
+"interp": false,
+"files": [
+"people_screen.dart"
+]
+},
+{
+"ko": "지금 활동 중",
+"en": "Active now",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "오늘 활동",
+"en": "Active today",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "인사함",
+"en": "Greeted",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "${p.name}님에게 인사했어요 — 상대도 인사하면 대화방이 열려요",
+"en": "You said hello to ${p.name} — a chat opens if they say hello back",
+"interp": true,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "${p.name}님과 언어 친구가 됐어요",
+"en": "You and ${p.name} are now language partners",
+"interp": true,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "서로 인사했어요. 대화방이 열렸습니다.\n처음 3일 동안은 전화번호·링크·메신저 아이디가 가려져요.",
+"en": "You both said hello. Your chat is now open.\nFor the first 3 days, phone numbers, links, and messenger IDs are hidden.",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — Pro 는 무제한이에요",
+"en": "Free accounts can say hello to ${people.hellosPerDay} people a day — Pro is unlimited",
+"interp": true,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "괴롭힘·욕설",
+"en": "Harassment or abusive language",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "성적인 내용·요구",
+"en": "Sexual content or requests",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "미성년자 보호 문제",
+"en": "Child safety concern",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "광고·사기·돈 요구",
+"en": "Ads, scams, or asking for money",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "가짜 프로필·사진 도용",
+"en": "Fake profile or stolen photos",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "언어 교환이 아닌 목적",
+"en": "Not here for language exchange",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "${p.name}님 신고",
+"en": "Report ${p.name}",
+"interp": true,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "신고하면 서로 보이지 않게 되고, 운영자가 대화 기록을 확인합니다.",
+"en": "After you report, you no longer see each other, and our team reviews the chat history.",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "덧붙일 말(선택)",
+"en": "Add details (optional)",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "신고가 접수됐어요. 이 사람은 더 보이지 않습니다.",
+"en": "Report received. You won't see this person anymore.",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "${p.name}님을 차단할까요?",
+"en": "Block ${p.name}?",
+"interp": true,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "서로 보이지 않게 되고 대화방이 닫힙니다. 안전 센터에서 풀 수 있어요.",
+"en": "You no longer see each other and the chat closes. You can unblock in the Safety center.",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "차단했어요",
+"en": "Blocked",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "사진인증",
+"en": "Photo verified",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "${Language.byCode(f).native} 유창",
+"en": "Fluent in ${Language.byCode(f).native}",
+"interp": true,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "인사하기",
+"en": "Say hello",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "이미 인사했어요 — 상대의 인사를 기다리는 중",
+"en": "You already said hello — waiting for them to say hello back",
+"interp": false,
+"files": [
+"person_widgets.dart"
+]
+},
+{
+"ko": "대한민국",
+"en": "South Korea",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "미국",
+"en": "United States",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "일본",
+"en": "Japan",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "중국",
+"en": "China",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "대만",
+"en": "Taiwan",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "홍콩",
+"en": "Hong Kong",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "베트남",
+"en": "Vietnam",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "태국",
+"en": "Thailand",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "인도네시아",
+"en": "Indonesia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "필리핀",
+"en": "Philippines",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "말레이시아",
+"en": "Malaysia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "싱가포르",
+"en": "Singapore",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "인도",
+"en": "India",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "영국",
+"en": "United Kingdom",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "캐나다",
+"en": "Canada",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "호주",
+"en": "Australia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "뉴질랜드",
+"en": "New Zealand",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "독일",
+"en": "Germany",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "프랑스",
+"en": "France",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "스페인",
+"en": "Spain",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이탈리아",
+"en": "Italy",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "네덜란드",
+"en": "Netherlands",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "스웨덴",
+"en": "Sweden",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "폴란드",
+"en": "Poland",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "러시아",
+"en": "Russia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "우크라이나",
+"en": "Ukraine",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "튀르키예",
+"en": "Türkiye",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사우디아라비아",
+"en": "Saudi Arabia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "아랍에미리트",
+"en": "United Arab Emirates",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이집트",
+"en": "Egypt",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "브라질",
+"en": "Brazil",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "멕시코",
+"en": "Mexico",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "아르헨티나",
+"en": "Argentina",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "콜롬비아",
+"en": "Colombia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "몽골",
+"en": "Mongolia",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "카자흐스탄",
+"en": "Kazakhstan",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "우즈베키스탄",
+"en": "Uzbekistan",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "남아프리카공화국",
+"en": "South Africa",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "케냐",
+"en": "Kenya",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "나이지리아",
+"en": "Nigeria",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이름을 두 글자 이상 적어 주세요",
+"en": "Enter a name with at least 2 characters",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "태어난 해와 달을 골라 주세요",
+"en": "Choose your birth year and month",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "나라를 골라 주세요",
+"en": "Choose your country",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이용 규칙에 동의해 주세요",
+"en": "Please agree to the rules",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "프로필을 만들었어요",
+"en": "Profile created",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "저장했어요",
+"en": "Saved",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사진을 불러오지 못했어요",
+"en": "Couldn't load the photo",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "위치 권한이 꺼져 있어요 — 설정에서 허용해 주세요",
+"en": "Location permission is off — allow it in Settings",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "언어 친구 프로필 만들기",
+"en": "Create your language partner profile",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "내 프로필",
+"en": "My profile",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사람과 언어를 교환하려면 프로필이 필요해요. AI 친구·코치는 프로필 없이 그대로 쓸 수 있습니다.",
+"en": "You need a profile to exchange languages with people. AI friends and coaches work without one.",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이름(남에게 보이는 이름)",
+"en": "Name (shown to others)",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "예: 민수",
+"en": "e.g. Alex",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "태어난 해와 달",
+"en": "Birth year and month",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "해",
+"en": "Year",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "$y년",
+"en": "$y",
+"interp": true,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "달",
+"en": "Month",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "언어 교환은 만 18세부터 쓸 수 있어요. 한 번 정하면 바꿀 수 없고, 남에게는 나이만 보입니다.",
+"en": "Language exchange is for ages 18 and up. This can't be changed once set, and others only see your age.",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "언어 교환은 만 18세부터 쓸 수 있어요. 18세 미만은 AI 친구·코치와의 학습을 이용해 주세요.",
+"en": "Language exchange is for ages 18 and up. If you are under 18, please learn with AI friends and coaches.",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "모국어 → 배우는 언어",
+"en": "Native language → learning",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "모국어",
+"en": "Native language",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "배우는 언어",
+"en": "Language you are learning",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "배우는 언어 수준",
+"en": "Level in the language you are learning",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "나라",
+"en": "Country",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "나라 고르기",
+"en": "Choose a country",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "도시(선택)",
+"en": "City (optional)",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "예: Seoul",
+"en": "e.g. Seoul",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "소개",
+"en": "About me",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "어떤 언어 친구를 찾는지, 무엇을 이야기하고 싶은지",
+"en": "What kind of language partner you want and what you would like to talk about",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "관심사(쉼표로 나눠서, 8개까지)",
+"en": "Interests (comma-separated, up to 8)",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "예: 영화, 등산, 요리",
+"en": "e.g. movies, hiking, cooking",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "아바타",
+"en": "Avatar",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "아바타(사진이 없을 때)",
+"en": "Avatar (used when you have no photo)",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "지도에 내 위치 쓰기",
+"en": "Use my location on the map",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "앱을 열 때 한 번만 읽고, 정확한 좌표가 아니라 약 1km 칸 번호만 서버에 둡니다.",
+"en": "Read only once when you open the app. The server keeps just the number of a roughly 1 km grid cell, not your exact coordinates.",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "지도에 나를 표시",
+"en": "Show me on the map",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "끄면 나도 지도를 볼 수 없어요.",
+"en": "If you turn this off, you can't see the map either.",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이용 규칙\n· 언어 교환을 위한 곳입니다. 데이트·만남 요구, 성적인 내용, 돈 요구, 광고는 금지입니다.\n· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 90일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 규칙을 어기면 경고·기간 정지·영구 정지됩니다.",
+"en": "Rules\n· This is a place for language exchange. Asking for dates or meetups, sexual content, asking for money, and ads are not allowed.\n· Chats with people are kept on our server for 90 days after the last message so reports can be reviewed (AI chats stay only on your phone).\n· For the first 3 days, phone numbers, links, and messenger IDs are hidden.\n· Breaking the rules leads to a warning, a temporary suspension, or a permanent ban.",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "이용 규칙과 대화 보관에 동의합니다",
+"en": "I agree to the rules and to chats being stored",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "처리 중…",
+"en": "Working…",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "저장",
+"en": "Save",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사진(1~${people.maxPhotos}장) — 첫 장이 대표 사진",
+"en": "Photos (1–${people.maxPhotos}) — the first is your main photo",
+"interp": true,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사진인증 완료 — 프로필에 인증 표시가 보여요",
+"en": "Photo verified — your profile shows a verified badge",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사진인증 검토 중",
+"en": "Photo verification under review",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "대표 사진을 올린 뒤 사진인증을 해 주세요",
+"en": "Upload a main photo, then verify it",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사진인증을 해야 다른 사람에게 보여요",
+"en": "Verify your photo to be shown to others",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "사진인증을 하면 인증 표시가 붙어요",
+"en": "Verify your photo to get a verified badge",
+"interp": false,
+"files": [
+"profile_edit_screen.dart"
+]
+},
+{
+"ko": "언어 친구 프로필을 지울까요?",
+"en": "Delete your language partner profile?",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "프로필·사진·인사·대화방이 모두 지워집니다(신고가 걸린 대화는 처리 뒤 지워집니다). AI 친구와의 대화는 그대로 남아요.",
+"en": "Your profile, photos, hellos and chats will all be deleted (chats under a report are deleted after the report is handled). Your chats with AI friends stay.",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "지우기",
+"en": "Delete",
+"interp": false,
+"files": [
+"safety_screen.dart",
+"profile_screen.dart"
+]
+},
+{
+"ko": "프로필을 지웠어요",
+"en": "Profile deleted",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "안전 센터",
+"en": "Safety Center",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "이용 규칙",
+"en": "Rules",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "· 챗리쉬의 사람 만나기는 언어 교환을 위한 곳입니다.\n· 데이트·만남 요구, 성적인 내용, 돈·선물 요구, 광고, 괴롭힘은 금지입니다.\n· 언어 교환은 만 18세 이상만 쓸 수 있습니다.\n· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 사람과의 대화는 신고 확인을 위해 마지막 메시지 후 90일 동안 서버에 보관됩니다.\n· 신고는 프로필·대화방의 메뉴에서 두 번 누르면 접수됩니다. 신고하면 서로 보이지 않게 됩니다.\n· 규칙을 어기면 경고 → 기간 정지 → 영구 정지됩니다.",
+"en": "· Meeting people on Chatlish is for language exchange.\n· Asking for dates or meetups, sexual content, asking for money or gifts, advertising and harassment are not allowed.\n· Language exchange is for ages 18 and over only.\n· For the first 3 days, phone numbers, links and messenger IDs are hidden.\n· Chats with people are kept on our servers for 90 days after the last message so reports can be checked.\n· To report, tap twice from the menu on a profile or in a chat. Once you report someone, you no longer see each other.\n· Breaking the rules leads to a warning → temporary suspension → permanent ban.",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "차단한 사람",
+"en": "Blocked people",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "차단한 사람이 없어요",
+"en": "You haven't blocked anyone",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "풀기",
+"en": "Unblock",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "내 신고 내역",
+"en": "My reports",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "신고한 내역이 없어요",
+"en": "You haven't reported anyone",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "처리됨",
+"en": "Resolved",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "확인 중",
+"en": "In review",
+"interp": false,
+"files": [
+"safety_screen.dart",
+"profile_screen.dart",
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "언어 친구 프로필 지우기",
+"en": "Delete language partner profile",
+"interp": false,
+"files": [
+"safety_screen.dart"
+]
+},
+{
+"ko": "학습 설정",
+"en": "Learning settings",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "모국어",
+"en": "Your language",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "학습 언어",
+"en": "Language you're learning",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "학습 목표",
+"en": "Learning goals",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "미설정",
+"en": "Not set",
+"interp": false,
+"files": [
+"profile_screen.dart",
+"profile_screen.dart"
+]
+},
+{
+"ko": "내 MBTI",
+"en": "My MBTI",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "구독",
+"en": "Subscription",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "AI 추천 문장 B1·B2",
+"en": "AI suggested sentences B1·B2",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "전 레벨 잠금 해제",
+"en": "All levels unlocked",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "대화 리포트",
+"en": "Conversation reports",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "무제한 · 약점 전체",
+"en": "Unlimited · all weak points",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "안전",
+"en": "Safety",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "언어 친구 프로필",
+"en": "Language partner profile",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "사람에게 보이는 내 프로필 · 사진 · 위치 설정",
+"en": "Your profile, photos, and location that people see",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "사람과 언어를 교환하려면 프로필을 만들어요",
+"en": "Create a profile to exchange languages with people",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "안전 센터",
+"en": "Safety center",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "이용 규칙 · 차단 목록 · 신고 내역",
+"en": "Rules · blocked list · your reports",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "사진인증",
+"en": "Photo verification",
+"interp": false,
+"files": [
+"profile_screen.dart",
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "인증됨 · 프로필 사진을 바꾸면 다시 인증해요",
+"en": "Verified · verify again if you change your profile photo",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "프로필 사진이 본인인지 셀카로 확인 · 언어 교환에 필요해요",
+"en": "Confirm your profile photo is you with a selfie · needed for language exchange",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "내 대화 분석 · 교정 · 약점 · 다음 연습",
+"en": "Chat analysis · corrections · weak points · what to practice next",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "대화에서 뽑힌 표현 복습 · 오늘 ${flashcards.due.length}장",
+"en": "Review expressions from your chats · ${flashcards.due.length} due today",
+"interp": true,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "AI 친구의 기억",
+"en": "AI friend's memory",
+"interp": false,
+"files": [
+"profile_screen.dart",
+"profile_screen.dart"
+]
+},
+{
+"ko": "아직 기억한 내용이 없어요 · 이 폰에만 저장돼요",
+"en": "Nothing remembered yet · stored only on this phone",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "약관 · 계정",
+"en": "Terms · account",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "이용약관",
+"en": "Terms of service",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "AI 기능 안내 · 구독 · 이용 규칙",
+"en": "AI features · subscription · rules",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "개인정보처리방침",
+"en": "Privacy policy",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "무엇을 처리하고 어디에 저장하는지",
+"en": "What we process and where it is stored",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "커뮤니티 가이드",
+"en": "Community guidelines",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "언어 교환에서 지킬 것 · 나를 지키는 방법",
+"en": "Rules for language exchange · how to stay safe",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "아동 안전 기준",
+"en": "Child safety standards",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "미성년자 보호 원칙 · 신고 방법",
+"en": "How we protect minors · how to report",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "계정 삭제",
+"en": "Delete account",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "서버와 이 폰의 내 자료를 모두 지워요 · 되돌릴 수 없어요",
+"en": "Erases all your data on the server and this phone · can't be undone",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "AI 코치와 AI 친구는 사람이 아니며 답이 틀릴 수 있어요.",
+"en": "AI coaches and AI friends are not people, and their answers can be wrong.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "계정 번호 ${account.id} · ",
+"en": "Account no. ${account.id} · ",
+"interp": true,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "학습 점수",
+"en": "Learning score",
+"interp": false,
+"files": [
+"profile_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "실전 점수",
+"en": "Real-use score",
+"interp": false,
+"files": [
+"profile_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "연속 학습",
+"en": "Streak",
+"interp": false,
+"files": [
+"profile_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "필수",
+"en": "Required",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "구독하기",
+"en": "Upgrade",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "chatlish+ 로 AI 추천 문장 전 단계와 리포트 무제한을 열어요",
+"en": "Get chatlish+ to unlock every level of AI suggested sentences and unlimited reports",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "현재 ${t.label} 플랜 — ${t.price}/월 · 플랜 변경은 여기서",
+"en": "You're on ${t.label} — ${t.price}/mo · change your plan here",
+"interp": true,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "커뮤니티 안전",
+"en": "Community safety",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "대화 첫 3일 연락처 가림 · 신고 · 차단 · 무관용 정책",
+"en": "Contact info hidden for the first 3 days · report · block · zero tolerance",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "talkverse.uk/chatlish/$page 를 브라우저에서 열어 주세요",
+"en": "Please open talkverse.uk/chatlish/$page in your browser",
+"interp": true,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "계정을 삭제할까요?",
+"en": "Delete your account?",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "삭제되는 것\n• 서버: 계정과 사용 기록\n• 이 폰: AI 대화 기록과 기억, 복습 카드, 학습 리포트, 설정\n\n되돌릴 수 없어요. 구독 중이라면 스토어에서 따로 해지해야 해요.",
+"en": "What gets deleted\n• Server: your account and usage records\n• This phone: AI chat history and memory, review cards, learning reports, settings\n\nThis can't be undone. If you have a subscription, cancel it separately in the store.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+"en": "We couldn't delete your account. Check your connection and try again.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "아직 기억한 내용이 없어요.\n대화를 나누고 방을 나가면 AI 친구가 나에 대해 알게 된 것을 짧게 적어 둬요.",
+"en": "Nothing remembered yet.\nAfter you chat and leave the room, your AI friend jots down a few things it learned about you.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "★ 항상 기억하는 것",
+"en": "★ Always remembered",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "• 큰 일: $e",
+"en": "• Big event: $e",
+"interp": true,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "\n그 밖에",
+"en": "\nOther things",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "\n이 메모와 대화 기록은 이 폰에만 저장돼요.",
+"en": "\nThese notes and your chat history are stored only on this phone.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "기억·대화 기록 지우기",
+"en": "Clear memory and chat history",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "닫기",
+"en": "Close",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "계정이 삭제됐어요",
+"en": "Your account is deleted",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "서버와 이 폰의 자료를 모두 지웠어요.\n다시 쓰려면 앱을 새로 열어 주세요.",
+"en": "Everything on the server and this phone has been erased.\nOpen the app again to start over.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "서버와 이 폰의 자료를 모두 지웠어요.\n앱을 완전히 닫았다가 다시 열면 처음부터 시작해요.",
+"en": "Everything on the server and this phone has been erased.\nClose the app completely and reopen it to start fresh.",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "앱 닫기",
+"en": "Close app",
+"interp": false,
+"files": [
+"profile_screen.dart"
+]
+},
+{
+"ko": "관사 a/the",
+"en": "Articles a/the",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "한국어에 없는 개념이라 거의 모든 문장에서 빠져요",
+"en": "Often missing — a tough one if your language has no articles",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "시제 조합",
+"en": "Tense combinations",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "have been -ing 같은 완료+진행 결합을 피하는 패턴이 보여요",
+"en": "You tend to avoid perfect + progressive forms like \"have been -ing\"",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "전치사 in/on/at",
+"en": "Prepositions in/on/at",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "시간·장소 전치사를 서로 바꿔 쓰는 실수가 잦아요",
+"en": "Time and place prepositions often get swapped",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "구동사 회피",
+"en": "Avoiding phrasal verbs",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "put up with 대신 딱딱한 단어(tolerate)만 골라요",
+"en": "You pick stiff words (tolerate) instead of \"put up with\"",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "어휘 레지스터",
+"en": "Register",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "격식/일상 어휘 구분이 흐려요 — 친구챗에 문어체가 섞여요",
+"en": "Formal and casual words blur — bookish wording slips into friendly chats",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "주제와 주어의 구분 — 모든 문장에 나오는 1순위 함정",
+"en": "Topic vs subject — the number one trap, in every sentence",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "어순 SOV",
+"en": "SOV word order",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "동사를 문장 끝에 두는 습관이 아직 안 잡혔어요",
+"en": "Putting the verb at the end is not a habit yet",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "경어 단계",
+"en": "Speech levels",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "해요체와 합쇼체가 한 대화 안에서 섞여요",
+"en": "해요 and 합쇼 styles get mixed in one conversation",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "받침 발음",
+"en": "Final consonants",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "ㄱ/ㅂ/ㄷ 받침과 연음 규칙이 약해요",
+"en": "ㄱ/ㅂ/ㄷ endings and linking sounds are weak",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "한자어/고유어",
+"en": "Sino-Korean vs native words",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "격식 맥락에서 고유어를, 일상에서 한자어를 골라요",
+"en": "Native words in formal settings, Sino-Korean words in casual ones",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "조사 は/が",
+"en": "Particles は/が",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "주제·주어 구분이 은/는 vs 이/가와 같은 급의 함정이에요",
+"en": "Topic vs subject — one of the biggest traps",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "경어(겸양/존경)",
+"en": "Keigo (humble/respectful)",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "謙譲語와 尊敬語의 방향이 자주 뒤집혀요",
+"en": "謙譲語 and 尊敬語 often point the wrong way",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "한자 음독/훈독",
+"en": "Kanji readings",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "음독·훈독 선택이 불안정해요",
+"en": "Choosing between on and kun readings is shaky",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "수수표현",
+"en": "Giving and receiving",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "あげる/くれる/もらう의 방향 감각이 약해요",
+"en": "The direction of あげる/くれる/もらう is unclear",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "~고 있다와 1:1이 아닌 상태 용법을 놓쳐요",
+"en": "You miss the state meaning that is not simply \"be -ing\"",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "성조",
+"en": "Tones",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "2성과 3성의 구분이 특히 약해요",
+"en": "Telling tone 2 from tone 3 is the weak spot",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "어순 전환",
+"en": "Word order",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "SOV 습관이 남아 목적어가 동사 뒤로 늦게 와요",
+"en": "Word order from your own language slips in",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "분류사",
+"en": "Measure words",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "个에 몰아 쓰는 패턴 — 张/条/件 구분이 필요해요",
+"en": "Leaning on 个 — 张/条/件 need sorting out",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "了의 용법",
+"en": "Uses of 了",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "완료와 변화의 了를 혼용해요",
+"en": "Completion 了 and change 了 get mixed up",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "한자어 간극",
+"en": "False friends",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "같은 한자인데 한국어와 뜻이 다른 단어에서 실수해요",
+"en": "Words that look familiar from your language but mean something else",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "대화 리포트",
+"en": "Conversation report",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "발음 연습",
+"en": "Pronunciation practice",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "3축 평가 (예시)",
+"en": "3-axis rating (sample)",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "표현 축 커버리지",
+"en": "Expression coverage",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "사다리에서 실제로 올라본 델타 축 — 실사용 기록으로 채워져요",
+"en": "Kinds of expression you have tried on the expression ladder — filled in from real use",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "자주 나오는 약점 (예시)",
+"en": "Common weak points (sample)",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "${Language.byCode(target).native} 학습자에게 흔한 함정이에요 — 위에서 리포트를 만들면 내 대화에서 찾은 약점으로 바뀌어요",
+"en": "Common traps for ${Language.byCode(target).native} learners — make a report above to see weak points from your own chats",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "진짜 의미 카드",
+"en": "Real meaning cards",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "표면 뜻과 진짜 의미가 다른 표현 — 이번 주 복습 추천",
+"en": "Expressions that mean more than they say — suggested review this week",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "발음이 잘 안 들렸던 문장이에요. ▶ 로 듣고 따라 말해 보세요.",
+"en": "These were hard to make out. Tap ▶ to listen, then say it again.",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "내가 한 말: ${it.heard}",
+"en": "You said: ${it.heard}",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "들린 말: ${it.heard} · ${pronLabel(it.score)}",
+"en": "Heard: ${it.heard} · ${pronLabel(it.score)}",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "듣기",
+"en": "Listen",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "이 언어의 음성이 폰에 없어요 — 폰 설정의 음성 출력에서 받을 수 있어요",
+"en": "Your phone has no voice for this language — download one in your phone's text-to-speech settings",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "지우기",
+"en": "Remove",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "레벨별 사다리 사용",
+"en": "Ladder use by level",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "자연스러움",
+"en": "Naturalness",
+"interp": false,
+"files": [
+"report_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "Naturalness — 원어민이 실제 쓰는 표현인가",
+"en": "Do native speakers really say it this way?",
+"interp": false,
+"files": [
+"report_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "활용도",
+"en": "Usefulness",
+"interp": false,
+"files": [
+"report_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "Utility — 자주, 여러 맥락에서 쓸 수 있는가",
+"en": "Can you use it often, in many situations?",
+"interp": false,
+"files": [
+"report_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "학습 가치",
+"en": "Learning value",
+"interp": false,
+"files": [
+"report_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "Learning value — 다음 단계로 이어지는가",
+"en": "Does it lead you to the next level?",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "약점 3가지가 더 발견됐어요 — Pro에서 전체 분석과 보강 경로를 확인하세요",
+"en": "We found 3 more weak points — see the full analysis and how to fix them with chatlish+",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "Pro에서 확인",
+"en": "See with chatlish+",
+"interp": false,
+"files": [
+"report_screen.dart",
+"report_screen.dart"
+]
+},
+{
+"ko": "빈도 $severity%",
+"en": "Frequency $severity%",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "사전 뜻",
+"en": "Literal",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "진짜 의미",
+"en": "Implied",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "이렇게 말하면 더 좋아요",
+"en": "Better ways to say it",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "내 대화에서 찾은 약점",
+"en": "Weak points from your chats",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "말하고 싶었던 표현 (음성으로 한 말)",
+"en": "What you wanted to say (from voice messages)",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "다음에 연습할 것",
+"en": "What to practice next",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "차례를 기다리는 중이에요(앞에 ${s.ahead}장, 약 $min분). 만들어지면 알려 드려요 — 다른 화면을 쓰거나 앱을 닫아도 됩니다. chatlish+ 는 기다리지 않고 바로 받아요.",
+"en": "Your report is in line (${s.ahead} ahead, about $min min). We’ll let you know when it’s ready — you can use other screens or close the app. chatlish+ reports skip the line.",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "대화를 분석하는 중… ${s.elapsed}초 (보통 1~3분. 앱을 나갔다 와도 이어서 받아요)",
+"en": "Analyzing your chats… ${s.elapsed}s (usually 1–3 min. You can leave the app and come back.)",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "새 문장 $mine개 대기 — 오래된 $n개로 다음 리포트를 만들어요",
+"en": "$mine new sentences waiting — the oldest $n go into your next report",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "오늘 무료 1개를 만들었어요 — 더 만들려면 Pro\n$wait",
+"en": "You've made today's free report — get chatlish+ for more\n$wait",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "${r.at.month}월 ${r.at.day}일 $hm · 문장 ${r.turns}개 분석\n$wait",
+"en": "${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} sentences analyzed\n$wait",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "리포트 한 장은 내가 직접 쓴 문장 $n개로 만들어요\n$wait",
+"en": "Each report is made from $n sentences you wrote yourself\n$wait",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "내 대화로 리포트 만들기",
+"en": "Make a report from your chats",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "내 대화 리포트",
+"en": "Your conversation report",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro",
+"en": "One conversation report a day is free — get chatlish+ for more",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "만들기",
+"en": "Create",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "다음 리포트",
+"en": "Next report",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "쉬운 형태를 넘어 다음 단계로 가고 있는가",
+"en": "Are you moving past the easy forms?",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "대화로 본 수준 ${r.level}",
+"en": "Level from your chats: ${r.level}",
+"interp": true,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "3축 평가",
+"en": "3-axis rating",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "점수는 AI 가 이 대화만 보고 매긴 참고값이에요",
+"en": "Scores are an AI estimate based only on these chats",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "3축 평가는 \"다시 만들기\"를 누르면 나와요",
+"en": "Make a new report to see the 3-axis rating",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "약점이 더 발견됐어요 — Pro에서 전체 분석을 확인하세요",
+"en": "We found more weak points — see the full analysis with chatlish+",
+"interp": false,
+"files": [
+"report_screen.dart"
+]
+},
+{
+"ko": "카메라를 열지 못했어요",
+"en": "Couldn’t open the camera",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "사진을 불러오지 못했어요",
+"en": "Couldn’t load the photo",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "프로필 사진이 본인인지 확인해요",
+"en": "Confirm your profile photo is really you",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "셀카 두 장은 확인에만 쓰고 저장하지 않아요. 프로필 사진을 바꾸면 다시 인증해야 해요.",
+"en": "Your two selfies are used only for this check and are never stored. If you change your profile photo, you’ll need to verify again.",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "프로필 사진",
+"en": "Profile photo",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "얼굴이 잘 보이는 사진인지 확인해 주세요",
+"en": "Make sure your face is clearly visible",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "얼굴이 잘 보이는 사진을 골라 주세요",
+"en": "Choose a photo where your face is clearly visible",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "바꾸기",
+"en": "Change",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "고르기",
+"en": "Choose",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "인증됨",
+"en": "Verified",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "정면 셀카",
+"en": "Front selfie",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "밝은 곳에서 정면을 보고, 혼자만 나오게",
+"en": "Face the camera in good light, with only you in the shot",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "찍기",
+"en": "Take",
+"interp": false,
+"files": [
+"photo_verify_screen.dart",
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "다시 찍기",
+"en": "Retake",
+"interp": false,
+"files": [
+"photo_verify_screen.dart",
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "고개를 옆으로 돌린 셀카",
+"en": "Selfie with your head turned",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "폰은 그대로 두고 고개만 왼쪽이나 오른쪽으로. 두 눈이 다 보이는 만큼만",
+"en": "Keep the phone still and turn only your head left or right, just far enough that both eyes still show",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "인증하기",
+"en": "Verify",
+"interp": false,
+"files": [
+"photo_verify_screen.dart"
+]
+},
+{
+"ko": "이름",
+"en": "Name",
+"interp": false,
+"files": [
+"memory_service.dart"
+]
+},
+{
+"ko": "일·학교",
+"en": "Work or school",
+"interp": false,
+"files": [
+"memory_service.dart"
+]
+},
+{
+"ko": "사는 곳",
+"en": "Where you live",
+"interp": false,
+"files": [
+"memory_service.dart"
+]
+},
+{
+"ko": "준비 중인 목표",
+"en": "Goal you’re working on",
+"interp": false,
+"files": [
+"memory_service.dart"
+]
+},
+{
+"ko": "가까운 사람·반려동물",
+"en": "People and pets close to you",
+"interp": false,
+"files": [
+"memory_service.dart"
+]
+},
+{
+"ko": "꺼내지 않을 주제",
+"en": "Topics to avoid",
+"interp": false,
+"files": [
+"memory_service.dart"
+]
+},
+{
+"ko": "100km 이상",
+"en": "Over 100 km",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "${km}km 이내",
+"en": "Within ${km} km",
+"interp": true,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "연결하지 못했어요 — 잠시 뒤 다시 해 주세요",
+"en": "Couldn’t connect. Please try again in a moment.",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "언어 교환은 만 18세부터 쓸 수 있어요",
+"en": "Language exchange is for ages 18 and up",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "오늘 인사할 수 있는 사람을 모두 만났어요",
+"en": "You’ve used all of today’s hellos",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "Pro 에서 쓸 수 있어요",
+"en": "Available with Pro",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "위치를 켜야 볼 수 있어요",
+"en": "Turn on location to see this",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "이 구역에서는 쓸 수 없는 기능이에요",
+"en": "This feature isn’t available for your account",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "이용이 잠시 멈춰 있어요",
+"en": "Your account is temporarily suspended",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "이용이 정지된 계정이에요",
+"en": "This account has been banned",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "프로필을 먼저 만들어 주세요",
+"en": "Create your profile first",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "이용 규칙에 맞지 않는 표현이 있어 보내지 않았어요",
+"en": "Not sent: it contains language that breaks our guidelines",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "얼굴이 잘 보이는 본인 사진만 올릴 수 있어요",
+"en": "You can only upload photos of yourself with your face clearly visible",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "사진 확인 서버가 바빠요 — 잠시 뒤 다시 해 주세요",
+"en": "Photo checking is busy. Please try again in a moment.",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "지금은 음성 메시지를 보낼 수 없어요 — 잠시 뒤 다시 해 주세요",
+"en": "Voice messages can’t be sent right now. Please try again in a moment.",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "오늘 보낼 수 있는 음성 메시지를 모두 보냈어요",
+"en": "You’ve reached today’s voice message limit",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "이 사진은 올릴 수 없어요",
+"en": "This photo can’t be uploaded",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "처리하지 못했어요 — 다시 해 주세요",
+"en": "Something went wrong. Please try again.",
+"interp": false,
+"files": [
+"people_service.dart"
+]
+},
+{
+"ko": "프로필 사진을 먼저 골라 주세요",
+"en": "Choose a profile photo first",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "오늘은 더 시도할 수 없어요 — 내일 다시 해 주세요",
+"en": "No more tries today. Please try again tomorrow.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "확인하지 못했어요 — 연결을 확인하고 다시 해 주세요",
+"en": "Couldn’t check your photos. Check your connection and try again.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "인증됐어요",
+"en": "You’re verified",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "자동으로 확신하지 못했어요 — 검토 뒤 알려 드릴게요",
+"en": "We couldn’t confirm automatically. We’ll review it and let you know.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "프로필 사진에서 얼굴을 찾지 못했어요 — 얼굴이 잘 보이는 사진으로 바꿔 주세요",
+"en": "We couldn’t find a face in your profile photo. Use one where your face is clear.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "정면 셀카에서 얼굴이 잘 안 보여요 — 밝은 곳에서 가까이 찍어 주세요",
+"en": "Your face is hard to see in the front selfie. Move closer and find better light.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "두 번째 셀카에서 얼굴을 찾지 못했어요 — 너무 많이 돌리지 말고 다시 찍어 주세요",
+"en": "We couldn’t find a face in the second selfie. Turn a little less and retake it.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "셀카에는 혼자만 나오게 찍어 주세요",
+"en": "Make sure you’re the only one in the selfie",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "첫 번째 셀카는 정면을 보고 찍어 주세요",
+"en": "Look straight at the camera for the first selfie",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "두 번째 셀카는 고개를 옆으로 더 돌려서 찍어 주세요",
+"en": "Turn your head further to the side for the second selfie",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "두 셀카가 같은 사람으로 보이지 않아요 — 다시 찍어 주세요",
+"en": "The two selfies don’t look like the same person. Please retake them.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "프로필 사진과 셀카가 같은 사람으로 보이지 않아요",
+"en": "Your profile photo and selfie don’t look like the same person",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "인증하지 못했어요 — 다시 해 주세요",
+"en": "Couldn’t verify you. Please try again.",
+"interp": false,
+"files": [
+"photo_verify_service.dart"
+]
+},
+{
+"ko": "결제 중 오류가 났어요",
+"en": "Something went wrong with the payment",
+"interp": false,
+"files": [
+"purchase_service.dart"
+]
+},
+{
+"ko": "결제를 시작하지 못했어요",
+"en": "Couldn’t start the purchase",
+"interp": false,
+"files": [
+"purchase_service.dart"
+]
+},
+{
+"ko": "구매 내역을 불러오지 못했어요",
+"en": "Couldn’t load your purchases",
+"interp": false,
+"files": [
+"purchase_service.dart"
+]
+},
+{
+"ko": "결제가 끝나지 않았어요",
+"en": "The purchase didn’t go through",
+"interp": false,
+"files": [
+"purchase_service.dart"
+]
+},
+{
+"ko": "결제는 됐는데 확인이 늦어지고 있어요 — 잠시 뒤 \"구매 복원\"을 눌러 주세요",
+"en": "Payment went through, but confirming it is taking a while. Tap \"Restore purchases\" in a moment.",
+"interp": false,
+"files": [
+"purchase_service.dart"
+]
+},
+{
+"ko": "직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)",
+"en": "Write $minTurns sentences of your own (3+ words each) to get a report. You have ${ids.length} so far.",
+"interp": true,
+"files": [
+"report_service.dart"
+]
+},
+{
+"ko": "서버에서 끝나지 않았어요 — 다시 만들어 주세요",
+"en": "The report didn’t finish. Please try again.",
+"interp": false,
+"files": [
+"report_service.dart"
+]
+},
+{
+"ko": "오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요",
+"en": "You’ve used today’s free report. Get more with chatlish+.",
+"interp": false,
+"files": [
+"report_service.dart"
+]
+},
+{
+"ko": "나",
+"en": "Me",
+"interp": false,
+"files": [
+"app_state.dart"
+]
+},
+{
+"ko": "발음이 아주 또렷해요",
+"en": "Very clear",
+"interp": false,
+"files": [
+"pron_thumbs.dart"
+]
+},
+{
+"ko": "발음이 잘 들려요",
+"en": "Clear",
+"interp": false,
+"files": [
+"pron_thumbs.dart"
+]
+},
+{
+"ko": "발음이 조금 흐려요",
+"en": "A bit unclear",
+"interp": false,
+"files": [
+"pron_thumbs.dart"
+]
+},
+{
+"ko": "알아듣기 어려워요",
+"en": "Hard to understand",
+"interp": false,
+"files": [
+"pron_thumbs.dart"
+]
+},
+{
+"ko": "왼쪽에서 대화나 수업을 골라 주세요",
+"en": "Pick a chat or lesson on the left",
+"interp": false,
+"files": [
+"two_pane.dart"
+]
+}
+]

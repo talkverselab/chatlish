@@ -275,7 +275,7 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                             'or ${purchases.price(PurchaseService.yearly)} a year',
                                 ja: '年額 ${purchases.price(PurchaseService.yearly)} も選べます',
                                 zh: '或年付 ${purchases.price(PurchaseService.yearly)}',
-                                tw: '或年繳 ${purchases.price(PurchaseService.yearly)}')
+                                tw: '或年繳 ${purchases.price(PurchaseService.yearly)}', /*L10N*/ x: {'ar': 'أو ${purchases.price(PurchaseService.yearly)} سنويًا', 'de': 'oder ${purchases.price(PurchaseService.yearly)} pro Jahr', 'el': 'ή ${purchases.price(PurchaseService.yearly)} τον χρόνο', 'es': 'o ${purchases.price(PurchaseService.yearly)} al año', 'fa': 'یا ${purchases.price(PurchaseService.yearly)} در سال', 'fil': 'o ${purchases.price(PurchaseService.yearly)} kada taon', 'fr': 'ou ${purchases.price(PurchaseService.yearly)} par an', 'hi': 'या ${purchases.price(PurchaseService.yearly)} सालाना', 'hu': 'vagy ${purchases.price(PurchaseService.yearly)} évente', 'id': 'atau ${purchases.price(PurchaseService.yearly)} per tahun', 'it': 'oppure ${purchases.price(PurchaseService.yearly)} all\'anno', 'pl': 'lub ${purchases.price(PurchaseService.yearly)} rocznie', 'pt': 'ou ${purchases.price(PurchaseService.yearly)} por ano', 'ru': 'или ${purchases.price(PurchaseService.yearly)} в год', 'th': 'หรือ ${purchases.price(PurchaseService.yearly)} ต่อปี', 'tr': 'veya yıllık ${purchases.price(PurchaseService.yearly)}', 'vi': 'hoặc ${purchases.price(PurchaseService.yearly)} mỗi năm'} /*END*/)
                         : tr('또는 연 \$44.99 (월 \$3.75)', 'or \$44.99 a year (\$3.75/mo)',
                             ja: 'または年額 \$44.99（月あたり \$3.75）',
                             zh: '或年付 \$44.99（每月 \$3.75）',
@@ -337,7 +337,7 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
       content: Text(tr('${t.label} 시작! 잠금이 해제됐어요 ✨', '${t.label} is on. Everything is unlocked ✨',
           ja: '${t.label}スタート！ロックが解除されました ✨',
           zh: '${t.label} 已开启！已全部解锁 ✨',
-          tw: '${t.label} 已開啟！已全部解鎖 ✨')),
+          tw: '${t.label} 已開啟！已全部解鎖 ✨', /*L10N*/ x: {'ar': '${t.label} مفعّل. كل شيء متاح لك ✨', 'de': '${t.label} ist aktiv. Alles ist freigeschaltet ✨', 'el': 'Το ${t.label} ενεργοποιήθηκε. Όλα ξεκλειδώθηκαν ✨', 'es': '${t.label} está activo. Todo está desbloqueado ✨', 'fa': '${t.label} فعال است. همه‌چیز باز شده ✨', 'fil': 'Naka-on na ang ${t.label}. Naka-unlock na ang lahat ✨', 'fr': '${t.label} est actif. Tout est débloqué ✨', 'hi': '${t.label} चालू है। सब कुछ अनलॉक है ✨', 'hu': '${t.label} bekapcsolva. Minden fel van oldva ✨', 'id': '${t.label} aktif. Semuanya sudah terbuka ✨', 'it': '${t.label} è attivo. Tutto sbloccato ✨', 'pl': 'Plan ${t.label} jest aktywny. Wszystko odblokowane ✨', 'pt': '${t.label} ativado. Tudo desbloqueado ✨', 'ru': '${t.label} активен. Всё открыто ✨', 'th': 'เปิดใช้ ${t.label} แล้ว ปลดล็อกทุกอย่างเรียบร้อย ✨', 'tr': '${t.label} açık. Her şeyin kilidi açıldı ✨', 'vi': '${t.label} đã bật. Mọi thứ đã được mở khóa ✨'} /*END*/)),
     ));
   }
 
@@ -374,7 +374,7 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
         label: tr('${t.label} 시작하기 (시험)', 'Start ${t.label} (test)',
             ja: '${t.label}を始める（テスト）',
             zh: '开始使用 ${t.label}（测试）',
-            tw: '開始使用 ${t.label}（測試）'),
+            tw: '開始使用 ${t.label}（測試）', /*L10N*/ x: {'ar': 'ابدأ ${t.label} (تجريبي)', 'de': '${t.label} starten (Test)', 'el': 'Έναρξη ${t.label} (δοκιμή)', 'es': 'Empezar ${t.label} (prueba)', 'fa': 'شروع ${t.label} (آزمایشی)', 'fil': 'Simulan ang ${t.label} (test)', 'fr': 'Démarrer ${t.label} (test)', 'hi': '${t.label} शुरू करें (टेस्ट)', 'hu': '${t.label} indítása (teszt)', 'id': 'Mulai ${t.label} (uji)', 'it': 'Avvia ${t.label} (test)', 'pl': 'Włącz ${t.label} (test)', 'pt': 'Começar ${t.label} (teste)', 'ru': 'Начать ${t.label} (тест)', 'th': 'เริ่ม ${t.label} (ทดสอบ)', 'tr': '${t.label} başlat (test)', 'vi': 'Bắt đầu ${t.label} (thử nghiệm)'} /*END*/),
         height: 42,
         gradient: AppColors.brandSunset,
         onTap: () {
@@ -402,7 +402,7 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                     : tr('연간 ${purchases.price(PurchaseService.yearly)}', 'Yearly ${purchases.price(PurchaseService.yearly)}',
                         ja: '年額 ${purchases.price(PurchaseService.yearly)}',
                         zh: '年付 ${purchases.price(PurchaseService.yearly)}',
-                        tw: '年繳 ${purchases.price(PurchaseService.yearly)}'),
+                        tw: '年繳 ${purchases.price(PurchaseService.yearly)}', /*L10N*/ x: {'ar': 'سنوي ${purchases.price(PurchaseService.yearly)}', 'de': 'Jährlich ${purchases.price(PurchaseService.yearly)}', 'el': 'Ετήσιο ${purchases.price(PurchaseService.yearly)}', 'es': 'Anual ${purchases.price(PurchaseService.yearly)}', 'fa': 'سالانه ${purchases.price(PurchaseService.yearly)}', 'fil': 'Yearly ${purchases.price(PurchaseService.yearly)}', 'fr': 'Annuel ${purchases.price(PurchaseService.yearly)}', 'hi': 'सालाना ${purchases.price(PurchaseService.yearly)}', 'hu': 'Éves: ${purchases.price(PurchaseService.yearly)}', 'id': 'Tahunan ${purchases.price(PurchaseService.yearly)}', 'it': 'Annuale ${purchases.price(PurchaseService.yearly)}', 'pl': 'Rocznie ${purchases.price(PurchaseService.yearly)}', 'pt': 'Anual ${purchases.price(PurchaseService.yearly)}', 'ru': 'Год ${purchases.price(PurchaseService.yearly)}', 'th': 'รายปี ${purchases.price(PurchaseService.yearly)}', 'tr': 'Yıllık ${purchases.price(PurchaseService.yearly)}', 'vi': 'Theo năm ${purchases.price(PurchaseService.yearly)}'} /*END*/),
                 height: 42,
                 gradient: AppColors.brandSunset,
                 onTap: () {
@@ -429,7 +429,7 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                     child: Text(tr('월간 ${purchases.price(PurchaseService.monthly)}', 'Monthly ${purchases.price(PurchaseService.monthly)}',
                         ja: '月額 ${purchases.price(PurchaseService.monthly)}',
                         zh: '月付 ${purchases.price(PurchaseService.monthly)}',
-                        tw: '月繳 ${purchases.price(PurchaseService.monthly)}'),
+                        tw: '月繳 ${purchases.price(PurchaseService.monthly)}', /*L10N*/ x: {'ar': 'شهري ${purchases.price(PurchaseService.monthly)}', 'de': 'Monatlich ${purchases.price(PurchaseService.monthly)}', 'el': 'Μηνιαίο ${purchases.price(PurchaseService.monthly)}', 'es': 'Mensual ${purchases.price(PurchaseService.monthly)}', 'fa': 'ماهانه ${purchases.price(PurchaseService.monthly)}', 'fil': 'Monthly ${purchases.price(PurchaseService.monthly)}', 'fr': 'Mensuel ${purchases.price(PurchaseService.monthly)}', 'hi': 'मासिक ${purchases.price(PurchaseService.monthly)}', 'hu': 'Havi: ${purchases.price(PurchaseService.monthly)}', 'id': 'Bulanan ${purchases.price(PurchaseService.monthly)}', 'it': 'Mensile ${purchases.price(PurchaseService.monthly)}', 'pl': 'Miesięcznie ${purchases.price(PurchaseService.monthly)}', 'pt': 'Mensal ${purchases.price(PurchaseService.monthly)}', 'ru': 'Месяц ${purchases.price(PurchaseService.monthly)}', 'th': 'รายเดือน ${purchases.price(PurchaseService.monthly)}', 'tr': 'Aylık ${purchases.price(PurchaseService.monthly)}', 'vi': 'Theo tháng ${purchases.price(PurchaseService.monthly)}'} /*END*/),
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ),
                 ),

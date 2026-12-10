@@ -11,11 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import 'package:talkverse/data/bot_repository.dart';
+import 'package:talkverse/l10n/tr.dart';
 import 'package:talkverse/main.dart' as app;
 import 'package:talkverse/screens/learn/learn_screen.dart';
 import 'package:talkverse/state/app_state.dart';
 
 const reqDir = String.fromEnvironment('SHOT_REQ');
+const shotNative = String.fromEnvironment('SHOT_NATIVE');
+const shotTarget = String.fromEnvironment('SHOT_TARGET');
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -63,32 +66,38 @@ void main() {
     }
 
     app.main();
+    // SHOT_NATIVE = 화면 언어가 될 모국어 코드(es-mx, pt-br, ja …), SHOT_TARGET = 학습 언어. 앱이 설정을 읽은 뒤 덮어쓴다.
+    await tester.pump(const Duration(milliseconds: 1500));
+    if (shotNative.isNotEmpty) appState.setNative(shotNative);
+    if (shotTarget.isNotEmpty) appState.setTarget(shotTarget);
+    await tester.pump(const Duration(milliseconds: 500));
+    note('ui=$uiLang native=${appState.nativeLang} target=${appState.targetLang}');
     final wide = tester.view.physicalSize.width / tester.view.devicePixelRatio >= 640;
     note('wide=$wide size=${tester.view.physicalSize} dpr=${tester.view.devicePixelRatio}');
 
     // 1 시작 화면
-    expect(await waitFor(find.text('시작하기'), seconds: 40), true);
+    expect(await waitFor(find.text(tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')), seconds: 40), true);
     await idle(1500);
     await shot('01_welcome');
 
     // 온보딩
-    await tap(find.text('시작하기'));
+    await tap(find.text(tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')));
     await idle(800);
     await shot('x1_onboarding_lang');
-    await tap(find.text('계속')); // 모국어 한국어
-    await tap(find.text('계속')); // 학습 영어
-    await tap(find.text('일상대화하기'));
-    await tap(find.text('회화실력늘리기'));
-    await tap(find.text('계속'));
-    await tap(find.text('계속')); // 수준
+    await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 모국어 한국어
+    await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 학습 영어
+    await tap(find.text(tr('일상대화하기', 'Everyday conversation', ja: '日常会話', zh: '日常对话', tw: '日常對話')));
+    await tap(find.text(tr('회화실력늘리기', 'Improve my speaking', ja: '会話力を伸ばす', zh: '提高口语', tw: '提升口說')));
+    await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續')));
+    await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 수준
     await shot('x2_onboarding_mbti');
-    final skip = find.text('잘 모르겠어요 · 건너뛰기');
+    final skip = find.text(tr('잘 모르겠어요 · 건너뛰기', 'Not sure · Skip', ja: 'わからない · スキップ', zh: '不清楚 · 跳过', tw: '不清楚 · 跳過'));
     expect(await waitFor(skip), true);
     await tester.ensureVisible(skip);
     await idle(300);
     await tap(skip);
     await shot('x3_onboarding_partner');
-    await tap(find.text('시작하기'), last: true);
+    await tap(find.text(tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')), last: true);
     await idle(2000);
 
     final back = find.byIcon(Icons.arrow_back_ios_new_rounded);
@@ -132,8 +141,8 @@ void main() {
     final friend = friends.first;
     note('friend=${friend.id} ${friend.name}');
 
-    final transl = find.text('번역 보기');
-    final hide = find.text('번역 숨기기');
+    final transl = find.text(tr('번역 보기', 'Show translation', ja: '翻訳を表示', zh: '显示翻译', tw: '顯示翻譯'));
+    final hide = find.text(tr('번역 숨기기', 'Hide translation', ja: '翻訳を隠す', zh: '隐藏翻译', tw: '隱藏翻譯'));
     int partnerMsgs() => transl.evaluate().length + hide.evaluate().length;
 
     Future<bool> sendAndWait(String text, {int seconds = 60}) async {
@@ -159,7 +168,7 @@ void main() {
       await tester.tap(friendRow.first, warnIfMissed: false);
       await idle(1500);
       await shot('03_friend_profile');
-      await tap(find.text('대화 연습 시작'));
+      await tap(find.text(tr('대화 연습 시작', 'Start chatting', ja: '会話練習を始める', zh: '开始对话练习', tw: '開始對話練習')));
       await idle(1500);
 
       // 4 친구 대화
@@ -212,7 +221,7 @@ void main() {
       await tester.tap(coachRow.first, warnIfMissed: false);
       await idle(1500);
       await shot('x6_coach_profile');
-      await tap(find.text('수업 시작'));
+      await tap(find.text(tr('수업 시작', 'Start lesson', ja: 'レッスン開始', zh: '开始上课', tw: '開始上課')));
       await idle(2000);
       final ok = await sendAndWait("Hi! I'm ready. Let's start today's lesson.", seconds: 75);
       note('coach reply=$ok');
@@ -227,7 +236,7 @@ void main() {
     await tap(find.byIcon(Icons.person_outline_rounded));
     await idle(1200);
     await shot('09_profile');
-    final up = find.text('구독하기');
+    final up = find.text(tr('구독하기', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級'));
     if (await waitFor(up, seconds: 5)) {
       await tester.tap(up.first, warnIfMissed: false);
       await idle(3500);

@@ -39,7 +39,14 @@ class AppState extends ChangeNotifier {
       final loc = PlatformDispatcher.instance.locale;
       // 번체(대만·홍콩·마카오) 폰은 tw 로.
       final dev = loc.languageCode == 'zh' && (loc.scriptCode == 'Hant' || const {'TW', 'HK', 'MO'}.contains(loc.countryCode)) ? 'tw' : loc.languageCode;
-      nativeLang = dev == 'ko' ? 'ko' : (Language.all.any((l) => l.code == dev) ? dev : 'en');
+      // 지역 코드가 붙은 언어(es-mx·pt-br·fr-fr·ar-eg …)는 폰 언어·지역에 맞는 것을 고른다.
+      const region = {'es': 'es-mx', 'fr': 'fr-fr', 'ar': 'ar-eg', 'tl': 'fil', 'nb': 'no'};
+      var pick = dev;
+      if (dev == 'pt') pick = loc.countryCode == 'PT' ? 'pt-pt' : 'pt-br';
+      if (dev == 'fr' && loc.countryCode == 'CA') pick = 'fr-ca';
+      if (dev == 'ar' && loc.countryCode == 'SA') pick = 'ar-sa';
+      pick = Language.all.any((l) => l.code == pick) ? pick : (region[dev] ?? pick);
+      nativeLang = dev == 'ko' ? 'ko' : (Language.all.any((l) => l.code == pick) ? pick : 'en');
       if (nativeLang == targetLang) targetLang = nativeLang == 'en' ? 'ko' : 'en';
       return;
     }

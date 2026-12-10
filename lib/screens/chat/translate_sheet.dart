@@ -181,7 +181,7 @@ class _TranslateSheetState extends State<TranslateSheet> {
             hintText: tr('${Language.byCode(_from).native}로 입력하세요', 'Type in ${Language.byCode(_from).native}',
                 ja: '${Language.byCode(_from).native}で入力してください',
                 zh: '请用${Language.byCode(_from).native}输入',
-                tw: '請用${Language.byCode(_from).native}輸入'),
+                tw: '請用${Language.byCode(_from).native}輸入', /*L10N*/ x: {'ar': 'اكتب بـ ${Language.byCode(_from).native}', 'de': 'Auf ${Language.byCode(_from).native} eingeben', 'el': 'Γράψε σε: ${Language.byCode(_from).native}', 'es': 'Escribe en ${Language.byCode(_from).native}', 'fa': 'به ${Language.byCode(_from).native} بنویسید', 'fil': 'Mag-type sa ${Language.byCode(_from).native}', 'fr': 'Écris en ${Language.byCode(_from).native}', 'hi': '${Language.byCode(_from).native} में लिखें', 'hu': 'Írj ezen a nyelven: ${Language.byCode(_from).native}', 'id': 'Ketik dalam ${Language.byCode(_from).native}', 'it': 'Scrivi in ${Language.byCode(_from).native}', 'pl': 'Pisz w języku: ${Language.byCode(_from).native}', 'pt': 'Digite em ${Language.byCode(_from).native}', 'ru': 'Введи текст: ${Language.byCode(_from).native}', 'th': 'พิมพ์เป็น${Language.byCode(_from).native}', 'tr': '${Language.byCode(_from).native} dilinde yaz', 'vi': 'Nhập bằng ${Language.byCode(_from).native}'} /*END*/),
             hintStyle: const TextStyle(fontSize: 14, color: AppColors.inkFaint),
           ),
         ),

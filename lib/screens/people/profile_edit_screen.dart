@@ -260,7 +260,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                   child: _drop<int>(
                       _year,
                       tr('해', 'Year', ja: '年', zh: '年', tw: '年'),
-                      [for (var y = DateTime.now().year - 13; y >= 1930; y--) (y, tr('$y년', '$y', ja: '$y年', zh: '$y年', tw: '$y年'))],
+                      [for (var y = DateTime.now().year - 13; y >= 1930; y--) (y, tr('$y년', '$y', ja: '$y年', zh: '$y年', tw: '$y年', /*L10N*/ x: {'ar': '$y', 'de': '$y', 'el': '$y', 'es': '$y', 'fa': '$y', 'fil': '$y', 'fr': '$y', 'hi': '$y', 'hu': '$y', 'id': '$y', 'it': '$y', 'pl': '$y', 'pt': '$y', 'ru': '$y', 'th': '$y', 'tr': '$y', 'vi': '$y'} /*END*/))],
                       (v) => setState(() => _year = v)),
                 ),
                 const SizedBox(width: 10),
@@ -430,7 +430,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     final local = photoVerify.photoPath;
     return [
       _label(tr('사진(1~${people.maxPhotos}장) — 첫 장이 대표 사진', 'Photos (1–${people.maxPhotos}) — the first is your main photo',
-          ja: '写真（1〜${people.maxPhotos}枚）— 1枚目がメイン写真', zh: '照片（1～${people.maxPhotos} 张）— 第一张为主照片', tw: '照片（1～${people.maxPhotos} 張）— 第一張為主要照片')),
+          ja: '写真（1〜${people.maxPhotos}枚）— 1枚目がメイン写真', zh: '照片（1～${people.maxPhotos} 张）— 第一张为主照片', tw: '照片（1～${people.maxPhotos} 張）— 第一張為主要照片', /*L10N*/ x: {'ar': 'الصور (1–${people.maxPhotos}) — الأولى هي صورتك الرئيسية', 'de': 'Fotos (1–${people.maxPhotos}) — das erste ist dein Hauptfoto', 'el': 'Φωτογραφίες (1–${people.maxPhotos}) — η πρώτη είναι η κύρια', 'es': 'Fotos (1–${people.maxPhotos}) — la primera es tu foto principal', 'fa': 'عکس‌ها (۱ تا ${people.maxPhotos}) — اولی عکس اصلی شماست', 'fil': 'Mga photo (1–${people.maxPhotos}) — ang una ang main photo mo', 'fr': 'Photos (1–${people.maxPhotos}) — la première est ta photo principale', 'hi': 'फ़ोटो (1–${people.maxPhotos}) — पहली आपकी मुख्य फ़ोटो है', 'hu': 'Fotók (1–${people.maxPhotos}) — az első a fő fotód', 'id': 'Foto (1–${people.maxPhotos}) — yang pertama jadi foto utamamu', 'it': 'Foto (1–${people.maxPhotos}) — la prima è la tua foto principale', 'pl': 'Zdjęcia (1–${people.maxPhotos}) — pierwsze jest zdjęciem głównym', 'pt': 'Fotos (1–${people.maxPhotos}) — a primeira é sua foto principal', 'ru': 'Фото (1–${people.maxPhotos}) — первое будет главным', 'th': 'รูปถ่าย (1–${people.maxPhotos} รูป) — รูปแรกคือรูปหลัก', 'tr': 'Fotoğraflar (1–${people.maxPhotos}) — ilki ana fotoğrafındır', 'vi': 'Ảnh (1–${people.maxPhotos}) — ảnh đầu tiên là ảnh chính'} /*END*/)),
       SizedBox(
         height: 104,
         child: Row(children: [

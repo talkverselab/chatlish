@@ -142,7 +142,7 @@ class _ProfileSheet extends StatelessWidget {
                 Text(tr('학습 · ${profile.level}', 'Learning · ${profile.level}',
                     ja: '学習 · ${profile.level}',
                     zh: '学习 · ${profile.level}',
-                    tw: '學習 · ${profile.level}'), style: AppType.micro.copyWith(color: AppColors.coral)),
+                    tw: '學習 · ${profile.level}', /*L10N*/ x: {'ar': 'يتعلّم · ${profile.level}', 'de': 'Lernt · ${profile.level}', 'el': 'Μαθαίνει · ${profile.level}', 'es': 'Aprendiendo · ${profile.level}', 'fa': 'در حال یادگیری · ${profile.level}', 'fil': 'Inaaral · ${profile.level}', 'fr': 'Apprend · ${profile.level}', 'hi': 'सीख रहे हैं · ${profile.level}', 'hu': 'Tanul · ${profile.level}', 'id': 'Belajar · ${profile.level}', 'it': 'Studia · ${profile.level}', 'pl': 'Uczy się · ${profile.level}', 'pt': 'Aprendendo · ${profile.level}', 'ru': 'Учит · ${profile.level}', 'th': 'กำลังเรียน · ${profile.level}', 'tr': 'Öğreniyor · ${profile.level}', 'vi': 'Đang học · ${profile.level}'} /*END*/), style: AppType.micro.copyWith(color: AppColors.coral)),
                 const SizedBox(height: 6),
                 LangFlag(lang: profile.learning.first, size: 26),
               ],

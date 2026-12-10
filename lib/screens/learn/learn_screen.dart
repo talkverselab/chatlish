@@ -188,7 +188,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 child: Text(tr('코치 ${coaches.length}명 모두 보기', 'See all ${coaches.length} coaches',
                     ja: 'コーチ${coaches.length}人をすべて見る',
                     zh: '查看全部 ${coaches.length} 位教练',
-                    tw: '查看全部 ${coaches.length} 位教練'), style: const TextStyle(color: AppColors.tealDeep, fontWeight: FontWeight.w700)),
+                    tw: '查看全部 ${coaches.length} 位教練', /*L10N*/ x: {'ar': 'عرض كل المدرّبين (${coaches.length})', 'de': 'Alle ${coaches.length} Coaches ansehen', 'el': 'Δες και τους ${coaches.length} coaches', 'es': 'Ver los ${coaches.length} coaches', 'fa': 'دیدن هر ${coaches.length} مربی', 'fil': 'Tingnan ang lahat ng ${coaches.length} coach', 'fr': 'Voir les ${coaches.length} coachs', 'hi': 'सभी ${coaches.length} कोच देखें', 'hu': 'Összes tanár (${coaches.length})', 'id': 'Lihat semua ${coaches.length} pelatih', 'it': 'Vedi tutti i ${coaches.length} coach', 'pl': 'Zobacz wszystkich trenerów (${coaches.length})', 'pt': 'Ver todos os ${coaches.length} coaches', 'ru': 'Все коучи (${coaches.length})', 'th': 'ดูโค้ชทั้งหมด ${coaches.length} คน', 'tr': '${coaches.length} koçun tümünü gör', 'vi': 'Xem tất cả ${coaches.length} huấn luyện viên'} /*END*/), style: const TextStyle(color: AppColors.tealDeep, fontWeight: FontWeight.w700)),
               ),
             ),
           const SizedBox(height: 22),

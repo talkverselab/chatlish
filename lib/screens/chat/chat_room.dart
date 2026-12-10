@@ -251,7 +251,7 @@ class _ChatRoomState extends State<ChatRoom> {
       final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
       why = m != null
           ? tr('서버 ${m.group(1)}', 'server ${m.group(1)}',
-              ja: 'サーバー ${m.group(1)}', zh: '服务器 ${m.group(1)}', tw: '伺服器 ${m.group(1)}')
+              ja: 'サーバー ${m.group(1)}', zh: '服务器 ${m.group(1)}', tw: '伺服器 ${m.group(1)}', /*L10N*/ x: {'ar': 'الخادم ${m.group(1)}', 'de': 'Server ${m.group(1)}', 'el': 'διακομιστής ${m.group(1)}', 'es': 'servidor ${m.group(1)}', 'fa': 'سرور ${m.group(1)}', 'fil': 'server ${m.group(1)}', 'fr': 'serveur ${m.group(1)}', 'hi': 'सर्वर ${m.group(1)}', 'hu': 'szerver: ${m.group(1)}', 'id': 'server ${m.group(1)}', 'it': 'server ${m.group(1)}', 'pl': 'serwer ${m.group(1)}', 'pt': 'servidor ${m.group(1)}', 'ru': 'сервер ${m.group(1)}', 'th': 'เซิร์ฟเวอร์ ${m.group(1)}', 'tr': 'sunucu ${m.group(1)}', 'vi': 'máy chủ ${m.group(1)}'} /*END*/)
           : tr('연결 오류', 'connection error', ja: '接続エラー', zh: '连接错误', tw: '連線錯誤');
       out = null;
     }
@@ -261,7 +261,7 @@ class _ChatRoomState extends State<ChatRoom> {
       _aiSuggestion = out ?? LadderSuggestion(tr('추천을 만들지 못했어요($why) — ↻ 로 다시 시도', "Couldn't make a suggestion ($why) — tap ↻ to try again",
           ja: 'おすすめを作れませんでした($why) — ↻ で再試行',
           zh: '无法生成推荐($why) — 点 ↻ 重试',
-          tw: '無法產生推薦($why) — 點 ↻ 重試'), const []);
+          tw: '無法產生推薦($why) — 點 ↻ 重試', /*L10N*/ x: {'ar': 'تعذّر إنشاء اقتراح ($why) — اضغط ↻ للمحاولة مجددًا', 'de': 'Vorschlag fehlgeschlagen ($why) — tippe auf ↻ für einen neuen Versuch', 'el': 'Δεν βγήκε υπόδειξη ($why) — πάτα ↻ για νέα προσπάθεια', 'es': 'No se pudo crear una sugerencia ($why) — toca ↻ para reintentar', 'fa': 'پیشنهادی ساخته نشد ($why) — برای تلاش دوباره روی ↻ بزنید', 'fil': 'Hindi nakagawa ng suggestion ($why) — i-tap ang ↻ para subukan ulit', 'fr': 'Impossible de créer une suggestion ($why) — touche ↻ pour réessayer', 'hi': 'सुझाव नहीं बन पाया ($why) — दोबारा कोशिश के लिए ↻ टैप करें', 'hu': 'Nem sikerült javaslatot készíteni ($why) — koppints a ↻ gombra az újrapróbáláshoz', 'id': 'Saran gagal dibuat ($why) — ketuk ↻ untuk coba lagi', 'it': 'Suggerimento non riuscito ($why) — tocca ↻ per riprovare', 'pl': 'Nie udało się przygotować podpowiedzi ($why) — stuknij ↻, aby spróbować ponownie', 'pt': 'Não deu para criar uma sugestão ($why) — toque em ↻ para tentar de novo', 'ru': 'Не удалось составить подсказку ($why) — нажми ↻, чтобы повторить', 'th': 'สร้างประโยคแนะนำไม่ได้ ($why) — แตะ ↻ เพื่อลองอีกครั้ง', 'tr': 'Öneri oluşturulamadı ($why) — tekrar denemek için ↻ simgesine dokun', 'vi': 'Chưa tạo được gợi ý ($why) — nhấn ↻ để thử lại'} /*END*/), const []);
     });
   }
 
@@ -445,7 +445,7 @@ class _ChatRoomState extends State<ChatRoom> {
               '${rung.level} expressions open with chatlish+ — unlock every ladder level',
               ja: '${rung.level} の表現は chatlish+ で使えます — 表現ラダーの全レベルを解放',
               zh: '${rung.level} 表达需要 chatlish+ — 解锁表达阶梯全部级别',
-              tw: '${rung.level} 表達需要 chatlish+ — 解鎖表達階梯全部級別'));
+              tw: '${rung.level} 表達需要 chatlish+ — 解鎖表達階梯全部級別', /*L10N*/ x: {'ar': 'تعابير ${rung.level} متاحة مع chatlish+ — افتح كل مستويات السلّم', 'de': '${rung.level}-Ausdrücke gibt es mit chatlish+ — schalte alle Stufen der Leiter frei', 'el': 'Οι εκφράσεις ${rung.level} ανοίγουν με το chatlish+ — ξεκλείδωσε όλα τα επίπεδα της σκάλας', 'es': 'Las expresiones ${rung.level} se abren con chatlish+ — desbloquea todos los niveles de la escalera', 'fa': 'عبارت‌های ${rung.level} با chatlish+ باز می‌شوند — همهٔ سطح‌های نردبان را باز کنید', 'fil': 'Bukas sa chatlish+ ang mga ${rung.level} expression — i-unlock ang lahat ng level ng ladder', 'fr': 'Les expressions ${rung.level} s’ouvrent avec chatlish+ — débloque tous les niveaux de l’échelle', 'hi': '${rung.level} एक्सप्रेशन chatlish+ से खुलते हैं — लैडर का हर लेवल अनलॉक करें', 'hu': '${rung.level} szintű kifejezések: chatlish+ előfizetéssel — nyisd meg a létra minden szintjét', 'id': 'Ekspresi ${rung.level} terbuka dengan chatlish+ — buka semua level tangga', 'it': 'Le espressioni ${rung.level} si aprono con chatlish+ — sblocca tutti i livelli della scala', 'pl': 'Wyrażenia ${rung.level} otwiera chatlish+ — odblokuj wszystkie poziomy drabinki', 'pt': 'As expressões ${rung.level} abrem com o chatlish+ — desbloqueie todos os níveis da escada', 'ru': 'Выражения уровня ${rung.level} доступны с chatlish+ — открой все уровни лестницы', 'th': 'สำนวนระดับ ${rung.level} ใช้ได้กับ chatlish+ — ปลดล็อกบันไดสำนวนทุกระดับ', 'tr': '${rung.level} ifadeleri chatlish+ ile açılır — merdivenin tüm seviyelerini aç', 'vi': 'Cách diễn đạt ${rung.level} mở với chatlish+ — mở khóa mọi cấp độ của thang'} /*END*/));
       return;
     }
     HapticFeedback.selectionClick();
@@ -489,7 +489,7 @@ class _ChatRoomState extends State<ChatRoom> {
             Text(tr('실전 점수 +$pts · 총 ${progress.usePoints}점', 'Practice points +$pts · ${progress.usePoints} total',
                 ja: '実践ポイント +$pts · 合計 ${progress.usePoints}点',
                 zh: '实战积分 +$pts · 共 ${progress.usePoints} 分',
-                tw: '實戰積分 +$pts · 共 ${progress.usePoints} 分'),
+                tw: '實戰積分 +$pts · 共 ${progress.usePoints} 分', /*L10N*/ x: {'ar': 'نقاط التدريب +$pts · المجموع ${progress.usePoints}', 'de': 'Übungspunkte +$pts · ${progress.usePoints} insgesamt', 'el': 'Πόντοι εξάσκησης +$pts · σύνολο ${progress.usePoints}', 'es': 'Puntos de práctica +$pts · ${progress.usePoints} en total', 'fa': 'امتیاز تمرین +$pts · مجموع ${progress.usePoints}', 'fil': 'Practice points +$pts · ${progress.usePoints} lahat', 'fr': 'Points de pratique +$pts · ${progress.usePoints} au total', 'hi': 'प्रैक्टिस पॉइंट +$pts · कुल ${progress.usePoints}', 'hu': 'Gyakorlópontok: +$pts · összesen ${progress.usePoints}', 'id': 'Poin latihan +$pts · total ${progress.usePoints}', 'it': 'Punti pratica +$pts · ${progress.usePoints} in totale', 'pl': 'Punkty za praktykę +$pts · razem ${progress.usePoints}', 'pt': 'Pontos de prática +$pts · ${progress.usePoints} no total', 'ru': 'Очки за практику +$pts · всего ${progress.usePoints}', 'th': 'คะแนนฝึกฝน +$pts · รวม ${progress.usePoints}', 'tr': 'Pratik puanı +$pts · toplam ${progress.usePoints}', 'vi': 'Điểm thực hành +$pts · tổng ${progress.usePoints}'} /*END*/),
                 style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
           ],
         ),
@@ -565,7 +565,7 @@ class _ChatRoomState extends State<ChatRoom> {
               "(Couldn't reach your AI friend — please send it again in a moment. ${e.runtimeType})",
               ja: '(AIフレンドに接続できませんでした — しばらくしてからもう一度送ってください。${e.runtimeType})',
               zh: '(无法连接AI朋友 — 请稍后再发送一次。${e.runtimeType})',
-              tw: '(無法連線AI朋友 — 請稍後再傳送一次。${e.runtimeType})')
+              tw: '(無法連線AI朋友 — 請稍後再傳送一次。${e.runtimeType})', /*L10N*/ x: {'ar': '(تعذّر الوصول إلى صديقك AI — أعد الإرسال بعد قليل. ${e.runtimeType})', 'de': '(Dein AI-Freund ist gerade nicht erreichbar — bitte sende es gleich noch einmal. ${e.runtimeType})', 'el': '(Δεν ήταν δυνατή η σύνδεση με τον AI φίλο σου — στείλ\' το ξανά σε λίγο. ${e.runtimeType})', 'es': '(No se pudo contactar a tu amigo AI — envíalo de nuevo en un momento. ${e.runtimeType})', 'fa': '(به دوست AI وصل نشدیم — لطفاً کمی بعد دوباره بفرستید. ${e.runtimeType})', 'fil': '(Hindi ma-reach ang AI friend mo — paki-send ulit maya-maya. ${e.runtimeType})', 'fr': '(Impossible de joindre ton ami IA — renvoie ton message dans un instant. ${e.runtimeType})', 'hi': '(आपके AI दोस्त से संपर्क नहीं हो पाया — थोड़ी देर में दोबारा भेजें। ${e.runtimeType})', 'hu': '(Nem sikerült elérni az AI-barátodat — küldd el újra egy pillanat múlva. ${e.runtimeType})', 'id': '(Teman AI-mu tidak bisa dihubungi — kirim lagi sebentar lagi, ya. ${e.runtimeType})', 'it': '(Impossibile raggiungere il tuo amico AI — riprova a inviare tra un attimo. ${e.runtimeType})', 'pl': '(Nie udało się połączyć ze znajomym AI — wyślij wiadomość ponownie za chwilę. ${e.runtimeType})', 'pt': '(Não deu para falar com seu amigo AI — envie de novo daqui a pouco. ${e.runtimeType})', 'ru': '(Не удалось связаться с AI-другом — отправь ещё раз чуть позже. ${e.runtimeType})', 'th': '(ติดต่อเพื่อน AI ไม่ได้ — ลองส่งอีกครั้งในอีกสักครู่ ${e.runtimeType})', 'tr': '(AI arkadaşına ulaşılamadı — birazdan tekrar gönder. ${e.runtimeType})', 'vi': '(Chưa kết nối được với bạn AI — bạn gửi lại sau giây lát nhé. ${e.runtimeType})'} /*END*/)
           : widget.isPersona
               ? '좋아! 한 칸 더 자연스럽게 말해볼 수 있어. 아래 제안 볼래? ✨'
               : 'Ah nice! 저는 서울에 살아요 🙂';
@@ -691,7 +691,7 @@ class _ChatRoomState extends State<ChatRoom> {
                         ? tr('AI 친구 · ${appState.mbti} · 성격 바꾸기', 'AI friend · ${appState.mbti} · change personality',
                             ja: 'AIフレンド · ${appState.mbti} · 性格を変える',
                             zh: 'AI朋友 · ${appState.mbti} · 更换性格',
-                            tw: 'AI朋友 · ${appState.mbti} · 更換個性')
+                            tw: 'AI朋友 · ${appState.mbti} · 更換個性', /*L10N*/ x: {'ar': 'صديق AI · ${appState.mbti} · تغيير الشخصية', 'de': 'AI-Freund · ${appState.mbti} · Persönlichkeit ändern', 'el': 'AI φίλος · ${appState.mbti} · αλλαγή προσωπικότητας', 'es': 'Amigo AI · ${appState.mbti} · cambiar personalidad', 'fa': 'دوست AI · ${appState.mbti} · تغییر شخصیت', 'fil': 'AI friend · ${appState.mbti} · palitan ang personality', 'fr': 'Ami IA · ${appState.mbti} · changer de personnalité', 'hi': 'AI दोस्त · ${appState.mbti} · पर्सनैलिटी बदलें', 'hu': 'AI-barát · ${appState.mbti} · személyiség módosítása', 'id': 'Teman AI · ${appState.mbti} · ubah kepribadian', 'it': 'Amico AI · ${appState.mbti} · cambia personalità', 'pl': 'Znajomy AI · ${appState.mbti} · zmień osobowość', 'pt': 'Amigo AI · ${appState.mbti} · mudar personalidade', 'ru': 'AI-друг · ${appState.mbti} · сменить характер', 'th': 'เพื่อน AI · ${appState.mbti} · เปลี่ยนบุคลิก', 'tr': 'AI arkadaş · ${appState.mbti} · kişiliği değiştir', 'vi': 'Bạn AI · ${appState.mbti} · đổi tính cách'} /*END*/)
                         : (widget.online ? tr('● 온라인', '● Online', ja: '● オンライン', zh: '● 在线', tw: '● 線上') : tr('오프라인', 'Offline',
                             ja: 'オフライン',
                             zh: '离线',
@@ -785,7 +785,7 @@ class _ChatRoomState extends State<ChatRoom> {
                       '${Language.byCode(widget.myTarget).native} learning mode — only this language is scored',
                       ja: '${Language.byCode(widget.myTarget).native} 学習モード — この言語の発話だけを評価',
                       zh: '${Language.byCode(widget.myTarget).native} 学习模式 — 只对该语言的发言评分',
-                      tw: '${Language.byCode(widget.myTarget).native} 學習模式 — 只對該語言的發言評分')
+                      tw: '${Language.byCode(widget.myTarget).native} 學習模式 — 只對該語言的發言評分', /*L10N*/ x: {'ar': 'وضع تعلّم ${Language.byCode(widget.myTarget).native} — التقييم لهذه اللغة فقط', 'de': 'Lernmodus ${Language.byCode(widget.myTarget).native} — nur diese Sprache wird bewertet', 'el': 'Λειτουργία εκμάθησης: ${Language.byCode(widget.myTarget).native} — βαθμολογείται μόνο αυτή η γλώσσα', 'es': 'Modo de aprendizaje de ${Language.byCode(widget.myTarget).native} — solo se evalúa este idioma', 'fa': 'حالت یادگیری ${Language.byCode(widget.myTarget).native} — فقط همین زبان ارزیابی می‌شود', 'fil': '${Language.byCode(widget.myTarget).native} learning mode — ang wikang ito lang ang may score', 'fr': 'Mode apprentissage ${Language.byCode(widget.myTarget).native} — seule cette langue est notée', 'hi': '${Language.byCode(widget.myTarget).native} लर्निंग मोड — सिर्फ़ इसी भाषा पर स्कोर मिलता है', 'hu': '${Language.byCode(widget.myTarget).native} tanulómód — csak ezt a nyelvet értékeljük', 'id': 'Mode belajar ${Language.byCode(widget.myTarget).native} — hanya bahasa ini yang dinilai', 'it': 'Modalità studio ${Language.byCode(widget.myTarget).native} — viene valutata solo questa lingua', 'pl': 'Tryb nauki: ${Language.byCode(widget.myTarget).native} — oceniany jest tylko ten język', 'pt': 'Modo de estudo de ${Language.byCode(widget.myTarget).native} — só este idioma é avaliado', 'ru': 'Режим изучения: ${Language.byCode(widget.myTarget).native} — оценивается только этот язык', 'th': 'โหมดเรียน${Language.byCode(widget.myTarget).native} — ให้คะแนนเฉพาะภาษานี้', 'tr': '${Language.byCode(widget.myTarget).native} öğrenme modu — yalnızca bu dil puanlanır', 'vi': 'Chế độ học ${Language.byCode(widget.myTarget).native} — chỉ ngôn ngữ này được chấm điểm'} /*END*/)
                   : tr('일반 대화 — 평가하지 않음', 'Casual chat — not scored',
                       ja: '普通の会話 — 評価しません',
                       zh: '普通聊天 — 不评分',
@@ -1303,13 +1303,13 @@ class _ChatRoomState extends State<ChatRoom> {
                 Text(tr('녹음 중 ${_mmss(_recSec)}', 'Recording ${_mmss(_recSec)}',
                     ja: '録音中 ${_mmss(_recSec)}',
                     zh: '录音中 ${_mmss(_recSec)}',
-                    tw: '錄音中 ${_mmss(_recSec)}'),
+                    tw: '錄音中 ${_mmss(_recSec)}', /*L10N*/ x: {'ar': 'جارٍ التسجيل ${_mmss(_recSec)}', 'de': 'Aufnahme ${_mmss(_recSec)}', 'el': 'Ηχογράφηση ${_mmss(_recSec)}', 'es': 'Grabando ${_mmss(_recSec)}', 'fa': 'در حال ضبط ${_mmss(_recSec)}', 'fil': 'Nagre-record ${_mmss(_recSec)}', 'fr': 'Enregistrement ${_mmss(_recSec)}', 'hi': 'रिकॉर्डिंग ${_mmss(_recSec)}', 'hu': 'Felvétel: ${_mmss(_recSec)}', 'id': 'Merekam ${_mmss(_recSec)}', 'it': 'Registrazione ${_mmss(_recSec)}', 'pl': 'Nagrywanie ${_mmss(_recSec)}', 'pt': 'Gravando ${_mmss(_recSec)}', 'ru': 'Запись ${_mmss(_recSec)}', 'th': 'กำลังบันทึก ${_mmss(_recSec)}', 'tr': 'Kaydediliyor ${_mmss(_recSec)}', 'vi': 'Đang ghi âm ${_mmss(_recSec)}'} /*END*/),
                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 const Spacer(),
                 Text(tr('최대 ${_mmss(_maxVoiceSec)}', 'Max ${_mmss(_maxVoiceSec)}',
                     ja: '最大 ${_mmss(_maxVoiceSec)}',
                     zh: '最长 ${_mmss(_maxVoiceSec)}',
-                    tw: '最長 ${_mmss(_maxVoiceSec)}'), style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
+                    tw: '最長 ${_mmss(_maxVoiceSec)}', /*L10N*/ x: {'ar': 'الحد الأقصى ${_mmss(_maxVoiceSec)}', 'de': 'Max. ${_mmss(_maxVoiceSec)}', 'el': 'Μέγ. ${_mmss(_maxVoiceSec)}', 'es': 'Máx. ${_mmss(_maxVoiceSec)}', 'fa': 'حداکثر ${_mmss(_maxVoiceSec)}', 'fil': 'Max ${_mmss(_maxVoiceSec)}', 'fr': 'Max ${_mmss(_maxVoiceSec)}', 'hi': 'अधिकतम ${_mmss(_maxVoiceSec)}', 'hu': 'Max. ${_mmss(_maxVoiceSec)}', 'id': 'Maks. ${_mmss(_maxVoiceSec)}', 'it': 'Max ${_mmss(_maxVoiceSec)}', 'pl': 'Maks. ${_mmss(_maxVoiceSec)}', 'pt': 'Máx. ${_mmss(_maxVoiceSec)}', 'ru': 'Макс. ${_mmss(_maxVoiceSec)}', 'th': 'สูงสุด ${_mmss(_maxVoiceSec)}', 'tr': 'En fazla ${_mmss(_maxVoiceSec)}', 'vi': 'Tối đa ${_mmss(_maxVoiceSec)}'} /*END*/), style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
               ],
             ),
           ),
@@ -1507,7 +1507,7 @@ class _ChatRoomState extends State<ChatRoom> {
           content: Text(tr('카드 만들기에 실패했어요 (${e.runtimeType})', "Couldn't make flashcards (${e.runtimeType})",
               ja: 'カードを作れませんでした (${e.runtimeType})',
               zh: '闪卡生成失败 (${e.runtimeType})',
-              tw: '單字卡製作失敗 (${e.runtimeType})')),
+              tw: '單字卡製作失敗 (${e.runtimeType})', /*L10N*/ x: {'ar': 'تعذّر إنشاء البطاقات (${e.runtimeType})', 'de': 'Karteikarten konnten nicht erstellt werden (${e.runtimeType})', 'el': 'Δεν ήταν δυνατή η δημιουργία καρτών (${e.runtimeType})', 'es': 'No se pudieron crear las tarjetas (${e.runtimeType})', 'fa': 'فلش‌کارت ساخته نشد (${e.runtimeType})', 'fil': 'Hindi nakagawa ng flashcards (${e.runtimeType})', 'fr': 'Impossible de créer les cartes (${e.runtimeType})', 'hi': 'फ़्लैशकार्ड नहीं बन पाए (${e.runtimeType})', 'hu': 'Nem sikerült szókártyákat készíteni (${e.runtimeType})', 'id': 'Flashcard gagal dibuat (${e.runtimeType})', 'it': 'Impossibile creare le flashcard (${e.runtimeType})', 'pl': 'Nie udało się zrobić fiszek (${e.runtimeType})', 'pt': 'Não deu para criar os flashcards (${e.runtimeType})', 'ru': 'Не удалось сделать карточки (${e.runtimeType})', 'th': 'สร้างแฟลชการ์ดไม่ได้ (${e.runtimeType})', 'tr': 'Kartlar oluşturulamadı (${e.runtimeType})', 'vi': 'Chưa tạo được thẻ ghi nhớ (${e.runtimeType})'} /*END*/)),
         ));
       }
     } finally {
@@ -1819,7 +1819,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                               Text(tr('사다리 ${m.usedLevel} 표현 사용', 'Used a ${m.usedLevel} ladder expression',
                                   ja: '表現ラダー ${m.usedLevel} の表現を使用',
                                   zh: '使用了表达阶梯 ${m.usedLevel} 表达',
-                                  tw: '使用了表達階梯 ${m.usedLevel} 表達'),
+                                  tw: '使用了表達階梯 ${m.usedLevel} 表達', /*L10N*/ x: {'ar': 'استخدمتَ تعبيرًا من السلّم بمستوى ${m.usedLevel}', 'de': 'Ausdruck der Stufe ${m.usedLevel} von der Leiter verwendet', 'el': 'Χρησιμοποιήθηκε έκφραση ${m.usedLevel} από τη σκάλα', 'es': 'Usaste una expresión ${m.usedLevel} de la escalera', 'fa': 'از یک عبارت نردبان ${m.usedLevel} استفاده شد', 'fil': 'Gumamit ng ${m.usedLevel} na ladder expression', 'fr': 'Expression de l’échelle ${m.usedLevel} utilisée', 'hi': '${m.usedLevel} लैडर एक्सप्रेशन इस्तेमाल किया', 'hu': '${m.usedLevel} szintű létrakifejezést használtál', 'id': 'Memakai ekspresi tangga ${m.usedLevel}', 'it': 'Hai usato un\'espressione ${m.usedLevel} della scala', 'pl': 'Użyto wyrażenia z drabinki na poziomie ${m.usedLevel}', 'pt': 'Usou uma expressão ${m.usedLevel} da escada', 'ru': 'Использовано выражение уровня ${m.usedLevel} из лестницы', 'th': 'ใช้สำนวนบันไดระดับ ${m.usedLevel}', 'tr': '${m.usedLevel} seviyesinde bir merdiven ifadesi kullanıldı', 'vi': 'Đã dùng cách diễn đạt ${m.usedLevel} trong thang'} /*END*/),
                                   style: const TextStyle(
                                       fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white70)),
                             ],
@@ -1830,7 +1830,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                           padding: const EdgeInsets.only(bottom: 6),
                           child: _VoicePlayer(path: m.audioPath!, sec: m.audioSec, onDark: mine),
                         ),
-                      Text(
+                      Text(textDirection: textDirOf(m.text),
                         m.audioPath != null && m.text.isEmpty
                             ? (m.pending ? tr('받아쓰는 중…', 'Transcribing…',
                                 ja: '文字起こし中…',
