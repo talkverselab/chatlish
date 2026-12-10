@@ -1175,9 +1175,8 @@ class Handler(BaseHTTPRequestHandler):
             if not self._authed():
                 return self._send(401, {"error": "unauthorized"})
             z = int(m.group(1))
-            srcs = [TILES_GB10 + "/planet/%s/%s/%s.mvt" % m.groups()]
-            if z <= 11:
-                srcs.append("http://127.0.0.1:8794/world_z11/%s/%s/%s.mvt" % m.groups())
+            # 2026-12-11: 지도는 도시 수준(줌 11)까지만 — GB10 의 world_z11.pmtiles. 전체 지도(planet)는 PC E:\\backup\\chatlish_tiles 로 옮기고 지웠다.
+            srcs = [TILES_GB10 + "/world_z11/%s/%s/%s.mvt" % m.groups()] if z <= 11 else []
             data, enc, code, src = b"", None, 204, ""
             for i, u in enumerate(srcs):
                 try:
