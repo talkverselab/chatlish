@@ -232,6 +232,30 @@ void main() {
     }
     await toTop();
 
+    // 홈페이지용 추가 화면: 학습 리포트 · 복습 카드 · 대화 탭
+    for (final (icon, name) in [(Icons.bar_chart_rounded, 'xa_report'), (Icons.style_rounded, 'xb_cards')]) {
+      final f = find.byIcon(icon);
+      if (f.evaluate().isNotEmpty) {
+        await tester.tap(f.first, warnIfMissed: false);
+        await idle(2500);
+        await shot(name);
+        if (!wide) {
+          await tester.pageBack();
+          await idle(1200);
+        }
+      } else {
+        note('$name icon not found');
+      }
+    }
+    final chatsTab = find.byIcon(Icons.mode_comment_outlined);
+    if (chatsTab.evaluate().isNotEmpty) {
+      await tester.tap(chatsTab.first, warnIfMissed: false);
+      await idle(1800);
+      await shot('xc_chats');
+    } else {
+      note('chats tab icon not found');
+    }
+
     // 9 프로필 탭 → 8 구독 시트
     await tap(find.byIcon(Icons.person_outline_rounded));
     await idle(1200);

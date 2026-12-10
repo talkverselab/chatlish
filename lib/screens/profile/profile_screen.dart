@@ -57,7 +57,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 24),
 
             _sectionHeader(tr('학습 설정', 'Learning settings', ja: '学習設定', zh: '学习设置', tw: '學習設定')),
-            _langRow(context, tr('모국어', 'Your language', ja: '母語', zh: '母语', tw: '母語'), appState.nativeLang),
+            _langRow(context, tr('모국어', 'Your language', ja: '母語', zh: '母语', tw: '母語'), appState.nativeLang, onTap: () => _pickNative(context)),
             _divider(),
             _langRow(context, tr('학습 언어', "Language you're learning", ja: '学習言語', zh: '学习语言', tw: '學習語言'), appState.targetLang, level: appState.level),
             _divider(),
@@ -347,9 +347,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _langRow(BuildContext context, String label, String lang, {String? level}) {
+  /// 모국어(= 화면 언어) 바꾸기(2026-12-10). 학습 언어와 같은 것은 고를 수 없다.
+  Future<void> _pickNative(BuildContext context) async {
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (ctx) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.7,
+          child: ListView(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            children: [
+              for (final l in Language.all)
+                if (l.code != appState.targetLang)
+                  ListTile(
+                    leading: LangFlag(lang: l.code, size: 24),
+                    title: Text(l.native, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.ink)),
+                    trailing: l.code == appState.nativeLang ? const Icon(Icons.check_rounded, color: AppColors.teal) : null,
+                    onTap: () => Navigator.pop(ctx, l.code),
+                  ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null && picked != appState.nativeLang) appState.setNative(picked);
+  }
+
+  Widget _langRow(BuildContext context, String label, String lang, {String? level, VoidCallback? onTap}) {
     return Tappable(
       scale: 0.995,
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 13),
         child: Row(
