@@ -227,7 +227,7 @@ void main() {
     await tap(find.byIcon(Icons.person_outline_rounded));
     await idle(1200);
     await shot('09_profile');
-    final up = find.text('Upgrade');
+    final up = find.text('구독하기');
     if (await waitFor(up, seconds: 5)) {
       await tester.tap(up.first, warnIfMissed: false);
       await idle(3500);
