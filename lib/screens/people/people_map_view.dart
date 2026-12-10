@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
+import '../../l10n/tr.dart';
 import '../../services/people_service.dart';
 import '../../theme/app_colors.dart';
 import '../paywall/upgrade_sheet.dart';
@@ -146,9 +147,16 @@ class _PeopleMapViewState extends State<PeopleMapView> {
         builder: (ctx) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           children: [
-            Text('이 지역의 언어 친구 ${list.length}명', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            Text(
+                tr('이 지역의 언어 친구 ${list.length}명', '${list.length} language ${list.length == 1 ? 'partner' : 'partners'} in this area',
+                    ja: 'この地域の言語パートナー ${list.length}人', zh: '该地区的语伴 ${list.length}人', tw: '此地區的語伴 ${list.length}人'),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            if (list.isEmpty) const Padding(padding: EdgeInsets.all(20), child: Text('지금은 볼 수 있는 사람이 없어요')),
+            if (list.isEmpty)
+              Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(tr('지금은 볼 수 있는 사람이 없어요', 'No one to show right now',
+                      ja: '今は表示できる人がいません', zh: '暂时没有可查看的人', tw: '暫時沒有可查看的人'))),
             for (final p in list) PersonRow(person: p),
           ],
         ),
@@ -156,7 +164,8 @@ class _PeopleMapViewState extends State<PeopleMapView> {
     } on PeopleError catch (e) {
       if (!mounted) return;
       if (e.limit == 'pro') {
-        showUpgradeSheet(context, trigger: '다른 지역의 사람은 Pro 에서 볼 수 있어요');
+        showUpgradeSheet(context, trigger: tr('다른 지역의 사람은 Pro 에서 볼 수 있어요', 'People in other areas are available with Pro',
+                ja: '他の地域の人はProで見られます', zh: '其他地区的人需 Pro 才能查看', tw: '其他地區的人需 Pro 才能查看'));
       } else {
         toast(context, e.message);
       }
@@ -198,12 +207,21 @@ class _PeopleMapViewState extends State<PeopleMapView> {
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.94), borderRadius: BorderRadius.circular(12)),
           child: _proWall
               ? GestureDetector(
-                  onTap: () => showUpgradeSheet(context, trigger: '지도를 옮겨 다른 지역을 보는 것은 Pro 기능이에요'),
-                  child: const Text('무료는 내 주변만 볼 수 있어요 — Pro 는 어느 지역이든',
-                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.coral)),
+                  onTap: () => showUpgradeSheet(context, trigger: tr('지도를 옮겨 다른 지역을 보는 것은 Pro 기능이에요', 'Moving the map to see other areas is a Pro feature',
+                          ja: '地図を動かして他の地域を見るのはPro機能です', zh: '移动地图查看其他地区是 Pro 功能', tw: '移動地圖查看其他地區是 Pro 功能')),
+                  child: Text(
+                      tr('무료는 내 주변만 볼 수 있어요 — Pro 는 어느 지역이든', 'Free shows only your area — Pro shows anywhere',
+                          ja: '無料は自分の周辺のみ — Proならどの地域でも', zh: '免费版只能看你附近 — Pro 可看任何地区', tw: '免費版只能看你附近 — Pro 可看任何地區'),
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.coral)),
                 )
               : Text(
-                  _cells.isEmpty ? '이 지역에는 아직 표시할 사람이 없어요(한 구역에 3명부터 보여요)' : '원 = 그 구역의 사람 수 · 정확한 위치는 표시하지 않아요',
+                  _cells.isEmpty
+                      ? tr('이 지역에는 아직 표시할 사람이 없어요(한 구역에 3명부터 보여요)', 'No one to show in this area yet (shown from 3 people per zone)',
+                          ja: 'この地域にはまだ表示できる人がいません（1区画に3人から表示）',
+                          zh: '该地区暂时没有可显示的人（每个区域满3人才显示）',
+                          tw: '此地區暫時沒有可顯示的人（每個區域滿3人才顯示）')
+                      : tr('원 = 그 구역의 사람 수 · 정확한 위치는 표시하지 않아요', 'Circle = number of people in that zone · Exact locations are never shown',
+                          ja: '円 = その区画の人数 · 正確な位置は表示しません', zh: '圆圈 = 该区域的人数 · 不显示精确位置', tw: '圓圈 = 該區域的人數 · 不顯示精確位置'),
                   style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
         ),
       ),

@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
+import '../../services/account_service.dart';
 import '../../services/people_service.dart';
 import '../../services/photo_verify_service.dart';
 import '../../state/app_state.dart';
@@ -13,15 +15,51 @@ import '../../widgets/ui_kit.dart';
 import '../verify/photo_verify_screen.dart';
 import 'person_widgets.dart';
 
-const countries = <(String, String)>[
-  ('KR', '대한민국'), ('US', '미국'), ('JP', '일본'), ('CN', '중국'), ('TW', '대만'), ('HK', '홍콩'), ('VN', '베트남'),
-  ('TH', '태국'), ('ID', '인도네시아'), ('PH', '필리핀'), ('MY', '말레이시아'), ('SG', '싱가포르'), ('IN', '인도'),
-  ('GB', '영국'), ('CA', '캐나다'), ('AU', '호주'), ('NZ', '뉴질랜드'), ('DE', '독일'), ('FR', '프랑스'), ('ES', '스페인'),
-  ('IT', '이탈리아'), ('NL', '네덜란드'), ('SE', '스웨덴'), ('PL', '폴란드'), ('RU', '러시아'), ('UA', '우크라이나'),
-  ('TR', '튀르키예'), ('SA', '사우디아라비아'), ('AE', '아랍에미리트'), ('EG', '이집트'), ('BR', '브라질'), ('MX', '멕시코'),
-  ('AR', '아르헨티나'), ('CO', '콜롬비아'), ('MN', '몽골'), ('KZ', '카자흐스탄'), ('UZ', '우즈베키스탄'), ('ZA', '남아프리카공화국'),
-  ('KE', '케냐'), ('NG', '나이지리아'),
-];
+/// 나라 목록 — 이름은 화면 언어로(tr 는 실행할 때 정해지므로 const 가 아니라 getter).
+List<(String, String)> get countries => [
+      ('KR', tr('대한민국', 'South Korea', ja: '韓国', zh: '韩国', tw: '韓國')),
+      ('US', tr('미국', 'United States', ja: 'アメリカ', zh: '美国', tw: '美國')),
+      ('JP', tr('일본', 'Japan', ja: '日本', zh: '日本', tw: '日本')),
+      ('CN', tr('중국', 'China', ja: '中国', zh: '中国', tw: '中國')),
+      ('TW', tr('대만', 'Taiwan', ja: '台湾', zh: '台湾', tw: '台灣')),
+      ('HK', tr('홍콩', 'Hong Kong', ja: '香港', zh: '香港', tw: '香港')),
+      ('VN', tr('베트남', 'Vietnam', ja: 'ベトナム', zh: '越南', tw: '越南')),
+      ('TH', tr('태국', 'Thailand', ja: 'タイ', zh: '泰国', tw: '泰國')),
+      ('ID', tr('인도네시아', 'Indonesia', ja: 'インドネシア', zh: '印度尼西亚', tw: '印尼')),
+      ('PH', tr('필리핀', 'Philippines', ja: 'フィリピン', zh: '菲律宾', tw: '菲律賓')),
+      ('MY', tr('말레이시아', 'Malaysia', ja: 'マレーシア', zh: '马来西亚', tw: '馬來西亞')),
+      ('SG', tr('싱가포르', 'Singapore', ja: 'シンガポール', zh: '新加坡', tw: '新加坡')),
+      ('IN', tr('인도', 'India', ja: 'インド', zh: '印度', tw: '印度')),
+      ('GB', tr('영국', 'United Kingdom', ja: 'イギリス', zh: '英国', tw: '英國')),
+      ('CA', tr('캐나다', 'Canada', ja: 'カナダ', zh: '加拿大', tw: '加拿大')),
+      ('AU', tr('호주', 'Australia', ja: 'オーストラリア', zh: '澳大利亚', tw: '澳洲')),
+      ('NZ', tr('뉴질랜드', 'New Zealand', ja: 'ニュージーランド', zh: '新西兰', tw: '紐西蘭')),
+      ('DE', tr('독일', 'Germany', ja: 'ドイツ', zh: '德国', tw: '德國')),
+      ('FR', tr('프랑스', 'France', ja: 'フランス', zh: '法国', tw: '法國')),
+      ('ES', tr('스페인', 'Spain', ja: 'スペイン', zh: '西班牙', tw: '西班牙')),
+      ('IT', tr('이탈리아', 'Italy', ja: 'イタリア', zh: '意大利', tw: '義大利')),
+      ('NL', tr('네덜란드', 'Netherlands', ja: 'オランダ', zh: '荷兰', tw: '荷蘭')),
+      ('SE', tr('스웨덴', 'Sweden', ja: 'スウェーデン', zh: '瑞典', tw: '瑞典')),
+      ('PL', tr('폴란드', 'Poland', ja: 'ポーランド', zh: '波兰', tw: '波蘭')),
+      ('RU', tr('러시아', 'Russia', ja: 'ロシア', zh: '俄罗斯', tw: '俄羅斯')),
+      ('UA', tr('우크라이나', 'Ukraine', ja: 'ウクライナ', zh: '乌克兰', tw: '烏克蘭')),
+      ('TR', tr('튀르키예', 'Türkiye', ja: 'トルコ', zh: '土耳其', tw: '土耳其')),
+      ('SA', tr('사우디아라비아', 'Saudi Arabia', ja: 'サウジアラビア', zh: '沙特阿拉伯', tw: '沙烏地阿拉伯')),
+      ('AE', tr('아랍에미리트', 'United Arab Emirates', ja: 'アラブ首長国連邦', zh: '阿联酋', tw: '阿聯')),
+      ('EG', tr('이집트', 'Egypt', ja: 'エジプト', zh: '埃及', tw: '埃及')),
+      ('BR', tr('브라질', 'Brazil', ja: 'ブラジル', zh: '巴西', tw: '巴西')),
+      ('MX', tr('멕시코', 'Mexico', ja: 'メキシコ', zh: '墨西哥', tw: '墨西哥')),
+      ('AR', tr('아르헨티나', 'Argentina', ja: 'アルゼンチン', zh: '阿根廷', tw: '阿根廷')),
+      ('CO', tr('콜롬비아', 'Colombia', ja: 'コロンビア', zh: '哥伦比亚', tw: '哥倫比亞')),
+      ('MN', tr('몽골', 'Mongolia', ja: 'モンゴル', zh: '蒙古', tw: '蒙古')),
+      ('KZ', tr('카자흐스탄', 'Kazakhstan', ja: 'カザフスタン', zh: '哈萨克斯坦', tw: '哈薩克')),
+      ('UZ', tr('우즈베키스탄', 'Uzbekistan', ja: 'ウズベキスタン', zh: '乌兹别克斯坦', tw: '烏茲別克')),
+      ('ZA', tr('남아프리카공화국', 'South Africa', ja: '南アフリカ', zh: '南非', tw: '南非')),
+      ('KE', tr('케냐', 'Kenya', ja: 'ケニア', zh: '肯尼亚', tw: '肯亞')),
+      ('NG', tr('나이지리아', 'Nigeria', ja: 'ナイジェリア', zh: '尼日利亚', tw: '奈及利亞')),
+    ];
+
+const _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 String countryName(String code) => countries.firstWhere((c) => c.$1 == code, orElse: () => (code, code)).$2;
 
 Future<String?> pickLanguage(BuildContext context, {String? title}) => showModalBottomSheet<String>(
@@ -104,10 +142,10 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
 
   Future<void> _save() async {
     final name = _name.text.trim();
-    if (name.length < 2) return toast(context, '이름을 두 글자 이상 적어 주세요');
-    if (_isNew && (_year == null || _month == null)) return toast(context, '태어난 해와 달을 골라 주세요');
-    if (_country.isEmpty) return toast(context, '나라를 골라 주세요');
-    if (_isNew && !_agreed) return toast(context, '이용 규칙에 동의해 주세요');
+    if (name.length < 2) return toast(context, tr('이름을 두 글자 이상 적어 주세요', 'Enter a name with at least 2 characters', ja: '名前は2文字以上で入力してください', zh: '名字请至少输入 2 个字符', tw: '名字請至少輸入 2 個字元'));
+    if (_isNew && (_year == null || _month == null)) return toast(context, tr('태어난 해와 달을 골라 주세요', 'Choose your birth year and month', ja: '生まれた年と月を選んでください', zh: '请选择出生年月', tw: '請選擇出生年月'));
+    if (_country.isEmpty) return toast(context, tr('나라를 골라 주세요', 'Choose your country', ja: '国・地域を選んでください', zh: '请选择国家/地区', tw: '請選擇國家/地區'));
+    if (_isNew && !_agreed) return toast(context, tr('이용 규칙에 동의해 주세요', 'Please agree to the rules', ja: '利用ルールに同意してください', zh: '请同意使用规则', tw: '請同意使用規則'));
     setState(() => _busy = true);
     final wasNew = _isNew;
     try {
@@ -127,10 +165,13 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         agreed: _agreed,
       );
       if (!mounted) return;
-      toast(context, wasNew ? '프로필을 만들었어요' : '저장했어요');
+      toast(context, wasNew
+              ? tr('프로필을 만들었어요', 'Profile created', ja: 'プロフィールを作成しました', zh: '已创建个人资料', tw: '已建立個人檔案')
+              : tr('저장했어요', 'Saved', ja: '保存しました', zh: '已保存', tw: '已儲存'));
       if (!wasNew) Navigator.pop(context);
     } on PeopleError catch (e) {
       if (mounted) toast(context, e.message);
+      if (e.limit == 'age') await account.refresh(); // 만 18세 미만 → 서버가 메뉴를 숨긴다
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -149,7 +190,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     } on PeopleError catch (e) {
       if (mounted) toast(context, e.message);
     } catch (_) {
-      if (mounted) toast(context, '사진을 불러오지 못했어요');
+      if (mounted) toast(context, tr('사진을 불러오지 못했어요', "Couldn't load the photo", ja: '写真を読み込めませんでした', zh: '无法加载照片', tw: '無法載入照片'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -163,9 +204,11 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         if (!mounted) return;
         if (r != 'ok') {
           toast(context, switch (r) {
-            'denied' => '위치 권한이 꺼져 있어요 — 설정에서 허용해 주세요',
-            'off' => '폰의 위치 기능이 꺼져 있어요',
-            _ => '위치를 읽지 못했어요',
+            'denied' => tr('위치 권한이 꺼져 있어요 — 설정에서 허용해 주세요', 'Location permission is off — allow it in Settings',
+                ja: '位置情報の許可がオフです — 設定で許可してください', zh: '位置权限已关闭 — 请在设置中允许', tw: '位置權限已關閉 — 請在設定中允許'),
+            'off' => tr('폰의 위치 기능이 꺼져 있어요', "Your phone's location services are off",
+                ja: '端末の位置情報がオフになっています', zh: '手机的定位功能已关闭', tw: '手機的定位功能已關閉'),
+            _ => tr('위치를 읽지 못했어요', "Couldn't get your location", ja: '位置情報を取得できませんでした', zh: '无法获取位置', tw: '無法取得位置'),
           });
         }
       } else {
@@ -186,7 +229,11 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
-        title: Text(_isNew ? '언어 친구 프로필 만들기' : '내 프로필', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+        title: Text(
+            _isNew
+                ? tr('언어 친구 프로필 만들기', 'Create your language partner profile', ja: '言語パートナーのプロフィール作成', zh: '创建语伴资料', tw: '建立語言夥伴個人檔案')
+                : tr('내 프로필', 'My profile', ja: 'マイプロフィール', zh: '我的资料', tw: '我的個人檔案'),
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
       ),
       body: AbsorbPointer(
         absorbing: _busy,
@@ -194,27 +241,44 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
           children: [
             if (_isNew) ...[
-              const Text('사람과 언어를 교환하려면 프로필이 필요해요. AI 친구·코치는 프로필 없이 그대로 쓸 수 있습니다.',
-                  style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkSoft)),
+              Text(
+                  tr('사람과 언어를 교환하려면 프로필이 필요해요. AI 친구·코치는 프로필 없이 그대로 쓸 수 있습니다.',
+                      'You need a profile to exchange languages with people. AI friends and coaches work without one.',
+                      ja: '人と言語交換をするにはプロフィールが必要です。AIフレンド・コーチはプロフィールなしでそのまま使えます。',
+                      zh: '与真人进行语言交换需要个人资料。AI 朋友和教练无需资料即可照常使用。',
+                      tw: '與真人進行語言交換需要個人檔案。AI 朋友和教練不需要檔案即可照常使用。'),
+                  style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkSoft)),
               const SizedBox(height: 16),
             ],
             if (me != null && !me.minor) ..._photos(me),
-            _label('이름(남에게 보이는 이름)'),
-            _field(_name, '예: 민수', max: 24),
+            _label(tr('이름(남에게 보이는 이름)', 'Name (shown to others)', ja: '名前（他の人に表示されます）', zh: '名字（对他人显示）', tw: '名字（對他人顯示）')),
+            _field(_name, tr('예: 민수', 'e.g. Alex', ja: '例: ゆうき', zh: '例如：小明', tw: '例如：小明'), max: 24),
             if (_isNew) ...[
-              _label('태어난 해와 달'),
+              _label(tr('태어난 해와 달', 'Birth year and month', ja: '生まれた年と月', zh: '出生年月', tw: '出生年月')),
               Row(children: [
                 Expanded(
-                  child: _drop<int>(_year, '해', [for (var y = DateTime.now().year - 13; y >= 1930; y--) (y, '$y년')],
+                  child: _drop<int>(
+                      _year,
+                      tr('해', 'Year', ja: '年', zh: '年', tw: '年'),
+                      [for (var y = DateTime.now().year - 13; y >= 1930; y--) (y, tr('$y년', '$y', ja: '$y年', zh: '$y年', tw: '$y年'))],
                       (v) => setState(() => _year = v)),
                 ),
                 const SizedBox(width: 10),
-                Expanded(child: _drop<int>(_month, '달', [for (var m = 1; m <= 12; m++) (m, '$m월')], (v) => setState(() => _month = v))),
+                Expanded(child: _drop<int>(
+                        _month,
+                        tr('달', 'Month', ja: '月', zh: '月', tw: '月'),
+                        [for (var m = 1; m <= 12; m++) (m, tr('$m월', _monthsEn[m - 1], ja: '$m月', zh: '$m月', tw: '$m月'))],
+                        (v) => setState(() => _month = v))),
               ]),
-              const Padding(
-                padding: EdgeInsets.only(top: 6),
-                child: Text('만 14세부터 쓸 수 있어요. 한 번 정하면 바꿀 수 없고, 남에게는 나이만 보입니다(청소년은 나이도 안 보여요).',
-                    style: TextStyle(fontSize: 12, height: 1.45, color: AppColors.inkFaint)),
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                    tr('언어 교환은 만 18세부터 쓸 수 있어요. 한 번 정하면 바꿀 수 없고, 남에게는 나이만 보입니다.',
+                        "Language exchange is for ages 18 and up. This can't be changed once set, and others only see your age.",
+                        ja: '言語交換は18歳以上の方のみご利用いただけます。一度設定すると変更できず、他の人には年齢だけが表示されます。',
+                        zh: '语言交换仅限年满18岁的用户使用。一旦设定便无法更改，他人只能看到你的年龄。',
+                        tw: '語言交換僅限年滿18歲的使用者使用。一旦設定便無法更改，他人只會看到你的年齡。'),
+                    style: const TextStyle(fontSize: 12, height: 1.45, color: AppColors.inkFaint)),
               ),
             ],
             if (_minor)
@@ -222,38 +286,50 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 margin: const EdgeInsets.only(top: 12),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(color: AppColors.indigoSoft, borderRadius: BorderRadius.circular(12)),
-                child: const Text('청소년 구역(만 14~17세)이에요. 청소년끼리만 만나고, 얼굴 사진 대신 아바타를 쓰며, 지역은 나라까지만 보이고, 위치 기능은 없어요.',
-                    style: TextStyle(fontSize: 12.5, height: 1.5, color: AppColors.indigo)),
+                child: Text(
+                    tr('언어 교환은 만 18세부터 쓸 수 있어요. 18세 미만은 AI 친구·코치와의 학습을 이용해 주세요.',
+                        'Language exchange is for ages 18 and up. If you are under 18, please learn with AI friends and coaches.',
+                        ja: '言語交換は18歳以上の方のみご利用いただけます。18歳未満の方はAIフレンド・コーチとの学習をご利用ください。',
+                        zh: '语言交换仅限年满18岁的用户使用。未满18岁的用户请使用 AI 朋友和教练进行学习。',
+                        tw: '語言交換僅限年滿18歲的使用者使用。未滿18歲的使用者請使用 AI 朋友和教練進行學習。'),
+                    style: const TextStyle(fontSize: 12.5, height: 1.5, color: AppColors.indigo)),
               ),
-            _label('모국어 → 배우는 언어'),
+            _label(tr('모국어 → 배우는 언어', 'Native language → learning', ja: '母語 → 学習中の言語', zh: '母语 → 学习的语言', tw: '母語 → 學習的語言')),
             Row(children: [
               Expanded(child: _langButton(_native, () async {
-                final c = await pickLanguage(context, title: '모국어');
+                final c = await pickLanguage(context, title: tr('모국어', 'Native language', ja: '母語', zh: '母语', tw: '母語'));
                 if (c != null) setState(() => _native = c);
               })),
               const Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Icon(Icons.arrow_forward_rounded, size: 18, color: AppColors.inkFaint)),
               Expanded(child: _langButton(_learning, () async {
-                final c = await pickLanguage(context, title: '배우는 언어');
+                final c = await pickLanguage(context, title: tr('배우는 언어', 'Language you are learning', ja: '学習中の言語', zh: '学习的语言', tw: '學習的語言'));
                 if (c != null) setState(() => _learning = c);
               })),
             ]),
-            _label('배우는 언어 수준'),
+            _label(tr('배우는 언어 수준', 'Level in the language you are learning', ja: '学習中の言語のレベル', zh: '学习语言的水平', tw: '學習語言的程度')),
             Wrap(spacing: 8, children: [
               for (final lv in const ['A1', 'A2', 'B1', 'B2', 'C1'])
                 PillChip(label: lv, selected: _level == lv, dense: true, accent: AppColors.teal, onTap: () => setState(() => _level = lv)),
             ]),
-            _label('나라'),
-            _drop<String>(_country.isEmpty ? null : _country, '나라 고르기', [for (final c in countries) (c.$1, c.$2)],
+            _label(tr('나라', 'Country', ja: '国・地域', zh: '国家/地区', tw: '國家/地區')),
+            _drop<String>(_country.isEmpty ? null : _country, tr('나라 고르기', 'Choose a country', ja: '国・地域を選ぶ', zh: '选择国家/地区', tw: '選擇國家/地區'), [for (final c in countries) (c.$1, c.$2)],
                 (v) => setState(() => _country = v ?? '')),
             if (!_minor) ...[
-              _label('도시(선택)'),
-              _field(_city, '예: Seoul', max: 40),
+              _label(tr('도시(선택)', 'City (optional)', ja: '都市（任意）', zh: '城市（选填）', tw: '城市（選填）')),
+              _field(_city, tr('예: Seoul', 'e.g. Seoul', ja: '例: Seoul', zh: '例如：Seoul', tw: '例如：Seoul'), max: 40),
             ],
-            _label('소개'),
-            _field(_bio, '어떤 언어 친구를 찾는지, 무엇을 이야기하고 싶은지', max: 300, lines: 3),
-            _label('관심사(쉼표로 나눠서, 8개까지)'),
-            _field(_interests, '예: 영화, 등산, 요리', max: 120),
-            _label(_minor ? '아바타' : '아바타(사진이 없을 때)'),
+            _label(tr('소개', 'About me', ja: '自己紹介', zh: '自我介绍', tw: '自我介紹')),
+            _field(
+                _bio,
+                tr('어떤 언어 친구를 찾는지, 무엇을 이야기하고 싶은지', 'What kind of language partner you want and what you would like to talk about',
+                    ja: 'どんな言語パートナーを探しているか、何を話したいか', zh: '想找什么样的语伴，想聊些什么', tw: '想找什麼樣的語言夥伴，想聊些什麼'),
+                max: 300,
+                lines: 3),
+            _label(tr('관심사(쉼표로 나눠서, 8개까지)', 'Interests (comma-separated, up to 8)', ja: '興味・関心（カンマ区切り、8個まで）', zh: '兴趣（用逗号分隔，最多 8 个）', tw: '興趣（用逗號分隔，最多 8 個）')),
+            _field(_interests, tr('예: 영화, 등산, 요리', 'e.g. movies, hiking, cooking', ja: '例: 映画, 登山, 料理', zh: '例如：电影, 爬山, 做饭', tw: '例如：電影, 爬山, 做菜'), max: 120),
+            _label(_minor
+                ? tr('아바타', 'Avatar', ja: 'アバター', zh: '头像', tw: '頭像')
+                : tr('아바타(사진이 없을 때)', 'Avatar (used when you have no photo)', ja: 'アバター（写真がないとき）', zh: '头像（没有照片时使用）', tw: '頭像（沒有照片時使用）')),
             SizedBox(
               height: 56,
               child: ListView(scrollDirection: Axis.horizontal, children: [
@@ -275,17 +351,27 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 activeThumbColor: AppColors.teal,
-                title: const Text('지도에 내 위치 쓰기', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                subtitle: const Text('앱을 열 때 한 번만 읽고, 정확한 좌표가 아니라 약 1km 칸 번호만 서버에 둡니다.',
-                    style: TextStyle(fontSize: 12, height: 1.4)),
+                title: Text(tr('지도에 내 위치 쓰기', 'Use my location on the map', ja: '地図に自分の位置を使う', zh: '在地图上使用我的位置', tw: '在地圖上使用我的位置'),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                subtitle: Text(
+                    tr('앱을 열 때 한 번만 읽고, 정확한 좌표가 아니라 약 1km 칸 번호만 서버에 둡니다.',
+                        'Read only once when you open the app. The server keeps just the number of a roughly 1 km grid cell, not your exact coordinates.',
+                        ja: 'アプリを開いたときに一度だけ取得し、正確な座標ではなく約1km四方のマス番号だけをサーバーに保存します。',
+                        zh: '仅在打开应用时读取一次，服务器只保存约 1 公里网格的编号，而不是精确坐标。',
+                        tw: '僅在開啟 App 時讀取一次，伺服器只保存約 1 公里網格的編號，而不是精確座標。'),
+                    style: const TextStyle(fontSize: 12, height: 1.4)),
                 value: me.hasLoc,
                 onChanged: _toggleLocation,
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 activeThumbColor: AppColors.teal,
-                title: const Text('지도에 나를 표시', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                subtitle: const Text('끄면 나도 지도를 볼 수 없어요.', style: TextStyle(fontSize: 12)),
+                title: Text(tr('지도에 나를 표시', 'Show me on the map', ja: '地図に自分を表示', zh: '在地图上显示我', tw: '在地圖上顯示我'),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                subtitle: Text(
+                    tr('끄면 나도 지도를 볼 수 없어요.', "If you turn this off, you can't see the map either.",
+                        ja: 'オフにすると、自分も地図を見られなくなります。', zh: '关闭后，你也无法查看地图。', tw: '關閉後，你也無法查看地圖。'),
+                    style: const TextStyle(fontSize: 12)),
                 value: _showMap,
                 onChanged: (v) => setState(() => _showMap = v),
               ),
@@ -295,24 +381,45 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(12)),
-                child: const Text(
-                  '이용 규칙\n· 언어 교환을 위한 곳입니다. 데이트·만남 요구, 성적인 내용, 돈 요구, 광고는 금지입니다.\n'
-                  '· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 90일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n'
-                  '· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 규칙을 어기면 경고·기간 정지·영구 정지됩니다.',
-                  style: TextStyle(fontSize: 12.5, height: 1.55, color: AppColors.inkSoft),
+                child: Text(
+                  tr(
+                    '이용 규칙\n· 언어 교환을 위한 곳입니다. 데이트·만남 요구, 성적인 내용, 돈 요구, 광고는 금지입니다.\n'
+                        '· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 90일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n'
+                        '· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 규칙을 어기면 경고·기간 정지·영구 정지됩니다.',
+                    'Rules\n· This is a place for language exchange. Asking for dates or meetups, sexual content, asking for money, and ads are not allowed.\n'
+                        '· Chats with people are kept on our server for 90 days after the last message so reports can be reviewed (AI chats stay only on your phone).\n'
+                        '· For the first 3 days, phone numbers, links, and messenger IDs are hidden.\n· Breaking the rules leads to a warning, a temporary suspension, or a permanent ban.',
+                    ja: '利用ルール\n· ここは言語交換のための場所です。デートや会うことの要求、性的な内容、金銭の要求、広告は禁止です。\n'
+                        '· 人との会話は、通報内容の確認のため、最後のメッセージから90日間サーバーに保管されます（AIとの会話は端末にのみ保存されます）。\n'
+                        '· 最初の3日間は、電話番号・リンク・メッセンジャーIDが伏せられます。\n· ルールに違反すると、警告・一時停止・永久停止となります。',
+                    zh: '使用规则\n· 这里是进行语言交换的地方。禁止要求约会或见面、色情内容、索要钱财和广告。\n'
+                        '· 为核实举报，与真人的聊天记录会在最后一条消息后在服务器上保存 90 天（AI 聊天只保存在手机上）。\n'
+                        '· 最初 3 天内，电话号码、链接和聊天软件账号会被隐藏。\n· 违反规则将受到警告、限期封禁或永久封禁。',
+                    tw: '使用規則\n· 這裡是進行語言交換的地方。禁止要求約會或見面、色情內容、索要金錢和廣告。\n'
+                        '· 為查證檢舉，與真人的聊天紀錄會在最後一則訊息後於伺服器上保存 90 天（AI 聊天只保存在手機上）。\n'
+                        '· 最初 3 天內，電話號碼、連結和通訊軟體帳號會被隱藏。\n· 違反規則將受到警告、限期停權或永久停權。',
+                  ),
+                  style: const TextStyle(fontSize: 12.5, height: 1.55, color: AppColors.inkSoft),
                 ),
               ),
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: AppColors.teal,
-                title: const Text('이용 규칙과 대화 보관에 동의합니다', style: TextStyle(fontSize: 14)),
+                title: Text(
+                    tr('이용 규칙과 대화 보관에 동의합니다', 'I agree to the rules and to chats being stored',
+                        ja: '利用ルールと会話の保管に同意します', zh: '我同意使用规则和聊天记录的保存', tw: '我同意使用規則和聊天紀錄的保存'),
+                    style: const TextStyle(fontSize: 14)),
                 value: _agreed,
                 onChanged: (v) => setState(() => _agreed = v == true),
               ),
             ],
             const SizedBox(height: 16),
-            GradientButton(label: _busy ? '처리 중…' : (_isNew ? '프로필 만들기' : '저장'), enabled: !_busy, onTap: _save),
+            GradientButton(label: _busy
+                    ? tr('처리 중…', 'Working…', ja: '処理中…', zh: '处理中…', tw: '處理中…')
+                    : (_isNew
+                        ? tr('프로필 만들기', 'Create profile', ja: 'プロフィールを作成', zh: '创建个人资料', tw: '建立個人檔案')
+                        : tr('저장', 'Save', ja: '保存', zh: '保存', tw: '儲存')), enabled: !_busy, onTap: _save),
           ],
         ),
       ),
@@ -322,7 +429,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   List<Widget> _photos(MyProfile me) {
     final local = photoVerify.photoPath;
     return [
-      _label('사진(1~${people.maxPhotos}장) — 첫 장이 대표 사진'),
+      _label(tr('사진(1~${people.maxPhotos}장) — 첫 장이 대표 사진', 'Photos (1–${people.maxPhotos}) — the first is your main photo',
+          ja: '写真（1〜${people.maxPhotos}枚）— 1枚目がメイン写真', zh: '照片（1～${people.maxPhotos} 张）— 第一张为主照片', tw: '照片（1～${people.maxPhotos} 張）— 第一張為主要照片')),
       SizedBox(
         height: 104,
         child: Row(children: [
@@ -381,14 +489,18 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
             Expanded(
               child: Text(
                 me.verified
-                    ? '사진인증 완료 — 프로필에 인증 표시가 보여요'
+                    ? tr('사진인증 완료 — 프로필에 인증 표시가 보여요', 'Photo verified — your profile shows a verified badge',
+                        ja: '写真認証完了 — プロフィールに認証マークが表示されます', zh: '照片认证已完成 — 个人资料上会显示认证标志', tw: '照片認證已完成 — 個人檔案上會顯示認證標誌')
                     : photoVerify.inReview
-                        ? '사진인증 검토 중'
+                        ? tr('사진인증 검토 중', 'Photo verification under review', ja: '写真認証を審査中', zh: '照片认证审核中', tw: '照片認證審核中')
                         : me.photos.isEmpty
-                            ? '대표 사진을 올린 뒤 사진인증을 해 주세요'
+                            ? tr('대표 사진을 올린 뒤 사진인증을 해 주세요', 'Upload a main photo, then verify it',
+                                ja: 'メイン写真をアップロードしてから写真認証をしてください', zh: '请先上传主照片，再进行照片认证', tw: '請先上傳主要照片，再進行照片認證')
                             : people.verifyRequired
-                                ? '사진인증을 해야 다른 사람에게 보여요'
-                                : '사진인증을 하면 인증 표시가 붙어요',
+                                ? tr('사진인증을 해야 다른 사람에게 보여요', 'Verify your photo to be shown to others',
+                                    ja: '写真認証をすると他の人に表示されます', zh: '完成照片认证后才会对他人显示', tw: '完成照片認證後才會對他人顯示')
+                                : tr('사진인증을 하면 인증 표시가 붙어요', 'Verify your photo to get a verified badge',
+                                    ja: '写真認証をすると認証マークが付きます', zh: '完成照片认证后会获得认证标志', tw: '完成照片認證後會獲得認證標誌'),
                 style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: me.verified ? AppColors.tealDeep : AppColors.ink),
               ),
             ),

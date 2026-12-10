@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/people_service.dart';
 import '../../theme/app_colors.dart';
@@ -96,7 +97,11 @@ class VerifiedMark extends StatelessWidget {
   Widget build(BuildContext context) => Icon(Icons.verified_rounded, size: size, color: AppColors.teal);
 }
 
-String activeLabel(String a) => switch (a) { 'now' => '지금 활동 중', 'today' => '오늘 활동', _ => '' };
+String activeLabel(String a) => switch (a) {
+      'now' => tr('지금 활동 중', 'Active now', ja: 'オンライン中', zh: '当前在线', tw: '目前在線'),
+      'today' => tr('오늘 활동', 'Active today', ja: '今日アクティブ', zh: '今天活跃', tw: '今天活躍'),
+      _ => '',
+    };
 
 /// 목록 한 줄(찾기·받은 인사·지도 칸).
 class PersonRow extends StatelessWidget {
@@ -136,7 +141,7 @@ class PersonRow extends StatelessWidget {
               ],
             ]),
           ),
-          if (person.greeted) const Tag(text: '인사함', color: AppColors.inkFaint),
+          if (person.greeted) Tag(text: tr('인사함', 'Greeted', ja: 'あいさつ済み', zh: '已打招呼', tw: '已打招呼'), color: AppColors.inkFaint),
           const Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint),
         ]),
       ),
@@ -156,22 +161,35 @@ Future<bool> sayHello(BuildContext context, Person p) async {
     final matchId = await people.hello(p);
     if (!context.mounted) return true;
     if (matchId == null) {
-      toast(context, '${p.name}님에게 인사했어요 — 상대도 인사하면 대화방이 열려요');
+      toast(
+          context,
+          tr('${p.name}님에게 인사했어요 — 상대도 인사하면 대화방이 열려요', 'You said hello to ${p.name} — a chat opens if they say hello back',
+              ja: '${p.name}さんにあいさつしました — 相手もあいさつするとチャットが開きます',
+              zh: '已向 ${p.name} 打招呼 — 对方也打招呼后就会开启聊天',
+              tw: '已向 ${p.name} 打招呼 — 對方也打招呼後就會開啟聊天'));
       return true;
     }
     final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-        title: Text('${p.name}님과 언어 친구가 됐어요', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-        content: const Text('서로 인사했어요. 대화방이 열렸습니다.\n처음 3일 동안은 전화번호·링크·메신저 아이디가 가려져요.',
-            style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
+        title: Text(
+            tr('${p.name}님과 언어 친구가 됐어요', 'You and ${p.name} are now language partners',
+                ja: '${p.name}さんと言語パートナーになりました', zh: '你和 ${p.name} 成为语伴了', tw: '你和 ${p.name} 成為語言夥伴了'),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+        content: Text(
+            tr('서로 인사했어요. 대화방이 열렸습니다.\n처음 3일 동안은 전화번호·링크·메신저 아이디가 가려져요.',
+                'You both said hello. Your chat is now open.\nFor the first 3 days, phone numbers, links, and messenger IDs are hidden.',
+                ja: 'お互いにあいさつしました。チャットが開きました。\n最初の3日間は、電話番号・リンク・メッセンジャーIDが伏せられます。',
+                zh: '你们互相打了招呼，聊天已开启。\n最初 3 天内，电话号码、链接和聊天软件账号会被隐藏。',
+                tw: '你們互相打了招呼，聊天已開啟。\n最初 3 天內，電話號碼、連結和通訊軟體帳號會被隱藏。'),
+            style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('나중에')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('나중에', 'Later', ja: 'あとで', zh: '稍后', tw: '稍後'))),
           FilledButton(
               style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('대화 시작')),
+              child: Text(tr('대화 시작', 'Start chatting', ja: 'チャットを始める', zh: '开始聊天', tw: '開始聊天'))),
         ],
       ),
     );
@@ -183,7 +201,11 @@ Future<bool> sayHello(BuildContext context, Person p) async {
   } on PeopleError catch (e) {
     if (!context.mounted) return false;
     if (e.limit == 'hello') {
-      showUpgradeSheet(context, trigger: '무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — Pro 는 무제한이에요');
+      showUpgradeSheet(context, trigger: tr('무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — Pro 는 무제한이에요',
+              'Free accounts can say hello to ${people.hellosPerDay} people a day — Pro is unlimited',
+              ja: '無料では1日${people.hellosPerDay}人まであいさつできます — Pro は無制限です',
+              zh: '免费版每天可以向 ${people.hellosPerDay} 人打招呼 — Pro 不限次数',
+              tw: '免費版每天可以向 ${people.hellosPerDay} 人打招呼 — Pro 不限次數'));
     } else {
       toast(context, e.message);
     }
@@ -191,15 +213,16 @@ Future<bool> sayHello(BuildContext context, Person p) async {
   }
 }
 
-const reportReasons = <(String, String)>[
-  ('harassment', '괴롭힘·욕설'),
-  ('sexual', '성적인 내용·요구'),
-  ('minor', '미성년자 보호 문제'),
-  ('spam', '광고·사기·돈 요구'),
-  ('fake', '가짜 프로필·사진 도용'),
-  ('dating', '언어 교환이 아닌 목적'),
-  ('other', '그 밖의 문제'),
-];
+/// 신고 사유 — 코드는 서버로 가는 값이라 그대로, 이름만 화면 언어로(tr 는 실행할 때 정해지므로 getter).
+List<(String, String)> get reportReasons => [
+      ('harassment', tr('괴롭힘·욕설', 'Harassment or abusive language', ja: '嫌がらせ・暴言', zh: '骚扰、辱骂', tw: '騷擾、辱罵')),
+      ('sexual', tr('성적인 내용·요구', 'Sexual content or requests', ja: '性的な内容・要求', zh: '色情内容或要求', tw: '色情內容或要求')),
+      ('minor', tr('미성년자 보호 문제', 'Child safety concern', ja: '未成年者保護に関する問題', zh: '未成年人保护问题', tw: '未成年人保護問題')),
+      ('spam', tr('광고·사기·돈 요구', 'Ads, scams, or asking for money', ja: '広告・詐欺・金銭の要求', zh: '广告、诈骗、索要钱财', tw: '廣告、詐騙、索要金錢')),
+      ('fake', tr('가짜 프로필·사진 도용', 'Fake profile or stolen photos', ja: '偽プロフィール・写真の盗用', zh: '虚假资料、盗用照片', tw: '假檔案、盜用照片')),
+      ('dating', tr('언어 교환이 아닌 목적', 'Not here for language exchange', ja: '言語交換以外の目的', zh: '目的不是语言交换', tw: '目的不是語言交換')),
+      ('other', tr('그 밖의 문제', 'Something else', ja: 'その他の問題', zh: '其他问题', tw: '其他問題')),
+    ];
 
 /// 신고 — 사유를 고르면 바로 접수되고 서로 차단된다. 반환 = 접수됐는지.
 Future<bool> showReportSheet(BuildContext context, Person p, {String? matchId, List<int> msgIds = const []}) async {
@@ -215,10 +238,16 @@ Future<bool> showReportSheet(BuildContext context, Person p, {String? matchId, L
         padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + MediaQuery.of(ctx).viewInsets.bottom),
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${p.name}님 신고', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            Text(tr('${p.name}님 신고', 'Report ${p.name}', ja: '${p.name}さんを通報', zh: '举报 ${p.name}', tw: '檢舉 ${p.name}'),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
-            const Text('신고하면 서로 보이지 않게 되고, 운영자가 대화 기록을 확인합니다.',
-                style: TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+            Text(
+                tr('신고하면 서로 보이지 않게 되고, 운영자가 대화 기록을 확인합니다.',
+                    'After you report, you no longer see each other, and our team reviews the chat history.',
+                    ja: '通報するとお互いに表示されなくなり、運営者が会話の記録を確認します。',
+                    zh: '举报后双方将不再看到彼此，运营人员会查看聊天记录。',
+                    tw: '檢舉後雙方將不再看到彼此，營運人員會查看聊天紀錄。'),
+                style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
             const SizedBox(height: 10),
             for (final r in reportReasons)
               Tappable(
@@ -239,10 +268,13 @@ Future<bool> showReportSheet(BuildContext context, Person p, {String? matchId, L
               controller: detail,
               maxLength: 300,
               maxLines: 2,
-              decoration: const InputDecoration(hintText: '덧붙일 말(선택)', border: OutlineInputBorder(), isDense: true),
+              decoration: InputDecoration(
+                  hintText: tr('덧붙일 말(선택)', 'Add details (optional)', ja: '補足（任意）', zh: '补充说明（选填）', tw: '補充說明（選填）'),
+                  border: const OutlineInputBorder(),
+                  isDense: true),
             ),
             GradientButton(
-              label: '신고하기',
+              label: tr('신고하기', 'Report', ja: '通報する', zh: '举报', tw: '檢舉'),
               enabled: reason != null,
               onTap: () => Navigator.pop(ctx, true),
             ),
@@ -254,7 +286,10 @@ Future<bool> showReportSheet(BuildContext context, Person p, {String? matchId, L
   if (ok != true || reason == null) return false;
   try {
     await people.report(p.id, reason!, matchId: matchId, detail: detail.text.trim(), msgIds: msgIds);
-    if (context.mounted) toast(context, '신고가 접수됐어요. 이 사람은 더 보이지 않습니다.');
+    if (context.mounted) toast(
+          context,
+          tr('신고가 접수됐어요. 이 사람은 더 보이지 않습니다.', "Report received. You won't see this person anymore.",
+              ja: '通報を受け付けました。この人は今後表示されません。', zh: '举报已受理。你将不会再看到此人。', tw: '檢舉已受理。你將不會再看到此人。'));
     return true;
   } on PeopleError catch (e) {
     if (context.mounted) toast(context, e.message);
@@ -266,18 +301,25 @@ Future<bool> confirmBlock(BuildContext context, Person p) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text('${p.name}님을 차단할까요?', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-      content: const Text('서로 보이지 않게 되고 대화방이 닫힙니다. 안전 센터에서 풀 수 있어요.'),
+      title: Text(tr('${p.name}님을 차단할까요?', 'Block ${p.name}?', ja: '${p.name}さんをブロックしますか？', zh: '要屏蔽 ${p.name} 吗？', tw: '要封鎖 ${p.name} 嗎？'),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+      content: Text(tr('서로 보이지 않게 되고 대화방이 닫힙니다. 안전 센터에서 풀 수 있어요.',
+          'You no longer see each other and the chat closes. You can unblock in the Safety center.',
+          ja: 'お互いに表示されなくなり、チャットが閉じます。安全センターで解除できます。',
+          zh: '双方将不再看到彼此，聊天也会关闭。可以在安全中心解除屏蔽。',
+          tw: '雙方將不再看到彼此，聊天也會關閉。可以在安全中心解除封鎖。')),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('취소')),
-        TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('차단', style: TextStyle(color: AppColors.danger))),
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('취소', 'Cancel', ja: 'キャンセル', zh: '取消', tw: '取消'))),
+        TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(tr('차단', 'Block', ja: 'ブロック', zh: '屏蔽', tw: '封鎖'), style: const TextStyle(color: AppColors.danger))),
       ],
     ),
   );
   if (ok != true) return false;
   try {
     await people.block(p.id);
-    if (context.mounted) toast(context, '차단했어요');
+    if (context.mounted) toast(context, tr('차단했어요', 'Blocked', ja: 'ブロックしました', zh: '已屏蔽', tw: '已封鎖'));
     return true;
   } on PeopleError catch (e) {
     if (context.mounted) toast(context, e.message);
@@ -326,9 +368,9 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
                 final done = v == 'report' ? await showReportSheet(ctx, p) : await confirmBlock(ctx, p);
                 if (done && ctx.mounted) Navigator.pop(ctx, 'gone');
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'report', child: Text('신고')),
-                PopupMenuItem(value: 'block', child: Text('차단')),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'report', child: Text(tr('신고', 'Report', ja: '通報', zh: '举报', tw: '檢舉'))),
+                PopupMenuItem(value: 'block', child: Text(tr('차단', 'Block', ja: 'ブロック', zh: '屏蔽', tw: '封鎖'))),
               ],
             ),
           ]),
@@ -336,12 +378,15 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
           LangPair(person: p, size: 17),
           const SizedBox(height: 8),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            if (p.verified) const Tag(text: '사진인증', color: AppColors.teal),
-            if (p.minor) const Tag(text: '청소년 구역', color: AppColors.indigo),
+            if (p.verified) Tag(text: tr('사진인증', 'Photo verified', ja: '写真認証', zh: '照片认证', tw: '照片認證'), color: AppColors.teal),
+            if (p.minor) Tag(text: tr('청소년 구역', 'Teen zone', ja: '青少年ゾーン', zh: '青少年专区', tw: '青少年專區'), color: AppColors.indigo),
             if (p.place.isNotEmpty) Tag(text: p.place, color: AppColors.inkSoft),
             if (p.distance.isNotEmpty) Tag(text: p.distance, color: AppColors.inkSoft),
             if (activeLabel(p.active).isNotEmpty) Tag(text: activeLabel(p.active), color: AppColors.online),
-            for (final f in p.fluent) Tag(text: '${Language.byCode(f).native} 유창', color: AppColors.inkSoft),
+            for (final f in p.fluent) Tag(
+                  text: tr('${Language.byCode(f).native} 유창', 'Fluent in ${Language.byCode(f).native}',
+                      ja: '${Language.byCode(f).native} 流暢', zh: '${Language.byCode(f).native} 流利', tw: '${Language.byCode(f).native} 流利'),
+                  color: AppColors.inkSoft),
           ]),
           if (p.bio.isNotEmpty) ...[
             const SizedBox(height: 14),
@@ -354,7 +399,7 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
           const SizedBox(height: 20),
           if (canHello && !p.greeted)
             GradientButton(
-              label: '인사하기',
+              label: tr('인사하기', 'Say hello', ja: 'あいさつする', zh: '打招呼', tw: '打招呼'),
               icon: Icons.waving_hand_rounded,
               onTap: () async {
                 final ok = await sayHello(ctx, p);
@@ -362,7 +407,11 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
               },
             )
           else if (p.greeted)
-            const Center(child: Text('이미 인사했어요 — 상대의 인사를 기다리는 중', style: TextStyle(fontSize: 13, color: AppColors.inkFaint))),
+            Center(
+                child: Text(
+                    tr('이미 인사했어요 — 상대의 인사를 기다리는 중', 'You already said hello — waiting for them to say hello back',
+                        ja: 'あいさつ済みです — 相手のあいさつを待っています', zh: '已打过招呼 — 正在等待对方回应', tw: '已打過招呼 — 正在等待對方回應'),
+                    style: const TextStyle(fontSize: 13, color: AppColors.inkFaint))),
         ],
       ),
     ),

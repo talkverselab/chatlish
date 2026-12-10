@@ -107,7 +107,10 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
       setState(() {
         if (!_msgs.any((x) => x.id == m.id)) _msgs.add(m);
       });
-      if (m.text != text) toast(context, '처음 3일 동안은 연락처·링크가 가려져요');
+      if (m.text != text) toast(
+            context,
+            tr('처음 3일 동안은 연락처·링크가 가려져요', 'Contact details and links are hidden for the first 3 days',
+                ja: '最初の3日間は、連絡先・リンクが伏せられます', zh: '最初 3 天内，联系方式和链接会被隐藏', tw: '最初 3 天內，聯絡方式和連結會被隱藏'));
       _toBottom();
     } on PeopleError catch (e) {
       if (!mounted) return;
@@ -215,7 +218,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
       final r = await Translation.active.translate(m.text, from: from, to: appState.nativeLang);
       if (mounted) setState(() => m.translation = r.text);
     } catch (_) {
-      if (mounted) toast(context, '번역하지 못했어요');
+      if (mounted) toast(context, tr('번역하지 못했어요', "Couldn't translate", ja: '翻訳できませんでした', zh: '无法翻译', tw: '無法翻譯'));
     } finally {
       if (mounted) setState(() => _translating.remove(m.id));
     }
@@ -237,11 +240,13 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('대화방을 나갈까요?', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-          content: const Text('방이 닫히고 목록에서 사라집니다.'),
+          title: Text(tr('대화방을 나갈까요?', 'Leave this chat?', ja: 'このチャットから退出しますか？', zh: '要离开这个聊天吗？', tw: '要離開這個聊天嗎？'),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+          content: Text(tr('방이 닫히고 목록에서 사라집니다.', 'The chat closes and disappears from your list.',
+              ja: 'チャットが閉じ、リストから消えます。', zh: '聊天将关闭并从列表中消失。', tw: '聊天將關閉並從列表中消失。')),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('취소')),
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('나가기')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('취소', 'Cancel', ja: 'キャンセル', zh: '取消', tw: '取消'))),
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('나가기', 'Leave', ja: '退出', zh: '离开', tw: '離開'))),
           ],
         ),
       );
@@ -294,11 +299,11 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert_rounded, color: AppColors.ink),
             onSelected: _menu,
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'profile', child: Text('프로필 보기')),
-              PopupMenuItem(value: 'report', child: Text('신고')),
-              PopupMenuItem(value: 'block', child: Text('차단')),
-              PopupMenuItem(value: 'leave', child: Text('대화방 나가기')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'profile', child: Text(tr('프로필 보기', 'View profile', ja: 'プロフィールを見る', zh: '查看个人资料', tw: '查看個人檔案'))),
+              PopupMenuItem(value: 'report', child: Text(tr('신고', 'Report', ja: '通報', zh: '举报', tw: '檢舉'))),
+              PopupMenuItem(value: 'block', child: Text(tr('차단', 'Block', ja: 'ブロック', zh: '屏蔽', tw: '封鎖'))),
+              PopupMenuItem(value: 'leave', child: Text(tr('대화방 나가기', 'Leave chat', ja: 'チャットから退出', zh: '离开聊天', tw: '離開聊天'))),
             ],
           ),
         ],
@@ -319,7 +324,8 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
             width: double.infinity,
             color: AppColors.surfaceAlt,
             padding: EdgeInsets.fromLTRB(20, 14, 20, 14 + MediaQuery.of(context).padding.bottom),
-            child: const Text('닫힌 대화방이에요', textAlign: TextAlign.center, style: TextStyle(color: AppColors.inkSoft)),
+            child: Text(tr('닫힌 대화방이에요', 'This chat is closed', ja: 'このチャットは閉じられています', zh: '此聊天已关闭', tw: '此聊天已關閉'),
+                textAlign: TextAlign.center, style: const TextStyle(color: AppColors.inkSoft)),
           )
         else
           _composer(),
@@ -330,7 +336,12 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
   Widget _notice() => Padding(
         padding: const EdgeInsets.fromLTRB(18, 4, 18, 14),
         child: Text(
-          '사람과의 대화예요 — AI 가 아닙니다.\n말풍선을 누르면 번역돼요. 대화는 신고 확인을 위해 서버에 90일 동안 보관됩니다.\n돈·개인정보를 요구하면 바로 신고해 주세요.',
+          tr(
+              '사람과의 대화예요 — AI 가 아닙니다.\n말풍선을 누르면 번역돼요. 대화는 신고 확인을 위해 서버에 90일 동안 보관됩니다.\n돈·개인정보를 요구하면 바로 신고해 주세요.',
+              'This is a chat with a real person — not an AI.\nTap a bubble to translate it. Chats are kept on our server for 90 days so reports can be reviewed.\nIf someone asks for money or personal information, report them right away.',
+              ja: '人との会話です — AIではありません。\n吹き出しをタップすると翻訳されます。会話は通報内容の確認のため、サーバーに90日間保管されます。\nお金や個人情報を求められたら、すぐに通報してください。',
+              zh: '这是与真人的聊天 — 不是 AI。\n点按气泡即可翻译。为核实举报，聊天记录会在服务器上保存 90 天。\n如果对方索要钱财或个人信息，请立即举报。',
+              tw: '這是與真人的聊天 — 不是 AI。\n點一下對話泡泡即可翻譯。為查證檢舉，聊天紀錄會在伺服器上保存 90 天。\n如果對方索要金錢或個人資訊，請立即檢舉。'),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 11.5, height: 1.5, color: AppColors.inkFaint),
         ),
@@ -374,7 +385,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
                   if (_translating.contains(m.id))
                     Padding(
                       padding: const EdgeInsets.only(top: 5),
-                      child: Text('번역 중…', style: TextStyle(fontSize: 12, color: m.mine ? Colors.white70 : AppColors.inkFaint)),
+                      child: Text(tr('번역 중…', 'Translating…', ja: '翻訳中…', zh: '翻译中…', tw: '翻譯中…'), style: TextStyle(fontSize: 12, color: m.mine ? Colors.white70 : AppColors.inkFaint)),
                     ),
                   if (m.translation != null)
                     Padding(
@@ -392,7 +403,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
     );
   }
 
-  Widget _meta(PeopleMsg m, bool read) => Text('${read ? '읽음 ' : ''}${_time(m.at)}',
+  Widget _meta(PeopleMsg m, bool read) => Text('${read ? '${tr('읽음', 'Read', ja: '既読', zh: '已读', tw: '已讀')} ' : ''}${_time(m.at)}',
       style: const TextStyle(fontSize: 10.5, color: AppColors.inkFaint));
 
   Widget _recordingBar() {
@@ -448,7 +459,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
             maxLength: 1000,
             textInputAction: TextInputAction.newline,
             decoration: InputDecoration(
-              hintText: '메시지 쓰기',
+              hintText: tr('메시지 쓰기', 'Write a message', ja: 'メッセージを入力', zh: '输入消息', tw: '輸入訊息'),
               counterText: '',
               isDense: true,
               filled: true,

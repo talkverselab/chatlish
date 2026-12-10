@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/tr.dart';
 import '../state/progress_state.dart';
 import 'account_service.dart';
 import 'chatlish_api.dart';
@@ -50,7 +51,7 @@ class Person {
 
   bool get minor => zone == 'minor';
   String get place => [if (city.isNotEmpty) city, if (country.isNotEmpty) country].join(', ');
-  String get distance => km == null ? '' : (km == 0 ? '100km 이상' : '${km}km 이내');
+  String get distance => km == null ? '' : (km == 0 ? tr('100km 이상', 'Over 100 km', ja: '100km以上', zh: '100公里以上', tw: '100公里以上') : tr('${km}km 이내', 'Within ${km} km', ja: '${km}km以内', zh: '${km}公里以内', tw: '${km}公里以內'));
 }
 
 class MyProfile extends Person {
@@ -163,11 +164,11 @@ class PeopleService extends ChangeNotifier {
       }, timeout: Duration(seconds: sec));
     } catch (e) {
       final m = RegExp(r'chatlish \S+ (\d{3}): (.*)$').firstMatch('$e');
-      if (m == null) throw PeopleError(0, 'offline', '연결하지 못했어요 — 잠시 뒤 다시 해 주세요');
+      if (m == null) throw PeopleError(0, 'offline', tr('연결하지 못했어요 — 잠시 뒤 다시 해 주세요', 'Couldn’t connect. Please try again in a moment.', ja: '接続できませんでした。しばらくしてからもう一度お試しください', zh: '连接失败，请稍后再试', tw: '連線失敗，請稍後再試'));
       final status = int.parse(m.group(1)!), err = m.group(2)!;
       final limit = switch (err) {
         'no profile' => 'profile',
-        'under 14' => 'age',
+        'under 14' || 'under 18' => 'age',
         'daily limit' => 'hello',
         'pro only' => 'pro',
         'location off' => 'location',
@@ -185,21 +186,21 @@ class PeopleService extends ChangeNotifier {
   }
 
   String _say(String limit, String err) => switch (limit) {
-        'age' => '만 14세부터 쓸 수 있어요',
-        'hello' => '오늘 인사할 수 있는 사람을 모두 만났어요',
-        'pro' => 'Pro 에서 쓸 수 있어요',
-        'location' => '위치를 켜야 볼 수 있어요',
-        'zone' => '이 구역에서는 쓸 수 없는 기능이에요',
-        'suspended' => '이용이 잠시 멈춰 있어요',
-        'banned' => '이용이 정지된 계정이에요',
-        'closed' => '닫힌 대화방이에요',
-        'profile' => '프로필을 먼저 만들어 주세요',
-        'blocked' => '이용 규칙에 맞지 않는 표현이 있어 보내지 않았어요',
-        'noface' => '얼굴이 잘 보이는 본인 사진만 올릴 수 있어요',
-        'busy' => '사진 확인 서버가 바빠요 — 잠시 뒤 다시 해 주세요',
-        'voicebusy' => '지금은 음성 메시지를 보낼 수 없어요 — 잠시 뒤 다시 해 주세요',
-        'voicemax' => '오늘 보낼 수 있는 음성 메시지를 모두 보냈어요',
-        _ => err == 'bad photo' ? '이 사진은 올릴 수 없어요' : '처리하지 못했어요 — 다시 해 주세요',
+        'age' => tr('언어 교환은 만 18세부터 쓸 수 있어요', 'Language exchange is for ages 18 and up', ja: '言語交換は18歳以上の方のみご利用いただけます', zh: '语言交换仅限年满18岁的用户使用', tw: '語言交換僅限年滿18歲的使用者使用'),
+        'hello' => tr('오늘 인사할 수 있는 사람을 모두 만났어요', 'You’ve used all of today’s hellos', ja: '今日あいさつできる人数に達しました', zh: '今天可以打招呼的人数已用完', tw: '今天可以打招呼的人數已用完'),
+        'pro' => tr('Pro 에서 쓸 수 있어요', 'Available with Pro', ja: 'Pro で使えます', zh: 'Pro 可用', tw: 'Pro 可用'),
+        'location' => tr('위치를 켜야 볼 수 있어요', 'Turn on location to see this', ja: '位置情報をオンにすると見られます', zh: '开启位置后才能查看', tw: '開啟位置後才能查看'),
+        'zone' => tr('이 구역에서는 쓸 수 없는 기능이에요', 'This feature isn’t available for your account', ja: 'このアカウントでは使えない機能です', zh: '你的账号无法使用此功能', tw: '你的帳號無法使用此功能'),
+        'suspended' => tr('이용이 잠시 멈춰 있어요', 'Your account is temporarily suspended', ja: 'ご利用が一時停止されています', zh: '你的账号已被暂时停用', tw: '你的帳號已被暫時停用'),
+        'banned' => tr('이용이 정지된 계정이에요', 'This account has been banned', ja: '利用停止されたアカウントです', zh: '此账号已被封禁', tw: '此帳號已被停權'),
+        'closed' => tr('닫힌 대화방이에요', 'This chat is closed', ja: 'このチャットは終了しています', zh: '此聊天已关闭', tw: '此聊天已關閉'),
+        'profile' => tr('프로필을 먼저 만들어 주세요', 'Create your profile first', ja: '先にプロフィールを作成してください', zh: '请先创建个人资料', tw: '請先建立個人檔案'),
+        'blocked' => tr('이용 규칙에 맞지 않는 표현이 있어 보내지 않았어요', 'Not sent: it contains language that breaks our guidelines', ja: '利用ルールに合わない表現があるため送信しませんでした', zh: '内容含有违反使用规则的用语，未发送', tw: '內容含有違反使用規則的用語，未傳送'),
+        'noface' => tr('얼굴이 잘 보이는 본인 사진만 올릴 수 있어요', 'You can only upload photos of yourself with your face clearly visible', ja: '顔がはっきり写った本人の写真のみアップロードできます', zh: '只能上传脸部清晰的本人照片', tw: '只能上傳臉部清楚的本人照片'),
+        'busy' => tr('사진 확인 서버가 바빠요 — 잠시 뒤 다시 해 주세요', 'Photo checking is busy. Please try again in a moment.', ja: '写真の確認が混み合っています。しばらくしてからもう一度お試しください', zh: '照片审核繁忙，请稍后再试', tw: '照片審核忙碌中，請稍後再試'),
+        'voicebusy' => tr('지금은 음성 메시지를 보낼 수 없어요 — 잠시 뒤 다시 해 주세요', 'Voice messages can’t be sent right now. Please try again in a moment.', ja: '今はボイスメッセージを送れません。しばらくしてからもう一度お試しください', zh: '现在无法发送语音消息，请稍后再试', tw: '現在無法傳送語音訊息，請稍後再試'),
+        'voicemax' => tr('오늘 보낼 수 있는 음성 메시지를 모두 보냈어요', 'You’ve reached today’s voice message limit', ja: '今日送れるボイスメッセージの上限に達しました', zh: '今天的语音消息已达上限', tw: '今天的語音訊息已達上限'),
+        _ => err == 'bad photo' ? tr('이 사진은 올릴 수 없어요', 'This photo can’t be uploaded', ja: 'この写真はアップロードできません', zh: '这张照片无法上传', tw: '這張照片無法上傳') : tr('처리하지 못했어요 — 다시 해 주세요', 'Something went wrong. Please try again.', ja: '処理できませんでした。もう一度お試しください', zh: '处理失败，请重试', tw: '處理失敗，請再試一次'),
       };
 
   void _apply(Map<String, dynamic> r) {
