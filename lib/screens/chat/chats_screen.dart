@@ -227,6 +227,11 @@ class _ChatsScreenState extends State<ChatsScreen> {
           _reportBanner(),
           const SizedBox(height: 4),
           _segmented(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 6, 20, 2),
+            child: Text(tr('메시지는 30일 뒤 지워져요', 'Messages are deleted after 30 days', ja: 'メッセージは30日後に削除されます', zh: '消息会在 30 天后删除', tw: '訊息會在 30 天後刪除', x: {'ar': 'تُحذف الرسائل بعد 30 يومًا', 'de': 'Nachrichten werden nach 30 Tagen gelöscht', 'el': 'Τα μηνύματα διαγράφονται μετά από 30 ημέρες', 'es': 'Los mensajes se borran después de 30 días', 'fa': 'پیام‌ها پس از ۳۰ روز پاک می‌شوند', 'fil': 'Nabubura ang mga mensahe pagkalipas ng 30 araw', 'fr': 'Les messages sont supprimés après 30 jours', 'hi': 'संदेश 30 दिन बाद हट जाते हैं', 'hu': 'Az üzenetek 30 nap után törlődnek', 'id': 'Pesan dihapus setelah 30 hari', 'it': 'I messaggi vengono eliminati dopo 30 giorni', 'pl': 'Wiadomości są usuwane po 30 dniach', 'pt': 'As mensagens são apagadas após 30 dias', 'ru': 'Сообщения удаляются через 30 дней', 'th': 'ข้อความจะถูกลบหลังจาก 30 วัน', 'tr': 'Mesajlar 30 gün sonra silinir', 'vi': 'Tin nhắn sẽ bị xóa sau 30 ngày'}),
+                style: const TextStyle(fontSize: 11.5, color: AppColors.inkFaint)),
+          ),
           const SizedBox(height: 4),
           Expanded(
             child: ListView.separated(

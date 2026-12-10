@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/tr.dart';
+import '../../services/reminder_service.dart';
 import '../../services/account_service.dart';
 
 import '../../models/models.dart';
@@ -71,6 +72,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 final picked = await showMbtiSheet(context, current: appState.myMbti.isEmpty ? 'ENFP' : appState.myMbti);
                 if (picked != null) appState.setMyMbti(picked);
               },
+            ),
+
+            _divider(),
+            AnimatedBuilder(
+              animation: reminder,
+              builder: (context, _) => _prefRow(
+                context,
+                tr('매일 대화 알림', 'Daily chat reminder', ja: '毎日の会話リマインダー', zh: '每日聊天提醒', tw: '每日聊天提醒', x: {'ar': 'تذكير يومي بالمحادثة', 'de': 'Tägliche Chat-Erinnerung', 'el': 'Καθημερινή υπενθύμιση συνομιλίας', 'es': 'Recordatorio diario de chat', 'fa': 'یادآور روزانهٔ گفتگو', 'fil': 'Araw-araw na paalala sa chat', 'fr': 'Rappel quotidien de discussion', 'hi': 'रोज़ाना चैट रिमाइंडर', 'hu': 'Napi csevegési emlékeztető', 'id': 'Pengingat obrolan harian', 'it': 'Promemoria chat giornaliero', 'pl': 'Codzienne przypomnienie o czacie', 'pt': 'Lembrete diário de conversa', 'ru': 'Ежедневное напоминание о чате', 'th': 'เตือนแชททุกวัน', 'tr': 'Günlük sohbet hatırlatıcısı', 'vi': 'Nhắc trò chuyện hằng ngày'}),
+                reminder.on ? reminder.label : tr('꺼짐', 'Off', ja: 'オフ', zh: '关闭', tw: '關閉', x: {'ar': 'متوقف', 'de': 'Aus', 'el': 'Ανενεργό', 'es': 'Desactivado', 'fa': 'خاموش', 'fil': 'Naka-off', 'fr': 'Désactivé', 'hi': 'बंद', 'hu': 'Ki', 'id': 'Mati', 'it': 'Disattivato', 'pl': 'Wyłączone', 'pt': 'Desativado', 'ru': 'Выкл.', 'th': 'ปิด', 'tr': 'Kapalı', 'vi': 'Tắt'}),
+                onTap: () => _pickReminder(context),
+              ),
             ),
 
             const SizedBox(height: 26),
@@ -345,6 +357,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
     );
+  }
+
+  /// 매일 대화 알림: 시각을 고르면 켜지고, 켜져 있을 때 다시 누르면 끄기·시각 바꾸기를 고른다.
+  Future<void> _pickReminder(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (reminder.on) {
+      final act = await showModalBottomSheet<String>(
+        context: context,
+        backgroundColor: Colors.white,
+        builder: (ctx) => SafeArea(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ListTile(leading: const Icon(Icons.schedule_rounded), title: Text(reminder.label), onTap: () => Navigator.pop(ctx, 'time')),
+            ListTile(
+                leading: const Icon(Icons.notifications_off_outlined),
+                title: Text(tr('꺼짐', 'Off', ja: 'オフ', zh: '关闭', tw: '關閉', x: {'ar': 'متوقف', 'de': 'Aus', 'el': 'Ανενεργό', 'es': 'Desactivado', 'fa': 'خاموش', 'fil': 'Naka-off', 'fr': 'Désactivé', 'hi': 'बंद', 'hu': 'Ki', 'id': 'Mati', 'it': 'Disattivato', 'pl': 'Wyłączone', 'pt': 'Desativado', 'ru': 'Выкл.', 'th': 'ปิด', 'tr': 'Kapalı', 'vi': 'Tắt'})),
+                onTap: () => Navigator.pop(ctx, 'off')),
+          ]),
+        ),
+      );
+      if (act == 'off') return reminder.disable();
+      if (act != 'time') return;
+    }
+    if (!context.mounted) return;
+    final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: reminder.hour, minute: reminder.minute));
+    if (t == null) return;
+    final ok = await reminder.enable(t.hour * 60 + t.minute,
+        title: 'Chatlish',
+        body: tr('오늘도 한마디 나눠 볼까요?', 'Time for today’s chat — say a few lines!', ja: '今日もひとこと話してみませんか?', zh: '今天也来聊几句吧!', tw: '今天也來聊幾句吧!', x: {'ar': 'حان وقت محادثة اليوم — قل بضع جمل!', 'de': 'Zeit für den heutigen Chat – sag ein paar Sätze!', 'el': 'Ώρα για τη σημερινή συνομιλία — πες λίγα λόγια!', 'es': 'Es hora del chat de hoy: ¡di unas frases!', 'fa': 'وقت گفتگوی امروز است — چند جمله بگویید!', 'fil': 'Oras na para sa chat ngayong araw — magsabi ng ilang linya!', 'fr': 'C’est l’heure de la discussion du jour — dites quelques phrases !', 'hi': 'आज की चैट का समय हो गया — कुछ वाक्य बोलिए!', 'hu': 'Itt az ideje a mai csevegésnek – mondj pár mondatot!', 'id': 'Saatnya obrolan hari ini — ucapkan beberapa kalimat!', 'it': 'È ora della chat di oggi: di’ qualche frase!', 'pl': 'Czas na dzisiejszą rozmowę — powiedz kilka zdań!', 'pt': 'Hora da conversa de hoje — diga algumas frases!', 'ru': 'Время для сегодняшнего чата — скажите пару фраз!', 'th': 'ได้เวลาแชทของวันนี้แล้ว — พูดสักสองสามประโยค!', 'tr': 'Bugünün sohbet zamanı — birkaç cümle söyle!', 'vi': 'Đến giờ trò chuyện hôm nay — hãy nói vài câu!'}));
+    if (!ok) {
+      messenger.showSnackBar(SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(tr('폰 설정에서 알림을 허용해 주세요', 'Allow notifications in Settings', ja: '設定で通知を許可してください', zh: '请在设置中允许通知', tw: '請在設定中允許通知', x: {'ar': 'اسمح بالإشعارات من إعدادات الهاتف', 'de': 'Erlaube Mitteilungen in den Einstellungen', 'el': 'Επίτρεψε τις ειδοποιήσεις στις ρυθμίσεις', 'es': 'Permite las notificaciones en Ajustes', 'fa': 'اعلان‌ها را در تنظیمات گوشی مجاز کنید', 'fil': 'Payagan ang mga notification sa Settings', 'fr': 'Autorisez les notifications dans les réglages', 'hi': 'फ़ोन की सेटिंग में सूचनाओं की अनुमति दें', 'hu': 'Engedélyezd az értesítéseket a beállításokban', 'id': 'Izinkan notifikasi di Pengaturan', 'it': 'Consenti le notifiche nelle impostazioni', 'pl': 'Zezwól na powiadomienia w ustawieniach', 'pt': 'Permita as notificações nos Ajustes', 'ru': 'Разрешите уведомления в настройках', 'th': 'อนุญาตการแจ้งเตือนในการตั้งค่า', 'tr': 'Ayarlardan bildirimlere izin verin', 'vi': 'Hãy cho phép thông báo trong Cài đặt'}))));
+    }
   }
 
   /// 모국어(= 화면 언어) 바꾸기(2026-12-10). 학습 언어와 같은 것은 고를 수 없다.

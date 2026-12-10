@@ -9,7 +9,7 @@ PC 의 Ollama 는 무인증이라 직접 내놓지 않는다. 이 게이트웨�
 환경변수: CHATLISH_LLM_KEY(필수) · LLM_UPSTREAM(주력 GB10) · LLM_BACKUP_UPSTREAM(보조 2060) · LLM_MODEL · LLM_BACKUP_MODEL
           · TR_MODEL · TR_BACKUP_MODEL · LLM_PORT(기본 8791) · LLM_MAX_CONCURRENCY(기본 6)
 """
-import hmac, json, os, re, sys, threading, time, urllib.error, urllib.request
+import base64, hmac, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 import lookup
 import teach  # 파서 라우팅·룩업 수집(같은 폴더 lookup.py)
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -511,9 +511,12 @@ def scrub(t):
     return t
 
 
-def sonnet_report(prompt):
+def sonnet_report(prompt, images=None):
+    content = prompt + "\n\nReturn only the JSON object, no other text."
+    if images:      # 대화 캡처(유료): 그림을 그대로 보여 준다
+        content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b}} for b in images] + [{"type": "text", "text": content}]
     d = anthropic_call({"model": REPORT_TEACHER_MODEL, "max_tokens": 4000, "output_config": {"effort": "medium"},
-                        "messages": [{"role": "user", "content": prompt + "\n\nReturn only the JSON object, no other text."}]}, 180)
+                        "messages": [{"role": "user", "content": content}]}, 180)
     if d.get("stop_reason") == "max_tokens":
         raise RuntimeError("report cut off")
     text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
@@ -521,6 +524,45 @@ def sonnet_report(prompt):
     if a < 0 or b <= a:
         raise RuntimeError("no json")
     return json.loads(text[a:b + 1]), d.get("model", REPORT_TEACHER_MODEL), d.get("usage") or {}
+
+
+CHAT_OCR = os.path.expanduser(os.environ.get("CHAT_OCR", "~/chatlish-data/ocr/chat_ocr"))
+SHOT_NOTE = ("\n\nIMPORTANT: this conversation comes from screenshot(s) of another messaging app, not from our app. "
+             "The learner is the person whose bubbles are on the RIGHT side (the sender side); LEFT is the other person. "
+             "Analyse only the learner's messages written in {target}. Ignore times, names, buttons and other interface text. "
+             'If the learner has fewer than 3 sentences in {target}, return exactly {{"error": "too_few"}}.')
+
+
+def ocr_chat(b64s, tcode, ncode):
+    """대화 캡처를 맥 Vision 으로 읽어 LEFT/RIGHT 줄로(무료 경로, 2026-12-11 사용자 "무료는 하루 한장 (맥비전처리)" · "M5오기 전에는 M6가 담당해").
+    그림은 임시 파일로만 두고 읽은 뒤 지운다."""
+    import tempfile
+    lines = []
+    for b in b64s:
+        fd, path = tempfile.mkstemp(suffix=".jpg")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(base64.b64decode(b))
+            r = subprocess.run([CHAT_OCR, path, "%s,%s" % (tcode.split("-")[0], ncode.split("-")[0])], capture_output=True, timeout=40)
+            rows = json.loads(r.stdout or b"[]")
+        finally:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+        prev = None
+        for o in rows:
+            t = " ".join(str(o.get("t") or "").split())
+            if len(t) < 2 or re.fullmatch(r"[\d:.\s/apmAPM오전후]+", t) or o.get("y", 0) < 0.07:
+                continue
+            side = "RIGHT" if (o["x0"] + o["x1"]) / 2 > 0.55 or (o["x1"] > 0.9 and o["x0"] > 0.25) else "LEFT"
+            if prev and prev[0] == side and o["y"] - prev[2] < 0.035:      # 같은 말풍선의 다음 줄
+                prev[1] += " " + t
+                prev[2] = o["y"]
+            else:
+                prev = [side, t, o["y"]]
+                lines.append(prev)
+    return "\n".join("%s: %s" % (a, b[:400]) for a, b, _ in lines)[-5500:]
 
 
 def save_pair(rec):
@@ -593,13 +635,26 @@ def _report_run(rid, body):
             return ("SUGGESTED: " if t.get("sug") else "LEARNER: ") + one(t["text"])
         chat = "\n".join(line(t) for t in turns)
         chat = chat[-5500:]            # num_ctx 4096 에 들어가게(프롬프트 + 답 900 토큰)
+        shots = [b for b in (body.get("shots") or []) if isinstance(b, str) and 1000 < len(b) < 1600000][:3 if pro else 1]
+        images = None
+        if shots:       # 다른 메신저의 대화 캡처(2026-12-11): 유료 = Sonnet 이 그림을 직접 읽고, 무료 = 맥 Vision 이 읽은 글로
+            if pro and REPORT_TEACHER:
+                images, chat = shots, "(see the attached screenshot images)"
+            else:
+                chat = ocr_chat(shots, tcode, ncode)
+                if chat.count("RIGHT:") < 3:
+                    raise ValueError("too_few")
         prompt = REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)
+        if shots:
+            prompt += SHOT_NOTE.format(target=target)
         raw = None
         model = None
         if REPORT_TEACHER:
             try:
                 t0 = time.time()
-                raw, mname, usage = sonnet_report(prompt)
+                raw, mname, usage = sonnet_report(prompt, images)
+                if raw.get("error"):
+                    raise ValueError("too_few")
                 model = ("https://api.anthropic.com", mname)
                 rec = {"t": time.strftime("%Y-%m-%d %H:%M"), "target": tcode, "native": ncode, "level": str(body.get("level") or "")[:4],
                        "prompt": scrub(prompt), "teacher": raw, "teacher_model": mname, "usage": usage}
@@ -609,9 +664,13 @@ def _report_run(rid, body):
                         "output": json.dumps(raw, ensure_ascii=False), "tout": usage.get("output_tokens", 0),
                         "tin": usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) + usage.get("cache_read_input_tokens", 0)}, 20), daemon=True).start()
                 threading.Thread(target=_shadow_local, args=(scrub(prompt), rec), daemon=True).start()
+            except ValueError:
+                raise
             except Exception as e:
                 raw = None
                 sys.stderr.write("%s report: Sonnet 실패(%s) -> 로컬\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), e))
+                if images:
+                    raise RuntimeError("shot report needs the teacher model")
         for attempt in range(0 if raw is not None else 3):   # 고른 서버가 방금 죽었으면(연결 실패) 1분 빼 두고 다른 서버로 다시
             model, spot = pick_report(tcode)
             if model is None:
@@ -654,6 +713,8 @@ def _report_run(rid, body):
             raise RuntimeError("empty")
         REPORTS[rid].update(status="done", result=out, t=time.time())
         REPORT_AVG[0] = REPORT_AVG[0] * 0.8 + (time.time() - t_run) * 0.2
+    except ValueError as e:
+        REPORTS[rid].update(status="error", error="too_few" if str(e) == "too_few" else "ValueError", t=time.time())
     except Exception as e:
         REPORTS[rid].update(status="error", error=type(e).__name__, t=time.time())
     finally:
@@ -669,7 +730,7 @@ def report_start(body):
     # 직접 쓴 문장이 REPORT_MIN 개는 있어야 분석한다(사용자 지시 2026-11-26 "최소 10개는 분석해야 한다. 대화 10개를 묶어서 리포트 하나로")
     turns = [t for t in (body.get("turns") or []) if isinstance(t, dict) and t.get("mine") and not t.get("sug") and not t.get("old")
              and not t.get("tr") and str(t.get("text") or "").strip()]
-    if len(turns) < REPORT_MIN:
+    if len(turns) < REPORT_MIN and not body.get("shots"):
         raise ValueError("too few")
     now = time.time()
     for k in [k for k, v in REPORTS.items() if v["status"] in ("done", "error") and now - v["t"] > 86400]:
@@ -1152,7 +1213,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach"):
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length") or 0)
-        if n <= 0 or n > (MAX_AUDIO_BODY if self.path == "/v1/transcribe" else MAX_PHOTO_BODY if self.path in ("/v1/verify/photo", "/v1/face/detect") else MAX_BODY):
+        if n <= 0 or n > (MAX_AUDIO_BODY if self.path == "/v1/transcribe" else MAX_PHOTO_BODY if self.path in ("/v1/verify/photo", "/v1/face/detect", "/v1/report") else MAX_BODY):
             return self._send(413, {"error": "bad size"})
         if self.path in ("/v1/report", "/v1/report/get"):
             try:

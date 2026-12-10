@@ -1,3 +1,4 @@
+import 'services/reminder_service.dart';
 import 'package:flutter/material.dart';
 import 'l10n/tr.dart';
 import 'package:flutter/services.dart';
@@ -37,7 +38,11 @@ Future<void> main() async {
     account.init(),
     photoVerify.init(),
     pron.load(),
+    reminder.load(),
   ]);
+  // 30일 지난 대화 지우기 · 비고 7일 지난 방은 목록에서 빼기(2026-12-11)
+  final goneRooms = await chatMemory.purgeOld();
+  appState.dropMatchedBots([for (final k in goneRooms) if (k.startsWith('bot:')) k.substring(4)]);
   // 계정 만들기·등급 맞추기·지난 구매 확인은 화면을 막지 않고 뒤에서.
   account.refresh().then((_) {
     purchases.init();

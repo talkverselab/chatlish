@@ -1272,7 +1272,7 @@ class _ChatRoomState extends State<ChatRoom> {
     final i = _messages.indexOf(msg);
     if (i < 0) return;
     setState(() => _messages[i] =
-        ChatMessage(text: text, mine: true, time: msg.time, audioPath: path, audioSec: sec, translation: original, pron: pronScore, candidates: cands));
+        ChatMessage(text: text, mine: true, time: msg.time, audioPath: path, audioSec: sec, translation: original, pron: pronScore, candidates: cands, ts: msg.ts));
     _persist();
     if (text.isEmpty) return; // 말풍선에 "받아쓰지 못했어요" 가 보인다 — 답은 청하지 않는다
     _simulateReply();
@@ -1544,7 +1544,7 @@ class _ChatRoomState extends State<ChatRoom> {
       pron.add(PronItem(widget.myTarget, chosen, m.text, m.pron, DateTime.now().millisecondsSinceEpoch));
     }
     setState(() => _messages[i] = ChatMessage(
-        text: m.text, mine: true, time: m.time, audioPath: m.audioPath, audioSec: m.audioSec, translation: m.translation, pron: m.pron));
+        text: m.text, mine: true, time: m.time, audioPath: m.audioPath, audioSec: m.audioSec, translation: m.translation, pron: m.pron, ts: m.ts));
     _persist();
     if (chosen != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(

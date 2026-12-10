@@ -130,6 +130,14 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void dropMatchedBots(Iterable<String> ids) {
+    final before = matchedBots.length;
+    matchedBots.removeWhere(ids.contains);
+    if (matchedBots.length == before) return;
+    _save();
+    notifyListeners();
+  }
+
   void addMatchedBot(String id) {
     matchedBots
       ..remove(id)

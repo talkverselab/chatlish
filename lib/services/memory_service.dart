@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -118,6 +119,7 @@ class ChatMemory {
             audioPath: e['au'] as String?,
             audioSec: (e['as'] as num?)?.toInt() ?? 0,
             pron: (e['pr'] as num?)?.toInt() ?? 0,
+            ts: (e['ts'] as num?)?.toInt(),
           ),
       ];
       var cardUpTo = (m['cardUpTo'] as num?)?.toInt() ?? msgs.length;
@@ -147,6 +149,7 @@ class ChatMemory {
                 't': x.text,
                 'm': x.mine,
                 'at': x.time,
+                'ts': x.ts,
                 if (x.translation != null) 'tr': x.translation,
                 if (x.usedLevel != null) 'lv': x.usedLevel,
                 if (x.fromPersona) 'p': true,
@@ -156,6 +159,67 @@ class ChatMemory {
               }
           ],
         }));
+  }
+
+  static const keepDays = 30; // 메시지는 보낸 지 30일 뒤 지운다
+  static const roomGoneDays = 7; // 방이 비고 7일 뒤 방(매칭)도 지운다
+
+  /// 오래된 대화 정리(2026-12-11 사용자 "대화내용은 한달이 지나면 일단위로 삭제 · 모두 삭제된 뒤 일주일이 지나면 매칭도 사라지는것으로").
+  /// 앱을 켤 때 한 번 돈다. 돌려주는 값 = 방까지 사라진 키들(대화 목록에서 뺄 것).
+  Future<List<String>> purgeOld() async {
+    final p = _prefs;
+    final gone = <String>[];
+    if (p == null) return gone;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final cut = now - keepDays * 86400000;
+    for (final k in p.getKeys().where((k) => k.startsWith(_roomPrefix)).toList()) {
+      try {
+        final m = jsonDecode(p.getString(k) ?? '') as Map<String, dynamic>;
+        final msgs = ((m['messages'] as List?) ?? const []).cast<Map<String, dynamic>>();
+        var changed = false;
+        for (final e in msgs) {
+          if (e['ts'] == null) {
+            e['ts'] = now; // 시각이 없던 예전 메시지는 오늘부터 센다
+            changed = true;
+          }
+        }
+        final keep = [for (final e in msgs) if ((e['ts'] as num).toInt() >= cut) e];
+        final drop = msgs.length - keep.length;
+        if (drop > 0) {
+          for (final e in msgs) {
+            final au = e['au'];
+            if ((e['ts'] as num).toInt() < cut && au is String) {
+              try {
+                final f = File(au);
+                if (f.existsSync()) f.deleteSync();
+              } catch (_) {}
+            }
+          }
+          m['messages'] = keep;
+          m['cardUpTo'] = (((m['cardUpTo'] as num?)?.toInt() ?? 0) - drop).clamp(0, keep.length);
+          m['memUpTo'] = (((m['memUpTo'] as num?)?.toInt() ?? 0) - drop).clamp(0, keep.length);
+          changed = true;
+        }
+        if (keep.isEmpty) {
+          final emptyAt = (m['emptyAt'] as num?)?.toInt();
+          if (emptyAt == null) {
+            m['emptyAt'] = now;
+            changed = true;
+          } else if (emptyAt < now - roomGoneDays * 86400000) {
+            await p.remove(k);
+            final rk = k.substring(_roomPrefix.length);
+            summaries.remove(rk);
+            gone.add(rk);
+            continue;
+          }
+        }
+        if (changed) await p.setString(k, jsonEncode(m));
+      } catch (_) {
+        // 깨진 방은 건드리지 않는다
+      }
+    }
+    if (gone.isNotEmpty) _save();
+    return gone;
   }
 
   /// 저장된 방의 키 목록('bot:<id>' · 'persona:<id>') — 리포트가 대화를 모을 때 쓴다.

@@ -292,6 +292,8 @@ class ChatMessage {
   final int pron;
   /// 발음이 잘 안 들렸을 때 "이 문장을 말하신 건가요?" 후보(고르면 비운다).
   final List<String> candidates;
+  /// 보낸 시각(epoch ms) — 30일 지난 메시지를 지우는 데 쓴다(2026-12-11). 예전에 저장된 메시지는 처음 읽을 때의 시각을 받는다.
+  final int ts;
   ChatMessage({
     required this.text,
     required this.mine,
@@ -304,7 +306,8 @@ class ChatMessage {
     this.pending = false,
     this.pron = 0,
     this.candidates = const [],
-  });
+    int? ts,
+  }) : ts = ts ?? DateTime.now().millisecondsSinceEpoch;
 }
 
 class PromptCard {

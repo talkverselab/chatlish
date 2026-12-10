@@ -30,7 +30,7 @@ def text():
         if loc not in gl: ok(*asc.iris('POST','/subscriptionGroupLocalizations',{'data':{'type':'subscriptionGroupLocalizations','attributes':{'name':'chatlish+','locale':loc},'relationships':{'subscriptionGroup':{'data':{'type':'subscriptionGroups','id':GROUP}}}}}),f'{loc} group')
         for sub,key in SUBS.items():
             if loc not in sl[sub]: ok(*asc.iris('POST','/subscriptionLocalizations',{'data':{'type':'subscriptionLocalizations','attributes':{'name':st[key],'description':st['sub_description'],'locale':loc},'relationships':{'subscription':{'data':{'type':'subscriptions','id':sub}}}}}),f'{loc} sub {key}')
-ORDER=['04_friend_chat','05_friend_chat_translation','06_ai_suggestion','07_coach_lesson','02_learn','xa_report','03_friend_profile','01_welcome']
+ORDER=['04_friend_chat','05_friend_chat_translation','06_ai_suggestion','07_coach_lesson','02_learn','03_friend_profile','01_welcome']
 SETS={'APP_IPHONE_67':'iphone','APP_IPAD_PRO_3GEN_129':'ipad'}
 def put(ops,path):
     data=open(path,'rb').read()

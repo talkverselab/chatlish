@@ -64,15 +64,45 @@ class ReportService extends ChangeNotifier {
 
   String _key(String lang) => 'conv_report_v1_$lang';
 
-  ConversationReport? saved(String lang) {
-    final raw = _prefs?.getString(_key(lang));
-    if (raw == null) return null;
-    try {
-      final m = jsonDecode(raw) as Map<String, dynamic>;
-      return ConversationReport((m['r'] as Map).cast<String, dynamic>(), DateTime.parse(m['at'] as String));
-    } catch (_) {
-      return null;
+  /// 리포트 기록(2026-12-11 사용자 "보고서는 3달을 저장하자"): 언어마다 최근 것부터, 90일 지난 것은 뺀다.
+  static const keepDays = 90;
+  String _histKey(String lang) => 'conv_reports_v2_$lang';
+
+  List<ConversationReport> history(String lang) {
+    final p = _prefs;
+    if (p == null) return const [];
+    final out = <ConversationReport>[];
+    final cut = DateTime.now().subtract(const Duration(days: keepDays));
+    for (final raw in [...(p.getStringList(_histKey(lang)) ?? const <String>[]), if (p.getString(_key(lang)) != null) p.getString(_key(lang))!]) {
+      try {
+        final m = jsonDecode(raw) as Map<String, dynamic>;
+        final at = DateTime.parse(m['at'] as String);
+        if (at.isBefore(cut) || out.any((r) => r.at == at)) continue;
+        out.add(ConversationReport((m['r'] as Map).cast<String, dynamic>(), at));
+      } catch (_) {}
     }
+    out.sort((a, b) => b.at.compareTo(a.at));
+    return out;
+  }
+
+  Future<void> _addHistory(String lang, String raw) async {
+    final p = _prefs;
+    if (p == null) return;
+    final cut = DateTime.now().subtract(const Duration(days: keepDays));
+    final keep = <String>[raw];
+    for (final old in [...(p.getStringList(_histKey(lang)) ?? const <String>[]), if (p.getString(_key(lang)) != null) p.getString(_key(lang))!]) {
+      try {
+        final at = DateTime.parse((jsonDecode(old) as Map)['at'] as String);
+        if (!at.isBefore(cut) && !keep.contains(old)) keep.add(old);
+      } catch (_) {}
+    }
+    await p.setStringList(_histKey(lang), keep);
+    await p.remove(_key(lang)); // 예전 한 장짜리 자리는 기록으로 옮겼다
+  }
+
+  ConversationReport? saved(String lang) {
+    final h = history(lang);
+    return h.isEmpty ? null : h.first;
   }
 
   // 문장 식별자: 방 + 시각 + 글(같은 방에서 같은 시각에 같은 글을 두 번 보낸 경우만 겹친다)
@@ -225,13 +255,14 @@ class ReportService extends ChangeNotifier {
     if (!running && _pending(lang) != null) await generate(lang);
   }
 
-  Future<void> generate(String lang) async {
+  /// [shots] = 다른 메신저 대화 캡처(JPEG base64). 주면 우리 앱의 대화 대신 그 캡처로 리포트를 만든다(2026-12-11 — 무료 1장·유료 3장까지).
+  Future<void> generate(String lang, {List<String>? shots}) async {
     if (running) return;
     await init();
     var pend = _pending(lang);
     if (pend == null && needsUpgrade(lang)) return; // 화면에서 Pro 안내를 띄운다
-    final (turns, ids) = pend == null ? nextBatch(lang) : (const <Map<String, dynamic>>[], const <String>[]);
-    if (pend == null && ids.length < minTurns) {
+    final (turns, ids) = pend == null && shots == null ? nextBatch(lang) : (const <Map<String, dynamic>>[], const <String>[]);
+    if (pend == null && shots == null && ids.length < minTurns) {
       error = tr('직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)',
           'Write $minTurns sentences of your own (3+ words each) to get a report. You have ${ids.length} so far.',
           ja: '自分で書いた文（3語以上）が$minTurns個たまると作れます（今${ids.length}個）',
@@ -252,8 +283,9 @@ class ReportService extends ChangeNotifier {
           'level': appState.level,
           'pro': progress.tier.atLeast(Tier.pro),
           'turns': turns,
+          if (shots != null) 'shots': shots,
           'tz': DateTime.now().timeZoneOffset.inMinutes, // 서버가 '오늘'을 내 날짜로 센다
-        }, timeout: const Duration(seconds: 20));
+        }, timeout: Duration(seconds: shots == null ? 20 : 60));
         final id = '${start['id'] ?? ''}';
         if (id.isEmpty) throw StateError('no id');
         pend = (id, DateTime.now());
@@ -283,8 +315,7 @@ class ReportService extends ChangeNotifier {
         }
         if (st == 'done' && g!['result'] is Map) {
           if (wasQueued || elapsed > 45) arrived = true; // 기다리게 한 리포트만 도착을 알린다
-          await _prefs?.setString(_key(lang),
-              jsonEncode({'at': DateTime.now().toIso8601String(), 'r': g['result']}));
+          await _addHistory(lang, jsonEncode({'at': DateTime.now().toIso8601String(), 'r': g['result']}));
           await _markSeen(_pendingIds(lang)); // 이번에 분석한 문장은 다음 리포트에 다시 쓰지 않는다
           await _prefs?.remove(_pendingKey(lang));
           break;
@@ -302,6 +333,13 @@ class ReportService extends ChangeNotifier {
       error = tr('서버에서 끝나지 않았어요 — 다시 만들어 주세요', 'The report didn’t finish. Please try again.',
           ja: 'サーバーで完了しませんでした。もう一度作成してください', zh: '服务器没有完成，请重新生成', tw: '伺服器沒有完成，請重新產生');
     } catch (e) {
+      if ('$e'.contains('too_few')) {
+        error = tr('캡처에서 내가 쓴 문장을 3개 이상 찾지 못했어요', 'Couldn’t find 3 of your own sentences in the screenshot', ja: 'スクリーンショットから自分の文を3つ見つけられませんでした', zh: '在截图中没有找到 3 句你自己写的话', tw: '在截圖中沒有找到 3 句你自己寫的話', x: {'ar': 'لم نجد 3 جمل كتبتها أنت في لقطة الشاشة', 'de': 'Im Screenshot wurden keine 3 eigenen Sätze gefunden', 'el': 'Δεν βρέθηκαν 3 δικές σου προτάσεις στο στιγμιότυπο', 'es': 'No encontramos 3 frases tuyas en la captura', 'fa': '۳ جملهٔ نوشتهٔ خودتان در اسکرین‌شات پیدا نشد', 'fil': 'Walang nakitang 3 sarili mong pangungusap sa screenshot', 'fr': 'Nous n’avons pas trouvé 3 de vos phrases dans la capture', 'hi': 'स्क्रीनशॉट में आपके लिखे 3 वाक्य नहीं मिले', 'hu': 'A képernyőképen nem találtunk 3 saját mondatot', 'id': 'Tidak ditemukan 3 kalimat Anda sendiri di tangkapan layar', 'it': 'Non abbiamo trovato 3 tue frasi nello screenshot', 'pl': 'Nie znaleziono 3 Twoich zdań na zrzucie ekranu', 'pt': 'Não encontramos 3 frases suas na captura', 'ru': 'На скриншоте не нашлось 3 ваших фраз', 'th': 'ไม่พบประโยคของคุณ 3 ประโยคในภาพหน้าจอ', 'tr': 'Ekran görüntüsünde size ait 3 cümle bulunamadı', 'vi': 'Không tìm thấy 3 câu của bạn trong ảnh chụp màn hình'});
+        running = false;
+        queued = false;
+        notifyListeners();
+        return;
+      }
       final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
       if (m?.group(1) == '402') {
         // 서버가 센 오늘 무료분을 이미 썼다(다른 폰·재설치 포함) — 화면이 Pro 안내를 띄운다.
