@@ -9,7 +9,7 @@ PC 의 Ollama 는 무인증이라 직접 내놓지 않는다. 이 게이트웨�
 환경변수: CHATLISH_LLM_KEY(필수) · LLM_UPSTREAM(주력 GB10) · LLM_BACKUP_UPSTREAM(보조 2060) · LLM_MODEL · LLM_BACKUP_MODEL
           · TR_MODEL · TR_BACKUP_MODEL · LLM_PORT(기본 8791) · LLM_MAX_CONCURRENCY(기본 6)
 """
-import hmac, json, os, re, sys, threading, time, urllib.request
+import hmac, json, os, re, sys, threading, time, urllib.error, urllib.request
 import lookup
 import teach  # 파서 라우팅·룩업 수집(같은 폴더 lookup.py)
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -94,33 +94,87 @@ CARD_PROMPT = ("From this {target} practice chat, pick at most {n} expressions a
   "Return only JSON: {{\"cards\":[{{\"front\":\"\",\"back\":\"\",\"example\":\"\"}}]}}\n\nCHAT:\n{chat}")
 
 
+# ---- Claude API 키 두 개 + 사용량(2026-12-10) ----
+# 주 키(ANTHROPIC_API_KEY)로 쓴 돈이 예산의 80% 를 넘으면 둘째 키(Doppler ANTHROPIC_API_KEY_JHAHA)로 넘어간다.
+# 어느 키를 쓸지와 쓴 양은 Worker(D1 cl_api_spend, talkverse-uk src/apispend.js)가 한 곳에서 센다 — 1분마다 묻고, 부를 때마다 알린다.
+SPEND_URL = os.environ.get("SPEND_URL", "https://talkverse.uk/api/people/admin/")
+_SLOT = {"slot": "a", "at": 0.0}
+
+
+def _spend_post(action, body, timeout=8):
+    req = urllib.request.Request(SPEND_URL + action, json.dumps(body).encode(), {
+        "content-type": "application/json", "authorization": "Bearer " + os.environ.get("CHATLISH_LLM_KEY", ""), "user-agent": "chatlish-gateway"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def _slot():
+    if time.time() - _SLOT["at"] > 60:
+        _SLOT["at"] = time.time()
+        try:
+            _SLOT["slot"] = "b" if _spend_post("apispend-state", {}).get("slot") == "b" else "a"
+        except Exception:
+            pass
+    return _SLOT["slot"]
+
+
+def _akey(slot):
+    return os.environ.get("ANTHROPIC_API_KEY_JHAHA" if slot == "b" else "ANTHROPIC_API_KEY", "")
+
+
+def anthropic_call(payload, timeout=30):
+    """Claude 를 부른다. 고른 키가 인증·잔액·한도 오류를 내면 다른 키로 한 번 더. 쓴 토큰은 뒤에서 Worker 에 알린다."""
+    slot = _slot()
+    if not _akey(slot):
+        slot = "b" if slot == "a" else "a"
+    if not _akey(slot):
+        raise RuntimeError("no anthropic key")
+    data = json.dumps(payload).encode()
+    last = None
+    for s in (slot, "b" if slot == "a" else "a"):
+        key = _akey(s)
+        if not key:
+            continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", data, {
+                    "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=timeout) as r:
+                d = json.load(r)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (401, 402, 403, 429) or (e.code == 400 and b"credit" in (e.read() or b"")):
+                continue
+            raise
+        u = d.get("usage") or {}
+        rec = {"slot": s, "model": payload.get("model"), "tout": u.get("output_tokens", 0),
+               "tin": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)}
+        threading.Thread(target=lambda: _try(_spend_post, "apispend-add", rec), daemon=True).start()
+        return d
+    raise last or RuntimeError("no anthropic key")
+
+
+def _try(fn, *a):
+    try:
+        fn(*a)
+    except Exception:
+        pass
+
+
+
 def haiku(system, user, max_tokens=1200, timeout=30):
     """Claude Haiku 5.5 (2026-12-04 사용자 "처음부터 Haiku로 맡기고 돌리고 GB10에 번역모델은 지우자" — 번역·카드 추출은 Haiku).
     표준 라이브러리만 쓰는 게이트웨이라 SDK 대신 HTTP 로 부른다. Haiku 5.5 는 temperature 를 받지 않는다."""
-    key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not key:
-        raise RuntimeError("no anthropic key")
-    req = json.dumps({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
-                      "system": system, "messages": [{"role": "user", "content": user}]}).encode()
-    with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", req, {
-            "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=timeout) as r:
-        d = json.load(r)
+    d = anthropic_call({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
+                        "system": system, "messages": [{"role": "user", "content": user}]}, timeout)
     return "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").strip()
 
 
 def haiku_chat(system, messages, max_tokens=120, timeout=20):
     """로컬 대화 모델이 없거나 꽉 찼을 때의 대화 예비(2026-12-08). 게이트웨이가 붙인 코치 단원·연습 초점이 그대로 들어간다."""
-    key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not key:
-        raise RuntimeError("no anthropic key")
     msgs = [{"role": m["role"], "content": m["content"] or "."} for m in messages]
     if msgs and msgs[0]["role"] != "user":   # 봇 첫인사로 시작하는 방 — 첫 메시지는 user 여야 한다
         msgs.insert(0, {"role": "user", "content": "(The chat begins.)"})
-    req = json.dumps({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
-                      "system": system, "messages": msgs}).encode()
-    with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", req, {
-            "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=timeout) as r:
-        d = json.load(r)
+    d = anthropic_call({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
+                        "system": system, "messages": msgs}, timeout)
     return " ".join("".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").split())
 
 
@@ -458,14 +512,8 @@ def scrub(t):
 
 
 def sonnet_report(prompt):
-    key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not key:
-        raise RuntimeError("no anthropic key")
-    req = json.dumps({"model": REPORT_TEACHER_MODEL, "max_tokens": 4000, "output_config": {"effort": "medium"},
-                      "messages": [{"role": "user", "content": prompt + "\n\nReturn only the JSON object, no other text."}]}).encode()
-    with urllib.request.urlopen(urllib.request.Request("https://api.anthropic.com/v1/messages", req, {
-            "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"}), timeout=180) as r:
-        d = json.load(r)
+    d = anthropic_call({"model": REPORT_TEACHER_MODEL, "max_tokens": 4000, "output_config": {"effort": "medium"},
+                        "messages": [{"role": "user", "content": prompt + "\n\nReturn only the JSON object, no other text."}]}, 180)
     if d.get("stop_reason") == "max_tokens":
         raise RuntimeError("report cut off")
     text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
