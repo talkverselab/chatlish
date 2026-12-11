@@ -112,16 +112,17 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
-      padding: const EdgeInsets.fromLTRB(12, 7, 10, 4),
+      padding: const EdgeInsets.fromLTRB(14, 10, 12, 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
-              const Icon(Icons.stairs_rounded, size: 13, color: AppColors.teal),
-              const SizedBox(width: 5),
-              Text(tr('표현 사다리', 'Expression ladder', ja: '表現ラダー', zh: '表达阶梯', tw: '表達階梯'),
-                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.teal, letterSpacing: 0.2)),
+              const Icon(Icons.auto_awesome_rounded, size: 18, color: AppColors.teal),
+              const SizedBox(width: 6),
+              Text(tr('추천 문장', 'Suggested replies', ja: 'おすすめの文', zh: '推荐句子', tw: '推薦句子',
+                      /*L10N*/ x: {'ar': 'جمل مقترحة', 'de': 'Satzvorschläge', 'el': 'Προτεινόμενες προτάσεις', 'es': 'Frases sugeridas', 'fa': 'جمله‌های پیشنهادی', 'fil': 'Mga mungkahing pangungusap', 'fr': 'Phrases suggérées', 'hi': 'सुझाए गए वाक्य', 'hu': 'Javasolt mondatok', 'id': 'Kalimat saran', 'it': 'Frasi suggerite', 'pl': 'Proponowane zdania', 'pt': 'Frases sugeridas', 'ru': 'Предлагаемые фразы', 'th': 'ประโยคแนะนำ', 'tr': 'Önerilen cümleler', 'vi': 'Câu gợi ý'} /*END*/),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.teal, letterSpacing: 0.1)),
               const SizedBox(width: 6),
               Expanded(
                 child: AnimatedSwitcher(
@@ -134,7 +135,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
                       key: ValueKey(widget.suggestion.intent),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w500, color: AppColors.inkFaint)),
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AppColors.inkFaint)),
                 ),
               ),
               if (widget.registerSupported && widget.onToggleRegister != null) _registerToggle(),
@@ -165,10 +166,10 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(polite ? Icons.workspace_premium_outlined : Icons.tag_faces_outlined,
-                size: 12, color: AppColors.tealDeep),
+                size: 14, color: AppColors.tealDeep),
             const SizedBox(width: 3),
             Text(polite ? tr('존대', 'Polite', ja: '丁寧語', zh: '敬语', tw: '敬語') : tr('반말', 'Casual', ja: 'タメ口', zh: '随意', tw: '隨意'),
-                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.tealDeep)),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.tealDeep)),
           ],
         ),
       ),
@@ -178,7 +179,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
   Widget _tiny(IconData icon, VoidCallback onTap) => GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        child: Padding(padding: const EdgeInsets.all(3), child: Icon(icon, size: 16, color: AppColors.inkFaint)),
+        child: Padding(padding: const EdgeInsets.all(5), child: Icon(icon, size: 22, color: AppColors.inkFaint)),
       );
 
   Widget _row(LadderRung rung, int index) {
@@ -198,7 +199,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
             decoration: BoxDecoration(
               color: next ? AppColors.tealSoft : AppColors.surfaceAlt,
               borderRadius: BorderRadius.circular(12),
@@ -210,21 +211,24 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(color: rung.color.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(6)),
-                      child: Text(rung.level, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: rung.color)),
+                      child: Text(rung.level, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: rung.color)),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 240),
+                        layoutBuilder: (cur, prev) => Stack(
+                            alignment: AlignmentDirectional.centerStart,
+                            children: [...prev, if (cur != null) cur]),
                         child: Text(rung.text,
                             key: ValueKey(rung.text),
-                            maxLines: 1,
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                                fontSize: 13,
-                                height: 1.25,
+                                fontSize: 17,
+                                height: 1.3,
                                 fontWeight: FontWeight.w600,
                                 color: locked ? AppColors.inkFaint : AppColors.ink,
                                 letterSpacing: -0.1)),
@@ -239,7 +243,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: const Text('Pro',
-                            style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: AppColors.purple)),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.purple)),
                       ),
                       const SizedBox(width: 5),
                     ],
@@ -247,7 +251,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
                         locked
                             ? Icons.lock_rounded
                             : (next ? Icons.arrow_upward_rounded : Icons.north_east_rounded),
-                        size: 15,
+                        size: 20,
                         color: locked
                             ? AppColors.purple
                             : (next ? AppColors.teal : AppColors.inkFaint)),
@@ -256,16 +260,16 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
                 // Reading aid (furigana / pinyin / RTGS / romaja) for non-Latin scripts.
                 if (rung.reading != null && rung.reading!.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(left: 38, top: 2),
+                    padding: const EdgeInsets.only(left: 44, top: 3),
                     child: Text(rung.reading!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 10.5, height: 1.1, color: AppColors.inkFaint, fontStyle: FontStyle.italic)),
+                        style: const TextStyle(fontSize: 13, height: 1.2, color: AppColors.inkFaint, fontStyle: FontStyle.italic)),
                   ),
                 // Delta tags — *why* this rung is a step up (shown on the +1 rung).
                 if (next && rung.delta.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(left: 38, top: 4),
+                    padding: const EdgeInsets.only(left: 44, top: 5),
                     child: Wrap(
                       spacing: 4,
                       runSpacing: 3,
@@ -287,7 +291,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
           borderRadius: BorderRadius.circular(5),
         ),
         child: Text(label,
-            style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: AppColors.tealDeep)),
+            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.tealDeep)),
       );
 
   @override

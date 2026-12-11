@@ -13,6 +13,7 @@ import '../chat/chats_screen.dart';
 import '../profile/profile_screen.dart';
 import '../chat/chat_room.dart';
 import '../../state/app_state.dart';
+import '../tutorial/tutorial_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key, this.initialIndex = 0, this.openPersonaChat = false});
@@ -37,7 +38,11 @@ class _MainShellState extends State<MainShell> {
     people.addListener(_onPeople);
     account.addListener(_onPeople);
     if (widget.openPersonaChat) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _openPersonaChat());
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        // 처음이면 사용 방법(튜토리얼)부터 보여 주고 대화방을 연다.
+        if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context);
+        if (mounted) _openPersonaChat();
+      });
     }
   }
 

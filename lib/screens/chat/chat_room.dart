@@ -436,7 +436,7 @@ class _ChatRoomState extends State<ChatRoom> {
   }
 
   /// Tapping a ladder rung fills the composer (user stays in control), tags the
-  /// chosen register, and collapses the panel. Free 티어의 B1 이상 룽은
+  /// chosen register, and collapses the panel. Free 티어의 B2 이상 룽은
   /// 업그레이드 트리거로 연결 (메모 09 Trigger 4).
   void _useRung(LadderRung rung) {
     if (progress.rungLocked(rung.level)) {
@@ -1679,8 +1679,8 @@ class _SparkleButtonState extends State<_SparkleButton> with SingleTickerProvide
           builder: (context, _) {
             final glow = 0.5 + 0.5 * _c.value;
             return Container(
-              width: 30,
-              height: 30,
+              width: 38,
+              height: 38,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: widget.active
@@ -1698,7 +1698,7 @@ class _SparkleButtonState extends State<_SparkleButton> with SingleTickerProvide
               child: Icon(
                 widget.active ? Icons.keyboard_arrow_down_rounded : Icons.auto_awesome_rounded,
                 color: Colors.white,
-                size: 17,
+                size: 22,
               ),
             );
           },

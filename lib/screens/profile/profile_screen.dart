@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/tr.dart';
 import '../../services/reminder_service.dart';
+import '../tutorial/tutorial_screen.dart';
 import '../../services/account_service.dart';
 
 import '../../models/models.dart';
@@ -84,13 +85,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () => _pickReminder(context),
               ),
             ),
+            _divider(),
+            _prefRow(context, tutorialRowLabel(), '', onTap: () => TutorialScreen.open(context)),
 
             const SizedBox(height: 26),
 
             _sectionHeader(tr('구독', 'Subscription', ja: 'サブスクリプション', zh: '订阅', tw: '訂閱')),
             _upgradeCard(context),
             const SizedBox(height: 4),
-            _lockedRow(context, tr('AI 추천 문장 B1·B2', 'AI suggested sentences B1·B2', ja: 'AIおすすめ文 B1·B2', zh: 'AI推荐句子 B1·B2', tw: 'AI 推薦句子 B1·B2'), tr('전 레벨 잠금 해제', 'All levels unlocked', ja: '全レベル解放', zh: '解锁全部级别', tw: '解鎖全部等級'), unlockAt: Tier.pro),
+            _lockedRow(context, tr('AI 추천 문장 B2', 'AI suggested sentences B2', ja: 'AIおすすめ文 B2', zh: 'AI推荐句子 B2', tw: 'AI 推薦句子 B2', /*L10N*/ x: {'ar': 'جمل يقترحها AI بمستوى B2', 'de': 'AI-Satzvorschläge auf B2', 'el': 'Προτάσεις AI επιπέδου B2', 'es': 'Frases sugeridas por AI de nivel B2', 'fa': 'جمله‌های پیشنهادی AI در سطح B2', 'fil': 'Mga mungkahing pangungusap ng AI sa B2', 'fr': 'Phrases suggérées par l’AI niveau B2', 'hi': 'B2 स्तर के AI सुझाए वाक्य', 'hu': 'AI-javasolt mondatok B2 szinten', 'id': 'Kalimat saran AI level B2', 'it': 'Frasi suggerite dall’AI di livello B2', 'pl': 'Podpowiedzi AI na poziomie B2', 'pt': 'Frases sugeridas pela AI no nível B2', 'ru': 'Подсказки AI уровня B2', 'th': 'ประโยคแนะนำจาก AI ระดับ B2', 'tr': 'B2 düzeyinde AI cümle önerileri', 'vi': 'Câu gợi ý AI trình độ B2'} /*END*/), tr('전 레벨 잠금 해제', 'All levels unlocked', ja: '全レベル解放', zh: '解锁全部级别', tw: '解鎖全部等級'), unlockAt: Tier.pro),
             _divider(),
             _lockedRow(context, tr('대화 리포트', 'Conversation reports', ja: '会話レポート', zh: '对话报告', tw: '對話報告'), tr('무제한 · 약점 전체', 'Unlimited · all weak points', ja: '無制限 · 弱点すべて', zh: '无限次 · 全部弱点', tw: '無限次 · 全部弱點'), unlockAt: Tier.pro),
             const SizedBox(height: 26),

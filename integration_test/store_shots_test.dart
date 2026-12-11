@@ -99,6 +99,15 @@ void main() {
     await shot('x3_onboarding_partner');
     await tap(find.text(tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')), last: true);
     await idle(2000);
+    // 처음 사용 방법(튜토리얼): 둘째 장(추천 문장)을 찍고 건너뛴다.
+    final tutNext = find.byKey(const ValueKey('tutorial_next'));
+    if (await waitFor(tutNext)) {
+      await tap(tutNext);
+      await idle(800);
+      await shot('x0_tutorial_ladder');
+      await tap(find.byKey(const ValueKey('tutorial_skip')));
+      await idle(2000);
+    }
 
     final back = find.byIcon(Icons.arrow_back_ios_new_rounded);
     Future<void> leaveRoom() async {

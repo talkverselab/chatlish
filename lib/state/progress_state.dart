@@ -149,11 +149,11 @@ class ProgressState extends ChangeNotifier {
     return pts;
   }
 
-  /// 메모 09 Trigger 4 — 무료 티어는 B1 이상(B1·B2·B2+) 표현 잠금. 2026-11-26 사용자 지시 "b1도 구독으로 돌려"(그 전에는 B2 부터).
+  /// 메모 09 Trigger 4 — 무료 티어는 B2 이상(B2·B2+) 표현 잠금. 2026-12-11 사용자 "AI 사다리가 제일 중요한데 예시문장은 2개까지는 풀자" — 무료는 A2·B1 두 줄(11-26 의 "b1도 구독으로"를 되돌림).
   bool rungLocked(String level) {
     if (tier != Tier.free) return false;
     final base = level.split('-').first;
-    return base == 'B1' || base == 'B2' || base == 'B2+';
+    return base == 'B2' || base == 'B2+';
   }
 
   void upgrade(Tier t) {
