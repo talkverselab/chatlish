@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../data/bot_repository.dart';
+import '../../data/persona_tags.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
@@ -15,6 +16,7 @@ import '../../widgets/ui_kit.dart';
 import '../discover/discover_screen.dart' show botChatRoom;
 import '../flashcards/flashcard_screen.dart';
 import '../profile/report_screen.dart';
+import '../search/bot_search_screen.dart';
 
 /// 첫 번째 탭 — 학습 홈(2026-11-27). 예전의 넘기는 카드 덱(AI 매칭) 자리.
 /// 코치 수업 · 복습 · 리포트 · AI 대화 연습 상대를 목록으로 고른다. 넘기기·매칭·하루 한도는 없다.
@@ -75,48 +77,8 @@ class _LearnScreenState extends State<LearnScreen> {
   }
 
   Future<void> _preview(Bot bot) async {
-    final go = await showModalBottomSheet<bool>(
-      context: context,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              _avatar(bot, 54),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(bot.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
-                  const SizedBox(height: 4),
-                  Tag(text: bot.subtitle, color: AppColors.teal),
-                ]),
-              ),
-            ]),
-            const SizedBox(height: 14),
-            if (bot.isCoach && bot.intro.isNotEmpty)
-              Text(bot.intro, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.ink))
-            else if (!bot.isCoach)
-              Text([bot.job, ...bot.hobbies].where((s) => s.isNotEmpty).join(' · '),
-                  style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.ink)),
-            const SizedBox(height: 10),
-            Text('"${bot.opener}"', style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.inkSoft)),
-            const SizedBox(height: 10),
-            Text(tr('AI 가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', 'You\'ll be chatting with an AI, not a real person.',
-                ja: '会話の相手はAIです。実在の人ではありません。',
-                zh: '和你聊天的是 AI，不是真人。',
-                tw: '和你聊天的是 AI，不是真人。'), style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
-            const SizedBox(height: 16),
-            GradientButton(label: bot.isCoach ? tr('수업 시작', 'Start lesson', ja: 'レッスン開始', zh: '开始上课', tw: '開始上課') : tr('대화 연습 시작', 'Start chatting',
-                ja: '会話練習を始める',
-                zh: '开始对话练习',
-                tw: '開始對話練習'), onTap: () => Navigator.pop(ctx, true)),
-          ]),
-        ),
-      ),
-    );
-    if (go == true && mounted) _open(bot);
+    final go = await showBotPreview(context, bot);
+    if (go && mounted) _open(bot);
   }
 
   Widget _avatar(Bot bot, double size) => BotAvatar(botId: bot.id, size: size, radius: size * 0.3);
@@ -141,6 +103,11 @@ class _LearnScreenState extends State<LearnScreen> {
             Text(lang.native, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(width: 8),
             Tag(text: appState.level, color: AppColors.teal),
+            IconButton(
+              key: const Key('learn_search'),
+              onPressed: () => openScreen(context, (_) => const BotSearchScreen()).then((_) => _changed()),
+              icon: const Icon(Icons.search_rounded, color: AppColors.ink),
+            ),
           ]),
           const SizedBox(height: 18),
           Text(tr('오늘의 학습', 'Today', ja: '今日の学習', zh: '今日学习', tw: '今日學習'), style: Theme.of(context).textTheme.headlineSmall),
@@ -238,7 +205,7 @@ class _LearnScreenState extends State<LearnScreen> {
 
   Widget _row(Bot b) {
     final started = appState.matchedBots.contains(b.id);
-    final sub = b.isCoach ? b.intro : [b.mbti, b.job, ...b.hobbies.take(1)].where((s) => s.isNotEmpty).join(' · ');
+    final sub = b.isCoach ? b.intro : [b.mbti, b.job, ...PersonaTags.labelsOf(b).take(2).map((t) => '#$t')].where((s) => s.isNotEmpty).join(' · ');
     return Tappable(
       scale: 0.99,
       onTap: () => started ? _open(b) : _preview(b),
@@ -269,4 +236,56 @@ class _LearnScreenState extends State<LearnScreen> {
       ),
     );
   }
+}
+
+/// AI 친구·코치 미리 보기 시트 — 학습 탭과 검색 화면이 같이 쓴다. 시작을 누르면 true.
+Future<bool> showBotPreview(BuildContext context, Bot bot) async {
+  final go = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              BotAvatar(botId: bot.id, size: 54, radius: 16),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(bot.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                  const SizedBox(height: 4),
+                  Tag(text: bot.subtitle, color: AppColors.teal),
+                ]),
+              ),
+            ]),
+            const SizedBox(height: 14),
+            if (bot.isCoach && bot.intro.isNotEmpty)
+              Text(bot.intro, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.ink))
+            else if (!bot.isCoach)
+              Text([bot.job, ...bot.hobbies].where((s) => s.isNotEmpty).join(' · '),
+                  style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.ink)),
+            if (!bot.isCoach && PersonaTags.of(bot.id).isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final t in PersonaTags.labelsOf(bot)) Tag(text: '#$t', color: AppColors.coral),
+              ]),
+            ],
+            const SizedBox(height: 10),
+            Text('"${bot.opener}"', style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.inkSoft)),
+            const SizedBox(height: 10),
+            Text(tr('AI 가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', 'You\'ll be chatting with an AI, not a real person.',
+                ja: '会話の相手はAIです。実在の人ではありません。',
+                zh: '和你聊天的是 AI，不是真人。',
+                tw: '和你聊天的是 AI，不是真人。'), style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
+            const SizedBox(height: 16),
+            GradientButton(label: bot.isCoach ? tr('수업 시작', 'Start lesson', ja: 'レッスン開始', zh: '开始上课', tw: '開始上課') : tr('대화 연습 시작', 'Start chatting',
+                ja: '会話練習を始める',
+                zh: '开始对话练习',
+                tw: '開始對話練習'), onTap: () => Navigator.pop(ctx, true)),
+          ]),
+        ),
+      ),
+    );
+  return go == true;
 }

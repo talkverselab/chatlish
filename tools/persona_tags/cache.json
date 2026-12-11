@@ -1,0 +1,14758 @@
+{
+"AI researcher": [
+"tech",
+"science"
+],
+"Aquarellmalerei": [
+"art"
+],
+"Arthouse-Filme": [
+"movies"
+],
+"Astronomie": [
+"science"
+],
+"BTT": [
+"sports"
+],
+"Backen": [
+"food"
+],
+"Barista und Musiker": [
+"food",
+"music"
+],
+"Basketball": [
+"sports"
+],
+"Bioinformatikerin": [
+"science",
+"tech"
+],
+"Bouldern": [
+"sports"
+],
+"Brunchen": [
+"food"
+],
+"Buchhändler": [
+"books"
+],
+"Chorsingen": [
+"music"
+],
+"Crossfit": [
+"sports",
+"health"
+],
+"DIY": [
+"art"
+],
+"DJ-zés": [
+"music"
+],
+"DJing": [
+"music"
+],
+"Debattieren": [
+"education"
+],
+"Ehrenamt im Tierheim": [
+"animals",
+"social"
+],
+"Erzieherin": [
+"education"
+],
+"Eventmanager": [
+"business",
+"social"
+],
+"Feiern gehen": [
+"social"
+],
+"Festivals": [
+"music",
+"social"
+],
+"Finanzbuchhalterin": [
+"business"
+],
+"Fitnesstrainer": [
+"health",
+"sports"
+],
+"Flohmärkte": [
+"fashion"
+],
+"Fotograf": [
+"photo"
+],
+"Fotografie": [
+"photo"
+],
+"French films": [
+"movies"
+],
+"Fußball": [
+"sports"
+],
+"Gedichteschreiben": [
+"books"
+],
+"Gitarrespielen": [
+"music"
+],
+"Grillen": [
+"food"
+],
+"Grundschullehrerin": [
+"education"
+],
+"Gründerin": [
+"business"
+],
+"Gymnasiallehrer": [
+"education"
+],
+"Gärtnern": [
+"outdoor"
+],
+"HR manager": [
+"business"
+],
+"HR officer": [
+"business"
+],
+"HR-menedzser": [
+"business"
+],
+"Heimwerken": [
+"art"
+],
+"Hotelmanagerin": [
+"business",
+"travel"
+],
+"Illustratorin": [
+"art"
+],
+"Immobilienmaklerin": [
+"business"
+],
+"Improtheater": [
+"movies"
+],
+"Karaoke": [
+"music"
+],
+"Karneval": [
+"social"
+],
+"Keramikerin": [
+"art"
+],
+"Kickboxen": [
+"sports"
+],
+"Kitesurfen": [
+"sports",
+"outdoor"
+],
+"Kochen": [
+"food"
+],
+"Konzerte": [
+"music"
+],
+"Krankenpfleger": [
+"health"
+],
+"Kreuzworträtsel": [
+"games"
+],
+"LP 수집": [
+"music"
+],
+"Langstreckenlauf": [
+"sports"
+],
+"Lektorin": [
+"education",
+"books"
+],
+"MC acara": [
+"music",
+"social"
+],
+"Motorradfahren": [
+"cars"
+],
+"Mountainbiken": [
+"sports"
+],
+"Musicals": [
+"movies"
+],
+"Patentanwältin": [
+"business"
+],
+"Physikdoktorand": [
+"science"
+],
+"PlayStation": [
+"games"
+],
+"Podcast-Produzent": [
+"music",
+"photo"
+],
+"Podcasts": [
+"books"
+],
+"Poetry-Slam": [
+"books"
+],
+"Programmieren": [
+"tech"
+],
+"Projektleiter": [
+"business"
+],
+"Pubquiz": [
+"games",
+"social"
+],
+"Radfahren": [
+"sports"
+],
+"Reisen": [
+"travel"
+],
+"Reiseplanung": [
+"travel"
+],
+"Rudern": [
+"sports"
+],
+"Rätselspiele": [
+"games"
+],
+"SF 소설": [
+"books"
+],
+"SF小説": [
+"books",
+"anime"
+],
+"Salsa": [
+"dance"
+],
+"Schach": [
+"games"
+],
+"Schauspielstudent": [
+"movies"
+],
+"Schulsozialarbeiter": [
+"education",
+"social"
+],
+"Science-Fiction-Romane": [
+"books"
+],
+"Secondhand-Läden": [
+"fashion"
+],
+"Segeln": [
+"sports",
+"outdoor"
+],
+"Skateboarden": [
+"sports"
+],
+"Snowboarden": [
+"sports"
+],
+"Social-Media-Redakteurin": [
+"photo",
+"business"
+],
+"Softwarearchitekt": [
+"tech"
+],
+"Sozialpädagogin": [
+"social",
+"education"
+],
+"Spieleabende": [
+"games",
+"social"
+],
+"Steuerberater": [
+"business"
+],
+"Strategiespiele": [
+"games"
+],
+"Streetfood": [
+"food"
+],
+"Stricken": [
+"art"
+],
+"Sunday roasts": [
+"food"
+],
+"Tagebuchschreiben": [
+"books"
+],
+"Tanzen": [
+"dance"
+],
+"Tanzlehrerin": [
+"dance",
+"education"
+],
+"Tennis": [
+"sports"
+],
+"Tontechnikerin": [
+"music",
+"tech"
+],
+"Triathlon": [
+"sports"
+],
+"Töpfern": [
+"art"
+],
+"Unternehmensberater": [
+"business"
+],
+"Volleyball": [
+"sports"
+],
+"Wandern": [
+"outdoor"
+],
+"Werbetexterin": [
+"business"
+],
+"Wirtschaftsbücher": [
+"books",
+"business"
+],
+"Yoga": [
+"health"
+],
+"Zumba": [
+"dance",
+"health"
+],
+"Zweiradmechatroniker": [
+"cars"
+],
+"acampar": [
+"travel"
+],
+"accountant": [
+"business"
+],
+"actor": [
+"movies"
+],
+"actor de teatro": [
+"movies"
+],
+"actuaire": [
+"business",
+"science"
+],
+"acuarelă": [
+"art"
+],
+"ad copywriter": [
+"business"
+],
+"adatelemző": [
+"tech"
+],
+"advogada tributarista": [
+"business"
+],
+"advokat": [
+"business"
+],
+"adīšana": [
+"art"
+],
+"affärsjurist": [
+"business"
+],
+"afisa lishe": [
+"health"
+],
+"afisa rasilimali watu": [
+"business"
+],
+"agen properti": [
+"business"
+],
+"agent immobiliària": [
+"business"
+],
+"agente immobiliare": [
+"business"
+],
+"agente immobilière": [
+"business"
+],
+"agente inmobiliaria": [
+"business"
+],
+"agentica za nekretnine": [
+"business"
+],
+"agentka nieruchomości": [
+"business"
+],
+"agentă imobiliară": [
+"business"
+],
+"aguarela": [
+"art"
+],
+"ahşap işleri": [
+"art"
+],
+"aiandus": [
+"outdoor"
+],
+"ajakirjanik": [
+"books"
+],
+"aktor": [
+"movies"
+],
+"akuntan": [
+"business"
+],
+"akvarel": [
+"art"
+],
+"akvarellfestés": [
+"art"
+],
+"akvarellimaalaus": [
+"art"
+],
+"akvarellmaal": [
+"art"
+],
+"akvarellmaling": [
+"art"
+],
+"akvarellmålning": [
+"art"
+],
+"akvarelmaleri": [
+"art"
+],
+"akvarelė": [
+"art"
+],
+"akvareļu gleznošana": [
+"art"
+],
+"akwarela": [
+"art"
+],
+"alergat": [],
+"amagama aphambanayo": [
+"games"
+],
+"amakhonsathi omculo": [
+"music"
+],
+"analis data": [
+"tech"
+],
+"analista de dados": [
+"tech"
+],
+"analista financeira": [
+"business"
+],
+"analista financera": [
+"business"
+],
+"analista financiera": [
+"business"
+],
+"analista finanziaria": [
+"business"
+],
+"analistă de date": [
+"tech"
+],
+"analityczka danych": [
+"tech"
+],
+"analogfoto": [
+"photo"
+],
+"analogfotografering": [
+"photo"
+],
+"analoginė fotografija": [
+"photo"
+],
+"analogā fotogrāfija": [
+"photo"
+],
+"analyste financière": [
+"business"
+],
+"andar en patineta": [
+"sports"
+],
+"andmeanalüütik": [
+"tech"
+],
+"animatrice de radio": [
+"music"
+],
+"antrenor de fitness": [
+"health"
+],
+"apotekare": [
+"health"
+],
+"apoteker": [
+"health"
+],
+"aquarela": [
+"art"
+],
+"aquarelleren": [
+"art"
+],
+"architecte logiciel": [
+"tech"
+],
+"architekt oprogramowania": [
+"tech"
+],
+"architektūra": [
+"art"
+],
+"arhitect software": [
+"tech"
+],
+"arhitektuur": [
+"art"
+],
+"arhitektūra": [
+"art"
+],
+"arkadaş sofraları": [
+"social",
+"food"
+],
+"arkitektur": [
+"art"
+],
+"arkkitehtuuri": [
+"art"
+],
+"arquitecte de programari": [
+"tech"
+],
+"arquitecto de software": [
+"tech"
+],
+"arquiteto de software": [
+"tech"
+],
+"arrangementskoordinator": [
+"social"
+],
+"art filmi": [
+"movies"
+],
+"art filmovi": [
+"movies"
+],
+"arthousefilms": [
+"movies"
+],
+"artové filmy": [
+"movies"
+],
+"asistentă medicală": [
+"health"
+],
+"asmeninė trenerė": [
+"health"
+],
+"assistente social": [
+"social"
+],
+"astronomi": [
+"science"
+],
+"astronomia": [
+"science"
+],
+"astronomie": [
+"science"
+],
+"astronomija": [
+"science"
+],
+"astronomy": [
+"science"
+],
+"astronoomia": [
+"science"
+],
+"astronómia": [
+"science"
+],
+"asztalitenisz": [
+"sports"
+],
+"ator": [
+"movies"
+],
+"attore di teatro": [
+"movies"
+],
+"audiitor": [
+"business"
+],
+"auditora": [
+"business"
+],
+"auditorius": [
+"business"
+],
+"automechanik": [
+"cars"
+],
+"automechanikas": [
+"cars"
+],
+"automehaanik": [
+"cars"
+],
+"automehāniķis": [
+"cars"
+],
+"automekaanikko": [
+"cars"
+],
+"autore di podcast": [
+"photo"
+],
+"autószerelő": [
+"cars"
+],
+"avantouinti": [
+"sports"
+],
+"avocate d'affaires": [
+"business"
+],
+"avocată": [
+"business"
+],
+"avtomehanik": [
+"cars"
+],
+"avukat": [
+"business"
+],
+"avvocata d'affari": [
+"business"
+],
+"aşçı": [
+"food"
+],
+"baari-illat": [
+"food"
+],
+"baarimikko": [
+"food"
+],
+"baarmen": [
+"food"
+],
+"baca buku": [
+"books"
+],
+"baca buku bisnis": [
+"books",
+"business"
+],
+"baca novel fiksi ilmiah": [
+"books"
+],
+"baca novel misteri": [
+"books"
+],
+"backpacken": [
+"travel"
+],
+"backpacking": [
+"travel"
+],
+"backyard barbecues": [
+"food"
+],
+"badminton": [
+"sports"
+],
+"bagning": [
+"food"
+],
+"bahçe işleri": [
+"outdoor"
+],
+"bailar": [
+"dance"
+],
+"bailar salsa": [
+"dance"
+],
+"baking": [
+"food"
+],
+"baking bread": [
+"food"
+],
+"bakken": [
+"food"
+],
+"bakning": [
+"food"
+],
+"bakpokaferðalög": [
+"travel",
+"outdoor"
+],
+"bakstur": [
+"food"
+],
+"baladas": [
+"music"
+],
+"balık tutmak": [
+"outdoor"
+],
+"bank auditor": [
+"business"
+],
+"bank officer": [
+"business"
+],
+"bao": [
+"food"
+],
+"barbecues": [
+"food"
+],
+"barbecueën": [
+"food"
+],
+"barista": [
+"food"
+],
+"barista and musician": [
+"food",
+"music"
+],
+"barista e musicista": [
+"food",
+"music"
+],
+"barista e músico": [
+"food",
+"music"
+],
+"barista en muzikant": [
+"food",
+"music"
+],
+"barista et musicien": [
+"food",
+"music"
+],
+"barista i músic": [
+"food",
+"music"
+],
+"barista y músico": [
+"food",
+"music"
+],
+"barmenas": [
+"food"
+],
+"barnehagelærer": [
+"education"
+],
+"barsvar": [
+"food"
+],
+"bartender": [
+"food"
+],
+"barþjónn": [
+"food"
+],
+"baschet": [
+"sports"
+],
+"baseball": [
+"sports"
+],
+"basisschoolleerkracht": [
+"education"
+],
+"basketbal": [
+"sports"
+],
+"basketball": [
+"sports"
+],
+"basketbol": [
+"sports"
+],
+"basketbols": [
+"sports"
+],
+"basquete": [
+"sports"
+],
+"basquetebol": [
+"sports"
+],
+"bağlama": [
+"music"
+],
+"beach sunrises": [
+"outdoor"
+],
+"beach tennis": [
+"sports"
+],
+"beach volleyball": [
+"sports"
+],
+"beh": [],
+"belastingadviseur": [
+"business"
+],
+"beleidsadviseur": [
+"business"
+],
+"belgeseller": [
+"movies"
+],
+"berenang": [
+"sports"
+],
+"berkebun": [
+"outdoor"
+],
+"bibliotecaria": [
+"books"
+],
+"bibliotecară": [
+"books"
+],
+"bibliotecària": [
+"books"
+],
+"bibliotecária": [
+"books"
+],
+"bibliotekar": [
+"books"
+],
+"bibliotekarie": [
+"books"
+],
+"bibliotekarka": [
+"books"
+],
+"bibliotekininkė": [
+"books"
+],
+"bibliotekāre": [
+"books"
+],
+"bibliothecaris": [
+"books"
+],
+"bibliothécaire": [
+"books"
+],
+"biciklizam": [
+"sports"
+],
+"bieganie": [
+"sports"
+],
+"bifvélavirki": [
+"cars"
+],
+"bike mechanic": [
+"cars"
+],
+"bikin kerajinan kayu": [
+"art"
+],
+"bikin keramik": [
+"art"
+],
+"bikin kue": [
+"food"
+],
+"bilgisayar oyunları": [
+"games"
+],
+"bilim kurgu romanları": [
+"books"
+],
+"bioinformaticiană": [
+"science"
+],
+"bioinformatiker": [
+"science"
+],
+"bioinformatikus": [
+"science"
+],
+"bioinformatičarka": [
+"science"
+],
+"bioinformatička": [
+"science"
+],
+"bioinformatyczka": [
+"science"
+],
+"bisiklet": [
+"sports"
+],
+"bit pazarları": [
+"fashion"
+],
+"biznesa konsultants": [
+"business"
+],
+"biên tập viên video": [
+"photo"
+],
+"blaðamaður": [
+"books"
+],
+"blocos de carnaval": [
+"dance",
+"music"
+],
+"blomsterbinder": [
+"art"
+],
+"blomsterdekoratør": [
+"art"
+],
+"blómaskreytir": [
+"art"
+],
+"board game": [
+"games"
+],
+"board games": [
+"games"
+],
+"boekverkoper": [
+"books"
+],
+"boghandler": [
+"books"
+],
+"bográcsozás": [
+"food"
+],
+"bokhandelsbiträde": [
+"books"
+],
+"bokhandler": [
+"books"
+],
+"book club": [
+"books",
+"social"
+],
+"bookstore clerk": [
+"books"
+],
+"bordspellen": [
+"games"
+],
+"borrelen": [
+"food"
+],
+"borðspil": [
+"games"
+],
+"boulderen": [
+"sports"
+],
+"bowling": [
+"sports"
+],
+"brechós": [
+"fashion"
+],
+"breien": [
+"art"
+],
+"brettspill": [
+"games"
+],
+"bricolage": [
+"art"
+],
+"brimbrettabrun": [
+"outdoor"
+],
+"brodomehaničar": [
+"cars"
+],
+"bruktjakt": [
+"outdoor"
+],
+"brunch": [
+"food"
+],
+"brunchen": [
+"food"
+],
+"brunches ao fim de semana": [
+"food"
+],
+"brunsj": [
+"food"
+],
+"brunssit": [
+"food"
+],
+"brädspel": [
+"games"
+],
+"brætspil": [
+"games"
+],
+"bröns": [],
+"brīvprātīgais darbs": [
+"social"
+],
+"buriavimas": [
+"outdoor"
+],
+"burāšana": [
+"outdoor"
+],
+"bushwalking": [
+"outdoor"
+],
+"business books": [
+"business",
+"books"
+],
+"bustani": [
+"outdoor"
+],
+"butikksjef": [
+"business"
+],
+"butikschef": [
+"business"
+],
+"byggingarlist": [
+"art"
+],
+"byture": [],
+"bókasafnsfræðingur": [
+"books"
+],
+"bóksali": [
+"books"
+],
+"bóng rổ": [
+"sports"
+],
+"bārmenis": [
+"food"
+],
+"běhání": [
+"sports"
+],
+"bơi lội": [
+"sports"
+],
+"café com as amigas": [
+"food",
+"social"
+],
+"café hopping": [
+"food"
+],
+"caligrafie": [
+"art"
+],
+"caminhadas": [
+"outdoor"
+],
+"camping": [
+"outdoor"
+],
+"campismo": [
+"outdoor"
+],
+"cantar en un coro": [
+"music"
+],
+"canto coral": [
+"music"
+],
+"cap de projectes": [
+"business"
+],
+"cepšana": [
+"food"
+],
+"ceramic artist": [
+"art"
+],
+"ceramiczka": [
+"art"
+],
+"ceramică": [
+"art"
+],
+"ceramika": [
+"art"
+],
+"ceramista": [
+"art"
+],
+"ceramistă": [
+"art"
+],
+"cerâmica": [
+"art"
+],
+"cestovanie": [
+"travel"
+],
+"cestování": [
+"travel"
+],
+"ceļojumu plānošana": [
+"travel"
+],
+"ceļošana ar mugursomu": [
+"travel"
+],
+"chakula cha mtaani": [
+"food"
+],
+"chargé de projet": [
+"business"
+],
+"chargée de communication": [
+"business"
+],
+"charity organiser": [
+"social"
+],
+"chef de projet": [
+"business"
+],
+"chercheuse en intelligence artificielle": [
+"tech"
+],
+"chercheuse en linguistique": [
+"science"
+],
+"chesi": [
+"games"
+],
+"chess": [
+"games"
+],
+"chitară": [
+"music"
+],
+"choir singing": [
+"music"
+],
+"chorinis dainavimas": [
+"music"
+],
+"churrasco": [
+"food"
+],
+"churrascos": [
+"food"
+],
+"chuyên viên ngân hàng": [
+"business"
+],
+"chuyên viên nhân sự": [
+"business"
+],
+"chuyên viên phân tích dữ liệu": [
+"tech"
+],
+"chuyên viên tâm lý học đường": [
+"health"
+],
+"chăm chó mèo": [
+"animals"
+],
+"chơi guitar": [
+"music"
+],
+"chơi tennis": [
+"sports"
+],
+"chạy bộ": [
+"sports"
+],
+"chụp ảnh phim": [
+"photo"
+],
+"ciclism": [
+"sports"
+],
+"ciclismo": [
+"sports"
+],
+"cinema de autor": [
+"movies"
+],
+"cinema independente": [
+"movies"
+],
+"civil engineer": [
+"tech"
+],
+"classic novels": [
+"books"
+],
+"classical music": [
+"music"
+],
+"coach sportif": [
+"sports"
+],
+"cocinar": [
+"food"
+],
+"coding": [
+"tech"
+],
+"coffee tasting": [
+"food"
+],
+"comedy nights": [
+"movies"
+],
+"comida de rua": [
+"food"
+],
+"commercialista": [
+"business"
+],
+"community cooking": [
+"food"
+],
+"community events": [
+"social"
+],
+"community manager": [
+"social"
+],
+"comptable": [
+"business"
+],
+"comédien": [
+"movies"
+],
+"conceptrice-rédactrice": [
+"business"
+],
+"concerten": [
+"music"
+],
+"concertos": [
+"music"
+],
+"confeitaria": [
+"food"
+],
+"conseiller en gestion": [
+"business"
+],
+"construction manager": [
+"business"
+],
+"consulente aziendale": [
+"business"
+],
+"consulente del lavoro": [
+"business"
+],
+"consultant": [
+"business"
+],
+"consultant en stratégie": [
+"business"
+],
+"consultor d'empreses": [
+"business"
+],
+"consultor de gestão": [
+"business"
+],
+"consultor de negocios": [
+"business"
+],
+"consultor de negócios": [
+"business"
+],
+"consultora imobiliária": [
+"business"
+],
+"contabil": [
+"business"
+],
+"contabilista": [
+"business"
+],
+"contador": [
+"business"
+],
+"contrôleuse de gestion": [
+"business"
+],
+"copywriter": [
+"business"
+],
+"corporate lawyer": [
+"business"
+],
+"correr": [
+"sports"
+],
+"corretora de imóveis": [
+"business"
+],
+"corrida": [
+"sports"
+],
+"corrida de rua": [
+"sports"
+],
+"courtière immobilière": [
+"business"
+],
+"craft coffee": [
+"food"
+],
+"cricket": [
+"sports"
+],
+"crochê": [
+"art"
+],
+"crossfit": [
+"sports"
+],
+"crossword": [
+"games"
+],
+"crosswords": [
+"games"
+],
+"crtanje": [
+"art"
+],
+"csillagászat": [
+"science"
+],
+"culinária": [
+"food"
+],
+"curling": [
+"sports"
+],
+"cycling": [
+"sports"
+],
+"cykelmekaniker": [
+"cars"
+],
+"cyklistika": [
+"sports"
+],
+"cântat în cor": [
+"music"
+],
+"câu cá": [
+"outdoor"
+],
+"câu lạc bộ sách": [
+"books"
+],
+"céramiste": [
+"art"
+],
+"córrer": [
+"sports"
+],
+"călătorii": [
+"travel"
+],
+"cărți de business": [
+"books",
+"business"
+],
+"cầu lông": [
+"sports"
+],
+"cắm trại": [
+"outdoor"
+],
+"cờ vua": [
+"games"
+],
+"dalış": [
+"outdoor"
+],
+"dance instructor": [
+"dance"
+],
+"dancing": [
+"dance"
+],
+"dans": [
+"dance"
+],
+"dans eğitmeni": [
+"dance"
+],
+"dansdocent": [
+"dance"
+],
+"danseinstruktør": [
+"dance"
+],
+"dansen": [
+"dance"
+],
+"dansinstruktör": [
+"dance"
+],
+"danskennari": [
+"dance"
+],
+"dança": [
+"dance"
+],
+"darželio auklėtoja": [
+"education"
+],
+"data analyst": [
+"tech"
+],
+"data scientist": [
+"tech",
+"science"
+],
+"data-analyytikko": [
+"tech"
+],
+"dataanalytiker": [
+"tech"
+],
+"datang ke festival musik": [
+"music"
+],
+"datová analytička": [
+"tech"
+],
+"datu analītiķe": [
+"tech"
+],
+"debat": [
+"social"
+],
+"debatai": [
+"social"
+],
+"debate": [
+"social"
+],
+"debates": [
+"social"
+],
+"debating": [
+"social"
+],
+"debatter": [
+"social"
+],
+"deju skolotāja": [
+"dance"
+],
+"dengerin musik klasik": [
+"music"
+],
+"dengerin podcast keuangan": [
+"business"
+],
+"dengerin podcast sains": [
+"science"
+],
+"dental hygienist": [
+"health"
+],
+"dentista": [
+"health"
+],
+"desainer furnitur": [
+"art"
+],
+"desen": [
+"art"
+],
+"deskanje na snegu": [
+"sports"
+],
+"deskorolka": [
+"sports"
+],
+"deskovky": [
+"games"
+],
+"directoare de hotel": [
+"business"
+],
+"directora d'hotel": [
+"business"
+],
+"directrice d'hôtel": [
+"business"
+],
+"direktorica hotela": [
+"business"
+],
+"diretora de hotel": [
+"business"
+],
+"direttrice d'albergo": [
+"business"
+],
+"discgolf": [
+"sports"
+],
+"diskgolfas": [
+"sports"
+],
+"disku golfs": [
+"sports"
+],
+"divadlo": [
+"movies"
+],
+"diyetisyen": [
+"health"
+],
+"dlhé prechádzky": [
+"outdoor"
+],
+"dlouhé procházky": [
+"outdoor"
+],
+"dobrovolnictví": [
+"social"
+],
+"dobrovoľníctvo": [
+"social"
+],
+"docent geschiedenis": [
+"history",
+"education"
+],
+"doctorand en física": [
+"science"
+],
+"doctorand în fizică": [
+"science"
+],
+"doctorant en physique": [
+"science"
+],
+"dog walking": [
+"animals"
+],
+"doktorand fizike": [
+"science"
+],
+"doktorand fyziky": [
+"science"
+],
+"doktorand i fysik": [
+"science"
+],
+"doktorant fizyki": [
+"science"
+],
+"doktorski študent fizike": [
+"science"
+],
+"doktorsnemi í eðlisfræði": [
+"science"
+],
+"dokumentaalfilmid": [
+"movies"
+],
+"dokumentarfilm": [
+"movies"
+],
+"dokumentarfilmer": [
+"movies"
+],
+"dokumentiniai filmai": [
+"movies"
+],
+"dokumenttielokuvat": [
+"movies"
+],
+"dokumentärfilmer": [
+"movies"
+],
+"dokumentālās filmas": [
+"movies"
+],
+"dolgi sprehodi": [
+"outdoor"
+],
+"domáce párty": [
+"social"
+],
+"domácí večírky": [
+"social"
+],
+"domówki": [
+"social"
+],
+"dottorando in fisica": [
+"science"
+],
+"doutorando em Física": [
+"science"
+],
+"doutorando em física": [
+"science"
+],
+"doğa gezileri": [
+"outdoor"
+],
+"doğa yürüyüşü": [
+"outdoor"
+],
+"drama student": [
+"movies"
+],
+"drumeții": [
+"outdoor"
+],
+"društvene igre": [
+"games"
+],
+"družabne igre": [
+"games"
+],
+"du lịch bụi": [
+"travel"
+],
+"duge šetnje": [
+"outdoor"
+],
+"duomenų analitikė": [
+"tech"
+],
+"dzeja": [
+"books"
+],
+"dzimtas pētniecība": [
+"history"
+],
+"dátová analytička": [
+"tech"
+],
+"dārzkopība": [
+"outdoor"
+],
+"dėlionės": [
+"games"
+],
+"długie spacery": [
+"outdoor"
+],
+"dược sĩ": [
+"health"
+],
+"ebru sanatı": [
+"art"
+],
+"economist": [
+"business"
+],
+"eczacı": [
+"health"
+],
+"editora": [
+"books"
+],
+"editör": [
+"books"
+],
+"educadora social": [
+"social",
+"education"
+],
+"educatrice": [
+"education"
+],
+"eiendomsmegler": [
+"business"
+],
+"einkaþjálfari": [
+"health",
+"sports"
+],
+"ejendomsmægler": [
+"business"
+],
+"el ajedrez": [
+"games"
+],
+"el beisbol": [
+"sports"
+],
+"el box": [
+"sports"
+],
+"el bricolatge": [
+"art"
+],
+"el bàsquet": [
+"sports"
+],
+"el básquetbol": [
+"sports"
+],
+"el caiac": [
+"sports",
+"outdoor"
+],
+"el cant coral": [
+"music"
+],
+"el ciclisme": [
+"sports"
+],
+"el ciclismo": [
+"sports"
+],
+"el ciclismo de montaña": [
+"sports"
+],
+"el cine independiente": [
+"movies"
+],
+"el cinema d'autor": [
+"movies"
+],
+"el crossfit": [
+"sports"
+],
+"el futbol": [
+"sports"
+],
+"el golf": [
+"sports"
+],
+"el ioga": [
+"health"
+],
+"el karaoke": [
+"music"
+],
+"el kickboxing": [
+"sports"
+],
+"el menjar de carrer": [
+"food"
+],
+"el monopatí": [
+"sports"
+],
+"el pàdel": [
+"sports"
+],
+"el pádel": [
+"sports"
+],
+"el senderisme": [
+"outdoor"
+],
+"el senderismo": [
+"outdoor"
+],
+"el stand-up": [
+"movies"
+],
+"el surf": [
+"sports",
+"outdoor"
+],
+"el surf de rem": [
+"outdoor",
+"sports"
+],
+"el swing": [
+"dance"
+],
+"el teatre d'improvisació": [
+"movies"
+],
+"el teatro musical": [
+"movies",
+"music"
+],
+"el tennis": [
+"sports"
+],
+"el triatló": [
+"sports"
+],
+"el triatlón": [
+"sports"
+],
+"el voleibol": [
+"sports"
+],
+"el voluntariado": [
+"social"
+],
+"el voluntariat": [
+"social"
+],
+"el yoga": [
+"health"
+],
+"elektrik mühendisi": [
+"tech"
+],
+"elektroniikkaprojektit": [
+"tech"
+],
+"elektronika": [
+"tech"
+],
+"elektronikai barkácsolás": [
+"tech",
+"art"
+],
+"elektronikbyggen": [
+"tech"
+],
+"elektronikkprosjekter": [
+"tech"
+],
+"elektronikprojekter": [
+"tech"
+],
+"elimu ya anga": [
+"science"
+],
+"elimu ya nyota": [
+"science"
+],
+"els castells": [
+"sports"
+],
+"els concerts": [
+"music"
+],
+"els debats": [
+"social"
+],
+"els escacs": [
+"games"
+],
+"els festivals de música": [
+"music"
+],
+"els jocs d'estratègia": [
+"games"
+],
+"els jocs de taula": [
+"games"
+],
+"els llibres d'empresa": [
+"business",
+"books"
+],
+"els mercats de segona mà": [
+"fashion"
+],
+"els monòlegs d'humor": [
+"movies"
+],
+"els mots encreuats": [
+"games"
+],
+"els musicals": [
+"movies",
+"music"
+],
+"els pòdcasts": [
+"photo"
+],
+"els sopars amb amics": [
+"food",
+"social"
+],
+"els trencaclosques": [
+"games"
+],
+"els viatges": [
+"travel"
+],
+"emlak danışmanı": [
+"business"
+],
+"empreendedora": [
+"business"
+],
+"emprendedora": [
+"business"
+],
+"emprenedora": [
+"business"
+],
+"empresária": [
+"business"
+],
+"endurskoðandi": [
+"business"
+],
+"enfermeiro": [
+"health"
+],
+"enfermero": [
+"health"
+],
+"enseignant au secondaire": [
+"education"
+],
+"enseignante au primaire": [
+"education"
+],
+"entrenador personal": [
+"health"
+],
+"entrepreneure": [
+"business"
+],
+"escalada": [
+"sports",
+"outdoor"
+],
+"escaladă": [
+"sports",
+"outdoor"
+],
+"escribir": [
+"books"
+],
+"escrita": [
+"books"
+],
+"eski cihazları tamir etmek": [
+"tech"
+],
+"eski diziler": [
+"movies"
+],
+"estate agent": [
+"business"
+],
+"estudiante de doctorado en física": [
+"science"
+],
+"etkinlik organizatörü": [
+"social"
+],
+"ev dekorasyonu": [
+"art"
+],
+"evenementenorganisator": [
+"social"
+],
+"event host": [
+"social"
+],
+"event planner": [
+"social"
+],
+"eventkoordinator": [
+"social"
+],
+"expert-comptable": [
+"business"
+],
+"fafaragás": [
+"art"
+],
+"falmászás": [
+"sports",
+"outdoor"
+],
+"fantastyka naukowa": [
+"books"
+],
+"farmaceite": [
+"health"
+],
+"farmaceut": [
+"health"
+],
+"farmasøyt": [
+"health"
+],
+"fasteignasali": [
+"business"
+],
+"fastighetsmäklare": [
+"business"
+],
+"feiras de velharias": [
+"fashion"
+],
+"fer el vermut": [
+"food"
+],
+"fer mitja": [
+"art"
+],
+"ferðaskipulagning": [
+"travel"
+],
+"festarit": [
+"music"
+],
+"festivais de verão": [
+"music"
+],
+"festivals": [
+"music"
+],
+"festivaluri de muzică": [
+"music"
+],
+"festiwale muzyczne": [
+"music"
+],
+"fietsenmaker": [
+"sports",
+"cars"
+],
+"filamu za makala": [
+"movies"
+],
+"film photography": [
+"photo"
+],
+"film student": [
+"movies"
+],
+"filme de artă": [
+"movies",
+"photo"
+],
+"filmifotograafia": [
+"photo"
+],
+"filmikuvaus": [
+"photo"
+],
+"filmuljósmyndun": [
+"photo"
+],
+"fishing": [
+"outdoor"
+],
+"fiske": [
+"outdoor"
+],
+"fitnes": [
+"sports"
+],
+"fitnes trener": [
+"health"
+],
+"fitnes tréner": [
+"health"
+],
+"fitnesa trenere": [
+"health"
+],
+"fitness": [
+"sports"
+],
+"fitness antrenörü": [
+"health"
+],
+"fitness coach": [
+"health"
+],
+"fitness trener": [
+"health"
+],
+"fitness trenér": [
+"health"
+],
+"fixing old radios": [
+"tech"
+],
+"fizik doktora öğrencisi": [
+"science"
+],
+"fizikas doktorants": [
+"science"
+],
+"fizikos doktorantas": [
+"science"
+],
+"fizikus doktorandusz": [
+"science"
+],
+"fizioterapeits": [
+"health"
+],
+"fjallahjólreiðar": [
+"sports",
+"outdoor"
+],
+"fjallaskíði": [
+"outdoor",
+"sports"
+],
+"fjallgöngur": [
+"outdoor"
+],
+"fjellturer": [
+"outdoor"
+],
+"florist": [
+"art"
+],
+"floriste": [
+"art"
+],
+"floristi": [
+"art"
+],
+"floristė": [
+"art"
+],
+"fluefiske": [
+"outdoor"
+],
+"focení": [
+"photo"
+],
+"foci": [
+"sports"
+],
+"fodbold": [
+"sports"
+],
+"folk music": [
+"music"
+],
+"folk singer": [
+"music"
+],
+"folkemusik": [
+"music"
+],
+"folkemusikk": [
+"music"
+],
+"folkmusik": [
+"music"
+],
+"fondator de startup": [
+"business"
+],
+"food trip": [
+"food",
+"travel"
+],
+"football": [
+"sports"
+],
+"football coach": [
+"sports"
+],
+"fordonsmekaniker": [
+"cars"
+],
+"forretningsadvokat": [
+"business"
+],
+"forró": [
+"dance"
+],
+"fotbal": [
+"sports"
+],
+"fotball": [
+"sports"
+],
+"fotboll": [
+"sports"
+],
+"fotenie": [
+"photo"
+],
+"fotograaf": [
+"photo"
+],
+"fotograf": [
+"photo"
+],
+"fotografer": [
+"photo"
+],
+"fotografi": [
+"photo"
+],
+"fotografia": [
+"photo"
+],
+"fotografie": [
+"photo"
+],
+"fotografija": [
+"photo"
+],
+"fotografo": [
+"photo"
+],
+"fotoğrafçı": [
+"photo"
+],
+"fotoğrafçılık": [
+"photo"
+],
+"fotògraf": [
+"photo"
+],
+"fotógrafo": [
+"photo"
+],
+"fotós": [
+"photo"
+],
+"fotózás": [
+"photo"
+],
+"founder ng startup": [
+"business"
+],
+"four-wheel driving": [
+"cars"
+],
+"framhaldsskólakennari": [
+"education"
+],
+"frivillig arbeid": [
+"social"
+],
+"frivilligt arbejde": [
+"social"
+],
+"frumkvöðull": [
+"business"
+],
+"fundi magari": [
+"cars"
+],
+"fundi wa magari": [
+"cars"
+],
+"furniture designer": [
+"art"
+],
+"futbal": [
+"sports"
+],
+"futbol": [
+"sports"
+],
+"futbolas": [
+"sports"
+],
+"futbols": [
+"sports"
+],
+"futebol": [
+"sports"
+],
+"futsal": [
+"sports"
+],
+"futás": [
+"sports"
+],
+"fysiikan väitöskirjatutkija": [
+"science"
+],
+"fællesspisning": [
+"social",
+"food"
+],
+"félagsráðgjafi": [
+"social"
+],
+"fótbolti": [
+"sports"
+],
+"förskollärare": [
+"education"
+],
+"füsioterapeut": [
+"health"
+],
+"füüsika doktorant": [
+"science"
+],
+"făcut prăjituri": [
+"food"
+],
+"făcut pâine": [
+"food"
+],
+"főzés": [
+"food"
+],
+"gagnasérfræðingur": [
+"tech"
+],
+"galda spēles": [
+"games"
+],
+"game developer": [
+"games",
+"tech"
+],
+"game giải đố": [
+"games"
+],
+"gardening": [
+"outdoor"
+],
+"garso režisierė": [
+"music"
+],
+"garðyrkja": [
+"outdoor"
+],
+"gatemat": [
+"food"
+],
+"gatumat": [
+"food"
+],
+"gatvės maistas": [
+"food"
+],
+"geluidstechnicus": [
+"music"
+],
+"genealogija": [
+"history"
+],
+"gerente de hotel": [
+"business"
+],
+"gerente de projetos": [
+"business"
+],
+"gerente de proyectos": [
+"business"
+],
+"gestor de projetos": [
+"business"
+],
+"gestora de redes sociais": [
+"business"
+],
+"gestora de xarxes socials": [
+"business"
+],
+"gezi planlamak": [
+"travel"
+],
+"ghép tranh xếp hình": [
+"games"
+],
+"gimnazijos mokytojas": [
+"education"
+],
+"girişimci": [
+"business"
+],
+"gitaa": [
+"music"
+],
+"gitaar spelen": [
+"music"
+],
+"gitar": [
+"music"
+],
+"gitara": [
+"music"
+],
+"gitározás": [
+"music"
+],
+"giáo viên cấp ba": [
+"education"
+],
+"giáo viên dạy nhảy": [
+"dance",
+"education"
+],
+"giáo viên mầm non": [
+"education"
+],
+"giáo viên tiểu học": [
+"education"
+],
+"glasbeni festivali": [
+"music"
+],
+"glazbeni festivali": [
+"music"
+],
+"gledališče": [
+"movies"
+],
+"gli acquerelli": [
+"art"
+],
+"gli aperitivi": [
+"food"
+],
+"gli scacchi": [
+"games"
+],
+"glumac": [
+"movies"
+],
+"gobarjenje": [
+"social"
+],
+"golf": [
+"sports"
+],
+"gombászás": [
+"outdoor"
+],
+"gotowanie": [
+"food"
+],
+"grad student sa physics": [
+"science"
+],
+"gradbena inženirka": [
+"tech"
+],
+"građevinska inženjerka": [
+"tech"
+],
+"grillaftener": [
+"food"
+],
+"grillaus": [
+"food"
+],
+"grillimine": [
+"food"
+],
+"grilling": [
+"food"
+],
+"grillmennska": [
+"food"
+],
+"grillning": [
+"food"
+],
+"grillowanie": [
+"food"
+],
+"grilovanie": [
+"food"
+],
+"grilování": [
+"food"
+],
+"grilēšana": [
+"food"
+],
+"gry strategiczne": [
+"games"
+],
+"gry wideo": [
+"games"
+],
+"grybavimas": [
+"outdoor"
+],
+"grzybobranie": [
+"outdoor"
+],
+"gründer": [
+"business"
+],
+"grāmatnīcas pārdevēja": [
+"books"
+],
+"grădinărit": [
+"outdoor"
+],
+"grătare": [
+"food"
+],
+"guidance counselor": [
+"education"
+],
+"guitarra": [
+"music"
+],
+"guro sa elementarya": [
+"education"
+],
+"guro sa high school": [
+"education"
+],
+"guru BK": [
+"education"
+],
+"guru SD": [
+"education"
+],
+"guru SMA": [
+"education"
+],
+"guru TK": [
+"education"
+],
+"gymnasielärare": [
+"education"
+],
+"gymnasielærer": [
+"education"
+],
+"górskie wędrówki": [
+"outdoor"
+],
+"gönguferðir": [
+"outdoor"
+],
+"gönüllü çalışmalar": [
+"social"
+],
+"gördeszkázás": [
+"sports"
+],
+"götumatur": [
+"food"
+],
+"gümnaasiumiõpetaja": [
+"education"
+],
+"gătit": [
+"food"
+],
+"hagearbeid": [
+"outdoor"
+],
+"handbolti": [
+"sports"
+],
+"hangmérnök": [
+"tech",
+"music"
+],
+"hardlopen": [
+"sports"
+],
+"havearbejde": [
+"outdoor"
+],
+"heimildarmyndir": [
+"movies"
+],
+"helicopter mechanic": [
+"cars"
+],
+"helitehnik": [
+"cars"
+],
+"hemşire": [
+"health"
+],
+"herec": [
+"movies"
+],
+"herkænskuleikir": [
+"games"
+],
+"high school teacher": [
+"education"
+],
+"higienista oral": [
+"health"
+],
+"hiking": [
+"outdoor"
+],
+"history documentaries": [
+"history",
+"movies"
+],
+"hišne zabave": [
+"social"
+],
+"hjólabretti": [
+"sports"
+],
+"hjúkrunarfræðingur": [
+"health"
+],
+"hlaðvörp": [
+"photo"
+],
+"hljóðtæknir": [
+"music",
+"tech"
+],
+"hockey": [
+"sports"
+],
+"hockey stats": [
+"sports"
+],
+"horgászat": [
+"outdoor"
+],
+"hospodské kvízy": [
+"games"
+],
+"hosszú séták": [
+"outdoor"
+],
+"hosting game nights": [
+"games",
+"social"
+],
+"hotel manager": [
+"business"
+],
+"hotelmanager": [
+"business"
+],
+"houbaření": [
+"outdoor"
+],
+"hubárčenie": [
+"outdoor"
+],
+"hudební festivaly": [
+"music"
+],
+"hudobné festivaly": [
+"music"
+],
+"hugbúnaðararkitekt": [
+"tech"
+],
+"huấn luyện viên thể hình": [
+"health",
+"sports"
+],
+"hygiéniste dentaire": [
+"health"
+],
+"hài độc thoại": [
+"movies"
+],
+"házibulik": [
+"social"
+],
+"håndball": [
+"sports"
+],
+"håndbold": [
+"sports"
+],
+"hướng dẫn viên du lịch": [
+"travel"
+],
+"họa sĩ minh họa": [
+"art"
+],
+"i concerti": [
+"music"
+],
+"i festival musicali": [
+"music"
+],
+"i giochi da tavolo": [
+"games"
+],
+"i giochi di logica": [
+"games"
+],
+"i giochi di strategia": [
+"games"
+],
+"i libri di economia": [
+"books",
+"business"
+],
+"i mercatini dell'usato": [
+"fashion"
+],
+"i musical": [
+"movies",
+"music"
+],
+"i podcast": [
+"photo"
+],
+"i quiz al pub": [
+"games"
+],
+"i romanzi di fantascienza": [
+"books"
+],
+"i viaggi": [
+"travel"
+],
+"i viaggi zaino in spalla": [
+"travel"
+],
+"i-karaoke": [
+"music"
+],
+"ibhola lebhasikidi": [
+"sports"
+],
+"ibhola likanobhutshuzwayo": [
+"sports"
+],
+"ibhola lomnqakiswano": [
+"sports"
+],
+"ice fishing": [
+"outdoor"
+],
+"idegenvezető": [
+"travel"
+],
+"idrottslärare": [
+"education"
+],
+"idrætslærer": [
+"education"
+],
+"idufirma asutaja": [
+"business"
+],
+"ielu ēdiens": [
+"food"
+],
+"igralec": [
+"games"
+],
+"ikut kegiatan relawan": [
+"social"
+],
+"ikut klub buku": [
+"books"
+],
+"il basket": [
+"sports"
+],
+"il calcetto": [
+"sports"
+],
+"il calcio": [
+"sports"
+],
+"il canto corale": [
+"music"
+],
+"il cinema d'autore": [
+"movies"
+],
+"il crossfit": [
+"sports",
+"health"
+],
+"il fai da te": [
+"art"
+],
+"il giardinaggio": [
+"outdoor"
+],
+"il karaoke": [
+"music"
+],
+"il kayak": [
+"sports",
+"outdoor"
+],
+"il kitesurf": [
+"sports",
+"outdoor"
+],
+"il lavoro a maglia": [
+"art"
+],
+"il padel": [
+"sports"
+],
+"il tennis": [
+"sports"
+],
+"il trekking": [
+"outdoor"
+],
+"il triathlon": [
+"sports"
+],
+"il volontariato": [
+"social"
+],
+"iliustratorius": [
+"art"
+],
+"illalliskutsut": [
+"food",
+"social"
+],
+"illustraator": [
+"art"
+],
+"illustrator": [
+"art"
+],
+"illustratrice": [
+"art"
+],
+"illustratör": [
+"art"
+],
+"illustratør": [
+"art"
+],
+"illusztrátor": [
+"art"
+],
+"illüstratör": [
+"art"
+],
+"ilustrador": [
+"art"
+],
+"ilustradora": [
+"art"
+],
+"ilustrator": [
+"art"
+],
+"ilustrators": [
+"art"
+],
+"ilustrátor": [
+"art"
+],
+"il·lustradora": [
+"art"
+],
+"imibukiso yamahlaya": [
+"movies"
+],
+"imidlalo kamabonakude yakudala": [
+"games"
+],
+"imidlalo yebhodi": [
+"games"
+],
+"imidlalo yevidiyo": [
+"games"
+],
+"improteater": [
+"movies"
+],
+"improteatteri": [
+"movies"
+],
+"improv": [
+"movies"
+],
+"improv comedy": [
+"movies"
+],
+"improvisatietheater": [
+"movies"
+],
+"improvisationsteater": [
+"movies"
+],
+"improvizace": [
+"movies"
+],
+"improvizacija": [
+"movies"
+],
+"improvizacijos teatras": [
+"movies"
+],
+"improvizație": [
+"movies"
+],
+"improvizácia": [
+"movies"
+],
+"improvizáció": [
+"movies"
+],
+"improvizācijas teātris": [
+"movies"
+],
+"improwizacja": [
+"movies"
+],
+"indie films": [
+"movies"
+],
+"indie müzik": [
+"music"
+],
+"infermer": [
+"health"
+],
+"infermiere": [
+"health"
+],
+"infirmier": [
+"health"
+],
+"ingatlanközvetítő": [
+"business"
+],
+"ingegnere informatico": [
+"tech"
+],
+"ingeniera de audio": [
+"music",
+"tech"
+],
+"ingineră constructoare": [
+"tech"
+],
+"ingineră de sunet": [
+"music",
+"tech"
+],
+"ingénieure du son": [
+"music",
+"tech"
+],
+"innebandy": [
+"sports"
+],
+"insan kaynakları müdürü": [
+"business"
+],
+"insegnante di danza": [
+"dance",
+"education"
+],
+"instructoare de dans": [
+"dance"
+],
+"instructor de surf": [
+"outdoor",
+"sports"
+],
+"instruktorka tańca": [
+"dance"
+],
+"instruktur dance": [
+"dance"
+],
+"instrutor de surf": [
+"outdoor",
+"sports"
+],
+"instrutor de surfe": [
+"outdoor",
+"sports"
+],
+"interrail": [
+"travel"
+],
+"intervenante jeunesse": [
+"social"
+],
+"investigadora em bioinformática": [
+"science"
+],
+"investigadora en biotecnología": [
+"science"
+],
+"investigadora en lingüística": [
+"science"
+],
+"investment manager": [
+"business"
+],
+"inşaat mühendisi": [
+"tech"
+],
+"inżynierka budownictwa": [
+"tech"
+],
+"ioga": [
+"health"
+],
+"isazi sokudla okunomsoco": [
+"science",
+"health"
+],
+"isazi sokusebenza kwengqondo": [
+"science"
+],
+"isbading": [
+"health"
+],
+"isfiske": [
+"outdoor"
+],
+"isibhakela": [
+"food"
+],
+"ithenisi": [
+"sports"
+],
+"iværksætter": [
+"business"
+],
+"izbové rastliny": [
+"outdoor"
+],
+"izincwadi zebhizinisi": [
+"books",
+"business"
+],
+"izincwadi zesayensi eqanjiwe": [
+"books"
+],
+"izindawo zokudlela ezintsha": [
+"food"
+],
+"izinkondlo": [
+"books"
+],
+"izinkulumompikiswano": [
+"social"
+],
+"izithuthuthu": [
+"cars"
+],
+"izitolo zezimpahla ezindala": [
+"fashion"
+],
+"iş dünyası kitapları": [
+"books",
+"business"
+],
+"jalan-jalan sore": [
+"outdoor"
+],
+"jalgpall": [
+"sports"
+],
+"jalkapallo": [
+"sports"
+],
+"jantaradas com os amigos": [
+"social"
+],
+"jardinagem": [
+"outdoor"
+],
+"jaunuzņēmuma dibinātājs": [
+"business"
+],
+"jedrenje": [
+"outdoor"
+],
+"jeppaferðir": [
+"travel"
+],
+"jewelry maker": [
+"art"
+],
+"jigsaw puzzle": [
+"games"
+],
+"jocuri de societate": [
+"games"
+],
+"jocuri de strategie": [
+"games"
+],
+"jocuri video": [
+"games"
+],
+"joga": [
+"health"
+],
+"jogos de estratégia": [
+"games"
+],
+"jogos de tabuleiro": [
+"games"
+],
+"jongerenwerker": [
+"social"
+],
+"joonistamine": [
+"art"
+],
+"journaling": [
+"books"
+],
+"journalist": [
+"books"
+],
+"juhtimiskonsultant": [
+"business"
+],
+"jurist": [],
+"jurista": [],
+"juriste": [],
+"juristi": [],
+"jóga": [
+"health"
+],
+"jėgos aitvarai": [
+"outdoor"
+],
+"kadrovnica": [
+"business"
+],
+"kaffibarþjónn": [
+"food"
+],
+"kaitbords": [
+"sports",
+"outdoor"
+],
+"kalapüük": [
+"outdoor"
+],
+"kalastus": [
+"outdoor"
+],
+"kallbad": [
+"health"
+],
+"kalnu riteņbraukšana": [
+"sports"
+],
+"kalnu slēpošana": [
+"sports",
+"outdoor"
+],
+"kalnų dviračiai": [
+"sports"
+],
+"kalnų slidinėjimas": [
+"sports",
+"outdoor"
+],
+"kamp": [
+"outdoor"
+],
+"kandanda": [
+"sports"
+],
+"kansanmusiikki": [
+"music"
+],
+"karamu na marafiki": [
+"social"
+],
+"karaoke": [
+"music"
+],
+"karaokê": [
+"music"
+],
+"karaokė": [
+"music"
+],
+"kartanje bele": [
+"games"
+],
+"karting": [
+"cars",
+"sports"
+],
+"karókí": [
+"music"
+],
+"katuruoka": [
+"food"
+],
+"kaupluse juhataja": [
+"business"
+],
+"kaya tırmanışı": [
+"sports",
+"outdoor"
+],
+"kayaking": [
+"outdoor",
+"sports"
+],
+"kazalište": [
+"movies"
+],
+"kehalise kasvatuse õpetaja": [
+"education",
+"sports"
+],
+"keikat": [
+"music"
+],
+"kelionių planavimas": [
+"travel"
+],
+"kelionės su kuprine": [
+"travel"
+],
+"kemping": [
+"outdoor"
+],
+"kenyérsütés": [
+"food"
+],
+"kepimas": [
+"food"
+],
+"kepsninės": [
+"food"
+],
+"keraamik": [
+"art"
+],
+"keraamika": [
+"art"
+],
+"keraamikko": [
+"art"
+],
+"keramiek": [
+"art"
+],
+"keramiikka": [
+"art"
+],
+"keramik": [
+"art"
+],
+"keramika": [
+"art"
+],
+"keramikas": [
+"art"
+],
+"keramiker": [
+"art"
+],
+"keramikk": [
+"art"
+],
+"keramikus": [
+"art"
+],
+"keramikárka": [
+"art"
+],
+"keramist": [
+"art"
+],
+"keramičarka": [
+"art"
+],
+"keramička": [
+"art"
+],
+"keramiķis": [
+"art"
+],
+"keresztrejtvény": [
+"games"
+],
+"kertészkedés": [
+"outdoor"
+],
+"kerékpározás": [
+"sports"
+],
+"khám phá quán cà phê mới": [
+"food"
+],
+"khám phá quán ăn ngon": [
+"food"
+],
+"kick boks": [
+"sports"
+],
+"kick-box": [
+"sports"
+],
+"kickboksen": [
+"sports"
+],
+"kickbox": [
+"sports"
+],
+"kickboxing": [
+"sports"
+],
+"kierownik projektów": [
+"business"
+],
+"kiinteistönvälittäjä": [
+"business"
+],
+"kiipeily": [
+"sports"
+],
+"kikboks": [
+"sports"
+],
+"kilimo cha bustani": [
+"outdoor"
+],
+"kineziterapeutas": [
+"health"
+],
+"kinnisvaramaakler": [
+"business"
+],
+"kino autorskie": [
+"movies"
+],
+"kirakók": [
+"games"
+],
+"kirjakaupan myyjä": [
+"books"
+],
+"kirjastonhoitaja": [
+"books"
+],
+"kirjoittaminen": [
+"books"
+],
+"kirjutamine": [
+"books"
+],
+"kirpputorit": [
+"fashion"
+],
+"kitara": [
+"music"
+],
+"kitesurfen": [
+"sports",
+"outdoor"
+],
+"kitesurfing": [
+"sports",
+"outdoor"
+],
+"kiting": [
+"sports",
+"outdoor"
+],
+"kizomba": [
+"dance"
+],
+"klabu ya vitabu": [
+"books"
+],
+"klasické romány": [
+"books"
+],
+"klasikinė literatūra": [
+"books"
+],
+"klasiskā literatūra": [
+"books"
+],
+"klasični romani": [
+"books"
+],
+"klassikaline kirjandus": [
+"books"
+],
+"klassikkoromaanit": [
+"books"
+],
+"klassiska romaner": [
+"books"
+],
+"klassiske romaner": [
+"books"
+],
+"klasszikus regények": [
+"books"
+],
+"klassískar skáldsögur": [
+"books"
+],
+"klasyczne powieści": [
+"books"
+],
+"klatring": [
+"sports"
+],
+"klifur": [
+"sports"
+],
+"klinšu kāpšana": [
+"sports"
+],
+"klussen": [
+"art"
+],
+"klättring": [
+"sports"
+],
+"knihovnice": [
+"books"
+],
+"knihovníčka": [
+"books"
+],
+"knihy o podnikaní": [
+"books",
+"business"
+],
+"knihy o podnikání": [
+"books",
+"business"
+],
+"knitting": [
+"art"
+],
+"knjižničarka": [
+"books"
+],
+"knygyno pardavėja": [
+"books"
+],
+"kocsmakvíz": [
+"games",
+"social"
+],
+"kodlama": [
+"tech"
+],
+"kokapstrāde": [
+"art"
+],
+"koken": [
+"food"
+],
+"kokkailu kavereiden kanssa": [
+"food",
+"social"
+],
+"kokkamine": [
+"food"
+],
+"kokkamine sõpradega": [
+"food",
+"social"
+],
+"kolarstwo": [
+"sports"
+],
+"kolesarjenje": [
+"sports"
+],
+"koncertai": [
+"music"
+],
+"koncertek": [
+"music"
+],
+"koncerter": [
+"music"
+],
+"koncerti": [
+"music"
+],
+"koncerty": [
+"music"
+],
+"konditerem": [
+"food"
+],
+"konserler": [
+"music"
+],
+"konserter": [
+"music"
+],
+"konsultan manajemen": [
+"business"
+],
+"kontserdid": [
+"music"
+],
+"koorilaul": [
+"music"
+],
+"kora dziedāšana": [
+"music"
+],
+"koro": [
+"music"
+],
+"korongozás": [
+"art"
+],
+"korsang": [
+"music"
+],
+"korsord": [
+"games"
+],
+"korvpall": [
+"sports"
+],
+"koszykówka": [
+"sports"
+],
+"kosárlabda": [
+"sports"
+],
+"koşu": [
+"sports"
+],
+"košarka": [
+"sports"
+],
+"kreativ skrivning": [
+"books"
+],
+"krepšinis": [
+"sports"
+],
+"kreslenie": [
+"art"
+],
+"kreslení": [
+"art"
+],
+"kringloopwinkels": [
+"fashion"
+],
+"križaljke": [
+"games"
+],
+"križanke": [
+"games"
+],
+"kroppsøvingslærer": [
+"education",
+"sports"
+],
+"krosfitas": [
+"sports",
+"health"
+],
+"krosfits": [
+"sports",
+"health"
+],
+"krossgátur": [
+"games"
+],
+"kruiswoordpuzzels": [
+"games"
+],
+"krustvārdu mīklas": [
+"games"
+],
+"krydsord": [
+"games"
+],
+"kryssord": [
+"games"
+],
+"kryžiažodžiai": [
+"games"
+],
+"krzyżówki": [
+"games"
+],
+"krížovky": [
+"games"
+],
+"krčmové kvízy": [
+"games",
+"social"
+],
+"książki o biznesie": [
+"books",
+"business"
+],
+"księgowy": [
+"business"
+],
+"kuandika": [
+"books"
+],
+"kuandika programu": [
+"tech"
+],
+"kucheza dansi": [
+"dance"
+],
+"kuchora": [
+"art"
+],
+"kuchora hina": [
+"art"
+],
+"kudumine": [
+"art"
+],
+"kuendesha baiskeli": [
+"sports"
+],
+"kuendesha mtumbwi": [
+"sports",
+"outdoor"
+],
+"kufuma": [
+"art"
+],
+"kuhanje": [],
+"kuigiza": [
+"movies"
+],
+"kuimba": [
+"music"
+],
+"kujifunza lugha": [
+"travel",
+"education"
+],
+"kujitolea": [
+"social"
+],
+"kukimbia": [
+"sports"
+],
+"kukutana na marafiki": [
+"social"
+],
+"kulineran kaki lima": [
+"food"
+],
+"kuogelea": [
+"sports"
+],
+"kuoka keki": [
+"food"
+],
+"kuonja kahawa": [
+"food"
+],
+"kuorolaulu": [
+"music"
+],
+"kupanda milima": [
+"outdoor"
+],
+"kupanga safari": [
+"travel"
+],
+"kupiga kambi": [
+"outdoor"
+],
+"kupiga mbizi": [
+"sports",
+"outdoor"
+],
+"kupiga picha": [
+"photo"
+],
+"kupika": [
+"food"
+],
+"kurator": [
+"history"
+],
+"kusafiri": [
+"travel"
+],
+"kutembea asubuhi": [
+"outdoor"
+],
+"kutembea jioni": [
+"outdoor"
+],
+"kutembea ufukweni": [
+"outdoor"
+],
+"kutengeneza redio za zamani": [
+"tech"
+],
+"kutengeneza shanga": [
+"art"
+],
+"kutu oyunları": [
+"games"
+],
+"kutyasétáltatás": [
+"animals"
+],
+"kuvittaja": [
+"art"
+],
+"kuvua samaki": [
+"outdoor"
+],
+"kućna druženja": [
+"social"
+],
+"kwaya": [
+"music"
+],
+"kytara": [
+"music"
+],
+"kórsöngur": [
+"music"
+],
+"kóruséneklés": [
+"music"
+],
+"könyvelő": [
+"business"
+],
+"könyvtáros": [
+"books"
+],
+"körsång": [
+"music"
+],
+"kötés": [
+"art"
+],
+"küpsetamine": [
+"food"
+],
+"křížovky": [
+"games"
+],
+"kūno kultūros mokytojas": [
+"education",
+"sports"
+],
+"kế toán": [
+"business"
+],
+"kỹ sư phần mềm": [
+"tech"
+],
+"l'aquarelle": [
+"art"
+],
+"l'aquarel·la": [
+"art"
+],
+"l'arrampicata": [
+"sports",
+"outdoor"
+],
+"l'astronomia": [
+"science"
+],
+"l'astronomie": [
+"science"
+],
+"l'aviron": [
+"sports"
+],
+"l'escalada": [
+"sports",
+"outdoor"
+],
+"l'escalade": [
+"sports",
+"outdoor"
+],
+"l'escriptura": [
+"books"
+],
+"l'hort urbà": [
+"outdoor"
+],
+"l'impro": [
+"movies"
+],
+"l'improvisation théâtrale": [
+"movies"
+],
+"l'improvvisazione teatrale": [
+"movies"
+],
+"l'organisation de voyages": [
+"travel"
+],
+"l'organizzazione di viaggi": [
+"travel"
+],
+"l'écriture": [
+"books"
+],
+"la acuarela": [
+"art"
+],
+"la astronomía": [
+"science"
+],
+"la bicicleta de muntanya": [
+"sports",
+"outdoor"
+],
+"la bicicletta": [
+"sports"
+],
+"la bouffe de rue": [
+"food"
+],
+"la boxe": [
+"sports"
+],
+"la carpintería": [
+"art"
+],
+"la ceramica": [
+"art"
+],
+"la ceràmica": [
+"art"
+],
+"la cerámica": [
+"art"
+],
+"la chitarra": [
+"music"
+],
+"la corsa": [
+"sports"
+],
+"la course à pied": [
+"sports"
+],
+"la cucina": [
+"food"
+],
+"la cuina": [
+"food"
+],
+"la cuisine": [
+"food"
+],
+"la dansa": [
+"dance"
+],
+"la danse": [
+"dance"
+],
+"la danza": [
+"dance"
+],
+"la escalada": [
+"sports",
+"outdoor"
+],
+"la fotografia": [
+"photo"
+],
+"la fotografía": [
+"photo"
+],
+"la guitare": [
+"music"
+],
+"la guitarra": [
+"music"
+],
+"la impro teatral": [
+"movies"
+],
+"la jardinería": [
+"outdoor"
+],
+"la kickboxing": [
+"sports"
+],
+"la lectura": [
+"books"
+],
+"la moto": [
+"cars"
+],
+"la motoneige": [
+"cars",
+"outdoor"
+],
+"la mountain bike": [
+"sports",
+"outdoor"
+],
+"la pallavolo": [
+"sports"
+],
+"la pasticceria": [
+"food"
+],
+"la photo": [
+"photo"
+],
+"la planche à neige": [
+"sports",
+"outdoor"
+],
+"la planche à roulettes": [
+"sports"
+],
+"la planification de voyages": [
+"travel"
+],
+"la poesia": [
+"books"
+],
+"la poesía": [
+"books"
+],
+"la poterie": [
+"art"
+],
+"la poésie": [
+"books"
+],
+"la programació": [
+"tech"
+],
+"la programmation": [
+"tech"
+],
+"la programmazione": [
+"tech"
+],
+"la pâtisserie": [
+"food"
+],
+"la pêche": [
+"outdoor"
+],
+"la randonnée": [
+"outdoor"
+],
+"la rebosteria": [
+"food"
+],
+"la repostería": [
+"food"
+],
+"la rénovation": [
+"art"
+],
+"la salsa": [
+"dance"
+],
+"la scrittura": [
+"books"
+],
+"la stand-up comedy": [
+"movies"
+],
+"la street food": [
+"food"
+],
+"la vela": [
+"sports",
+"outdoor"
+],
+"la voile": [
+"sports",
+"outdoor"
+],
+"la zumba": [
+"dance"
+],
+"laipiojimas": [
+"sports"
+],
+"lange gåture": [
+"outdoor"
+],
+"lari pagi": [
+"sports"
+],
+"las carnes asadas": [
+"food"
+],
+"las motos": [
+"cars"
+],
+"las noches de juegos con amigos": [
+"games"
+],
+"las novelas de ciencia ficción": [
+"books"
+],
+"laskettelu": [
+"sports"
+],
+"lasteaiaõpetaja": [
+"education"
+],
+"lauamängud": [
+"games"
+],
+"lauamänguõhtud": [
+"games"
+],
+"lautapelit": [
+"games"
+],
+"le VTT": [
+"sports"
+],
+"le barbecue": [
+"food"
+],
+"le basket": [
+"sports"
+],
+"le bricolage": [
+"art"
+],
+"le brunch": [
+"food"
+],
+"le bénévolat": [
+"social"
+],
+"le camping": [
+"outdoor"
+],
+"le cene con gli amici": [
+"food",
+"social"
+],
+"le chant choral": [
+"music"
+],
+"le cinéma d'auteur": [
+"movies"
+],
+"le cinéma québécois": [
+"movies"
+],
+"le crossfit": [
+"sports"
+],
+"le foot": [
+"sports"
+],
+"le golf": [
+"sports"
+],
+"le grigliate": [
+"food"
+],
+"le hockey": [
+"sports"
+],
+"le jardinage": [
+"outdoor"
+],
+"le karaoké": [
+"music"
+],
+"le kayak": [
+"outdoor"
+],
+"le kickboxing": [
+"sports"
+],
+"le kitesurf": [
+"sports"
+],
+"le moto": [
+"cars"
+],
+"le parole crociate": [
+"games"
+],
+"le serate in discoteca": [
+"dance"
+],
+"le skate": [
+"sports"
+],
+"le ski de fond": [
+"sports"
+],
+"le stand-up": [
+"movies"
+],
+"le surf": [
+"outdoor"
+],
+"le tennis": [
+"sports"
+],
+"le triathlon": [
+"sports"
+],
+"le tricot": [
+"art"
+],
+"le volley": [
+"sports"
+],
+"le volleyball": [
+"sports"
+],
+"le vélo": [
+"sports"
+],
+"le vélo de montagne": [
+"sports"
+],
+"le yoga": [
+"health"
+],
+"ledelseskonsulent": [
+"business"
+],
+"leijalautailu": [
+"sports"
+],
+"leikjaforritari": [
+"tech",
+"games"
+],
+"leikskólakennari": [
+"education"
+],
+"leipominen": [
+"food"
+],
+"leirlist": [
+"art"
+],
+"leirlistamaður": [
+"art"
+],
+"leitura": [
+"books"
+],
+"lektor": [
+"education"
+],
+"lektorka tanca": [
+"dance"
+],
+"lektorka tance": [
+"dance"
+],
+"leo núi": [
+"sports"
+],
+"leo núi nhân tạo": [
+"sports"
+],
+"les 5 à 7": [
+"social"
+],
+"les apéros entre amis": [
+"social"
+],
+"les balados": [
+"music"
+],
+"les barbecues": [
+"food"
+],
+"les biographies d'entrepreneurs": [
+"books",
+"business"
+],
+"les brocantes": [
+"fashion"
+],
+"les brunchs": [
+"food"
+],
+"les calçotades": [
+"food"
+],
+"les casse-têtes": [
+"games"
+],
+"les comédies musicales": [
+"movies"
+],
+"les concerts": [
+"music"
+],
+"les débats": [
+"social"
+],
+"les festivals": [
+"social"
+],
+"les festivals d'été": [
+"social"
+],
+"les festivals de musique": [
+"music"
+],
+"les friperies": [
+"fashion"
+],
+"les jeux de stratégie": [
+"games"
+],
+"les livres d'affaires": [
+"books",
+"business"
+],
+"les motos": [
+"cars"
+],
+"les mots croisés": [
+"games"
+],
+"les novel·les de ciència-ficció": [
+"books"
+],
+"les podcasts": [
+"music"
+],
+"les puzzles": [
+"games"
+],
+"les romans de science-fiction": [
+"books"
+],
+"les shows d'humour": [
+"movies"
+],
+"les soirées de jeux de société": [
+"games"
+],
+"les soirées en ville": [
+"social"
+],
+"les soirées jeux de société": [
+"games"
+],
+"les soirées quiz": [
+"games"
+],
+"les sorties au centre-ville": [
+"social"
+],
+"les voyages": [
+"travel"
+],
+"les échecs": [
+"games"
+],
+"lezenie": [
+"sports"
+],
+"lezení": [
+"sports"
+],
+"liaudies muzika": [
+"music"
+],
+"libraio": [
+"books"
+],
+"libraire": [
+"books"
+],
+"librarian": [
+"books"
+],
+"librero": [
+"books"
+],
+"lifeguard": [
+"outdoor"
+],
+"liikkeenjohdon konsultti": [
+"business"
+],
+"liikunnanopettaja": [
+"education",
+"sports"
+],
+"linguistics researcher": [
+"science"
+],
+"lise öğretmeni": [
+"education"
+],
+"literatură SF": [
+"books"
+],
+"live music": [
+"music"
+],
+"livemusik": [
+"music"
+],
+"livreiro": [
+"books"
+],
+"livros de ficção científica": [
+"books"
+],
+"livros de gestão": [
+"books",
+"business"
+],
+"livros de negócios": [
+"books",
+"business"
+],
+"ljudtekniker": [
+"music"
+],
+"ljóðlist": [
+"books"
+],
+"llevadora": [
+"health"
+],
+"llibreter": [
+"books"
+],
+"lo skate": [
+"sports"
+],
+"lo street food": [
+"food"
+],
+"lo yoga": [
+"health"
+],
+"lohesurf": [
+"outdoor"
+],
+"long walks": [
+"outdoor"
+],
+"loppemarkeder": [
+"fashion"
+],
+"loppisfynd": [
+"fashion"
+],
+"los bazares de ropa": [
+"fashion"
+],
+"los conciertos": [
+"music"
+],
+"los crucigramas": [
+"games"
+],
+"los debates": [],
+"los desayunos con amigas": [
+"food",
+"social"
+],
+"los festivales de música": [
+"music"
+],
+"los juegos de estrategia": [
+"games"
+],
+"los juegos de mesa": [
+"games"
+],
+"los libros de negocios": [
+"books",
+"business"
+],
+"los pódcasts": [],
+"los rompecabezas": [
+"games"
+],
+"los tacos callejeros": [
+"food"
+],
+"los viajes": [
+"travel"
+],
+"lukion opettaja": [
+"education"
+],
+"lumpeksy": [
+"fashion"
+],
+"luule": [
+"books"
+],
+"lydtekniker": [
+"music"
+],
+"lyfjafræðingur": [
+"health"
+],
+"lystfiskeri": [
+"outdoor"
+],
+"làm bánh": [
+"food"
+],
+"làm gốm": [
+"art"
+],
+"làm thơ": [
+"books"
+],
+"làm tình nguyện": [
+"social"
+],
+"làm đồ gỗ": [
+"art"
+],
+"långpromenader": [
+"outdoor"
+],
+"lên kế hoạch du lịch": [
+"travel"
+],
+"lögfræðingur": [],
+"lướt ván diều": [
+"sports",
+"outdoor"
+],
+"lập trình": [
+"tech"
+],
+"lễ hội âm nhạc": [
+"music"
+],
+"maastikurattasõit": [
+"sports"
+],
+"madlavning": [
+"food"
+],
+"maestra de baile": [
+"dance"
+],
+"maestra de primaria": [
+"education"
+],
+"maestra elementare": [
+"education"
+],
+"mafumbo": [
+"games"
+],
+"mafumbo ya maneno": [
+"games"
+],
+"mahasiswa S2 fisika": [
+"science"
+],
+"main basket": [
+"sports"
+],
+"main board game": [
+"games"
+],
+"main boling": [
+"sports"
+],
+"main bulu tangkis": [
+"sports"
+],
+"main catur": [
+"games"
+],
+"main futsal": [
+"sports"
+],
+"main game puzzle": [
+"games"
+],
+"main gitar": [
+"music"
+],
+"main skateboard": [
+"sports"
+],
+"main tenis": [
+"sports"
+],
+"maisto gaminimas": [
+"food"
+],
+"makala za historia": [
+"history"
+],
+"makelaar": [
+"business"
+],
+"makeup artist": [
+"fashion"
+],
+"making short films": [
+"movies"
+],
+"makšķerēšana": [
+"outdoor"
+],
+"male": [],
+"management consultant": [
+"business"
+],
+"managementboeken": [
+"books",
+"business"
+],
+"managementkonsult": [
+"business"
+],
+"manager de proiect": [
+"business"
+],
+"manajer hotel": [
+"business"
+],
+"manajer proyek": [
+"business"
+],
+"manažerka hotelu": [
+"business"
+],
+"manažérka hotela": [
+"business"
+],
+"mancing": [
+"outdoor"
+],
+"mangal": [
+"food"
+],
+"mapambo ya nyumba": [
+"art"
+],
+"marathon training": [
+"sports"
+],
+"marcenaria": [
+"art"
+],
+"marine biology student": [
+"science"
+],
+"masak": [
+"food"
+],
+"masak buat teman-teman": [
+"food",
+"social"
+],
+"mashairi": [
+"books"
+],
+"masoko ya mitumba": [
+"fashion"
+],
+"matamasha ya muziki": [
+"music"
+],
+"matarboð": [
+"food",
+"social"
+],
+"matkamine": [
+"outdoor"
+],
+"matkojen suunnittelu": [
+"travel"
+],
+"matlaging": [
+"food"
+],
+"matlaging med venner": [
+"food",
+"social"
+],
+"matlagning": [
+"food"
+],
+"matlagning med vänner": [
+"food",
+"social"
+],
+"matreiðsla": [
+"food"
+],
+"mbio za magari": [
+"cars"
+],
+"mbunifu wa mavazi": [
+"fashion"
+],
+"mbunifu wa programu za simu": [
+"tech"
+],
+"mbunifu wa tovuti": [
+"tech"
+],
+"mchambuzi wa data": [
+"tech"
+],
+"mchoraji": [
+"art"
+],
+"mchoraji wa vitabu vya watoto": [
+"art",
+"books"
+],
+"meal prepping": [
+"food"
+],
+"mecanic auto": [
+"cars"
+],
+"meccanico di biciclette": [
+"cars"
+],
+"mechanik samochodowy": [
+"cars"
+],
+"mecànic de bicicletes": [
+"cars"
+],
+"mecánico de motos": [
+"cars"
+],
+"mecânico de bicicletas": [
+"cars"
+],
+"medic veterinar": [
+"animals"
+],
+"medicinska sestra": [
+"health"
+],
+"medžio darbai": [
+"art"
+],
+"mekaniko ng motor": [
+"cars"
+],
+"melukis": [
+"art"
+],
+"melukis cat air": [
+"art"
+],
+"menedżerka hotelu": [
+"business"
+],
+"meneja wa hoteli": [
+"business"
+],
+"mentoring": [
+"education"
+],
+"mestra de primària": [
+"education"
+],
+"metsamatkad": [
+"outdoor"
+],
+"metsäkävelyt": [
+"outdoor"
+],
+"mezgimas": [
+"art"
+],
+"mfamasia": [
+"health"
+],
+"mfasiri": [],
+"mga dokumentaryo": [
+"movies"
+],
+"mga finance podcast": [
+"business"
+],
+"mga indie film": [
+"movies"
+],
+"mga librong pang-negosyo": [
+"books",
+"business"
+],
+"mga music festival": [
+"music"
+],
+"mga mystery na nobela": [
+"books"
+],
+"mga puzzle game": [
+"games"
+],
+"mga sci-fi na nobela": [
+"books"
+],
+"mga science podcast": [
+"science"
+],
+"mhandisi wa programu": [
+"tech"
+],
+"mhandisi wa ujenzi": [
+"tech"
+],
+"mhandisi wa umeme": [
+"tech"
+],
+"mhariri wa vitabu": [
+"books"
+],
+"mhasibu": [
+"business"
+],
+"michezo ya PlayStation": [
+"games"
+],
+"michezo ya kompyuta": [
+"games"
+],
+"michezo ya ubao": [
+"games"
+],
+"michezo ya video": [
+"games"
+],
+"midahalo": [
+"social"
+],
+"middagsbjudningar": [
+"social",
+"food"
+],
+"middagsselskaber": [
+"social",
+"food"
+],
+"middagsselskaper": [
+"social",
+"food"
+],
+"migahawa mipya": [
+"food"
+],
+"mijadala": [
+"social"
+],
+"mikahawa mipya": [
+"food"
+],
+"miksowanie muzyki": [
+"music"
+],
+"mixat muzică": [
+"music"
+],
+"mixovanie hudby": [
+"music"
+],
+"mixování hudby": [
+"music"
+],
+"mizarstvo": [
+"art"
+],
+"mjasiriamali": [
+"business"
+],
+"mkufunzi wa mazoezi": [
+"health"
+],
+"mochilão": [
+"travel"
+],
+"model trains": [
+"art"
+],
+"mokslinė fantastika": [
+"books"
+],
+"mondhygiënist": [
+"health"
+],
+"moniteur de planche à neige": [
+"sports"
+],
+"montir motor": [
+"cars"
+],
+"mootorrattad": [
+"cars"
+],
+"moottorikelkkailu": [
+"cars"
+],
+"motas": [
+"cars"
+],
+"motociclete": [
+"cars"
+],
+"motociklai": [
+"cars"
+],
+"motocikli": [
+"cars"
+],
+"motocykle": [
+"cars"
+],
+"motorcycles": [
+"cars"
+],
+"motorcykler": [
+"cars"
+],
+"motorji": [
+"cars"
+],
+"motorky": [
+"cars"
+],
+"motorozás": [
+"cars"
+],
+"motorrijden": [
+"cars"
+],
+"motorsykler": [
+"cars"
+],
+"motos": [
+"cars"
+],
+"motosiklet": [
+"cars"
+],
+"motret pakai kamera analog": [
+"photo"
+],
+"mountain bike": [
+"sports"
+],
+"mountain biking": [
+"sports"
+],
+"mountainbike": [
+"sports"
+],
+"mountainbiken": [
+"sports"
+],
+"mpangaji wa hafla": [
+"social"
+],
+"mpiga picha": [
+"photo"
+],
+"mpira wa kikapu": [
+"sports"
+],
+"mpira wa miguu": [
+"sports"
+],
+"mpira wa pete": [
+"sports"
+],
+"mpira wa wavu": [
+"sports"
+],
+"mpishi": [
+"food"
+],
+"mratibu wa sherehe": [
+"social"
+],
+"mratibu wa shirika la kijamii": [
+"social"
+],
+"msanidi wa michezo ya video": [
+"games",
+"tech"
+],
+"msanifu wa programu": [
+"tech"
+],
+"mshauri nasaha": [
+"health"
+],
+"mshauri wa biashara": [
+"business"
+],
+"mtaalamu wa lishe": [
+"health"
+],
+"mtafiti wa fizikia": [
+"science"
+],
+"mtakwimu": [
+"science"
+],
+"mtangazaji wa redio": [],
+"mtengenezaji wa michezo ya kompyuta": [
+"games",
+"tech"
+],
+"muay thai": [
+"sports"
+],
+"muhasebeci": [
+"business"
+],
+"music festivals": [
+"music"
+],
+"musicais": [
+"movies"
+],
+"musicals": [
+"movies"
+],
+"musikfestivaler": [
+"music"
+],
+"musikkfestivaler": [
+"music"
+],
+"muuguzi": [
+"health"
+],
+"muusikafestivalid": [
+"music"
+],
+"muziki wa asili": [
+"music"
+],
+"muziki wa bongo fleva": [
+"music"
+],
+"muziki wa taarab": [
+"music"
+],
+"muzikos festivaliai": [
+"music"
+],
+"mwalimu wa dansi": [
+"dance",
+"education"
+],
+"mwalimu wa sekondari": [
+"education"
+],
+"mwanafunzi wa uzamili wa fizikia": [
+"science",
+"education"
+],
+"mwandishi wa matangazo": [
+"business"
+],
+"mwanzilishi wa kampuni changa": [
+"business"
+],
+"mwongoza watalii": [
+"travel"
+],
+"myndskreytir": [
+"art"
+],
+"myymäläpäällikkö": [
+"business"
+],
+"mäesuusatamine": [
+"sports"
+],
+"mälumäng": [
+"games"
+],
+"mänguarendaja": [
+"games",
+"tech"
+],
+"mécanicien cycles": [
+"cars",
+"sports"
+],
+"mécanicien de vélos": [
+"cars",
+"sports"
+],
+"mótorhjól": [
+"cars"
+],
+"münazara": [
+"social"
+],
+"mūzikas festivāli": [
+"music"
+],
+"műfordító": [
+"books"
+],
+"művészfilmek": [
+"movies"
+],
+"naik gunung": [
+"outdoor"
+],
+"naktinis gyvenimas": [
+"social"
+],
+"naktsdzīve": [
+"social"
+],
+"namizni tenis": [
+"sports"
+],
+"naplóírás": [
+"books"
+],
+"naprawianie elektroniki": [
+"tech"
+],
+"nastavnik tjelesnog": [
+"education",
+"sports"
+],
+"nauczyciel WF-u": [
+"education",
+"sports"
+],
+"nauczyciel historii": [
+"education",
+"history"
+],
+"ndondi": [
+"sports"
+],
+"nekilnojamojo turto brokeris": [
+"business"
+],
+"nekustamo īpašumu mākleris": [
+"business"
+],
+"nepremičninska posrednica": [
+"business"
+],
+"netball": [
+"sports"
+],
+"neulominen": [
+"art"
+],
+"ngedance": [
+"dance"
+],
+"nghiên cứu sinh ngành vật lý": [
+"science",
+"education"
+],
+"ngisi teka-teki silang": [
+"games"
+],
+"ngoding": [
+"tech"
+],
+"nguo za mitumba": [
+"fashion"
+],
+"ngurus kucing": [
+"animals"
+],
+"người dẫn chương trình sự kiện": [
+"social"
+],
+"nhiếp ảnh": [
+"photo"
+],
+"nhiếp ảnh gia": [
+"photo"
+],
+"nhà sáng lập startup": [
+"business"
+],
+"nhà thiết kế nội thất": [
+"art"
+],
+"nhân viên kinh doanh bất động sản": [
+"business"
+],
+"nhân viên pha chế": [
+"food"
+],
+"nhân viên tiệm sách": [
+"books"
+],
+"nhạc cổ điển": [
+"music"
+],
+"nhạc sống": [
+"music"
+],
+"nhảy": [
+"dance"
+],
+"nights out in the city": [
+"social"
+],
+"nogomet": [
+"sports"
+],
+"noites de jogos com os amigos": [
+"games",
+"social"
+],
+"nongkrong bareng teman": [
+"social"
+],
+"nonton bola": [
+"sports"
+],
+"nonton film dokumenter": [
+"movies"
+],
+"nonton film indie": [
+"movies"
+],
+"nonton konser": [
+"music"
+],
+"nonton stand-up comedy": [
+"movies"
+],
+"nulis jurnal": [
+"books"
+],
+"nulis puisi": [
+"books"
+],
+"nurse": [
+"health"
+],
+"nutrióloga": [
+"health"
+],
+"nyama choma": [
+"food"
+],
+"nyobain kafe baru": [
+"food"
+],
+"nytjamarkaðir": [
+"fashion"
+],
+"nyusun puzzle": [
+"games"
+],
+"nyusun rencana liburan": [
+"travel"
+],
+"nấu ăn": [
+"food"
+],
+"nấu ăn đãi bạn bè": [
+"food"
+],
+"odbojka": [
+"sports"
+],
+"odvjetnica": [],
+"ogrodnictwo": [
+"outdoor"
+],
+"ohjelmistoarkkitehti": [
+"tech"
+],
+"ompelu": [
+"art"
+],
+"ondernemer": [
+"business"
+],
+"opravy elektroniky": [
+"tech"
+],
+"organisateur d'événements": [
+"social"
+],
+"organitzador d'esdeveniments": [
+"social"
+],
+"organitzar viatges": [
+"travel"
+],
+"organizador de eventos": [
+"social"
+],
+"organizatoare de evenimente": [
+"social"
+],
+"organizatorica događanja": [
+"social"
+],
+"organizatorka dogodkov": [
+"social"
+],
+"organizatorka wydarzeń": [
+"social"
+],
+"organizzatore di eventi": [
+"social"
+],
+"organizátorka akcí": [
+"social"
+],
+"organizátorka podujatí": [
+"social"
+],
+"orienteerumine": [
+"outdoor"
+],
+"osnivač startupa": [
+"business"
+],
+"ostetrica": [
+"health"
+],
+"otel müdürü": [],
+"otomotiv teknisyeni": [
+"cars"
+],
+"oyun geliştirici": [
+"games",
+"tech"
+],
+"padel": [
+"sports"
+],
+"padelis": [
+"sports"
+],
+"padels": [
+"sports"
+],
+"pag-aalaga ng aso": [
+"animals"
+],
+"pag-uukay": [
+"history"
+],
+"pagbabasa": [
+"books"
+],
+"pagbe-bake": [
+"food"
+],
+"pagbibisikleta": [
+"sports"
+],
+"paggigitara": [
+"music"
+],
+"paghahalaman": [
+"outdoor"
+],
+"paglalakad tuwing hapon": [
+"outdoor"
+],
+"paglangoy": [
+"sports"
+],
+"pagluluto": [
+"food"
+],
+"pagluluto para sa mga kaibigan": [
+"food"
+],
+"pagmo-motor": [
+"cars"
+],
+"pagode": [
+"music"
+],
+"pagpaplano ng biyahe": [
+"travel"
+],
+"pagpipinta": [
+"art"
+],
+"pagsasayaw": [
+"dance"
+],
+"pagsusulat ng journal": [
+"books"
+],
+"pagsusulat ng tula": [
+"books"
+],
+"pagtakbo": [
+"sports"
+],
+"pagvo-volunteer": [
+"social"
+],
+"painting": [
+"art"
+],
+"palapelit": [
+"games"
+],
+"palavras cruzadas": [
+"games"
+],
+"pangingisda": [
+"outdoor"
+],
+"panjat tebing": [
+"sports"
+],
+"panonood ng PBA": [
+"sports"
+],
+"panonood ng gig": [
+"music"
+],
+"parduotuvės vadovė": [],
+"pasivaikščiojimai miške": [
+"outdoor"
+],
+"pastacılık": [
+"food"
+],
+"pastaigas mežā": [
+"outdoor"
+],
+"pastelaria": [
+"food"
+],
+"pasākumu organizatore": [
+"social"
+],
+"pegawai bank": [
+"business"
+],
+"peka kruha": [
+"food"
+],
+"peka tort": [
+"food"
+],
+"peli-illat": [
+"games"
+],
+"pelikehittäjä": [
+"games",
+"tech"
+],
+"pemandu wisata": [
+"travel"
+],
+"pendiri startup": [
+"business"
+],
+"peneliti linguistik": [
+"science"
+],
+"penjaga toko buku": [
+"books"
+],
+"perajin keramik": [
+"art"
+],
+"perawat": [
+"health"
+],
+"personaaltreener": [
+"health"
+],
+"personal trainer": [
+"health"
+],
+"personalistka": [
+"business"
+],
+"personlig trener": [
+"health"
+],
+"personlig tränare": [
+"health"
+],
+"personlig træner": [
+"health"
+],
+"pescuit": [
+"outdoor"
+],
+"pesquisadora em biotecnologia": [
+"science"
+],
+"petiscos": [
+"food"
+],
+"petreceri acasă": [
+"social"
+],
+"pečenie chleba": [
+"food"
+],
+"pečenie koláčov": [
+"food"
+],
+"pečenje kolača": [
+"food"
+],
+"pečenje kruha": [
+"food"
+],
+"pečení chleba": [
+"food"
+],
+"pečení dortů": [
+"food"
+],
+"ph.d.-studerende i fysik": [
+"science"
+],
+"pharmacist": [
+"health"
+],
+"phim tài liệu": [
+"movies"
+],
+"phim độc lập": [
+"movies"
+],
+"photographe": [
+"photo"
+],
+"photographer": [
+"photo"
+],
+"photography": [
+"photo"
+],
+"physics grad student": [
+"science"
+],
+"phượt xe máy": [
+"travel",
+"cars"
+],
+"pieczenie chleba": [
+"food"
+],
+"pieczenie ciast": [
+"food"
+],
+"pielęgniarka": [
+"health"
+],
+"piešimas": [
+"art"
+],
+"piirtäminen": [
+"art"
+],
+"pikipiki": [
+"cars"
+],
+"pilates": [
+"health"
+],
+"pilkkiminen": [
+"outdoor"
+],
+"pirmsskolas skolotāja": [
+"education"
+],
+"pisanie dziennika": [
+"books"
+],
+"pisanje dnevnika": [
+"books"
+],
+"piłka nożna": [
+"sports"
+],
+"planeamento de viagens": [
+"travel"
+],
+"planear viajes": [
+"travel"
+],
+"planejamento de viagens": [
+"travel"
+],
+"planinarenje": [
+"outdoor"
+],
+"planszówki": [
+"games"
+],
+"plante de apartament": [
+"outdoor"
+],
+"plavanje": [
+"sports"
+],
+"plavání": [
+"sports"
+],
+"playing guitar": [
+"music"
+],
+"plesna instruktorica": [
+"dance"
+],
+"pletenie": [
+"art"
+],
+"pletenje": [
+"art"
+],
+"pletení": [
+"art"
+],
+"plezanje": [
+"sports",
+"outdoor"
+],
+"plimbări cu câinele": [
+"animals"
+],
+"plimbări lungi": [
+"outdoor"
+],
+"plivanje": [
+"sports"
+],
+"plávanie": [
+"sports"
+],
+"podatkovna analitičarka": [
+"tech"
+],
+"podcast khoa học": [
+"science"
+],
+"podcast tài chính": [
+"business"
+],
+"podcasti": [
+"photo"
+],
+"podcastit": [
+"photo"
+],
+"podcastler": [
+"photo"
+],
+"podcastmaker": [
+"photo"
+],
+"podcastok": [
+"photo"
+],
+"podcasts": [
+"photo"
+],
+"podcasturi": [
+"photo"
+],
+"podcasty": [
+"photo"
+],
+"poddar": [
+"photo"
+],
+"podikasti": [
+"photo"
+],
+"podkaster": [
+"photo"
+],
+"podkasti": [
+"photo"
+],
+"podkāsti": [
+"photo"
+],
+"podróże": [
+"travel"
+],
+"poesi": [
+"books"
+],
+"poesia": [
+"books"
+],
+"poetry": [
+"books"
+],
+"poezie": [
+"books"
+],
+"poezija": [
+"books"
+],
+"poezja": [
+"books"
+],
+"pohodništvo": [
+"outdoor"
+],
+"pokojovky": [
+"outdoor"
+],
+"policy analyst": [
+"business"
+],
+"popravljanje elektronike": [
+"tech"
+],
+"posilovna": [
+"sports"
+],
+"posilňovňa": [
+"sports"
+],
+"poslovne knjige": [
+"business",
+"books"
+],
+"potlucks": [
+"social",
+"food"
+],
+"potovanja": [
+"travel"
+],
+"pottery": [
+"art"
+],
+"poézia": [
+"books"
+],
+"poëzie": [
+"books"
+],
+"pravnica": [],
+"prawniczka": [],
+"prechádzky so psom": [
+"animals"
+],
+"prekladateľka": [
+"travel"
+],
+"preschool teacher": [
+"education"
+],
+"prevajalka": [
+"travel"
+],
+"prevoditeljica": [
+"travel"
+],
+"primary school teacher": [
+"education"
+],
+"primary teacher": [
+"education"
+],
+"prjónaskapur": [
+"art"
+],
+"procházky se psem": [
+"animals"
+],
+"product designer": [
+"art"
+],
+"productor de pòdcasts": [
+"photo"
+],
+"productor de pódcasts": [
+"photo"
+],
+"produkt dizajnerica": [
+"art"
+],
+"produktna oblikovalka": [
+"art"
+],
+"produktová designérka": [
+"art"
+],
+"produktová dizajnérka": [
+"art"
+],
+"produser konten video": [
+"photo"
+],
+"produtor de podcasts": [
+"photo"
+],
+"profesor de istorie": [
+"education",
+"history"
+],
+"profesor de preparatoria": [
+"education"
+],
+"profesor de sport": [
+"education",
+"sports"
+],
+"profesor povijesti": [
+"education",
+"history"
+],
+"professeur d'histoire": [
+"education",
+"history"
+],
+"professeure de danse": [
+"dance",
+"education"
+],
+"professeure des écoles": [
+"education"
+],
+"professor de História": [
+"education",
+"history"
+],
+"professor de história": [
+"education",
+"history"
+],
+"professor de secundària": [
+"education"
+],
+"professora de dansa": [
+"dance",
+"education"
+],
+"professora de dança": [
+"dance",
+"education"
+],
+"professora do ensino fundamental": [
+"education"
+],
+"professora primária": [
+"education"
+],
+"professore di lettere": [
+"education",
+"books"
+],
+"programar": [
+"tech"
+],
+"programação": [
+"tech"
+],
+"programinės įrangos architektas": [
+"tech"
+],
+"programmatūras arhitekts": [
+"tech"
+],
+"programmer backend": [
+"tech"
+],
+"programmeren": [
+"tech"
+],
+"programski arhitekt": [
+"tech"
+],
+"project manager": [
+"business"
+],
+"projectmanager": [
+"business"
+],
+"projektantka produktu": [
+"art"
+],
+"projektijuht": [
+"business"
+],
+"projektipäällikkö": [
+"business"
+],
+"projektledare": [
+"business"
+],
+"projektleder": [
+"business"
+],
+"projektmenedzser": [
+"business"
+],
+"projektni vodja": [
+"business"
+],
+"projektový manažer": [
+"business"
+],
+"projektový manažér": [
+"business"
+],
+"projektu vadītājs": [
+"business"
+],
+"projektų vadovas": [
+"business"
+],
+"promovendus natuurkunde": [
+"science"
+],
+"prosjektleder": [
+"business"
+],
+"prostovoljstvo": [
+"social"
+],
+"protmūšiai": [
+"games"
+],
+"proviisor": [
+"health"
+],
+"proviisori": [
+"health"
+],
+"przewodniczka miejska": [
+"travel"
+],
+"právnička": [],
+"prāta spēles": [
+"games"
+],
+"průvodkyně": [
+"travel"
+],
+"psaní deníku": [
+"books"
+],
+"psichologas": [
+"health"
+],
+"psicologo": [
+"health"
+],
+"psicòleg": [
+"health"
+],
+"psicólogo": [
+"health"
+],
+"psiholog": [
+"health"
+],
+"psihologs": [
+"health"
+],
+"psikolog": [
+"health"
+],
+"psycholog": [
+"health"
+],
+"psychologue scolaire": [
+"health",
+"education"
+],
+"psycholoog": [
+"health"
+],
+"psychológ": [
+"health"
+],
+"psykolog": [
+"health"
+],
+"psykologi": [
+"health"
+],
+"pszichológus": [
+"health"
+],
+"psühholoog": [
+"health"
+],
+"pub kvizi": [
+"games"
+],
+"pub kvizovi": [
+"games"
+],
+"pub quizy": [
+"games"
+],
+"pub quizzes": [
+"games"
+],
+"pubivisat": [
+"social"
+],
+"pubquizzen": [
+"games"
+],
+"purjehdus": [
+"sports",
+"outdoor"
+],
+"purjetamine": [
+"sports",
+"outdoor"
+],
+"pusled": [
+"games"
+],
+"puslespil": [
+"games"
+],
+"puslespill": [
+"games"
+],
+"pussel": [
+"games"
+],
+"pustakawan": [
+"books"
+],
+"putovanja": [
+"travel"
+],
+"puutarhanhoito": [
+"outdoor"
+],
+"puutyöt": [
+"art"
+],
+"puutöö": [
+"art"
+],
+"puzles": [
+"games"
+],
+"puzzelen": [
+"games"
+],
+"puzzle": [
+"games"
+],
+"puzzle games": [
+"games"
+],
+"puzzle-uri": [
+"games"
+],
+"puštanje glazbe": [
+"music"
+],
+"pärimusmuusika": [
+"music",
+"history"
+],
+"pædagog": [
+"education"
+],
+"písanie denníka": [
+"books"
+],
+"púsl": [
+"games"
+],
+"püstijalakomöödia": [
+"movies"
+],
+"pārgājieni": [
+"outdoor"
+],
+"pływanie": [
+"sports"
+],
+"překladatelka": [
+"travel"
+],
+"quebra-cabeças": [
+"games"
+],
+"quilting": [
+"art"
+],
+"quizaftener": [
+"games",
+"social"
+],
+"quizkvelder": [
+"games"
+],
+"quizkvällar": [
+"games"
+],
+"quản lý dự án": [
+"business"
+],
+"quản lý khách sạn": [
+"business"
+],
+"raamatukoguhoidja": [
+"books"
+],
+"raamatupoe müüja": [
+"books"
+],
+"radio producer": [
+"music"
+],
+"radyo programcısı": [
+"music"
+],
+"rafting": [
+"sports",
+"outdoor"
+],
+"rafting guide": [
+"sports",
+"outdoor"
+],
+"raga": [
+"music"
+],
+"rajzolás": [
+"art"
+],
+"rakstīšana": [
+"books"
+],
+"rangi za maji": [
+"art"
+],
+"računovodja": [
+"business"
+],
+"računovođa": [
+"business"
+],
+"rašymas": [
+"books"
+],
+"real estate agent": [
+"business"
+],
+"realitná maklérka": [
+"business"
+],
+"realitní makléřka": [
+"business"
+],
+"realizatorka dźwięku": [
+"music"
+],
+"rebus": [
+"games"
+],
+"redactora publicitaria": [
+"business"
+],
+"redactora publicitària": [
+"business"
+],
+"redatora publicitária": [
+"business"
+],
+"reef tour guide": [
+"travel",
+"outdoor"
+],
+"reilaaminen": [],
+"reiseplanlegging": [
+"travel"
+],
+"reiside planeerimine": [
+"travel"
+],
+"reizen": [
+"travel"
+],
+"rejseplanlægning": [
+"travel"
+],
+"reklam yazarı": [
+"business",
+"books"
+],
+"reklamos tekstų kūrėja": [
+"business"
+],
+"reklāmas tekstu autore": [
+"business"
+],
+"rekstrarráðgjafi": [
+"business"
+],
+"rendezvényszervező": [
+"social"
+],
+"renginių organizatorė": [
+"social"
+],
+"reparat electronice": [
+"tech"
+],
+"reporteră": [],
+"researcher sa linggwistika": [
+"science"
+],
+"reseplanering": [
+"travel"
+],
+"responsable événementiel": [
+"social"
+],
+"restaurant owner": [
+"food",
+"business"
+],
+"revidents": [
+"business"
+],
+"revisor": [
+"business"
+],
+"riadha": [
+"sports"
+],
+"ribolov": [
+"outdoor"
+],
+"ricercatrice in neuroscienze": [
+"science"
+],
+"riedlentės": [
+"sports"
+],
+"risanje": [
+"art"
+],
+"ristsõnad": [
+"games"
+],
+"riwaya": [
+"books"
+],
+"riwaya za kisayansi": [
+"books"
+],
+"riwaya za sayansi ya kubuni": [
+"books"
+],
+"road trips": [
+"travel"
+],
+"robienie na drutach": [
+"art"
+],
+"robotică": [
+"tech"
+],
+"robotika": [
+"tech"
+],
+"robotyka": [
+"tech"
+],
+"rock climbing": [
+"sports"
+],
+"roeien": [
+"sports"
+],
+"rolkanje": [
+"sports"
+],
+"romanlar": [
+"books"
+],
+"ronimine": [
+"sports"
+],
+"ronjenje": [
+"sports"
+],
+"rowing": [
+"sports"
+],
+"rośliny doniczkowe": [
+"outdoor"
+],
+"roštilj": [
+"food"
+],
+"rugby": [
+"sports"
+],
+"rulatamine": [
+"sports"
+],
+"running": [
+"sports"
+],
+"runous": [
+"books"
+],
+"ruoanlaitto": [
+"food"
+],
+"rybaření": [
+"outdoor"
+],
+"rybárčenie": [
+"outdoor"
+],
+"rygsækrejser": [
+"travel"
+],
+"rysowanie": [
+"art"
+],
+"réalisateur de balados": [
+"photo"
+],
+"réalisateur de podcasts": [
+"photo"
+],
+"rökræður": [
+"social"
+],
+"röplabda": [
+"sports"
+],
+"safari za mbugani": [
+"travel",
+"animals"
+],
+"sage-femme": [
+"health"
+],
+"sailing": [
+"sports"
+],
+"sairaanhoitaja": [
+"health"
+],
+"sakk": [
+"games"
+],
+"salibandy": [
+"sports"
+],
+"salir de antro": [
+"social"
+],
+"salsa": [
+"dance"
+],
+"salsa dancing": [
+"dance"
+],
+"salsadansen": [
+"dance"
+],
+"salu-salo kasama ang barkada": [
+"social",
+"food"
+],
+"sanaristikot": [
+"games"
+],
+"sataranji": [
+"games"
+],
+"satranç": [
+"games"
+],
+"saumaklúbbur": [
+"art"
+],
+"saumaskapur": [
+"art"
+],
+"saunaõhtud": [
+"health"
+],
+"savanorystė": [
+"social"
+],
+"saídas à noite": [
+"social"
+],
+"sborový zpěv": [
+"music"
+],
+"schack": [
+"games"
+],
+"schaken": [
+"games"
+],
+"school counselor": [
+"education"
+],
+"schrijven": [
+"books"
+],
+"sci-fi": [
+"books"
+],
+"sci-fi novels": [
+"books"
+],
+"sci-fi regények": [
+"books"
+],
+"science fiction-romaner": [
+"books"
+],
+"sciencefictionboeken": [
+"books"
+],
+"scifi-kirjat": [
+"books"
+],
+"scris în jurnal": [
+"books"
+],
+"scuba diving": [
+"sports",
+"outdoor"
+],
+"sea swimming": [
+"sports",
+"outdoor"
+],
+"second hand dućani": [
+"fashion"
+],
+"segling": [
+"sports"
+],
+"seiling": [
+"sports"
+],
+"sejlads": [
+"sports"
+],
+"sekáče": [
+"fashion"
+],
+"seljakotirännud": [
+"travel"
+],
+"sendaikčių turgūs": [
+"fashion"
+],
+"seramik": [
+"art"
+],
+"seramik sanatçısı": [
+"art"
+],
+"seri de trivia": [
+"games"
+],
+"sestavljanke": [
+"games"
+],
+"seyahat": [
+"travel"
+],
+"shakki": [
+"games"
+],
+"shows ao vivo": [
+"music"
+],
+"siatkówka": [
+"sports"
+],
+"siglingar": [
+"sports"
+],
+"siuvimas": [
+"art"
+],
+"siłownia": [
+"sports"
+],
+"sjakk": [
+"games"
+],
+"sjuksköterska": [
+"health"
+],
+"sjálfboðastarf": [
+"social"
+],
+"sjósund": [
+"sports",
+"outdoor"
+],
+"skak": [
+"games"
+],
+"skapandi skrif": [
+"books"
+],
+"skate": [
+"sports"
+],
+"skateboard": [
+"sports"
+],
+"skateboarden": [
+"sports"
+],
+"skateboarding": [
+"sports"
+],
+"skating": [
+"sports"
+],
+"skaņu režisore": [
+"music"
+],
+"skeitbords": [
+"sports"
+],
+"skeittaus": [
+"sports"
+],
+"skejtanje": [
+"sports"
+],
+"skemmtanalíf": [
+"social"
+],
+"sketching": [
+"art"
+],
+"ski patroller": [
+"sports"
+],
+"skidåkning": [
+"sports"
+],
+"skiferier": [
+"travel",
+"sports"
+],
+"skiing": [
+"sports"
+],
+"skogsturer": [
+"outdoor"
+],
+"skoteråkning": [
+"sports"
+],
+"skrivande": [
+"books"
+],
+"skriving": [
+"books"
+],
+"skák": [
+"games"
+],
+"slagalice": [
+"games"
+],
+"slektsforskning": [
+"history"
+],
+"släktforskning": [
+"history"
+],
+"slægtsforskning": [
+"history"
+],
+"smíðar": [
+"art"
+],
+"snekring": [
+"art"
+],
+"snickeri": [
+"art"
+],
+"snorkelling": [
+"sports",
+"outdoor"
+],
+"snowboard": [
+"sports"
+],
+"snowboarding": [
+"sports"
+],
+"snowboardozás": [
+"sports"
+],
+"snowshoeing": [
+"sports",
+"outdoor"
+],
+"sobne biljke": [
+"outdoor"
+],
+"sobne rastline": [
+"outdoor"
+],
+"social media": [
+"photo"
+],
+"social media manager": [
+"business"
+],
+"socialinė darbuotoja": [
+"social"
+],
+"socialmediamanager": [
+"business"
+],
+"socialrådgiver": [
+"social"
+],
+"sociālā darbiniece": [
+"social"
+],
+"sodininkystė": [
+"outdoor"
+],
+"softverski arhitekt": [
+"tech"
+],
+"softvérový architekt": [
+"tech"
+],
+"software architect": [
+"tech"
+],
+"software engineer": [
+"tech"
+],
+"softwarearchitect": [
+"tech"
+],
+"softwarearkitekt": [
+"tech"
+],
+"softwarový architekt": [
+"tech"
+],
+"sokak lezzetleri": [
+"food"
+],
+"songwriting": [
+"music"
+],
+"sortir de festa": [
+"social"
+],
+"sosiaalityöntekijä": [
+"social"
+],
+"sosionom": [
+"social"
+],
+"sotsiaaltöötaja": [
+"social"
+],
+"sound engineer": [
+"music",
+"tech"
+],
+"spacery z psem": [
+"animals"
+],
+"specialistă în marketing": [
+"business"
+],
+"specialistă în resurse umane": [
+"business"
+],
+"specjalistka HR": [
+"business"
+],
+"spelkvällar": [
+"games"
+],
+"spelletjesavonden": [
+"games"
+],
+"spelutvecklare": [
+"games",
+"tech"
+],
+"spilaftener": [
+"games"
+],
+"spilakvöld": [
+"games"
+],
+"spillkvelder": [
+"games"
+],
+"spillutvikler": [
+"games",
+"tech"
+],
+"spin classes": [
+"sports"
+],
+"spoločenské hry": [
+"games"
+],
+"sporta skolotājs": [
+"sports",
+"education"
+],
+"sprehodi s psom": [
+"animals"
+],
+"sprievodkyňa": [
+"travel"
+],
+"spunaleikhús": [
+"movies"
+],
+"spēļu izstrādātāja": [
+"games",
+"tech"
+],
+"spēļu vakari": [
+"games"
+],
+"staf HRD": [
+"business"
+],
+"staff sa bookstore": [
+"books"
+],
+"stalo žaidimai": [
+"games"
+],
+"stalo žaidimų vakarai": [
+"games"
+],
+"stand up -komiikka": [
+"movies"
+],
+"stand-up": [
+"movies"
+],
+"stand-up comedy": [
+"movies"
+],
+"stand-up komedija": [
+"movies"
+],
+"stand-upcomedy": [
+"movies"
+],
+"standup": [
+"movies"
+],
+"stangveiði": [
+"outdoor"
+],
+"stappen": [
+"outdoor"
+],
+"startuolio įkūrėjas": [
+"business"
+],
+"startup founder": [
+"business"
+],
+"startup-yrittäjä": [
+"business"
+],
+"startupalapító": [
+"business"
+],
+"startupgrundare": [
+"business"
+],
+"statistiker": [
+"science"
+],
+"stavebná inžinierka": [
+"tech"
+],
+"stavební inženýrka": [
+"tech"
+],
+"stendaps": [
+"movies"
+],
+"sterrenkunde": [
+"science"
+],
+"stickning": [
+"art"
+],
+"stipendiat i fysikk": [
+"science"
+],
+"stjörnufræði": [
+"science"
+],
+"stolarija": [
+"art"
+],
+"stolarstwo": [
+"art"
+],
+"stolni tenis": [
+"sports"
+],
+"stolní tenis": [
+"sports"
+],
+"stolný tenis": [
+"sports"
+],
+"stolárčenie": [
+"art"
+],
+"strateegiamängud": [
+"games"
+],
+"strategiapelit": [
+"games"
+],
+"strategické hry": [
+"games"
+],
+"strategiespellen": [
+"games"
+],
+"strateginiai žaidimai": [
+"games"
+],
+"strategispel": [
+"games"
+],
+"strategispil": [
+"games"
+],
+"strategispill": [
+"games"
+],
+"strategy games": [
+"games"
+],
+"strateške igre": [
+"games"
+],
+"stratégiai játékok": [
+"games"
+],
+"stratēģijas spēles": [
+"games"
+],
+"street food": [
+"food"
+],
+"street-food cook": [
+"food"
+],
+"streetfood": [
+"food"
+],
+"strik": [
+"art"
+],
+"strikking": [
+"art"
+],
+"ståuppkomik": [
+"movies"
+],
+"suguvõsauurimine": [
+"history"
+],
+"sukututkimus": [
+"history"
+],
+"suluboya": [
+"art"
+],
+"surf": [
+"outdoor"
+],
+"surf instructor": [
+"outdoor"
+],
+"surf photographer": [
+"photo",
+"outdoor"
+],
+"surfe": [
+"outdoor"
+],
+"surfen": [
+"outdoor"
+],
+"surfing": [
+"outdoor"
+],
+"surfinstructeur": [
+"outdoor"
+],
+"sygeplejerske": [
+"health"
+],
+"sykepleier": [
+"health"
+],
+"sykkelmekaniker": [
+"cars",
+"sports"
+],
+"syning": [
+"art"
+],
+"systemarkitekt": [
+"tech"
+],
+"szachy": [
+"games"
+],
+"személyi edző": [
+"health"
+],
+"szobanövények": [
+"outdoor"
+],
+"szoftverarchitekt": [
+"tech"
+],
+"szállodavezető": [
+"travel"
+],
+"színház": [
+"movies"
+],
+"színész": [
+"movies"
+],
+"szövegíró": [
+"books"
+],
+"sách kinh doanh": [
+"business",
+"books"
+],
+"sálfræðingur": [
+"health"
+],
+"sömnad": [
+"art"
+],
+"sörf": [
+"outdoor"
+],
+"søm": [
+"art"
+],
+"săn đồ si": [
+"fashion"
+],
+"sēņošana": [
+"outdoor"
+],
+"taalwetenschapper": [
+"science"
+],
+"taaskasutuspoed": [
+"fashion"
+],
+"table": [
+"games"
+],
+"talisuplus": [
+"sports"
+],
+"tamthilia za zamani": [
+"movies"
+],
+"tanssinopettaja": [
+"dance",
+"education"
+],
+"tantsuõpetaja": [
+"dance",
+"education"
+],
+"tapahtumakoordinaattori": [
+"social"
+],
+"tarkvaraarhitekt": [
+"tech"
+],
+"taskuhäälingud": [
+"photo"
+],
+"tautas mūzika": [
+"music"
+],
+"teatr": [
+"movies"
+],
+"teatro de improviso": [
+"movies"
+],
+"teatru": [
+"movies"
+],
+"technicienne de son": [
+"music"
+],
+"technicienne juridique": [
+"business"
+],
+"teckning": [
+"art"
+],
+"tecnica del suono": [
+"music"
+],
+"tegning": [
+"art"
+],
+"teikning": [
+"art"
+],
+"teisininkė": [],
+"tejer": [
+"art"
+],
+"tek": [
+"sports"
+],
+"tekstforfatter": [
+"books"
+],
+"tekstopisec": [
+"books",
+"music"
+],
+"tenis": [
+"sports"
+],
+"tenis de masă": [
+"sports"
+],
+"tenis stołowy": [
+"sports"
+],
+"tenisas": [
+"sports"
+],
+"tenisi": [
+"sports"
+],
+"teniss": [
+"sports"
+],
+"tenisz": [
+"sports"
+],
+"tennis": [
+"sports"
+],
+"teretana": [
+"sports"
+],
+"termékdizájner": [
+"art"
+],
+"terrengsykling": [
+"sports",
+"outdoor"
+],
+"testnevelő tanár": [
+"sports",
+"education"
+],
+"textasmiður": [
+"books"
+],
+"theatre": [
+"movies"
+],
+"thrifting": [
+"fashion"
+],
+"thợ làm gốm": [
+"art"
+],
+"thợ sửa xe máy": [
+"cars"
+],
+"thủ thư": [
+"books"
+],
+"tilintarkastaja": [
+"business"
+],
+"tinklalaidės": [
+"photo"
+],
+"tobe": [],
+"toimittaja": [
+"books"
+],
+"toneelstudent": [
+"movies",
+"education"
+],
+"tonska majstorica": [
+"music"
+],
+"tonska mojstrica": [
+"music"
+],
+"toppturer": [
+"outdoor",
+"sports"
+],
+"tortasütés": [
+"food"
+],
+"tour guide": [
+"travel"
+],
+"touring motor": [
+"cars",
+"travel"
+],
+"trabajadora social": [
+"social"
+],
+"trabalho voluntário": [
+"social"
+],
+"traducătoare": [
+"travel"
+],
+"tranh biện": [
+"education"
+],
+"translator": [
+"travel"
+],
+"travailleur social": [
+"social"
+],
+"travel planning": [
+"travel"
+],
+"trekking": [
+"outdoor",
+"sports"
+],
+"trener personalny": [
+"health",
+"sports"
+],
+"trgovine iz druge roke": [
+"fashion"
+],
+"triathlon": [
+"sports"
+],
+"triathlons": [
+"sports"
+],
+"triatlo": [
+"sports"
+],
+"triatlon": [
+"sports"
+],
+"triatlonas": [
+"sports"
+],
+"triatlons": [
+"sports"
+],
+"tricotat": [
+"art"
+],
+"tricô": [
+"art"
+],
+"trilhas": [
+"outdoor"
+],
+"trivia nights": [
+"games",
+"social"
+],
+"truhlařina": [
+"art"
+],
+"truyện khoa học viễn tưởng": [
+"books"
+],
+"truyện trinh thám": [
+"books"
+],
+"trädgårdsarbete": [
+"outdoor"
+],
+"træarbejde": [
+"art"
+],
+"trčanje": [
+"sports"
+],
+"trưởng phòng marketing": [
+"business"
+],
+"trượt ván": [
+"sports"
+],
+"trồng cây": [
+"outdoor"
+],
+"trợ giảng đại học": [
+"education"
+],
+"tuinieren": [
+"outdoor"
+],
+"turist rehberi": [
+"travel"
+],
+"turistika v Tatrách": [
+"outdoor",
+"travel"
+],
+"turistička vodičica": [
+"travel"
+],
+"turistična vodnica": [
+"travel"
+],
+"turkálók": [
+"fashion"
+],
+"tánctanár": [
+"dance",
+"education"
+],
+"társasjátékok": [
+"games"
+],
+"tâmplărie": [
+"art"
+],
+"tähtitiede": [
+"science"
+],
+"tänavatoit": [
+"food"
+],
+"tågluffning": [
+"travel"
+],
+"tècnica de so": [
+"music"
+],
+"técnica de som": [
+"music"
+],
+"ténis": [
+"sports"
+],
+"tênis": [
+"sports"
+],
+"tónleikar": [
+"music"
+],
+"tónlistarhátíðir": [
+"music"
+],
+"történelemtanár": [
+"history",
+"education"
+],
+"túrázás": [
+"outdoor"
+],
+"tłumaczka": [
+"travel"
+],
+"tụ tập bạn bè": [
+"social"
+],
+"ukosa inyama": [
+"food"
+],
+"ukubaza": [],
+"ukubhaka": [
+"food"
+],
+"ukubhala": [
+"books"
+],
+"ukubhala amakhodi": [
+"tech"
+],
+"ukubhukuda": [
+"sports"
+],
+"ukubuka amadokhumentari": [
+"movies"
+],
+"ukubuka izinkanyezi": [
+"science"
+],
+"ukubumba": [
+"art"
+],
+"ukucula": [
+"music"
+],
+"ukucula ekhwayeni": [
+"music"
+],
+"ukudansa": [
+"dance"
+],
+"ukudla kwasemgwaqweni": [
+"food"
+],
+"ukudlala isiginci": [],
+"ukudoba": [
+"outdoor"
+],
+"ukudweba": [
+"art"
+],
+"ukufunda amanoveli": [
+"books"
+],
+"ukugibela amahhashi": [
+"sports"
+],
+"ukugibela ibhayisikili": [
+"sports"
+],
+"ukugijima": [
+"sports"
+],
+"ukuhamba emvelweni": [
+"outdoor"
+],
+"ukuhamba ngezinyawo ekuseni": [
+"sports"
+],
+"ukuhlangana nabangani": [
+"social"
+],
+"ukuhlela uhambo": [
+"travel"
+],
+"ukuhlobisa ikhaya": [
+"art"
+],
+"ukukhempa": [
+"outdoor"
+],
+"ukulalela ama-podcast": [],
+"ukulele": [
+"music"
+],
+"ukulima ingadi": [
+"outdoor"
+],
+"ukulungisa imisakazo emidala": [
+"tech"
+],
+"ukunambitha ikhofi": [
+"food"
+],
+"ukupenda": [
+"art"
+],
+"ukupheka": [
+"food"
+],
+"ukuqwala amadwala": [
+"sports",
+"outdoor"
+],
+"ukuqwala izintaba": [
+"sports",
+"outdoor"
+],
+"ukuthatha izithombe": [
+"photo"
+],
+"ukutshuza": [
+"sports"
+],
+"ukuvakashela izindawo ezintsha": [
+"travel"
+],
+"ukuxazulula izindida": [
+"games"
+],
+"ukwenza ubuhlalu": [],
+"ulična hrana": [
+"food"
+],
+"ulmekirjandus": [
+"books"
+],
+"umakhenikha": [
+"cars"
+],
+"umakhi wemidlalo yevidiyo": [
+"games",
+"tech"
+],
+"umbhali wezikhangiso": [
+"business"
+],
+"umbumbi wezitsha zobumba": [
+"art"
+],
+"umculo kamaskandi": [
+"music"
+],
+"umculo we-amapiano": [
+"music"
+],
+"umcwaningi wefiziksi": [
+"science"
+],
+"umdwebi wezincwadi zezingane": [
+"art",
+"books"
+],
+"umeluleki wezamabhizinisi": [
+"business"
+],
+"umgcinimabhuku": [
+"books"
+],
+"umhlaziyi wedatha": [
+"tech"
+],
+"umhleli wemicimbi": [
+"social"
+],
+"umhleli wezincwadi": [
+"books"
+],
+"umhumushi": [
+"books"
+],
+"umjaho wezimoto": [
+"cars",
+"sports"
+],
+"umklami wamawebhusayithi": [
+"tech",
+"art"
+],
+"ummeli": [],
+"umphathi wehhotela": [
+"travel"
+],
+"umphathi wezabasebenzi": [
+"business"
+],
+"umpheki": [
+"food"
+],
+"umqeqeshi wokuzivocavoca": [
+"health",
+"sports"
+],
+"umqondisi wezivakashi": [
+"travel"
+],
+"umsakazi": [],
+"umsebenzi wokuzithandela": [
+"social"
+],
+"umsunguli webhizinisi": [
+"business"
+],
+"umthengisi wezindlu": [
+"business"
+],
+"umthwebuli wezithombe": [
+"photo"
+],
+"unesi": [
+"health"
+],
+"unjiniyela kagesi": [
+"tech"
+],
+"unjiniyela wesofthiwe": [
+"tech"
+],
+"unjiniyela wezokwakha": [
+"tech"
+],
+"uppistand": [
+"movies"
+],
+"useremala": [
+"art"
+],
+"ushairi": [
+"books"
+],
+"ushesi": [
+"games"
+],
+"usokhemisi": [
+"science"
+],
+"ustanovitelj startupa": [
+"business"
+],
+"utazás": [
+"travel"
+],
+"utekvällar": [
+"food"
+],
+"uteliv": [
+"social"
+],
+"uthisha wasesekondari": [
+"education"
+],
+"uthisha womdanso": [
+"education",
+"dance"
+],
+"učitel dějepisu": [
+"education",
+"history"
+],
+"učitel tělocviku": [
+"education",
+"sports"
+],
+"učitelj zgodovine": [
+"education",
+"history"
+],
+"učitelj športne vzgoje": [
+"education",
+"sports"
+],
+"učiteljica plesa": [
+"education",
+"dance"
+],
+"učiteľ dejepisu": [
+"education",
+"history"
+],
+"učiteľ telesnej výchovy": [
+"education",
+"sports"
+],
+"vabatahtlik töö": [
+"social"
+],
+"vaellus": [
+"outdoor"
+],
+"vaistininkė": [
+"health"
+],
+"vakarienės su draugais": [
+"food",
+"social"
+],
+"vakariņas ar draugiem": [
+"food",
+"social"
+],
+"vandreture": [
+"outdoor"
+],
+"vandring": [
+"outdoor"
+],
+"vapaaehtoistyö": [
+"social"
+],
+"varenie": [
+"food"
+],
+"varhaiskasvatuksen opettaja": [
+"education"
+],
+"vatnslitamálun": [
+"art"
+],
+"vaření": [
+"food"
+],
+"veikala vadītāja": [
+"business"
+],
+"vela": [
+"sports",
+"outdoor"
+],
+"veri bilimci": [
+"tech",
+"science"
+],
+"verkefnastjóri": [
+"business"
+],
+"verpleegkundige": [
+"health"
+],
+"verslo konsultantas": [
+"business"
+],
+"verslunarstjóri": [
+"business"
+],
+"versírás": [
+"books"
+],
+"vet nurse": [
+"animals",
+"health"
+],
+"veterinar": [
+"animals"
+],
+"veterinár": [
+"animals"
+],
+"veterinář": [
+"animals"
+],
+"viagens": [
+"travel"
+],
+"viagens de mochila às costas": [
+"travel"
+],
+"viajar de mochilazo": [
+"travel"
+],
+"viatjar amb motxilla": [
+"travel"
+],
+"vichekesho": [
+"movies"
+],
+"vichekesho vya jukwaani": [
+"movies"
+],
+"video games": [
+"games"
+],
+"video producer": [
+"photo"
+],
+"videohry": [
+"games"
+],
+"videoigre": [
+"games"
+],
+"videoke": [
+"music"
+],
+"videójátékok": [
+"games"
+],
+"vidusskolas skolotājs": [
+"education"
+],
+"vinterbadning": [
+"sports",
+"outdoor"
+],
+"vintāžas veikali": [
+"fashion"
+],
+"violão": [
+"music"
+],
+"virksomhedskonsulent": [
+"business"
+],
+"vitabu vya biashara": [
+"business",
+"books"
+],
+"vitabu vya uongozi": [
+"books",
+"business"
+],
+"viðburðastjóri": [
+"social"
+],
+"viết nhật ký": [
+"books"
+],
+"voditelj projekata": [
+"business"
+],
+"voditeljica ljudskih resursa": [
+"business"
+],
+"vodja hotela": [
+"business"
+],
+"voetbal": [
+"sports"
+],
+"volei": [
+"sports"
+],
+"voleibol": [
+"sports"
+],
+"volejbal": [
+"sports"
+],
+"volleybal": [
+"sports"
+],
+"volleyball": [
+"sports"
+],
+"volontiranje": [
+"social"
+],
+"volontärarbete": [
+"social"
+],
+"voluntariado": [
+"social"
+],
+"voluntariat": [
+"social"
+],
+"volunteering": [
+"social"
+],
+"vrijwilligerswerk": [
+"social"
+],
+"vrtenje glasbe": [
+"music"
+],
+"vrtlarenje": [
+"outdoor"
+],
+"vrtnarjenje": [
+"outdoor"
+],
+"väitlemine": [
+"education"
+],
+"väittely": [
+"education"
+],
+"vísindaskáldsögur": [
+"books"
+],
+"vôlei": [
+"sports"
+],
+"výlety do hor": [
+"outdoor"
+],
+"vēlās brokastis": [
+"food"
+],
+"vėlyvieji pusryčiai": [
+"food"
+],
+"vẽ màu nước": [
+"art"
+],
+"vẽ tranh": [
+"art"
+],
+"wakala wa nyumba": [
+"business"
+],
+"wakili": [
+"business"
+],
+"walks by the sea": [
+"outdoor"
+],
+"wall climbing": [
+"sports"
+],
+"wandelen": [
+"outdoor"
+],
+"watercolor painting": [
+"art"
+],
+"weterynarz": [
+"animals"
+],
+"wielrennen": [
+"sports"
+],
+"wildlife carer": [
+"animals"
+],
+"winemaker": [
+"food"
+],
+"wisata kuliner": [
+"food",
+"travel"
+],
+"wolontariat": [
+"social"
+],
+"woodworking": [
+"art"
+],
+"writing": [
+"books"
+],
+"wspinaczka": [
+"sports"
+],
+"wędkarstwo": [
+"outdoor"
+],
+"xadrez": [
+"games"
+],
+"xem bóng đá": [
+"sports"
+],
+"xếp rubik": [
+"games"
+],
+"yazı yazmak": [
+"books"
+],
+"yazılım mimarı": [
+"tech"
+],
+"yemek yapmak": [
+"food"
+],
+"yeni mekânlar keşfetmek": [
+"travel"
+],
+"yoga": [
+"health"
+],
+"yoga teacher": [
+"health"
+],
+"youth worker": [
+"social"
+],
+"yönetim danışmanı": [
+"business"
+],
+"yüzme": [
+"sports"
+],
+"zahradničení": [
+"outdoor"
+],
+"zakladatel startupu": [
+"business"
+],
+"zakladateľ startupu": [
+"business"
+],
+"założyciel startupu": [
+"business"
+],
+"zborovsko petje": [
+"music"
+],
+"zborový spev": [
+"music"
+],
+"zborsko pjevanje": [
+"music"
+],
+"zdravotná sestra": [
+"health"
+],
+"zdravotní sestra": [
+"health"
+],
+"zeilen": [
+"outdoor"
+],
+"zekâ oyunları": [
+"games"
+],
+"zenei fesztiválok": [
+"music"
+],
+"ziemas peldēšana": [
+"sports"
+],
+"zingen in een koor": [
+"music"
+],
+"zinātniskā fantastika": [
+"books"
+],
+"znanstvena fantastika": [
+"books"
+],
+"zumba": [
+"dance"
+],
+"zvukařka": [
+"music"
+],
+"zvukárka": [
+"music"
+],
+"záhradkárčenie": [
+"outdoor"
+],
+"zīmēšana": [
+"art"
+],
+"állatorvos": [
+"animals"
+],
+"ápolónő": [
+"health"
+],
+"ääniteknikko": [
+"music"
+],
+"ættfræði": [
+"history"
+],
+"çapraz bulmaca": [
+"games"
+],
+"çevirmen": [
+"travel"
+],
+"çizim": [
+"art"
+],
+"éducatrice spécialisée": [
+"education"
+],
+"építőmérnök": [
+"tech"
+],
+"étudiant en théâtre": [
+"movies"
+],
+"íþróttakennari": [
+"education",
+"sports"
+],
+"înot": [
+"sports"
+],
+"õhtusöögid sõpradega": [
+"food",
+"social"
+],
+"õmblemine": [
+"art"
+],
+"önkénteskedés": [
+"social"
+],
+"örgü": [
+"art"
+],
+"ööelu": [
+"social"
+],
+"úszás": [
+"sports"
+],
+"účetní": [
+"business"
+],
+"účtovník": [
+"business"
+],
+"ügyvéd": [
+"business"
+],
+"ürituskorraldaja": [
+"social"
+],
+"ürün tasarımcısı": [
+"art"
+],
+"üzleti könyvek": [
+"books",
+"business"
+],
+"üçüncü dalga kahve": [
+"food"
+],
+"þjóðlagatónlist": [
+"music"
+],
+"þríþraut": [
+"sports"
+],
+"đi dạo": [
+"outdoor"
+],
+"đi dạo phố cổ": [
+"travel",
+"outdoor"
+],
+"điều dưỡng": [
+"health"
+],
+"đá bóng": [
+"sports"
+],
+"đọc sách": [
+"books"
+],
+"ēst gatavošana": [
+"food"
+],
+"śpiewanie w chórze": [
+"music"
+],
+"şiir": [
+"books"
+],
+"šach": [
+"games"
+],
+"šachmatai": [
+"games"
+],
+"šachy": [
+"games"
+],
+"šah": [
+"games"
+],
+"šahs": [
+"games"
+],
+"šetnje sa psom": [
+"animals",
+"outdoor"
+],
+"šokių mokytoja": [
+"dance",
+"education"
+],
+"šūšana": [],
+"žaidimų kūrėja": [
+"games",
+"tech"
+],
+"žar": [],
+"žiemos maudynės": [
+"outdoor"
+],
+"žurnalistė": [
+"books"
+],
+"žurnāliste": [
+"books"
+],
+"žvejyba": [
+"outdoor"
+],
+"žygiai": [
+"outdoor"
+],
+"șah": [
+"games"
+],
+"ακουαρέλα": [
+"art"
+],
+"αναλύτρια δεδομένων": [
+"tech",
+"science"
+],
+"αναρρίχηση": [
+"sports",
+"outdoor"
+],
+"ανεξάρτητο σινεμά": [
+"movies"
+],
+"αρχιτέκτονας λογισμικού": [
+"tech"
+],
+"αστρονομία": [
+"science"
+],
+"βιβλία για επιχειρήσεις": [
+"books",
+"business"
+],
+"βιβλιοθηκονόμος": [
+"books"
+],
+"βιντεοπαιχνίδια": [
+"games"
+],
+"βόλεϊ": [
+"sports"
+],
+"βόλτες με τον σκύλο": [
+"animals"
+],
+"γιόγκα": [
+"health"
+],
+"γράψιμο ημερολογίου": [
+"books"
+],
+"γυμναστήριο": [
+"sports"
+],
+"γυμναστής": [
+"health",
+"sports"
+],
+"δασκάλα χορού": [
+"dance",
+"education"
+],
+"διευθύντρια ξενοδοχείου": [
+"business"
+],
+"δικηγόρος": [],
+"διοργανώτρια εκδηλώσεων": [
+"social"
+],
+"εθελοντισμός": [
+"social"
+],
+"εικονογράφος": [
+"art"
+],
+"εκπαιδευτής καταδύσεων": [
+"sports",
+"outdoor"
+],
+"ελεύθερη κατάδυση": [
+"sports",
+"outdoor"
+],
+"επισκευές ηλεκτρονικών": [
+"tech"
+],
+"επιστημονική φαντασία": [
+"movies",
+"books"
+],
+"επιτραπέζια παιχνίδια": [
+"games"
+],
+"ερευνήτρια βιοπληροφορικής": [
+"science",
+"tech"
+],
+"ζαχαροπλαστική": [
+"food"
+],
+"ζύμωμα ψωμιού": [
+"food"
+],
+"ηθοποιός": [
+"movies"
+],
+"ηχολήπτρια": [
+"music",
+"tech"
+],
+"θέατρο": [
+"movies"
+],
+"θεατρικός αυτοσχεδιασμός": [
+"movies"
+],
+"ιδρυτής startup": [
+"business"
+],
+"καραόκε": [
+"music"
+],
+"κειμενογράφος": [
+"books",
+"business"
+],
+"κεραμίστρια": [
+"art"
+],
+"κεραμική": [
+"art"
+],
+"κηπουρική": [
+"outdoor"
+],
+"κιθάρα": [
+"music"
+],
+"κικ μπόξινγκ": [
+"sports"
+],
+"κλασικά μυθιστορήματα": [
+"books"
+],
+"κολύμπι": [
+"sports"
+],
+"κουίζ": [
+"games"
+],
+"κτηνίατρος": [
+"animals"
+],
+"λογιστής": [
+"business"
+],
+"μαγειρική": [
+"food"
+],
+"μεγάλες βόλτες": [
+"outdoor"
+],
+"μεσίτρια": [
+"business"
+],
+"μεταφράστρια": [
+"travel"
+],
+"μηχανές": [
+"cars"
+],
+"μηχανικός αυτοκινήτων": [
+"cars"
+],
+"μουσικά φεστιβάλ": [
+"music"
+],
+"μπάρμπεκιου": [
+"food"
+],
+"μπάσκετ": [
+"sports"
+],
+"μπαρίστας": [
+"food"
+],
+"νοσηλεύτρια": [
+"health"
+],
+"ξεναγός": [
+"travel",
+"history"
+],
+"ξυλουργική": [
+"art"
+],
+"παζάρια": [
+"fashion"
+],
+"παζλ": [
+"games"
+],
+"παιχνίδια στρατηγικής": [
+"games"
+],
+"πεζοπορία": [
+"outdoor"
+],
+"πινγκ πονγκ": [
+"sports"
+],
+"πλέξιμο": [
+"art"
+],
+"ποίηση": [
+"books"
+],
+"ποδηλασία": [
+"sports"
+],
+"ποδόσφαιρο": [
+"sports"
+],
+"πολιτικός μηχανικός": [
+"tech"
+],
+"ρομποτική": [
+"tech"
+],
+"σάλσα": [
+"dance"
+],
+"σκάκι": [
+"games"
+],
+"σκέιτ": [
+"sports"
+],
+"σκίτσο": [
+"art"
+],
+"σταυρόλεξα": [
+"games"
+],
+"συναυλίες": [
+"music"
+],
+"σχεδιάστρια προϊόντων": [
+"art",
+"tech"
+],
+"τάβλι": [
+"games"
+],
+"τένις": [
+"sports"
+],
+"ταξίδια": [
+"travel"
+],
+"τρέξιμο": [
+"sports"
+],
+"τραπέζια με φίλους": [
+"social",
+"food"
+],
+"υπεύθυνη ανθρώπινου δυναμικού": [
+"business"
+],
+"υπεύθυνος έργων": [
+"business"
+],
+"υποψήφιος διδάκτορας φυσικής": [
+"science"
+],
+"φιλόλογος": [
+"books",
+"education"
+],
+"φυτά εσωτερικού χώρου": [
+"outdoor"
+],
+"φωτογράφος": [
+"photo"
+],
+"φωτογραφία": [
+"photo"
+],
+"χορωδία": [
+"music"
+],
+"ψάρεμα": [
+"outdoor"
+],
+"ψυχολόγος": [
+"health"
+],
+"автомеханик": [
+"cars"
+],
+"автомеханік": [
+"cars"
+],
+"автомонтьор": [
+"cars"
+],
+"авторско кино": [
+"movies"
+],
+"авторское кино": [
+"movies"
+],
+"авторське кіно": [
+"movies"
+],
+"агенткиња за некретнине": [
+"business"
+],
+"адвокатица": [],
+"адвокатка": [],
+"акварел": [
+"art"
+],
+"акварель": [
+"art"
+],
+"актор": [
+"movies"
+],
+"актьор": [
+"movies"
+],
+"актёр": [
+"movies"
+],
+"анализаторка на данни": [
+"tech",
+"science"
+],
+"аналитик данных": [
+"tech",
+"science"
+],
+"аналитичарка података": [
+"tech",
+"science"
+],
+"аналітикиня даних": [
+"tech",
+"science"
+],
+"аспирант-физик": [
+"science"
+],
+"аспірант-фізик": [
+"science"
+],
+"астрономия": [
+"science"
+],
+"астрономија": [
+"science"
+],
+"астрономія": [
+"science"
+],
+"аутомеханичар": [
+"cars"
+],
+"ауторски филмови": [
+"movies"
+],
+"барахолки": [
+"fashion"
+],
+"барбекю": [
+"food"
+],
+"бариста": [
+"food"
+],
+"баскетбол": [
+"sports"
+],
+"баштованство": [
+"outdoor"
+],
+"бег": [
+"sports"
+],
+"библиотекарка": [
+"books"
+],
+"библиотекарь": [
+"books"
+],
+"бизнес книги": [
+"business",
+"books"
+],
+"биоинформатик": [
+"science",
+"tech"
+],
+"биоинформатичарка": [
+"science",
+"tech"
+],
+"биоинформатичка": [
+"science",
+"tech"
+],
+"бициклизам": [
+"sports"
+],
+"брокерка на недвижими имоти": [
+"business"
+],
+"бувљаци": [
+"fashion"
+],
+"бухгалтер": [
+"business"
+],
+"бягане": [
+"sports"
+],
+"бібліотекарка": [
+"books"
+],
+"біг": [
+"sports"
+],
+"біоінформатикиня": [
+"science",
+"tech"
+],
+"ведение дневника": [
+"books"
+],
+"ведення щоденника": [
+"books"
+],
+"велоспорт": [
+"sports"
+],
+"ветеринар": [
+"animals"
+],
+"видео-игре": [
+"games"
+],
+"видеоигри": [
+"games"
+],
+"видеоигры": [
+"games"
+],
+"викладачка танців": [
+"dance",
+"education"
+],
+"винтидж магазини": [
+"fashion"
+],
+"випікання тортів": [
+"food"
+],
+"випікання хліба": [
+"food"
+],
+"водене на дневник": [
+"books"
+],
+"волейбол": [
+"sports"
+],
+"волонтерство": [
+"social"
+],
+"волонтирање": [
+"social"
+],
+"волонтёрство": [
+"social"
+],
+"вођа пројеката": [
+"business"
+],
+"вулична їжа": [
+"food"
+],
+"вчитель фізкультури": [
+"education",
+"sports"
+],
+"вчитель історії": [
+"education",
+"history"
+],
+"выпечка тортов": [
+"food"
+],
+"выпечка хлеба": [
+"food"
+],
+"вязание": [
+"art"
+],
+"відеоігри": [
+"games"
+],
+"вінтажні крамниці": [
+"fashion"
+],
+"в’язання": [
+"art"
+],
+"гитара": [
+"music"
+],
+"глумац": [
+"movies"
+],
+"готвене": [
+"food"
+],
+"градинарство": [
+"outdoor"
+],
+"грађевинска инжењерка": [
+"tech"
+],
+"гітара": [
+"music"
+],
+"диджеинг": [
+"music"
+],
+"дизајнерка звука": [
+"music",
+"movies"
+],
+"директорка хотела": [
+"business"
+],
+"доброволчество": [
+"social"
+],
+"довгі прогулянки": [
+"outdoor"
+],
+"докторанд физике": [
+"science"
+],
+"докторант по физика": [
+"science"
+],
+"долгие прогулки": [
+"outdoor"
+],
+"домашни партита": [
+"social"
+],
+"друштвене игре": [
+"games"
+],
+"дуге шетње": [
+"outdoor"
+],
+"дълги разходки": [
+"outdoor"
+],
+"дърводелство": [
+"art"
+],
+"діджеїнг": [
+"music"
+],
+"екскурзоводка": [
+"travel"
+],
+"екскурсоводка": [
+"travel"
+],
+"засновник стартапу": [
+"business"
+],
+"збирання грибів": [
+"outdoor"
+],
+"звукорежисерка": [
+"music"
+],
+"звукорежиссёр": [
+"music"
+],
+"звукорежисьорка": [
+"music"
+],
+"иллюстратор": [
+"art"
+],
+"илустратор": [
+"art"
+],
+"илюстратор": [
+"art"
+],
+"импровизационен театър": [
+"movies"
+],
+"импровизация": [
+"movies"
+],
+"импровизација": [
+"movies"
+],
+"инженер-строитель": [
+"tech"
+],
+"инструкторка плеса": [
+"dance"
+],
+"йога": [
+"health"
+],
+"караоке": [
+"music"
+],
+"квизы": [
+"games"
+],
+"квізи": [
+"games"
+],
+"керамика": [
+"art"
+],
+"керамистка": [
+"art"
+],
+"керамичарка": [
+"art"
+],
+"керамичка": [
+"art"
+],
+"кераміка": [
+"art"
+],
+"керамістка": [
+"art"
+],
+"керуюча готелем": [
+"business"
+],
+"керівник проєктів": [
+"business"
+],
+"кик-бокс": [
+"sports"
+],
+"кикбокс": [
+"sports"
+],
+"кикбоксинг": [
+"sports"
+],
+"китара": [
+"music"
+],
+"класически романи": [
+"books"
+],
+"класични романи": [
+"books"
+],
+"класичні романи": [
+"books"
+],
+"классические романы": [
+"books"
+],
+"книги о бизнесе": [
+"business",
+"books"
+],
+"книжки про бізнес": [
+"business",
+"books"
+],
+"колоездене": [
+"sports"
+],
+"комнатные растения": [
+"outdoor"
+],
+"концерти": [
+"music"
+],
+"концерты": [
+"music"
+],
+"копирайтер": [
+"business"
+],
+"копирайтър": [
+"business"
+],
+"копирајтер": [
+"business"
+],
+"копірайтер": [
+"business"
+],
+"кошарка": [
+"sports"
+],
+"кросворди": [
+"games"
+],
+"кроссворды": [
+"games"
+],
+"кръстословици": [
+"games"
+],
+"кување": [
+"food"
+],
+"куизове": [
+"games"
+],
+"кулинария": [
+"food"
+],
+"кулінарія": [
+"food"
+],
+"кућне журке": [
+"social"
+],
+"кікбоксинг": [
+"sports"
+],
+"кімнатні рослини": [
+"outdoor"
+],
+"малювання": [
+"art"
+],
+"медицинска сестра": [
+"health"
+],
+"медсестра": [
+"health"
+],
+"менаџерка људских ресурса": [
+"business"
+],
+"менеджер по персоналу": [
+"business"
+],
+"менеджерка з персоналу": [
+"business"
+],
+"миксиране на музика": [
+"music"
+],
+"мотори": [
+"cars"
+],
+"мотоцикли": [
+"cars"
+],
+"мотоциклы": [
+"cars"
+],
+"музикални фестивали": [
+"music"
+],
+"музички фестивали": [
+"music"
+],
+"музичні фестивалі": [
+"music"
+],
+"музыкальные фестивали": [
+"music"
+],
+"наставник физичког": [
+"education"
+],
+"настолни игри": [
+"games"
+],
+"настольные игры": [
+"games"
+],
+"настольный теннис": [
+"sports"
+],
+"настільний теніс": [
+"sports"
+],
+"настільні ігри": [
+"games"
+],
+"наукова фантастика": [
+"books"
+],
+"научна фантастика": [
+"books"
+],
+"научная фантастика": [
+"books"
+],
+"одбојка": [
+"sports"
+],
+"организатор мероприятий": [
+"social"
+],
+"организаторка догађаја": [
+"social"
+],
+"организаторка на събития": [
+"social"
+],
+"організаторка подій": [
+"social"
+],
+"оснивач стартапа": [
+"business"
+],
+"основател на стартъп": [
+"business"
+],
+"основатель стартапа": [
+"business"
+],
+"паб квизови": [
+"games"
+],
+"пазли": [
+"games"
+],
+"пазлы": [
+"games"
+],
+"переводчица": [
+"travel"
+],
+"перекладачка": [
+"travel"
+],
+"печене на торти": [
+"food"
+],
+"печене на хляб": [
+"food"
+],
+"печење колача": [
+"food"
+],
+"печење хлеба": [
+"food"
+],
+"пикадо": [
+"games"
+],
+"писање дневника": [
+"books"
+],
+"плавание": [
+"sports"
+],
+"плавання": [
+"sports"
+],
+"планинарење": [
+"outdoor"
+],
+"планински преходи": [
+"outdoor"
+],
+"плетене": [
+"art"
+],
+"плетење": [
+"art"
+],
+"пливање": [
+"sports"
+],
+"плуване": [
+"sports"
+],
+"подкасти": [
+"photo"
+],
+"подкасты": [
+"photo"
+],
+"подорожі": [
+"travel"
+],
+"поезия": [
+"books"
+],
+"поезија": [
+"books"
+],
+"поезія": [
+"books"
+],
+"позориште": [
+"movies"
+],
+"поправка електронике": [
+"tech"
+],
+"посиделки с друзьями": [
+"social"
+],
+"посиденьки з друзями": [
+"social"
+],
+"пословне књиге": [
+"books",
+"business"
+],
+"походи в Карпати": [
+"outdoor"
+],
+"походы": [
+"outdoor"
+],
+"поэзия": [
+"books"
+],
+"преводачка": [
+"travel"
+],
+"преводитељка": [
+"travel"
+],
+"преподавательница танцев": [
+"dance"
+],
+"прогулки с собакой": [
+"animals"
+],
+"прогулянки з собакою": [
+"animals"
+],
+"продукт дизајнерка": [
+"art",
+"tech"
+],
+"продуктова дизайнерка": [
+"art",
+"tech"
+],
+"продуктовый дизайнер": [
+"art",
+"tech"
+],
+"професор историје": [
+"history",
+"education"
+],
+"психолог": [
+"health"
+],
+"путешествия": [
+"travel"
+],
+"путовања": [
+"travel"
+],
+"пуштање музике": [
+"music"
+],
+"пъзели": [
+"games"
+],
+"пътешествия": [
+"travel"
+],
+"разходки с кучето": [
+"animals"
+],
+"рачуновођа": [
+"business"
+],
+"ремонт електроніки": [
+"tech"
+],
+"ремонт на електроника": [
+"tech"
+],
+"ремонт электроники": [
+"tech"
+],
+"риболов": [
+"outdoor"
+],
+"риболовля": [
+"outdoor"
+],
+"риелтор": [
+"business"
+],
+"рисование": [
+"art"
+],
+"рисуване": [
+"art"
+],
+"роботика": [
+"tech"
+],
+"робототехника": [
+"tech"
+],
+"робототехніка": [
+"tech"
+],
+"роштиљ": [
+"food"
+],
+"руководитель проектов": [
+"business"
+],
+"ръководител на проекти": [
+"business"
+],
+"рыбалка": [
+"outdoor"
+],
+"рієлторка": [
+"business"
+],
+"садоводство": [
+"outdoor"
+],
+"садівництво": [
+"outdoor"
+],
+"салса": [
+"dance"
+],
+"сальса": [
+"dance"
+],
+"сбор грибов": [
+"outdoor"
+],
+"системний архітектор": [
+"tech"
+],
+"системный архитектор": [
+"tech"
+],
+"скално катерене": [
+"sports"
+],
+"скалолазание": [
+"sports"
+],
+"скейтборд": [
+"sports"
+],
+"скейтбординг": [
+"sports"
+],
+"скелелазіння": [
+"sports"
+],
+"скејт": [
+"sports"
+],
+"слагалице": [
+"games"
+],
+"слободно пењање": [
+"sports",
+"outdoor"
+],
+"сноуборд": [
+"sports",
+"outdoor"
+],
+"сноубординг": [
+"sports"
+],
+"собне биљке": [
+"outdoor"
+],
+"софтверски архитекта": [
+"tech"
+],
+"софтуерен архитект": [
+"tech"
+],
+"специалистка по човешки ресурси": [
+"business"
+],
+"стайни растения": [
+"outdoor"
+],
+"стендап": [
+"movies"
+],
+"стендъп комедия": [
+"movies"
+],
+"столарија": [
+"art"
+],
+"столярное дело": [
+"art"
+],
+"столярство": [
+"art"
+],
+"стони тенис": [
+"sports"
+],
+"стратегически игри": [
+"games"
+],
+"стратегические игры": [
+"games"
+],
+"стратегічні ігри": [
+"games"
+],
+"стратешке игре": [
+"games"
+],
+"строителна инженерка": [],
+"счетоводител": [
+"business"
+],
+"табла": [
+"games"
+],
+"театр": [
+"movies"
+],
+"театър": [
+"movies"
+],
+"тенис": [
+"sports"
+],
+"тенис на маса": [
+"sports"
+],
+"теннис": [
+"sports"
+],
+"теніс": [
+"sports"
+],
+"теретана": [
+"sports"
+],
+"трчање": [
+"sports"
+],
+"туристички водич": [
+"travel"
+],
+"укрштенице": [
+"games"
+],
+"улична храна": [
+"food"
+],
+"уличная еда": [
+"food"
+],
+"управителка на хотел": [
+"business"
+],
+"управляющая отелем": [
+"business"
+],
+"учител по история": [
+"education",
+"history"
+],
+"учител по физическо": [
+"education",
+"sports"
+],
+"учителка по танци": [
+"education",
+"dance"
+],
+"учитель истории": [
+"education",
+"history"
+],
+"учитель физкультуры": [
+"education",
+"sports"
+],
+"фитнес": [
+"sports",
+"health"
+],
+"фитнес тренер": [
+"health",
+"sports"
+],
+"фитнес треньор": [
+"health",
+"sports"
+],
+"фитнес-тренер": [
+"health",
+"sports"
+],
+"фотограф": [
+"photo"
+],
+"фотография": [
+"photo"
+],
+"фотографија": [
+"photo"
+],
+"фотографія": [
+"photo"
+],
+"фудбал": [
+"sports"
+],
+"футбол": [
+"sports"
+],
+"фітнес": [
+"health"
+],
+"фітнес-тренер": [
+"health"
+],
+"хоровий спів": [
+"music"
+],
+"хорово пеене": [
+"music"
+],
+"хоровое пение": [
+"music"
+],
+"хорско певање": [
+"music"
+],
+"цртање": [
+"art"
+],
+"шах": [
+"games"
+],
+"шахи": [
+"games"
+],
+"шахматы": [
+"games"
+],
+"шашлики": [
+"food"
+],
+"шашлыки": [
+"food"
+],
+"шетње са псом": [
+"animals",
+"outdoor"
+],
+"экскурсовод": [
+"travel",
+"history"
+],
+"юрист": [
+"business"
+],
+"юристка": [
+"business"
+],
+"ілюстратор": [
+"art"
+],
+"імпровізація": [
+"movies"
+],
+"інженерка-будівельниця": [
+"art"
+],
+"јога": [
+"health"
+],
+"אגרוף תאילנדי": [
+"sports"
+],
+"אוכל רחוב": [
+"food"
+],
+"אופנועים": [
+"cars"
+],
+"אח מוסמך": [
+"health"
+],
+"אימפרוביזציה": [
+"movies"
+],
+"אסטרונומיה": [
+"science"
+],
+"אפייה": [
+"food"
+],
+"ארוחות עם חברים": [
+"food",
+"social"
+],
+"ארכיטקט תוכנה": [
+"tech"
+],
+"בישול": [
+"food"
+],
+"בתי קפה": [
+"food"
+],
+"גינון": [
+"outdoor"
+],
+"גלישה": [
+"sports",
+"outdoor"
+],
+"דוקטורנט לפיזיקה": [
+"science"
+],
+"דיאטנית קלינית": [
+"health"
+],
+"דיג": [
+"outdoor"
+],
+"הופעות חיות": [
+"music"
+],
+"התנדבות": [
+"social"
+],
+"ויכוחים טובים": [
+"social"
+],
+"חידות היגיון": [
+"games"
+],
+"חנויות יד שנייה": [
+"fashion"
+],
+"טיולים בטבע": [
+"outdoor"
+],
+"טיולים רגליים": [
+"outdoor"
+],
+"טיפוס קירות": [
+"sports",
+"outdoor"
+],
+"טניס": [
+"sports"
+],
+"טריאתלון": [
+"sports"
+],
+"יועצת ניהול": [
+"business"
+],
+"כדורגל": [
+"sports"
+],
+"כדורסל": [
+"sports"
+],
+"כתיבה": [
+"books"
+],
+"מאייר": [
+"art"
+],
+"מאמן כושר": [
+"health",
+"sports"
+],
+"מדענית נתונים": [
+"tech",
+"science"
+],
+"מדריך טיולים": [
+"travel",
+"outdoor"
+],
+"מהנדס אזרחי": [
+"science"
+],
+"מהנדסת חשמל": [
+"tech"
+],
+"מוזיקת אינדי": [
+"music"
+],
+"מורה בתיכון": [
+"education"
+],
+"מורה לריקוד": [
+"dance",
+"education"
+],
+"מטקות": [
+"sports"
+],
+"מייסד סטארטאפ": [
+"business"
+],
+"מכונאי רכב": [
+"cars"
+],
+"מנגל": [
+"food"
+],
+"מנהל מלון": [
+"business"
+],
+"מנהלת משאבי אנוש": [
+"business"
+],
+"מסעדות חדשות": [
+"food"
+],
+"מעצבת מוצר": [
+"art"
+],
+"מפיקת אירועים": [
+"business",
+"social"
+],
+"מפתחת משחקים": [
+"games",
+"tech"
+],
+"מקהלה": [
+"music"
+],
+"משחקי מחשב": [
+"games"
+],
+"משחקי קופסה": [
+"games"
+],
+"מתווכת דירות": [
+"business"
+],
+"מתרגמת": [
+"travel"
+],
+"נגינה בגיטרה": [
+"music"
+],
+"נגרות": [
+"art"
+],
+"סדרות ישנות": [
+"movies"
+],
+"סטנדאפ": [
+"movies"
+],
+"ספרי מדע בדיוני": [
+"books"
+],
+"ספרי עסקים": [
+"books",
+"business"
+],
+"סרטים דוקומנטריים": [
+"movies"
+],
+"סריגה": [
+"art"
+],
+"עורכת דין": [],
+"עורכת ספרים": [
+"books"
+],
+"עיצוב הבית": [
+"art"
+],
+"פודקאסטים": [
+"photo"
+],
+"פילאטיס": [
+"health",
+"sports"
+],
+"פסיכולוג": [
+"health"
+],
+"צבעי מים": [
+"art"
+],
+"ציור": [
+"art"
+],
+"צילום": [
+"photo"
+],
+"צלילה": [
+"outdoor"
+],
+"צלם": [
+"photo"
+],
+"קדרות": [
+"art"
+],
+"קופירייטר": [
+"business"
+],
+"קליגרפיה": [
+"art"
+],
+"קמפינג": [
+"outdoor"
+],
+"קרטינג": [
+"cars"
+],
+"קריוקי": [
+"music"
+],
+"קרמיקאית": [
+"art"
+],
+"רואה חשבון": [
+"business"
+],
+"רומנים": [
+"books"
+],
+"רוקחת": [
+"science"
+],
+"ריצה": [
+"sports"
+],
+"ריקוד": [
+"dance"
+],
+"רכיבה על אופניים": [
+"sports"
+],
+"שדרנית רדיו": [
+"music"
+],
+"שחייה": [
+"sports"
+],
+"שחמט": [
+"games"
+],
+"שירה": [
+"music"
+],
+"שף": [
+"food"
+],
+"תיקון מכשירים ישנים": [
+"tech"
+],
+"תכנון טיולים": [
+"travel"
+],
+"תכנות": [
+"tech"
+],
+"תשבצים": [
+"games"
+],
+"آبرنگ": [
+"art"
+],
+"آشپز": [
+"food"
+],
+"آشپزی": [
+"food"
+],
+"آواز": [
+"music"
+],
+"آٹوموبائل انجینئر": [
+"cars"
+],
+"أخصائي نفسي": [
+"health"
+],
+"أخصائية تغذية": [
+"health"
+],
+"أسواق الحاجات القديمة": [
+"fashion"
+],
+"أكل الشارع": [
+"food"
+],
+"ألعاب الألغاز": [
+"games"
+],
+"ألعاب الفيديو": [
+"games"
+],
+"اسب‌سواری": [
+"sports"
+],
+"استندآپ کمدی": [
+"movies"
+],
+"اسٹارٹ اپ کا بانی": [
+"business"
+],
+"اسٹاک مارکیٹ": [
+"business"
+],
+"اسٹریٹ فوڈ": [
+"food"
+],
+"اسٹینڈ اپ کامیڈی": [
+"movies"
+],
+"اسکوبا ڈائیونگ": [
+"outdoor"
+],
+"اسکول کاؤنسلر": [
+"education"
+],
+"اسکیت": [
+"sports"
+],
+"اشتہارات کا کاپی رائٹر": [
+"business"
+],
+"افسانہ نگار": [
+"books"
+],
+"الأفلام الوثائقية": [
+"movies"
+],
+"الألوان المائية": [
+"art"
+],
+"الاسكواش": [
+"sports"
+],
+"البادل": [
+"sports"
+],
+"البرمجة": [
+"tech"
+],
+"البلايستيشن": [
+"games"
+],
+"البودكاست": [
+"photo"
+],
+"البورد جيمز": [
+"games"
+],
+"البورد قيمز": [
+"games"
+],
+"التخييم": [
+"outdoor"
+],
+"التدوين": [
+"books"
+],
+"التسوق": [
+"fashion"
+],
+"التصوير": [
+"photo"
+],
+"التطريز": [
+"art"
+],
+"التنس": [
+"sports"
+],
+"الجري": [
+"sports"
+],
+"الجمعات مع الأصحاب": [
+"social"
+],
+"الحفلات الموسيقية": [
+"music"
+],
+"الخزف": [
+"art"
+],
+"الخط العربي": [
+"art"
+],
+"الدراجات النارية": [
+"cars"
+],
+"الديكور": [
+"art"
+],
+"الرسم": [
+"art"
+],
+"الرقص": [
+"dance"
+],
+"الروايات": [
+"books"
+],
+"الزراعة المنزلية": [
+"outdoor"
+],
+"السباحة": [
+"sports"
+],
+"الستاند أب كوميدي": [
+"movies"
+],
+"السفر": [
+"travel"
+],
+"السودوكو": [
+"games"
+],
+"السينما": [
+"movies"
+],
+"السٹریٹر": [
+"art"
+],
+"الشطرنج": [
+"games"
+],
+"الشعر": [
+"books"
+],
+"الشوي": [
+"food"
+],
+"الطبخ": [
+"food"
+],
+"العزف على الجيتار": [
+"music"
+],
+"العزف على العود": [
+"music"
+],
+"العمل التطوعي": [
+"social"
+],
+"الغطس": [
+"outdoor"
+],
+"الغنا": [
+"music"
+],
+"الغوص": [
+"outdoor"
+],
+"الفخار": [
+"art"
+],
+"القهوة المختصة": [
+"food"
+],
+"الكارتينج": [
+"cars"
+],
+"الكاريوكي": [
+"music"
+],
+"الكتابة": [
+"books"
+],
+"الكروشيه": [
+"art"
+],
+"الكشتات": [
+"outdoor"
+],
+"الكلمات المتقاطعة": [
+"games"
+],
+"الكورال": [
+"music"
+],
+"الكورة": [
+"sports"
+],
+"المخبوزات": [
+"food"
+],
+"المزيكا المستقلة": [
+"music"
+],
+"المسرح": [
+"movies"
+],
+"المسلسلات الخليجية": [
+"movies"
+],
+"المسلسلات القديمة": [
+"movies"
+],
+"المشي على النيل": [
+"outdoor"
+],
+"المشي في الطبيعة": [
+"outdoor"
+],
+"الملاكمة": [
+"sports"
+],
+"المناظرات": [
+"social"
+],
+"الموتوسيكلات": [
+"cars"
+],
+"النجارة": [
+"art"
+],
+"النقاشات": [
+"social"
+],
+"الهايكنق": [
+"outdoor"
+],
+"الوثائقيات": [
+"movies"
+],
+"اوپن مائیک": [
+"music"
+],
+"ایروبکس": [
+"health",
+"sports"
+],
+"ایونٹ پلانر": [
+"social"
+],
+"ایچ آر منیجر": [
+"business"
+],
+"ایکسپورٹ منیجر": [
+"business"
+],
+"بائیک رائیڈنگ": [
+"sports"
+],
+"باحث ذكاء اصطناعي": [
+"tech",
+"science"
+],
+"بازیگر تئاتر": [
+"movies"
+],
+"بازی‌ساز": [
+"games",
+"tech"
+],
+"بازی‌های فکری": [
+"games"
+],
+"باشگاه کتاب‌خوانی": [
+"books",
+"social"
+],
+"باغبانی": [
+"outdoor"
+],
+"بحث و گفت‌وگو": [
+"social"
+],
+"بدمینتون": [
+"sports"
+],
+"بردگیم": [
+"games"
+],
+"برنامه‌ریزی سفر": [
+"travel"
+],
+"برنامه‌نویسی": [
+"tech"
+],
+"بنیان‌گذار استارتاپ": [
+"business"
+],
+"بوکس": [
+"sports"
+],
+"بچوں کو پڑھانا": [
+"education"
+],
+"بیت بازی": [
+"books"
+],
+"بیلیارد": [
+"sports"
+],
+"بینک افسر": [
+"business"
+],
+"بیڈمنٹن": [
+"sports"
+],
+"بیک پیکنگ": [
+"travel"
+],
+"بیکنگ": [
+"food"
+],
+"تاریخی دستاویزی فلمیں": [
+"movies",
+"history"
+],
+"تبلیغ‌نویس": [
+"business"
+],
+"تجربة الكافيهات الجديدة": [
+"food"
+],
+"تجربة المطاعم": [
+"food"
+],
+"تجربة المطاعم الجديدة": [
+"food"
+],
+"تحضير الحلويات": [
+"food"
+],
+"تحلیلگر داده": [
+"tech"
+],
+"تخطيط الرحلات": [
+"travel"
+],
+"تسلق الجبال": [
+"outdoor",
+"sports"
+],
+"تصليح الأجهزة": [
+"tech"
+],
+"تصليح الأجهزة القديمة": [
+"tech"
+],
+"تصویرگر": [
+"photo"
+],
+"تعمیر وسایل قدیمی": [
+"art"
+],
+"تنیس": [
+"sports"
+],
+"تھیٹر": [
+"movies"
+],
+"تھیٹر اداکار": [
+"movies"
+],
+"جدول": [],
+"جم": [
+"sports"
+],
+"حسابدار": [
+"business"
+],
+"خطاطی": [
+"art"
+],
+"خوشنویسی": [
+"art"
+],
+"داروساز": [
+"health"
+],
+"دانشجوی دکترای فیزیک": [
+"science"
+],
+"دبیر دبیرستان": [
+"education"
+],
+"دورهمی با دوستان": [
+"social"
+],
+"دوستوں کے ساتھ چائے پر گپ شپ": [
+"food",
+"social"
+],
+"دوچرخه‌سواری": [
+"sports"
+],
+"دویدن": [
+"sports"
+],
+"دکوراسیون": [
+"art"
+],
+"رئیل اسٹیٹ ایجنٹ": [
+"business"
+],
+"راهنمای گردشگری": [
+"travel"
+],
+"راک کلائمبنگ": [
+"sports",
+"outdoor"
+],
+"رحلات البر": [
+"outdoor"
+],
+"رحلات السفاري": [
+"outdoor",
+"travel"
+],
+"رسام رقمي": [
+"art"
+],
+"رسام كتب أطفال": [
+"art"
+],
+"رستوران‌گردی": [
+"food"
+],
+"رضاکارانہ کام": [
+"social"
+],
+"ركوب الخيل": [
+"sports"
+],
+"ركوب الدراجات": [
+"cars"
+],
+"ركوب العجل": [
+"sports"
+],
+"رمان": [
+"books"
+],
+"رمان‌های علمی‌تخیلی": [
+"books"
+],
+"روان‌شناس": [
+"health"
+],
+"روايات الخيال العلمي": [
+"books"
+],
+"روڈ ٹرپ": [
+"travel"
+],
+"ریاضی کی پی ایچ ڈی طالبہ": [
+"science"
+],
+"ریلز بنانا": [
+"photo"
+],
+"ریڈیو جوکی": [
+"music"
+],
+"زراعة النباتات": [
+"outdoor"
+],
+"ساؤنڈ انجینئر": [
+"music",
+"tech"
+],
+"سائنس فکشن ناول": [
+"books"
+],
+"سائیکلنگ": [
+"sports"
+],
+"سافٹ ویئر آرکیٹیکٹ": [
+"tech"
+],
+"سباقات السيارات": [
+"cars"
+],
+"سرامک آرٹسٹ": [
+"art"
+],
+"سریال‌های قدیمی": [
+"movies"
+],
+"سفالگر": [
+"art"
+],
+"سفالگری": [
+"art"
+],
+"سفر": [
+"travel"
+],
+"سفر کی منصوبہ بندی": [
+"travel"
+],
+"سنگ‌نوردی": [
+"outdoor",
+"sports"
+],
+"سه‌تار": [
+"music"
+],
+"سوڈوکو": [
+"games"
+],
+"شاعری": [
+"books"
+],
+"شطرنج": [
+"games"
+],
+"شعر": [
+"books"
+],
+"شنا": [
+"sports"
+],
+"شيف": [
+"food"
+],
+"شیرینی‌پزی": [
+"food"
+],
+"صانعة محتوى": [
+"photo"
+],
+"صبح کی سیر": [
+"outdoor"
+],
+"صيد السمك": [
+"outdoor"
+],
+"صيدلانية": [
+"health"
+],
+"طبیعت‌گردی": [
+"outdoor"
+],
+"طبیعیات کا محقق": [
+"science"
+],
+"طراح محصول": [
+"art",
+"tech"
+],
+"طراحی": [
+"art"
+],
+"عالمة بيانات": [
+"tech"
+],
+"علم الفلك": [
+"science"
+],
+"عکاس": [
+"photo"
+],
+"عکاسی": [
+"photo"
+],
+"غذای خیابانی": [
+"food"
+],
+"غزلیں سننا": [
+"music"
+],
+"غواصی": [
+"outdoor"
+],
+"فارماسسٹ": [
+"health"
+],
+"فلکیات": [
+"science"
+],
+"فنانة خزف": [
+"art"
+],
+"فوتبال": [
+"sports"
+],
+"فوٹوگرافر": [
+"photo"
+],
+"فوٹوگرافی": [
+"photo"
+],
+"فٹ بال": [
+"sports"
+],
+"فٹنس ٹرینر": [
+"health"
+],
+"قراية الشعر": [
+"books"
+],
+"قلاب‌بافی": [
+"art"
+],
+"كاتب إعلانات": [
+"business"
+],
+"كاتب محتوى إعلاني": [
+"business"
+],
+"كتب البيزنس": [
+"business",
+"books"
+],
+"كتب ريادة الأعمال": [
+"business",
+"books"
+],
+"كرة السلة": [
+"sports"
+],
+"كرة القدم": [
+"sports"
+],
+"لائیو میوزک": [
+"music"
+],
+"لمة الصحاب": [
+"social"
+],
+"مؤسس شركة ناشئة": [
+"business"
+],
+"ماهیگیری": [
+"outdoor"
+],
+"ماہرِ نفسیات": [
+"health"
+],
+"مباحثے": [
+"social"
+],
+"مترجم": [
+"travel"
+],
+"مترجمة": [
+"travel"
+],
+"محاسب": [
+"business"
+],
+"محررة في دار نشر": [
+"books"
+],
+"محللة بيانات": [
+"tech"
+],
+"مدرب لياقة": [
+"health"
+],
+"مدربة رقص": [
+"dance"
+],
+"مدرس ثانوي": [
+"education"
+],
+"مدير فندق": [
+"travel"
+],
+"مديرة فرع بنك": [
+"business"
+],
+"مديرة مشاريع": [
+"business"
+],
+"مديرة موارد بشرية": [
+"business"
+],
+"مدیر رویداد": [
+"social"
+],
+"مدیر منابع انسانی": [
+"business"
+],
+"مدیر هتل": [
+"travel"
+],
+"مذيعة راديو": [
+"music"
+],
+"مراقبہ": [
+"health"
+],
+"مربی بدنسازی": [
+"health",
+"sports"
+],
+"مرشد سياحي": [
+"travel"
+],
+"مستشارة إدارية": [
+"business"
+],
+"مستندهای تاریخی": [
+"history"
+],
+"مسوقة عقارية": [
+"business"
+],
+"مشاور املاک": [
+"business"
+],
+"مشاور مدیریت": [
+"business"
+],
+"مصممة أزياء": [
+"fashion",
+"art"
+],
+"مصممة تجربة مستخدم": [
+"tech",
+"art"
+],
+"مصور فوتوغرافي": [
+"photo"
+],
+"مطورة ألعاب": [
+"games",
+"tech"
+],
+"معلم ثانوي": [
+"education"
+],
+"معمار نرم‌افزار": [
+"tech"
+],
+"معيد في كلية العلوم": [
+"science",
+"education"
+],
+"مقدمة برامج": [
+"social"
+],
+"ممرض": [
+"health"
+],
+"منظمة حفلات": [
+"social"
+],
+"منظمة فعاليات": [
+"social"
+],
+"مهمونی‌های دوستانه": [
+"social"
+],
+"مهندس أمن سيبراني": [
+"tech"
+],
+"مهندس برق": [
+"tech",
+"science"
+],
+"مهندس برمجيات": [
+"tech"
+],
+"مهندس كيميائي": [
+"science"
+],
+"مهندس مدني": [
+"science"
+],
+"مهندس نفت": [
+"science"
+],
+"مهندسة صوت": [
+"music",
+"tech"
+],
+"مهندسة كهربائية": [
+"tech"
+],
+"موتورسواری": [
+"cars"
+],
+"ميكانيكي سيارات": [
+"cars"
+],
+"مٹی کے برتن بنانا": [
+"art"
+],
+"مکانیک خودرو": [
+"cars"
+],
+"میراتھن کی تیاری": [
+"sports"
+],
+"میک اپ آرٹسٹ": [
+"fashion"
+],
+"نئی ترکیبیں آزمانا": [
+"food"
+],
+"نئی زبانیں سیکھنا": [
+"travel"
+],
+"نادي الكتاب": [
+"books",
+"social"
+],
+"نجاری": [
+"art"
+],
+"نجوم": [
+"science"
+],
+"نرس": [
+"health"
+],
+"نوشتن": [
+"books"
+],
+"والیبال": [
+"sports"
+],
+"واٹر کلر پینٹنگ": [
+"art"
+],
+"وکیل": [
+"business"
+],
+"ویراستار": [
+"books"
+],
+"ٹریول وی لاگر": [
+"travel",
+"photo"
+],
+"ٹریکنگ": [
+"outdoor"
+],
+"ٹینس": [
+"sports"
+],
+"ٹیپ بال کرکٹ": [
+"sports"
+],
+"پادکست": [
+"photo"
+],
+"پازل": [
+"games"
+],
+"پرائمری اسکول ٹیچر": [
+"education"
+],
+"پرانی فلمیں": [
+"movies"
+],
+"پرانے ریڈیو ٹھیک کرنا": [
+"tech"
+],
+"پرانے سکے جمع کرنا": [
+"history"
+],
+"پرانے گانے سننا": [
+"music"
+],
+"پرستار": [
+"social"
+],
+"پروڈکٹ ڈیزائنر": [
+"art",
+"tech"
+],
+"پلی‌استیشن": [
+"games"
+],
+"پوڈکاسٹ سننا": [
+"music"
+],
+"پہاڑوں کی سیر": [
+"outdoor"
+],
+"پہیلیاں بوجھنا": [
+"games"
+],
+"پیاده‌روی": [
+"sports"
+],
+"چارٹرڈ اکاؤنٹنٹ": [
+"business"
+],
+"ڈائری لکھنا": [
+"books"
+],
+"ڈیٹا سائنٹسٹ": [
+"tech",
+"science"
+],
+"کارائوکه": [
+"music"
+],
+"کارتینگ": [
+"cars",
+"sports"
+],
+"کارشناس تغذیه": [
+"health"
+],
+"کارهای داوطلبانه": [
+"social"
+],
+"کاروبار کی کتابیں": [
+"business",
+"books"
+],
+"کارپوریٹ وکیل": [
+"business"
+],
+"کافه‌گردی": [
+"food"
+],
+"کتاب‌های کسب‌وکار": [
+"business",
+"books"
+],
+"کراس ورڈ": [
+"games"
+],
+"کرکٹ": [
+"sports"
+],
+"کمپینگ": [
+"outdoor"
+],
+"کنسرت": [
+"music"
+],
+"کوئز": [
+"games"
+],
+"کوڈنگ": [
+"tech"
+],
+"کڑھائی": [
+"art"
+],
+"کک باکسنگ": [
+"sports"
+],
+"کھانا پکانا": [
+"food"
+],
+"کیریوکی": [
+"music"
+],
+"گانا گانا": [
+"music"
+],
+"گوینده رادیو": [
+"music"
+],
+"گٹار بجانا": [
+"music"
+],
+"گھر سجانا": [
+"art"
+],
+"گیتار": [
+"music"
+],
+"ہائی اسکول کا استاد": [
+"education"
+],
+"ہوٹل منیجر": [
+"business"
+],
+"अंताक्षरी": [
+"music"
+],
+"आकाशनिरीक्षण": [
+"science"
+],
+"इतिहास की डॉक्यूमेंट्री": [
+"history"
+],
+"इतिहासावरचे माहितीपट": [
+"history"
+],
+"इलस्ट्रेटर": [
+"art"
+],
+"इवेंट प्लानर": [
+"social"
+],
+"इव्हेंट प्लॅनर": [
+"social"
+],
+"उर्दू शायरी": [
+"books"
+],
+"एचआर मॅनेजर": [
+"business"
+],
+"एचआर मैनेजर": [
+"business"
+],
+"ऑटोमोबाइल इंजिनिअर": [
+"cars",
+"tech"
+],
+"ऑटोमोबाइल इंजीनियर": [
+"cars",
+"tech"
+],
+"ओपन माइक": [
+"music"
+],
+"कथालेखक": [
+"books"
+],
+"कराओके": [
+"music"
+],
+"कविता लिखना": [
+"books"
+],
+"कविता लिहिणं": [
+"books"
+],
+"कहानीकार": [
+"books"
+],
+"किकबॉक्सिंग": [
+"sports"
+],
+"कॉर्पोरेट वकील": [
+"business"
+],
+"कोडिंग": [
+"tech"
+],
+"कोडी सोडवणं": [
+"games"
+],
+"क्रिकेट": [
+"sports"
+],
+"क्रॉसवर्ड": [
+"games"
+],
+"क्विज़ खेलना": [
+"games"
+],
+"क्विझ": [
+"games"
+],
+"खगोल विज्ञान": [
+"science"
+],
+"खाना बनाना": [
+"food"
+],
+"गणित की शोध छात्रा": [
+"science"
+],
+"गणिताची पीएचडी विद्यार्थिनी": [
+"science"
+],
+"गली क्रिकेट": [
+"sports"
+],
+"ग़ज़लें सुनना": [
+"music"
+],
+"गिटार बजाना": [
+"music"
+],
+"गिटार वाजवणं": [
+"music"
+],
+"घर सजाना": [
+"art"
+],
+"चार्टर्ड अकाउंटंट": [
+"business"
+],
+"चार्टर्ड अकाउंटेंट": [
+"business"
+],
+"ज़ुम्बा": [
+"dance",
+"health"
+],
+"जाहिरात कॉपीरायटर": [
+"business"
+],
+"जिम": [
+"sports"
+],
+"जुनी गाणी ऐकणं": [
+"music"
+],
+"जुनी नाणी जमवणं": [
+"history"
+],
+"जुने चित्रपट": [
+"movies"
+],
+"जुने रेडिओ दुरुस्त करणं": [
+"tech"
+],
+"टेनिस": [
+"sports"
+],
+"ट्रिप की प्लानिंग": [
+"travel"
+],
+"ट्रॅव्हल व्लॉगर": [
+"travel",
+"photo"
+],
+"ट्रेकिंग": [
+"outdoor"
+],
+"ट्रैवल व्लॉगर": [
+"travel",
+"photo"
+],
+"डांस": [
+"dance"
+],
+"डान्स": [
+"dance"
+],
+"डायरी लिखना": [
+"books"
+],
+"डायरी लिहिणं": [
+"books"
+],
+"डेटा साइंटिस्ट": [
+"tech",
+"science"
+],
+"डेटा सायंटिस्ट": [
+"tech",
+"science"
+],
+"ढोल-ताशा वादन": [
+"music"
+],
+"थिएटर": [
+"movies"
+],
+"थिएटर कलाकार": [
+"movies"
+],
+"दोस्तों के साथ चाय पर गपशप": [
+"food",
+"social"
+],
+"ध्यान": [
+"health"
+],
+"ध्यानधारणा": [
+"health"
+],
+"नई भाषाएँ सीखना": [
+"travel"
+],
+"नई रेसिपी आज़माना": [
+"food"
+],
+"नर्स": [
+"health"
+],
+"नवीन भाषा शिकणं": [
+"travel"
+],
+"नवीन रेसिपी करून पाहणं": [
+"food"
+],
+"नाटक": [
+"movies"
+],
+"परिचारिका": [
+"health"
+],
+"पहाड़ों में सैर": [
+"outdoor",
+"travel"
+],
+"पहेलियाँ सुलझाना": [
+"games"
+],
+"पुरानी फ़िल्में": [
+"movies"
+],
+"पुराने रेडियो ठीक करना": [
+"tech"
+],
+"पुराने सिक्के जमा करना": [
+"history"
+],
+"पॉडकास्ट ऐकणं": [],
+"पॉडकास्ट सुनना": [],
+"प्राइमरी स्कूल टीचर": [
+"education"
+],
+"प्राथमिक शिक्षिका": [
+"education"
+],
+"प्रॉडक्ट डिझायनर": [
+"art",
+"tech"
+],
+"प्रोजेक्ट मॅनेजर": [
+"business"
+],
+"प्रोजेक्ट मैनेजर": [
+"business"
+],
+"प्रोडक्ट डिज़ाइनर": [
+"art",
+"tech"
+],
+"फ़िज़िक्स का रिसर्च स्कॉलर": [
+"science"
+],
+"फ़िटनेस ट्रेनर": [
+"health",
+"sports"
+],
+"फ़ुटबॉल": [
+"sports"
+],
+"फ़ोटोग्राफ़र": [
+"photo"
+],
+"फ़ोटोग्राफ़ी": [
+"photo"
+],
+"फार्मासिस्ट": [
+"health"
+],
+"फिटनेस ट्रेनर": [
+"health",
+"sports"
+],
+"फुटबॉल": [
+"sports"
+],
+"फोटोग्राफी": [
+"photo"
+],
+"बँक अधिकारी": [
+"business"
+],
+"बच्चों को पढ़ाना": [
+"education"
+],
+"बहस करना": [
+"social"
+],
+"बाइक राइडिंग": [
+"sports"
+],
+"बाइक रायडिंग": [
+"sports"
+],
+"बागकाम": [
+"outdoor"
+],
+"बागवानी": [
+"outdoor"
+],
+"बिज़नेस की किताबें": [
+"business",
+"books"
+],
+"बिझनेसची पुस्तकं": [
+"business",
+"books"
+],
+"बुद्धिबळ": [
+"games"
+],
+"बुनाई": [
+"art"
+],
+"बॅकपॅकिंग": [
+"travel"
+],
+"बॅडमिंटन": [
+"sports"
+],
+"बेकिंग": [
+"food"
+],
+"बैंक अधिकारी": [
+"business"
+],
+"बैकपैकिंग": [
+"travel"
+],
+"बैडमिंटन": [
+"sports"
+],
+"बॉक्स क्रिकेट": [
+"sports"
+],
+"भरतकाम": [
+"art"
+],
+"भावगीतं": [
+"music"
+],
+"भौतिकशास्त्राचा संशोधक": [
+"science"
+],
+"मनोवैज्ञानिक": [
+"science"
+],
+"मातीकाम": [
+"art"
+],
+"माध्यमिक शिक्षक": [
+"education"
+],
+"मानसशास्त्रज्ञ": [
+"science"
+],
+"मासेमारी": [
+"outdoor"
+],
+"मिट्टी के बर्तन बनाना": [
+"art"
+],
+"मित्रांसोबत कट्ट्यावरच्या गप्पा": [
+"social"
+],
+"मुलांना शिकवणं": [
+"education"
+],
+"मॅरेथॉनचा सराव": [
+"sports"
+],
+"मेकअप आर्टिस्ट": [
+"fashion"
+],
+"मैराथन की ट्रेनिंग": [
+"sports"
+],
+"रंगभूमी अभिनेता": [
+"movies"
+],
+"रांगोळी": [
+"art"
+],
+"रिअल इस्टेट एजंट": [
+"business"
+],
+"रियल एस्टेट एजेंट": [
+"business"
+],
+"रील बनाना": [
+"photo"
+],
+"रील्स बनवणं": [
+"photo"
+],
+"रेडिओ जॉकी": [
+"music"
+],
+"रेडियो जॉकी": [
+"music"
+],
+"रॉक क्लाइंबिंग": [
+"sports",
+"outdoor"
+],
+"रोड ट्रिप": [
+"travel"
+],
+"लाइव म्यूज़िक": [
+"music"
+],
+"लाइव्ह म्युझिक": [
+"music"
+],
+"वन्यजीव छायाचित्रकार": [
+"photo",
+"animals"
+],
+"वादविवाद": [
+"social"
+],
+"विज्ञानकथा": [
+"books"
+],
+"विज्ञापन कॉपीराइटर": [
+"business"
+],
+"वॉटरकलर पेंटिंग": [
+"art"
+],
+"शतरंज": [
+"games"
+],
+"शब्दकोडी": [
+"games"
+],
+"शालेय समुपदेशक": [
+"education"
+],
+"शेअर बाजार": [
+"business"
+],
+"शेयर बाज़ार": [
+"business"
+],
+"सकाळचा फेरफटका": [
+"outdoor"
+],
+"सहलींचं नियोजन": [
+"travel"
+],
+"सह्याद्रीतली भटकंती": [
+"outdoor"
+],
+"साइंस फ़िक्शन उपन्यास": [
+"books"
+],
+"साइक्लिंग": [
+"sports"
+],
+"साउंड इंजिनिअर": [
+"music"
+],
+"साउंड इंजीनियर": [
+"music"
+],
+"सायकलिंग": [
+"sports"
+],
+"सिरॅमिक कलाकार": [
+"art"
+],
+"सिरेमिक आर्टिस्ट": [
+"art"
+],
+"सुडोकू": [
+"games"
+],
+"सुबह की सैर": [
+"outdoor"
+],
+"सॉफ़्टवेयर आर्किटेक्ट": [
+"tech"
+],
+"सॉफ्टवेअर आर्किटेक्ट": [
+"tech"
+],
+"स्कूबा डाइविंग": [
+"sports",
+"outdoor"
+],
+"स्कूबा डायव्हिंग": [
+"sports",
+"outdoor"
+],
+"स्कूल काउंसलर": [
+"education"
+],
+"स्केचिंग": [
+"art"
+],
+"स्टँड-अप कॉमेडी": [
+"movies"
+],
+"स्टार्टअप फ़ाउंडर": [
+"business"
+],
+"स्टार्टअप संस्थापक": [
+"business"
+],
+"स्टैंड-अप कॉमेडी": [
+"movies"
+],
+"स्ट्रीट फ़ूड": [
+"food"
+],
+"स्ट्रीट फूड": [
+"food"
+],
+"स्वयंपाक": [
+"food"
+],
+"स्वयंसेवा": [
+"social"
+],
+"हिंदी का शिक्षक": [
+"education"
+],
+"हॉटेल मॅनेजर": [
+"business"
+],
+"होटल मैनेजर": [
+"business"
+],
+"অটোমোবাইল ইঞ্জিনিয়ার": [
+"cars",
+"tech"
+],
+"ইতিহাসের ডকুমেন্টারি": [
+"history"
+],
+"ইভেন্ট প্ল্যানার": [
+"social"
+],
+"ইলাস্ট্রেটর": [
+"art"
+],
+"এনজিও কর্মী": [
+"social"
+],
+"ওপেন মাইক": [
+"music"
+],
+"কবিতা লেখা": [
+"books"
+],
+"করপোরেট আইনজীবী": [
+"business"
+],
+"কলেজের প্রভাষক": [
+"education"
+],
+"কায়াকিং": [
+"outdoor",
+"sports"
+],
+"কারাওকে": [
+"music"
+],
+"কারাতে": [
+"sports"
+],
+"কুইজ": [
+"games"
+],
+"ক্রিকেট": [
+"sports"
+],
+"গণিতের মাস্টার্স শিক্ষার্থী": [
+"science"
+],
+"গার্মেন্টস কারখানার ম্যানেজার": [
+"business"
+],
+"গিটার বাজানো": [
+"music"
+],
+"ঘর সাজানো": [
+"art"
+],
+"চার্টার্ড অ্যাকাউন্ট্যান্ট": [
+"business"
+],
+"জলরঙে ছবি আঁকা": [
+"art"
+],
+"জিম": [
+"sports",
+"health"
+],
+"জুম্বা": [
+"dance",
+"health"
+],
+"টেনিস": [
+"sports"
+],
+"ট্যুর প্ল্যান করা": [
+"travel"
+],
+"ট্রাভেল ভ্লগার": [
+"travel",
+"photo"
+],
+"ডায়েরি লেখা": [
+"books"
+],
+"ডেটা অ্যানালিস্ট": [
+"tech"
+],
+"দাবা": [
+"games"
+],
+"ধাঁধা মেলানো": [
+"games"
+],
+"নতুন ভাষা শেখা": [
+"travel"
+],
+"নতুন রেসিপি ট্রাই করা": [
+"food"
+],
+"নদীর পাড়ে হাঁটা": [
+"outdoor"
+],
+"নাচ": [
+"dance"
+],
+"নার্স": [
+"health"
+],
+"পডকাস্ট শোনা": [
+"books"
+],
+"পথশিশুদের পড়ানো": [
+"education",
+"social"
+],
+"পদার্থবিজ্ঞানের গবেষক": [
+"science"
+],
+"পাড়ার ক্রিকেট": [
+"sports"
+],
+"পাহাড়ে ট্রেকিং": [
+"outdoor",
+"sports"
+],
+"পুরোনো দিনের সিনেমা": [
+"movies"
+],
+"পুরোনো বাংলা গান": [
+"music"
+],
+"পুরোনো মুদ্রা সংগ্রহ": [
+"history"
+],
+"পুরোনো রেডিও সারানো": [
+"tech"
+],
+"প্রাথমিক বিদ্যালয়ের শিক্ষক": [
+"education"
+],
+"প্রোগ্রামিং": [
+"tech"
+],
+"প্রোডাক্ট ডিজাইনার": [
+"art",
+"tech"
+],
+"ফটোগ্রাফার": [
+"photo"
+],
+"ফটোগ্রাফি": [
+"photo"
+],
+"ফার্মাসিস্ট": [
+"health",
+"science"
+],
+"ফিটনেস ট্রেইনার": [
+"health",
+"sports"
+],
+"ফুটবল": [
+"sports"
+],
+"ফ্রিল্যান্স লেখক": [
+"books"
+],
+"বন্ধুদের সঙ্গে চায়ের আড্ডা": [
+"food",
+"social"
+],
+"বাইক রাইডিং": [
+"sports"
+],
+"বাগান করা": [
+"outdoor"
+],
+"বিজ্ঞাপনের কপিরাইটার": [
+"business"
+],
+"বিতর্ক": [
+"social"
+],
+"বেকিং": [
+"food"
+],
+"বোর্ড গেম": [
+"games"
+],
+"ব্যবসার বই": [
+"business",
+"books"
+],
+"ব্যাংক কর্মকর্তা": [
+"business"
+],
+"ব্যাকপ্যাকিং": [
+"travel"
+],
+"ব্যাডমিন্টন": [
+"sports"
+],
+"ভোরে দৌড়ানো": [
+"sports"
+],
+"মঞ্চ অভিনেতা": [
+"movies"
+],
+"মঞ্চনাটক": [
+"movies"
+],
+"মনোবিজ্ঞানী": [
+"health"
+],
+"মাছ ধরা": [
+"outdoor"
+],
+"মাটির জিনিস বানানো": [
+"art"
+],
+"মৃৎশিল্পী": [
+"art"
+],
+"মেকআপ আর্টিস্ট": [
+"fashion"
+],
+"মেডিটেশন": [
+"health"
+],
+"রবীন্দ্রসংগীত": [
+"music"
+],
+"রাতের আকাশ দেখা": [
+"science"
+],
+"রান্না": [
+"food"
+],
+"রিয়েল এস্টেট সেলস এক্সিকিউটিভ": [
+"business"
+],
+"রিলস বানানো": [
+"photo"
+],
+"রেডিও জকি": [
+"music"
+],
+"রোড ট্রিপ": [
+"travel"
+],
+"লাইভ কনসার্ট": [
+"music"
+],
+"লুডু": [
+"games"
+],
+"শব্দজট": [
+"games"
+],
+"সকালে হাঁটা": [
+"sports"
+],
+"সফটওয়্যার আর্কিটেক্ট": [
+"tech"
+],
+"সাইক্লিং": [
+"sports"
+],
+"সাউন্ড ইঞ্জিনিয়ার": [
+"music"
+],
+"সায়েন্স ফিকশন বই": [
+"books"
+],
+"সুডোকু": [
+"games"
+],
+"সেলাই": [
+"art"
+],
+"স্কেচ করা": [
+"art"
+],
+"স্টার্টআপ উদ্যোক্তা": [
+"business"
+],
+"স্ট্যান্ড-আপ কমেডি": [
+"movies"
+],
+"স্ট্রিট ফুড": [
+"food"
+],
+"স্বেচ্ছাসেবা": [
+"social"
+],
+"হাইস্কুলের শিক্ষক": [
+"education"
+],
+"হোটেল ম্যানেজার": [
+"business"
+],
+"ਅੰਤਾਕਸ਼ਰੀ": [
+"music"
+],
+"ਆਟੋਮੋਬਾਈਲ ਇੰਜੀਨੀਅਰ": [
+"cars"
+],
+"ਇਤਿਹਾਸ ਦੀਆਂ ਡਾਕੂਮੈਂਟਰੀਆਂ": [
+"history",
+"movies"
+],
+"ਇਲਸਟ੍ਰੇਟਰ": [
+"art"
+],
+"ਇਸ਼ਤਿਹਾਰਾਂ ਦਾ ਕਾਪੀਰਾਈਟਰ": [
+"business"
+],
+"ਈਵੈਂਟ ਪਲੈਨਰ": [
+"social"
+],
+"ਐੱਚਆਰ ਮੈਨੇਜਰ": [
+"business"
+],
+"ਕਬੱਡੀ": [
+"sports"
+],
+"ਕਵਿਤਾ ਲਿਖਣਾ": [
+"books"
+],
+"ਕਹਾਣੀਕਾਰ": [
+"books"
+],
+"ਕਾਰਪੋਰੇਟ ਵਕੀਲ": [
+"business"
+],
+"ਕਿੱਕਬਾਕਸਿੰਗ": [
+"sports"
+],
+"ਕੁਇਜ਼": [
+"games"
+],
+"ਕੈਰਾਓਕੇ": [
+"music"
+],
+"ਕੋਡਿੰਗ": [
+"tech"
+],
+"ਕ੍ਰਾਸਵਰਡ": [
+"games"
+],
+"ਕ੍ਰਿਕਟ": [
+"sports"
+],
+"ਖਾਣਾ ਬਣਾਉਣਾ": [
+"food"
+],
+"ਖੇਤਾਂ ਵੱਲ ਸੈਰ": [
+"outdoor"
+],
+"ਗਣਿਤ ਦੀ ਪੀਐੱਚਡੀ ਵਿਦਿਆਰਥਣ": [
+"science"
+],
+"ਗਿਟਾਰ ਵਜਾਉਣਾ": [
+"music"
+],
+"ਗਿੱਧਾ": [
+"dance"
+],
+"ਘਰ ਸਜਾਉਣਾ": [
+"art"
+],
+"ਚਾਰਟਰਡ ਅਕਾਊਂਟੈਂਟ": [
+"business"
+],
+"ਜ਼ੁੰਬਾ": [
+"dance"
+],
+"ਜਿੰਮ": [
+"sports"
+],
+"ਟੈਨਿਸ": [
+"sports"
+],
+"ਟ੍ਰਿਪ ਦੀ ਪਲੈਨਿੰਗ": [
+"travel"
+],
+"ਟ੍ਰੈਕਿੰਗ": [
+"outdoor"
+],
+"ਟ੍ਰੈਵਲ ਵਲੌਗਰ": [
+"travel",
+"photo"
+],
+"ਡਾਇਰੀ ਲਿਖਣਾ": [
+"books"
+],
+"ਡਾਟਾ ਸਾਇੰਟਿਸਟ": [
+"tech",
+"science"
+],
+"ਤਾਰੇ ਦੇਖਣਾ": [
+"science"
+],
+"ਥੀਏਟਰ ਕਲਾਕਾਰ": [
+"movies"
+],
+"ਨਰਸ": [
+"health"
+],
+"ਨਵੀਆਂ ਭਾਸ਼ਾਵਾਂ ਸਿੱਖਣਾ": [
+"travel"
+],
+"ਨਵੀਆਂ ਰੈਸਿਪੀਆਂ ਅਜ਼ਮਾਉਣਾ": [
+"food"
+],
+"ਪੁਰਾਣੀਆਂ ਫ਼ਿਲਮਾਂ": [
+"movies"
+],
+"ਪੁਰਾਣੇ ਗੀਤ ਸੁਣਨਾ": [
+"music"
+],
+"ਪੁਰਾਣੇ ਰੇਡੀਓ ਠੀਕ ਕਰਨਾ": [
+"tech"
+],
+"ਪੁਰਾਣੇ ਸਿੱਕੇ ਇਕੱਠੇ ਕਰਨਾ": [
+"history"
+],
+"ਪੌਡਕਾਸਟ ਸੁਣਨਾ": [],
+"ਪ੍ਰਾਇਮਰੀ ਸਕੂਲ ਅਧਿਆਪਕਾ": [
+"education"
+],
+"ਪ੍ਰੋਜੈਕਟ ਮੈਨੇਜਰ": [
+"business"
+],
+"ਪ੍ਰੋਡਕਟ ਡਿਜ਼ਾਈਨਰ": [
+"art"
+],
+"ਪੰਜਾਬੀ ਸ਼ਾਇਰੀ": [
+"books"
+],
+"ਫ਼ੋਟੋਗ੍ਰਾਫ਼ਰ": [
+"photo"
+],
+"ਫ਼ੋਟੋਗ੍ਰਾਫ਼ੀ": [
+"photo"
+],
+"ਫਾਰਮਾਸਿਸਟ": [
+"health"
+],
+"ਫਿਟਨੈੱਸ ਟ੍ਰੇਨਰ": [
+"health"
+],
+"ਫੁਲਕਾਰੀ ਦੀ ਕਢਾਈ": [
+"art"
+],
+"ਫੁੱਟਬਾਲ": [
+"sports"
+],
+"ਬਹਿਸ ਕਰਨਾ": [
+"social"
+],
+"ਬਾਈਕ ਰਾਈਡਿੰਗ": [
+"sports"
+],
+"ਬਾਗ਼ਬਾਨੀ": [
+"outdoor"
+],
+"ਬਿਜ਼ਨਸ ਦੀਆਂ ਕਿਤਾਬਾਂ": [
+"business",
+"books"
+],
+"ਬੁਝਾਰਤਾਂ ਬੁੱਝਣਾ": [
+"games"
+],
+"ਬੇਕਿੰਗ": [
+"food"
+],
+"ਬੈਂਕ ਅਫ਼ਸਰ": [
+"business"
+],
+"ਬੈਕਪੈਕਿੰਗ": [
+"travel"
+],
+"ਬੈਡਮਿੰਟਨ": [
+"sports"
+],
+"ਬੱਚਿਆਂ ਨੂੰ ਪੜ੍ਹਾਉਣਾ": [
+"education"
+],
+"ਭੌਤਿਕ ਵਿਗਿਆਨ ਦਾ ਖੋਜਾਰਥੀ": [
+"science"
+],
+"ਭੰਗੜਾ": [
+"dance"
+],
+"ਮਨੋਵਿਗਿਆਨੀ": [
+"health"
+],
+"ਮਿੱਟੀ ਦੇ ਭਾਂਡੇ ਬਣਾਉਣਾ": [
+"art"
+],
+"ਮੇਕਅੱਪ ਆਰਟਿਸਟ": [
+"fashion"
+],
+"ਮੈਡੀਟੇਸ਼ਨ": [
+"health"
+],
+"ਮੈਰਾਥਨ ਦੀ ਤਿਆਰੀ": [
+"sports"
+],
+"ਯਾਰਾਂ ਨਾਲ ਚਾਹ ਤੇ ਗੱਪਸ਼ੱਪ": [
+"social",
+"food"
+],
+"ਰੀਅਲ ਅਸਟੇਟ ਏਜੰਟ": [
+"business"
+],
+"ਰੀਲਾਂ ਬਣਾਉਣਾ": [
+"photo"
+],
+"ਰੇਡੀਓ ਜੌਕੀ": [
+"music"
+],
+"ਰੋਡ ਟ੍ਰਿਪ": [
+"travel"
+],
+"ਰੌਕ ਕਲਾਈਂਬਿੰਗ": [
+"sports",
+"outdoor"
+],
+"ਰੰਗਮੰਚ": [
+"movies"
+],
+"ਲਾਈਵ ਮਿਊਜ਼ਿਕ": [
+"music"
+],
+"ਵਾਟਰਕਲਰ ਪੇਂਟਿੰਗ": [
+"art"
+],
+"ਸਕੂਲ ਕੌਂਸਲਰ": [
+"education"
+],
+"ਸਕੈੱਚਿੰਗ": [
+"art"
+],
+"ਸਟਾਰਟਅੱਪ ਫ਼ਾਊਂਡਰ": [
+"business"
+],
+"ਸਟੈਂਡ-ਅੱਪ ਕਾਮੇਡੀ": [
+"movies"
+],
+"ਸਟ੍ਰੀਟ ਫ਼ੂਡ": [
+"food"
+],
+"ਸਮਾਜ ਸੇਵਾ": [
+"social"
+],
+"ਸਵੇਰ ਦੀ ਸੈਰ": [
+"outdoor"
+],
+"ਸ਼ਤਰੰਜ": [
+"games"
+],
+"ਸ਼ੇਅਰ ਬਾਜ਼ਾਰ": [
+"business"
+],
+"ਸਾਇੰਸ ਫ਼ਿਕਸ਼ਨ ਨਾਵਲ": [
+"books"
+],
+"ਸਾਈਕਲਿੰਗ": [
+"sports"
+],
+"ਸਾਊਂਡ ਇੰਜੀਨੀਅਰ": [
+"music"
+],
+"ਸਾਫ਼ਟਵੇਅਰ ਆਰਕੀਟੈਕਟ": [
+"tech"
+],
+"ਸਿਰੇਮਿਕ ਆਰਟਿਸਟ": [
+"art"
+],
+"ਸੁਡੋਕੂ": [
+"games"
+],
+"ਹਾਈ ਸਕੂਲ ਅਧਿਆਪਕ": [
+"education"
+],
+"ਹਾਕੀ": [
+"sports"
+],
+"ਹੋਟਲ ਮੈਨੇਜਰ": [
+"travel"
+],
+"અંતાક્ષરી": [
+"music"
+],
+"ઇતિહાસની ડોક્યુમેન્ટરી": [
+"history"
+],
+"ઇલસ્ટ્રેટર": [
+"art"
+],
+"ઇવેન્ટ પ્લાનર": [
+"social"
+],
+"એચઆર મેનેજર": [
+"business"
+],
+"ઓટોમોબાઇલ એન્જિનિયર": [
+"cars"
+],
+"કરાઓકે": [
+"music"
+],
+"કવિતા લખવી": [
+"books"
+],
+"કિકબોક્સિંગ": [
+"sports"
+],
+"કોડિંગ": [
+"tech"
+],
+"કોયડા ઉકેલવા": [
+"games"
+],
+"કોર્પોરેટ વકીલ": [
+"business"
+],
+"ક્રિકેટ": [
+"sports"
+],
+"ક્રોસવર્ડ": [
+"games"
+],
+"ક્વિઝ": [
+"games"
+],
+"ખગોળશાસ્ત્ર": [
+"science"
+],
+"ગણિતની પીએચડી વિદ્યાર્થિની": [
+"science"
+],
+"ગરબા": [
+"dance"
+],
+"ગિટાર વગાડવું": [
+"music"
+],
+"ગુજરાતી ગઝલો": [
+"music"
+],
+"ઘર સજાવવું": [
+"art"
+],
+"ચાર્ટર્ડ એકાઉન્ટન્ટ": [
+"business"
+],
+"ચેસ": [
+"games"
+],
+"જાહેરાતનો કોપીરાઇટર": [
+"business"
+],
+"જિમ": [
+"sports"
+],
+"જૂના રેડિયો રિપેર કરવા": [
+"tech"
+],
+"જૂના સિક્કાનો સંગ્રહ": [
+"history"
+],
+"જૂનાં ગીતો સાંભળવાં": [
+"music"
+],
+"જૂની ફિલ્મો": [
+"movies"
+],
+"ઝુમ્બા": [
+"dance"
+],
+"ટેનિસ": [
+"sports"
+],
+"ટ્રાવેલ વ્લોગર": [
+"travel",
+"photo"
+],
+"ટ્રિપનું પ્લાનિંગ": [
+"travel"
+],
+"ટ્રેકિંગ": [
+"outdoor"
+],
+"ડાન્સ": [
+"dance"
+],
+"ડાયરી લખવી": [
+"books"
+],
+"ડિબેટ": [
+"social"
+],
+"ડેટા સાયન્ટિસ્ટ": [
+"tech"
+],
+"થિયેટર કલાકાર": [
+"movies"
+],
+"દરિયાકિનારે ચાલવું": [
+"outdoor"
+],
+"ધ્યાન": [
+"health"
+],
+"નર્સ": [
+"health"
+],
+"નવી ભાષાઓ શીખવી": [
+"travel"
+],
+"નવી રેસિપી ટ્રાય કરવી": [
+"food"
+],
+"નાટક": [
+"movies"
+],
+"પતંગ ચગાવવી": [
+"outdoor"
+],
+"પોડકાસ્ટ સાંભળવા": [],
+"પ્રાથમિક શાળાની શિક્ષિકા": [
+"education"
+],
+"પ્રોજેક્ટ મેનેજર": [
+"business"
+],
+"પ્રોડક્ટ ડિઝાઇનર": [
+"art"
+],
+"ફાર્માસિસ્ટ": [
+"health"
+],
+"ફિટનેસ ટ્રેનર": [
+"health"
+],
+"ફૂટબોલ": [
+"sports"
+],
+"ફોટોગ્રાફી": [
+"photo"
+],
+"બાઇક રાઇડિંગ": [
+"sports"
+],
+"બાગકામ": [
+"outdoor"
+],
+"બાળકોને ભણાવવું": [
+"education"
+],
+"બિઝનેસનાં પુસ્તકો": [
+"business",
+"books"
+],
+"બેંક અધિકારી": [
+"business"
+],
+"બેકપેકિંગ": [
+"travel"
+],
+"બેકિંગ": [
+"food"
+],
+"બેડમિન્ટન": [
+"sports"
+],
+"બોક્સ ક્રિકેટ": [
+"sports"
+],
+"ભરતકામ": [
+"art"
+],
+"ભૌતિકશાસ્ત્રનો સંશોધક": [
+"science"
+],
+"મનોવૈજ્ઞાનિક": [
+"health"
+],
+"માટીકામ": [
+"art"
+],
+"મિત્રો સાથે ચાની કિટલી પર ગપસપ": [
+"social",
+"food"
+],
+"મેકઅપ આર્ટિસ્ટ": [
+"fashion"
+],
+"મેરેથોનની તૈયારી": [
+"sports"
+],
+"રસોઈ": [
+"food"
+],
+"રિયલ એસ્ટેટ એજન્ટ": [
+"business"
+],
+"રીલ્સ બનાવવી": [
+"photo"
+],
+"રેડિયો જોકી": [
+"music"
+],
+"રોક ક્લાઇમ્બિંગ": [
+"sports",
+"outdoor"
+],
+"રોડ ટ્રિપ": [
+"travel"
+],
+"લાઇવ મ્યુઝિક": [
+"music"
+],
+"વાઇલ્ડલાઇફ ફોટોગ્રાફર": [
+"photo",
+"animals"
+],
+"વાર્તાલેખક": [
+"books"
+],
+"વોટરકલર પેઇન્ટિંગ": [
+"art"
+],
+"શેરબજાર": [
+"business"
+],
+"સવારની વોક": [
+"outdoor"
+],
+"સાઉન્ડ એન્જિનિયર": [
+"music"
+],
+"સાયક્લિંગ": [
+"sports"
+],
+"સાયન્સ ફિક્શન નવલકથાઓ": [
+"books"
+],
+"સિરામિક આર્ટિસ્ટ": [
+"art"
+],
+"સુડોકુ": [
+"games"
+],
+"સોફ્ટવેર આર્કિટેક્ટ": [
+"tech"
+],
+"સ્કૂલ કાઉન્સેલર": [
+"education"
+],
+"સ્કેચિંગ": [
+"art"
+],
+"સ્ટાર્ટઅપ ફાઉન્ડર": [
+"business"
+],
+"સ્ટેન્ડ-અપ કોમેડી": [
+"movies"
+],
+"સ્ટ્રીટ ફૂડ": [
+"food"
+],
+"સ્વયંસેવા": [
+"social"
+],
+"હાઈસ્કૂલનો શિક્ષક": [
+"education"
+],
+"હોટેલ મેનેજર": [
+"travel"
+],
+"ஃபிட்னஸ் டிரெய்னர்": [
+"health"
+],
+"அறிவியல் புனைகதைகள்": [
+"books"
+],
+"ஆட்டோமொபைல் இன்ஜினியர்": [
+"cars"
+],
+"ஆற்றங்கரையில் நடை": [
+"outdoor"
+],
+"இயற்பியல் ஆராய்ச்சியாளர்": [
+"science"
+],
+"இல்லஸ்ட்ரேட்டர்": [
+"art"
+],
+"ஈவென்ட் பிளானர்": [
+"social"
+],
+"உயர்நிலைப் பள்ளி ஆசிரியர்": [
+"education"
+],
+"உளவியலாளர்": [
+"health"
+],
+"எம்பிராய்டரி": [
+"art"
+],
+"ஏற்றுமதி நிறுவன மேலாளர்": [
+"business"
+],
+"ஓபன் மைக்": [
+"music"
+],
+"கணித ஆராய்ச்சி மாணவி": [
+"science"
+],
+"கரோக்கி": [
+"music"
+],
+"கவிதை எழுதுவது": [
+"books"
+],
+"கார்ப்பரேட் வழக்கறிஞர்": [
+"business"
+],
+"காலை நடைப்பயிற்சி": [
+"outdoor"
+],
+"கால்பந்து": [
+"sports"
+],
+"கிக்பாக்சிங்": [
+"sports"
+],
+"கிட்டார் வாசிப்பது": [
+"music"
+],
+"கிரிக்கெட்": [
+"sports"
+],
+"குறுக்கெழுத்துப் புதிர்": [
+"games"
+],
+"குழந்தைகளுக்குப் பாடம் சொல்லித் தருவது": [
+"education"
+],
+"கோடிங்": [
+"tech"
+],
+"கோலம் போடுவது": [
+"art"
+],
+"சமையல்": [
+"food"
+],
+"சர்ஃபிங்": [
+"outdoor"
+],
+"சவுண்ட் இன்ஜினியர்": [
+"music"
+],
+"சாஃப்ட்வேர் ஆர்க்கிடெக்ட்": [
+"tech"
+],
+"சிறுகதை எழுத்தாளர்": [
+"books"
+],
+"சுடோகு": [
+"games"
+],
+"செராமிக் கலைஞர்": [
+"art"
+],
+"செவிலியர்": [
+"health"
+],
+"செஸ்": [
+"games"
+],
+"சைக்கிளிங்": [
+"sports"
+],
+"ஜிம்": [
+"sports"
+],
+"ஜும்பா": [
+"dance"
+],
+"டான்ஸ்": [
+"dance"
+],
+"டிராவல் விலாகர்": [
+"travel",
+"photo"
+],
+"டென்னிஸ்": [
+"sports"
+],
+"டேட்டா சயின்டிஸ்ட்": [
+"tech"
+],
+"டைரி எழுதுவது": [
+"books"
+],
+"தன்னார்வப் பணி": [
+"social"
+],
+"தியானம்": [
+"health"
+],
+"தெரு கிரிக்கெட்": [
+"sports"
+],
+"தெருவோர உணவு": [
+"food"
+],
+"தொடக்கப் பள்ளி ஆசிரியை": [
+"education"
+],
+"தோட்டக்கலை": [
+"outdoor"
+],
+"நண்பர்களோடு டீக்கடை அரட்டை": [
+"food",
+"social"
+],
+"நாடக நடிகர்": [
+"movies"
+],
+"நாடகம்": [
+"movies"
+],
+"பங்குச்சந்தை": [
+"business"
+],
+"பட்டயக் கணக்காளர்": [
+"business"
+],
+"பட்டிமன்றம்": [
+"social"
+],
+"பயணத் திட்டமிடல்": [
+"travel"
+],
+"பள்ளி ஆலோசகர்": [
+"education"
+],
+"பழைய திரைப்படங்கள்": [
+"movies"
+],
+"பழைய நாணயங்கள் சேகரிப்பது": [
+"history"
+],
+"பழைய பாடல்கள் கேட்பது": [
+"music"
+],
+"பழைய ரேடியோக்களைப் பழுது பார்ப்பது": [
+"tech"
+],
+"பாட்காஸ்ட் கேட்பது": [],
+"பாட்டுக்குப் பாட்டு": [
+"music"
+],
+"பிசினஸ் புத்தகங்கள்": [
+"business",
+"books"
+],
+"புகைப்படக்கலை": [
+"photo"
+],
+"புதிர்களை விடுவிப்பது": [
+"games"
+],
+"புது மொழிகள் கற்பது": [
+"travel"
+],
+"புது ரெசிபிகள் செய்து பார்ப்பது": [
+"food"
+],
+"பேக்கிங்": [
+"food"
+],
+"பேக்பேக்கிங்": [
+"travel"
+],
+"பேட்மிண்டன்": [
+"sports"
+],
+"பைக் ரைடிங்": [
+"sports"
+],
+"ப்ராடக்ட் டிசைனர்": [
+"art"
+],
+"மண்பாண்டம் செய்வது": [
+"art"
+],
+"மருந்தாளுநர்": [
+"health"
+],
+"மலையேற்றம்": [
+"outdoor"
+],
+"மாரத்தான் பயிற்சி": [
+"sports"
+],
+"மீன்பிடித்தல்": [
+"outdoor"
+],
+"மெல்லிசைப் பாடல்கள்": [
+"music"
+],
+"மேக்கப் ஆர்டிஸ்ட்": [
+"fashion"
+],
+"ரியல் எஸ்டேட் ஏஜென்ட்": [
+"business"
+],
+"ரீல்ஸ் பண்ணுவது": [
+"photo"
+],
+"ரேடியோ ஜாக்கி": [
+"music"
+],
+"ரோடு ட்ரிப்": [
+"travel"
+],
+"லைவ் மியூசிக்": [
+"music"
+],
+"வங்கி அதிகாரி": [
+"business"
+],
+"வனவிலங்கு புகைப்படக் கலைஞர்": [
+"photo",
+"animals"
+],
+"வரலாற்று ஆவணப்படங்கள்": [
+"history"
+],
+"வாட்டர்கலர் ஓவியம்": [
+"art"
+],
+"வானியல்": [
+"science"
+],
+"வினாடி வினா": [
+"games"
+],
+"விளம்பர காப்பிரைட்டர்": [
+"business"
+],
+"ஸ்கெட்சிங்": [
+"art"
+],
+"ஸ்டாண்ட்-அப் காமெடி": [
+"movies"
+],
+"ஸ்டார்ட்அப் நிறுவனர்": [
+"business"
+],
+"ஹெச்ஆர் மேனேஜர்": [
+"business"
+],
+"ஹோட்டல் மேனேஜர்": [
+"business"
+],
+"అంత్యాక్షరి": [
+"music"
+],
+"ఆటోమొబైల్ ఇంజనీర్": [
+"cars"
+],
+"ఇలస్ట్రేటర్": [
+"art"
+],
+"ఈవెంట్ ప్లానర్": [
+"social"
+],
+"ఎంబ్రాయిడరీ": [
+"art"
+],
+"ఓపెన్ మైక్": [
+"music"
+],
+"కథా రచయిత": [
+"books"
+],
+"కరావోకే": [
+"music"
+],
+"కవితలు రాయడం": [
+"books"
+],
+"కార్పొరేట్ లాయర్": [
+"business"
+],
+"కిక్‌బాక్సింగ్": [
+"sports"
+],
+"కుండలు చేయడం": [
+"art"
+],
+"కొత్త భాషలు నేర్చుకోవడం": [
+"travel"
+],
+"కొత్త వంటకాలు ట్రై చేయడం": [
+"food"
+],
+"కోడింగ్": [
+"tech"
+],
+"క్రికెట్": [
+"sports"
+],
+"క్విజ్‌లు": [
+"games"
+],
+"ఖగోళ పరిశీలన": [
+"science"
+],
+"గణితంలో పీహెచ్‌డీ విద్యార్థిని": [
+"science"
+],
+"గల్లీ క్రికెట్": [
+"sports"
+],
+"గిటార్ వాయించడం": [
+"music"
+],
+"గోదావరి గట్టున నడక": [
+"outdoor"
+],
+"చరిత్ర డాక్యుమెంటరీలు": [
+"history"
+],
+"చార్టర్డ్ అకౌంటెంట్": [
+"business"
+],
+"చెస్": [
+"games"
+],
+"చేపలు పట్టడం": [
+"outdoor"
+],
+"జిమ్": [
+"sports"
+],
+"జుంబా": [
+"dance"
+],
+"టెన్నిస్": [
+"sports"
+],
+"ట్రావెల్ వ్లాగర్": [
+"travel",
+"photo"
+],
+"ట్రిప్ ప్లానింగ్": [
+"travel"
+],
+"ట్రెక్కింగ్": [
+"outdoor"
+],
+"డిబేట్లు": [
+"social"
+],
+"డేటా సైంటిస్ట్": [
+"tech",
+"science"
+],
+"డైరీ రాయడం": [
+"books"
+],
+"డ్యాన్స్": [
+"dance"
+],
+"తోటపని": [
+"outdoor"
+],
+"ధ్యానం": [
+"health"
+],
+"నర్స్": [
+"health"
+],
+"నాటకాలు": [
+"movies"
+],
+"పజిల్స్ సాల్వ్ చేయడం": [
+"games"
+],
+"పదవినోదం": [
+"games"
+],
+"పాడ్‌కాస్ట్‌లు వినడం": [],
+"పాత నాణేల సేకరణ": [
+"history"
+],
+"పాత పాటలు వినడం": [
+"music"
+],
+"పాత రేడియోలు రిపేర్ చేయడం": [
+"tech"
+],
+"పాత సినిమాలు": [
+"movies"
+],
+"పిల్లలకు పాఠాలు చెప్పడం": [
+"education"
+],
+"ప్రాజెక్ట్ మేనేజర్": [
+"business"
+],
+"ప్రైమరీ స్కూల్ టీచర్": [
+"education"
+],
+"ప్రొడక్ట్ డిజైనర్": [
+"art"
+],
+"ఫార్మసిస్ట్": [
+"health"
+],
+"ఫిట్‌నెస్ ట్రైనర్": [
+"health",
+"sports"
+],
+"ఫుట్‌బాల్": [
+"sports"
+],
+"ఫోటోగ్రఫీ": [
+"photo"
+],
+"ఫ్రెండ్స్‌తో చాయ్ కబుర్లు": [
+"food",
+"social"
+],
+"బిజినెస్ పుస్తకాలు": [
+"business",
+"books"
+],
+"బేకింగ్": [
+"food"
+],
+"బైక్ రైడింగ్": [
+"sports"
+],
+"బ్యాంక్ ఆఫీసర్": [
+"business"
+],
+"బ్యాక్‌ప్యాకింగ్": [
+"travel"
+],
+"బ్యాడ్మింటన్": [
+"sports"
+],
+"భౌతికశాస్త్ర పరిశోధకుడు": [
+"science"
+],
+"మారథాన్ ట్రైనింగ్": [
+"sports"
+],
+"మార్నింగ్ వాక్": [
+"sports"
+],
+"ముగ్గులు వేయడం": [
+"art"
+],
+"మేకప్ ఆర్టిస్ట్": [
+"fashion"
+],
+"యాడ్ కాపీరైటర్": [
+"business"
+],
+"రంగస్థల నటుడు": [
+"movies"
+],
+"రియల్ ఎస్టేట్ ఏజెంట్": [
+"business"
+],
+"రీల్స్ చేయడం": [
+"photo"
+],
+"రేడియో జాకీ": [
+"music"
+],
+"రోడ్ ట్రిప్స్": [
+"travel"
+],
+"లలిత గీతాలు": [
+"music"
+],
+"లైవ్ మ్యూజిక్": [
+"music"
+],
+"వంట చేయడం": [
+"food"
+],
+"వాటర్‌కలర్ పెయింటింగ్": [
+"art"
+],
+"వాలంటీరింగ్": [
+"social"
+],
+"వైల్డ్‌లైఫ్ ఫోటోగ్రాఫర్": [
+"photo",
+"animals"
+],
+"సాఫ్ట్‌వేర్ ఆర్కిటెక్ట్": [
+"tech"
+],
+"సుడోకు": [
+"games"
+],
+"సెరామిక్ ఆర్టిస్ట్": [
+"art"
+],
+"సైకాలజిస్ట్": [
+"health"
+],
+"సైక్లింగ్": [
+"sports"
+],
+"సైన్స్ ఫిక్షన్ నవలలు": [
+"books"
+],
+"సౌండ్ ఇంజనీర్": [
+"music",
+"tech"
+],
+"స్కూబా డైవింగ్": [
+"outdoor"
+],
+"స్కూల్ కౌన్సెలర్": [
+"education"
+],
+"స్కెచింగ్": [
+"art"
+],
+"స్టాండ్-అప్ కామెడీ": [
+"movies"
+],
+"స్టాక్ మార్కెట్": [
+"business"
+],
+"స్టార్టప్ ఫౌండర్": [
+"business"
+],
+"స్ట్రీట్ ఫుడ్": [
+"food"
+],
+"హెచ్‌ఆర్ మేనేజర్": [
+"business"
+],
+"హైస్కూల్ టీచర్": [
+"education"
+],
+"హోటల్ మేనేజర్": [
+"business"
+],
+"ಅಂತ್ಯಾಕ್ಷರಿ": [
+"music"
+],
+"ಅಡುಗೆ": [
+"food"
+],
+"ಆಟೋಮೊಬೈಲ್ ಇಂಜಿನಿಯರ್": [
+"cars",
+"tech"
+],
+"ಇತಿಹಾಸದ ಡಾಕ್ಯುಮೆಂಟರಿಗಳು": [
+"history",
+"movies"
+],
+"ಇಲಸ್ಟ್ರೇಟರ್": [
+"art"
+],
+"ಈವೆಂಟ್ ಪ್ಲಾನರ್": [
+"social"
+],
+"ಎಚ್‌ಆರ್ ಮ್ಯಾನೇಜರ್": [
+"business"
+],
+"ಒಗಟು ಬಿಡಿಸೋದು": [
+"games"
+],
+"ಓಪನ್ ಮೈಕ್": [
+"music"
+],
+"ಕಥೆಗಾರ": [
+"books"
+],
+"ಕರೋಕೆ": [
+"music"
+],
+"ಕವನ ಬರೆಯೋದು": [
+"books"
+],
+"ಕಸೂತಿ": [
+"art"
+],
+"ಕಾರ್ಪೊರೇಟ್ ವಕೀಲೆ": [
+"business"
+],
+"ಕಿಕ್‌ಬಾಕ್ಸಿಂಗ್": [
+"sports"
+],
+"ಕುಂಬಾರಿಕೆ": [
+"art"
+],
+"ಕೈತೋಟ": [
+"outdoor"
+],
+"ಕೋಡಿಂಗ್": [
+"tech"
+],
+"ಕ್ರಿಕೆಟ್": [
+"sports"
+],
+"ಕ್ವಿಜ್": [
+"games"
+],
+"ಖಗೋಳ ವೀಕ್ಷಣೆ": [
+"science"
+],
+"ಗಣಿತದ ಪಿಎಚ್‌ಡಿ ವಿದ್ಯಾರ್ಥಿನಿ": [
+"science"
+],
+"ಗಲ್ಲಿ ಕ್ರಿಕೆಟ್": [
+"sports"
+],
+"ಗಿಟಾರ್ ನುಡಿಸೋದು": [
+"music"
+],
+"ಗೆಳೆಯರ ಜೊತೆ ಹರಟೆ": [
+"social"
+],
+"ಚರ್ಚಾಕೂಟ": [
+"social"
+],
+"ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್": [
+"business"
+],
+"ಚೆಸ್": [
+"games"
+],
+"ಜಲವರ್ಣ ಚಿತ್ರಕಲೆ": [
+"art"
+],
+"ಜಾಹೀರಾತು ಕಾಪಿರೈಟರ್": [
+"business"
+],
+"ಜಿಮ್": [
+"sports"
+],
+"ಜುಂಬಾ": [
+"dance"
+],
+"ಟೆನಿಸ್": [
+"sports"
+],
+"ಟ್ರಾವೆಲ್ ವ್ಲಾಗರ್": [
+"travel",
+"photo"
+],
+"ಟ್ರೆಕ್ಕಿಂಗ್": [
+"outdoor"
+],
+"ಡೇಟಾ ಸೈಂಟಿಸ್ಟ್": [
+"tech",
+"science"
+],
+"ಡೈರಿ ಬರೆಯೋದು": [
+"books"
+],
+"ಡ್ಯಾನ್ಸ್": [
+"dance"
+],
+"ಧ್ಯಾನ": [
+"health"
+],
+"ನರ್ಸ್": [
+"health"
+],
+"ಪದಬಂಧ": [
+"games"
+],
+"ಪಾಡ್‌ಕಾಸ್ಟ್ ಕೇಳೋದು": [],
+"ಪ್ರವಾಸದ ಪ್ಲಾನಿಂಗ್": [
+"travel"
+],
+"ಪ್ರಾಜೆಕ್ಟ್ ಮ್ಯಾನೇಜರ್": [
+"business"
+],
+"ಪ್ರಾಡಕ್ಟ್ ಡಿಸೈನರ್": [
+"art"
+],
+"ಪ್ರಾಥಮಿಕ ಶಾಲಾ ಶಿಕ್ಷಕಿ": [
+"education"
+],
+"ಪ್ರೌಢಶಾಲಾ ಶಿಕ್ಷಕ": [
+"education"
+],
+"ಫಾರ್ಮಸಿಸ್ಟ್": [
+"health"
+],
+"ಫಿಟ್‌ನೆಸ್ ಟ್ರೈನರ್": [
+"health",
+"sports"
+],
+"ಫುಟ್‌ಬಾಲ್": [
+"sports"
+],
+"ಫೋಟೋಗ್ರಫಿ": [
+"photo"
+],
+"ಬಿಸಿನೆಸ್ ಪುಸ್ತಕಗಳು": [
+"business",
+"books"
+],
+"ಬೀದಿ ಬದಿ ತಿಂಡಿ": [
+"food"
+],
+"ಬೆಳಗಿನ ವಾಕಿಂಗ್": [
+"sports"
+],
+"ಬೇಕಿಂಗ್": [
+"food"
+],
+"ಬೈಕ್ ರೈಡಿಂಗ್": [
+"sports"
+],
+"ಬ್ಯಾಂಕ್ ಅಧಿಕಾರಿ": [
+"business"
+],
+"ಬ್ಯಾಕ್‌ಪ್ಯಾಕಿಂಗ್": [
+"travel"
+],
+"ಬ್ಯಾಡ್ಮಿಂಟನ್": [
+"sports"
+],
+"ಭಾವಗೀತೆಗಳು": [
+"music"
+],
+"ಭೌತಶಾಸ್ತ್ರದ ಸಂಶೋಧಕ": [
+"science"
+],
+"ಮಕ್ಕಳಿಗೆ ಪಾಠ ಹೇಳಿಕೊಡೋದು": [
+"education"
+],
+"ಮನಶ್ಶಾಸ್ತ್ರಜ್ಞೆ": [
+"science",
+"health"
+],
+"ಮಲೆನಾಡಿನಲ್ಲಿ ಸುತ್ತಾಟ": [
+"outdoor",
+"travel"
+],
+"ಮೀನು ಹಿಡಿಯೋದು": [
+"outdoor"
+],
+"ಮೇಕಪ್ ಆರ್ಟಿಸ್ಟ್": [
+"fashion"
+],
+"ಮ್ಯಾರಥಾನ್ ತರಬೇತಿ": [
+"sports"
+],
+"ರಂಗ ಕಲಾವಿದ": [
+"movies"
+],
+"ರಂಗಭೂಮಿ": [
+"movies"
+],
+"ರಂಗೋಲಿ": [
+"art"
+],
+"ರಿಯಲ್ ಎಸ್ಟೇಟ್ ಏಜೆಂಟ್": [
+"business"
+],
+"ರೀಲ್ಸ್ ಮಾಡೋದು": [
+"photo"
+],
+"ರೇಡಿಯೋ ಜಾಕಿ": [
+"music"
+],
+"ರೋಡ್ ಟ್ರಿಪ್": [
+"travel"
+],
+"ಲೈವ್ ಮ್ಯೂಸಿಕ್": [
+"music"
+],
+"ವನ್ಯಜೀವಿ ಛಾಯಾಗ್ರಾಹಕ": [
+"photo",
+"animals"
+],
+"ವೈಜ್ಞಾನಿಕ ಕಾದಂಬರಿಗಳು": [
+"books"
+],
+"ಶಾಲಾ ಆಪ್ತಸಮಾಲೋಚಕ": [
+"education"
+],
+"ಷೇರು ಮಾರುಕಟ್ಟೆ": [
+"business"
+],
+"ಸರ್ಫಿಂಗ್": [
+"outdoor"
+],
+"ಸಾಫ್ಟ್‌ವೇರ್ ಆರ್ಕಿಟೆಕ್ಟ್": [
+"tech"
+],
+"ಸುಡೊಕು": [
+"games"
+],
+"ಸೆರಾಮಿಕ್ ಕಲಾವಿದೆ": [
+"art"
+],
+"ಸೈಕ್ಲಿಂಗ್": [
+"sports"
+],
+"ಸೌಂಡ್ ಇಂಜಿನಿಯರ್": [
+"music"
+],
+"ಸ್ಕೆಚಿಂಗ್": [
+"art"
+],
+"ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಸ್ಥಾಪಕ": [
+"business"
+],
+"ಸ್ಟ್ಯಾಂಡ್-ಅಪ್ ಕಾಮಿಡಿ": [
+"movies"
+],
+"ಸ್ವಯಂಸೇವೆ": [
+"social"
+],
+"ಹಳೆಯ ನಾಣ್ಯ ಸಂಗ್ರಹ": [
+"history"
+],
+"ಹಳೆಯ ರೇಡಿಯೋ ರಿಪೇರಿ": [
+"tech"
+],
+"ಹಳೆಯ ಸಿನಿಮಾಗಳು": [
+"movies"
+],
+"ಹಳೆಯ ಹಾಡುಗಳನ್ನು ಕೇಳೋದು": [
+"music"
+],
+"ಹೊಸ ಭಾಷೆ ಕಲಿಯೋದು": [
+"travel"
+],
+"ಹೊಸ ರೆಸಿಪಿ ಟ್ರೈ ಮಾಡೋದು": [
+"food"
+],
+"ಹೋಟೆಲ್ ಮ್ಯಾನೇಜರ್": [
+"business"
+],
+"അന്താക്ഷരി": [
+"music"
+],
+"ഇല്ലസ്ട്രേറ്റർ": [
+"art"
+],
+"ഇവന്റ് പ്ലാനർ": [
+"social"
+],
+"എച്ച്ആർ മാനേജർ": [
+"business"
+],
+"ഓട്ടോമൊബൈൽ എഞ്ചിനീയർ": [
+"cars",
+"tech"
+],
+"ഓപ്പൺ മൈക്ക്": [
+"music"
+],
+"ഓഹരി വിപണി": [
+"business"
+],
+"കഥാകൃത്ത്": [
+"books"
+],
+"കയാക്കിങ്": [
+"sports",
+"outdoor"
+],
+"കരോക്കെ": [
+"music"
+],
+"കളിമൺ ശിൽപനിർമ്മാണം": [
+"art"
+],
+"കവിതയെഴുത്ത്": [
+"books"
+],
+"കിക്ക്ബോക്സിങ്": [
+"sports"
+],
+"കുട്ടികൾക്ക് ട്യൂഷൻ എടുക്കൽ": [
+"education"
+],
+"കൂട്ടുകാരുമൊത്തുള്ള ചായക്കട സൊറ": [
+"food",
+"social"
+],
+"കോഡിങ്": [
+"tech"
+],
+"കോർപ്പറേറ്റ് അഭിഭാഷക": [
+"business"
+],
+"ക്രിക്കറ്റ്": [
+"sports"
+],
+"ക്വിസ്": [
+"games"
+],
+"ഗണിതശാസ്ത്ര ഗവേഷണ വിദ്യാർത്ഥിനി": [
+"science"
+],
+"ഗസലുകൾ": [
+"music"
+],
+"ഗിറ്റാർ": [
+"music"
+],
+"ചരിത്ര ഡോക്യുമെന്ററികൾ": [
+"history"
+],
+"ചാർട്ടേഡ് അക്കൗണ്ടന്റ്": [
+"business"
+],
+"ചെസ്സ്": [
+"games"
+],
+"ജിം": [
+"sports"
+],
+"ടെന്നീസ്": [
+"sports"
+],
+"ട്രാവൽ വ്ലോഗർ": [
+"travel",
+"photo"
+],
+"ട്രെക്കിങ്": [
+"outdoor"
+],
+"ഡയറിയെഴുത്ത്": [
+"books"
+],
+"ഡാറ്റാ സയന്റിസ്റ്റ്": [
+"tech",
+"science"
+],
+"ഡാൻസ്": [
+"dance"
+],
+"തട്ടുകട ഭക്ഷണം": [
+"food"
+],
+"തുന്നൽ": [
+"art"
+],
+"ധ്യാനം": [
+"health"
+],
+"നഴ്സ്": [
+"health"
+],
+"നാടക നടൻ": [
+"movies"
+],
+"നാടകം": [
+"movies"
+],
+"പദപ്രശ്നം": [
+"games"
+],
+"പരസ്യ കോപ്പിറൈറ്റർ": [
+"business"
+],
+"പഴയ നാണയശേഖരണം": [
+"history"
+],
+"പഴയ പാട്ടുകൾ": [
+"music"
+],
+"പഴയ റേഡിയോ നന്നാക്കൽ": [
+"tech"
+],
+"പഴയ സിനിമകൾ": [
+"movies"
+],
+"പസിലുകൾ": [
+"games"
+],
+"പാചകം": [
+"food"
+],
+"പുതിയ ഭാഷകൾ പഠിക്കൽ": [
+"travel"
+],
+"പുതിയ റെസിപ്പികൾ പരീക്ഷിക്കൽ": [
+"food"
+],
+"പുഴയോരത്തെ നടത്തം": [
+"outdoor"
+],
+"പൂന്തോട്ട പരിപാലനം": [
+"outdoor"
+],
+"പോഡ്കാസ്റ്റ് കേൾക്കൽ": [],
+"പ്രൈമറി സ്കൂൾ അധ്യാപിക": [
+"education"
+],
+"പ്രോജക്റ്റ് മാനേജർ": [
+"business"
+],
+"പ്രോഡക്റ്റ് ഡിസൈനർ": [
+"art",
+"tech"
+],
+"ഫാർമസിസ്റ്റ്": [
+"health"
+],
+"ഫിറ്റ്നസ് ട്രെയിനർ": [
+"health",
+"sports"
+],
+"ഫുട്ബോൾ": [
+"sports"
+],
+"ഫോട്ടോഗ്രഫി": [
+"photo"
+],
+"ബാക്ക്പാക്കിങ്": [
+"travel"
+],
+"ബാങ്ക് ഓഫീസർ": [
+"business"
+],
+"ബാഡ്മിന്റൺ": [
+"sports"
+],
+"ബിസിനസ് പുസ്തകങ്ങൾ": [
+"business",
+"books"
+],
+"ബേക്കിങ്": [
+"food"
+],
+"ബൈക്ക് റൈഡിങ്": [
+"sports"
+],
+"ഭൗതികശാസ്ത്ര ഗവേഷകൻ": [
+"science"
+],
+"മാരത്തൺ പരിശീലനം": [
+"sports"
+],
+"മീൻപിടിത്തം": [
+"outdoor"
+],
+"മേക്കപ്പ് ആർട്ടിസ്റ്റ്": [
+"fashion"
+],
+"യാത്രാ പ്ലാനിങ്": [
+"travel"
+],
+"രാവിലത്തെ നടത്തം": [
+"outdoor"
+],
+"റിയൽ എസ്റ്റേറ്റ് ഏജന്റ്": [
+"business"
+],
+"റിസോർട്ട് മാനേജർ": [
+"travel"
+],
+"റീൽസ് ഉണ്ടാക്കൽ": [
+"photo"
+],
+"റേഡിയോ ജോക്കി": [
+"music"
+],
+"റോഡ് ട്രിപ്പ്": [
+"travel"
+],
+"ലൈവ് മ്യൂസിക്": [
+"music"
+],
+"വാട്ടർകളർ പെയിന്റിങ്": [
+"art"
+],
+"വാനനിരീക്ഷണം": [
+"science"
+],
+"വീട് അലങ്കരിക്കൽ": [
+"art"
+],
+"വൈൽഡ് ലൈഫ് ഫോട്ടോഗ്രാഫർ": [
+"photo",
+"outdoor"
+],
+"സംവാദം": [
+"social"
+],
+"സന്നദ്ധപ്രവർത്തനം": [
+"social"
+],
+"സയൻസ് ഫിക്ഷൻ നോവലുകൾ": [
+"books"
+],
+"സുംബ": [
+"dance",
+"health"
+],
+"സുഡോക്കു": [
+"games"
+],
+"സെറാമിക് ആർട്ടിസ്റ്റ്": [
+"art"
+],
+"സെവൻസ് ഫുട്ബോൾ": [
+"sports"
+],
+"സൈക്കോളജിസ്റ്റ്": [
+"health"
+],
+"സൈക്ലിങ്": [
+"sports"
+],
+"സോഫ്റ്റ്‌വെയർ ആർക്കിടെക്റ്റ്": [
+"tech"
+],
+"സ്കൂൾ കൗൺസിലർ": [
+"education"
+],
+"സ്കെച്ചിങ്": [
+"art"
+],
+"സ്റ്റാൻഡ്-അപ്പ് കോമഡി": [
+"movies"
+],
+"സ്റ്റാർട്ടപ്പ് സ്ഥാപകൻ": [
+"business"
+],
+"സൗണ്ട് എഞ്ചിനീയർ": [
+"music",
+"tech"
+],
+"ഹൈസ്കൂൾ അധ്യാപകൻ": [
+"education"
+],
+"ขี่มอเตอร์ไซค์เที่ยว": [
+"cars",
+"travel"
+],
+"ครีเอทีฟโฆษณา": [
+"business",
+"art"
+],
+"ครูประถม": [
+"education"
+],
+"ครูมัธยม": [
+"education"
+],
+"ครูสอนเต้น": [
+"dance",
+"education"
+],
+"ครูอนุบาล": [
+"education"
+],
+"ครูแนะแนว": [
+"education"
+],
+"คอนเทนต์ครีเอเตอร์": [
+"photo"
+],
+"ช่างซ่อมมอเตอร์ไซค์": [
+"cars"
+],
+"ช่างปั้นเซรามิก": [
+"art"
+],
+"ช่างภาพ": [
+"photo"
+],
+"ดูบอล": [
+"sports"
+],
+"ดูสารคดี": [
+"movies"
+],
+"ดูสแตนด์อัปคอมเมดี้": [
+"movies"
+],
+"ดูหนังอินดี้": [
+"movies"
+],
+"ตกปลา": [
+"outdoor"
+],
+"ตระเวนกินสตรีทฟู้ด": [
+"food"
+],
+"ตระเวนคาเฟ่เปิดใหม่": [
+"food"
+],
+"ตระเวนหาของอร่อย": [
+"food"
+],
+"ตั้งแคมป์": [
+"outdoor"
+],
+"ตีเทนนิส": [
+"sports"
+],
+"ตีแบด": [
+"sports"
+],
+"ต่อจิ๊กซอว์": [
+"games"
+],
+"ต่อยมวยไทย": [
+"sports"
+],
+"ถ่ายกล้องฟิล์ม": [
+"photo"
+],
+"ถ่ายรูป": [
+"photo"
+],
+"ทำกับข้าวเลี้ยงเพื่อน": [
+"food",
+"social"
+],
+"ทำขนม": [
+"food"
+],
+"ทำงานอาสา": [
+"social"
+],
+"ทำงานไม้": [
+"art"
+],
+"ทำพอดแคสต์": [
+"photo"
+],
+"ทำอาหาร": [
+"food"
+],
+"ที่ปรึกษาธุรกิจ": [
+"business"
+],
+"นักบัญชี": [
+"business"
+],
+"นักวาดภาพประกอบ": [
+"art"
+],
+"นักวิจัย": [
+"science"
+],
+"นักวิเคราะห์ข้อมูล": [
+"tech",
+"science"
+],
+"นักศึกษาปริญญาโทฟิสิกส์": [
+"science"
+],
+"นักออกแบบเฟอร์นิเจอร์": [
+"art"
+],
+"นัดกินข้าวกับเพื่อน": [
+"food",
+"social"
+],
+"นายหน้าอสังหาริมทรัพย์": [
+"business"
+],
+"บรรณารักษ์": [
+"books"
+],
+"บาริสต้า": [
+"food"
+],
+"ปลูกต้นไม้": [
+"outdoor"
+],
+"ปั้นเซรามิก": [
+"art"
+],
+"ปีนผา": [
+"sports",
+"outdoor"
+],
+"ผู้จัดการโครงการ": [
+"business"
+],
+"ผู้จัดการโรงแรม": [
+"business",
+"travel"
+],
+"พนักงานธนาคาร": [
+"business"
+],
+"พนักงานร้านหนังสือ": [
+"books"
+],
+"พยาบาล": [
+"health"
+],
+"พิธีกรงานอีเวนต์": [
+"social"
+],
+"ฟังพอดแคสต์การเงิน": [
+"business"
+],
+"ฟังพอดแคสต์วิทยาศาสตร์": [
+"science"
+],
+"ฟังเพลงคลาสสิก": [
+"music"
+],
+"ร้องคาราโอเกะ": [
+"music"
+],
+"วางแผนเที่ยว": [
+"travel"
+],
+"วาดรูป": [
+"art"
+],
+"วาดสีน้ำ": [
+"art"
+],
+"วิ่ง": [
+"sports"
+],
+"ว่ายน้ำ": [
+"sports"
+],
+"อ่านนิยายสืบสวน": [
+"books"
+],
+"อ่านนิยายไซไฟ": [
+"books"
+],
+"อ่านหนังสือ": [
+"books"
+],
+"อ่านหนังสือธุรกิจ": [
+"books",
+"business"
+],
+"เขียนกลอน": [
+"books"
+],
+"เขียนโค้ด": [
+"tech"
+],
+"เขียนไดอารี่": [
+"books"
+],
+"เข้ากลุ่มอ่านหนังสือ": [
+"books",
+"social"
+],
+"เจ้าของสตาร์ตอัป": [
+"business"
+],
+"เจ้าหน้าที่ฝ่ายบุคคล": [
+"business"
+],
+"เดินชมธรรมชาติ": [
+"outdoor"
+],
+"เดินตลาดนัดมือสอง": [
+"fashion"
+],
+"เดินป่า": [
+"outdoor"
+],
+"เดินเล่นตอนเย็น": [
+"outdoor"
+],
+"เตะฟุตซอล": [
+"sports"
+],
+"เต้น": [
+"dance"
+],
+"เทรนเนอร์ฟิตเนส": [
+"health",
+"sports"
+],
+"เที่ยวแบบแบ็กแพ็ก": [
+"travel"
+],
+"เภสัชกร": [
+"health"
+],
+"เลี้ยงแมว": [
+"animals"
+],
+"เล่นกีตาร์": [
+"music"
+],
+"เล่นบอร์ดเกม": [
+"games"
+],
+"เล่นบาสเกตบอล": [
+"sports"
+],
+"เล่นพิลาทิส": [
+"health"
+],
+"เล่นสเก็ตบอร์ด": [
+"sports"
+],
+"เล่นหมากรุก": [
+"games"
+],
+"เล่นเกมแก้ปริศนา": [
+"games"
+],
+"เล่นเซิร์ฟ": [
+"outdoor"
+],
+"เล่นโยคะ": [
+"health"
+],
+"โต้วาที": [
+"social"
+],
+"โปรแกรมเมอร์": [
+"tech"
+],
+"โยนโบว์ลิ่ง": [
+"sports"
+],
+"ไกด์นำเที่ยว": [
+"travel"
+],
+"ไปดูคอนเสิร์ต": [
+"music"
+],
+"ไปเทศกาลดนตรี": [
+"music"
+],
+"ẩm thực đường phố": [
+"food"
+],
+"お笑いライブ": [
+"movies"
+],
+"お菓子作り": [
+"food"
+],
+"イラストレーター": [
+"art"
+],
+"カフェ店員": [
+"food"
+],
+"カメラマン": [
+"photo"
+],
+"カラオケ": [
+"music"
+],
+"ガーデニング": [
+"outdoor"
+],
+"キャンプ": [
+"outdoor"
+],
+"ギター": [
+"music"
+],
+"クラシック音楽": [
+"music"
+],
+"クロスフィット": [
+"sports",
+"health"
+],
+"ゲストハウスのスタッフ": [
+"travel",
+"social"
+],
+"ゴルフ": [
+"sports"
+],
+"サーフィン": [
+"sports",
+"outdoor"
+],
+"システムエンジニア": [
+"tech"
+],
+"ジグソーパズル": [
+"games"
+],
+"スクールカウンセラー": [
+"education",
+"health"
+],
+"スケボー": [
+"sports"
+],
+"スノーボード": [
+"sports"
+],
+"ダイビングインストラクター": [
+"sports",
+"outdoor"
+],
+"ダンス": [
+"dance"
+],
+"ダンス講師": [
+"dance",
+"education"
+],
+"チェス": [
+"games"
+],
+"テニス": [
+"sports"
+],
+"データアナリスト": [
+"tech"
+],
+"バイク整備士": [
+"cars"
+],
+"バスケ": [
+"sports"
+],
+"パズルゲーム": [
+"games"
+],
+"パーソナルトレーナー": [
+"health",
+"sports"
+],
+"ビジネス書": [
+"books",
+"business"
+],
+"ピラティス": [
+"health"
+],
+"フィルムカメラ": [
+"photo"
+],
+"フットサル": [
+"sports"
+],
+"プログラミング": [
+"tech"
+],
+"ホテルの支配人": [
+"business"
+],
+"ホームパーティー": [
+"social"
+],
+"ボウリング": [
+"sports"
+],
+"ボランティア": [
+"social"
+],
+"ボルダリング": [
+"sports",
+"outdoor"
+],
+"ボードゲーム": [
+"games"
+],
+"ミステリー小説": [
+"books"
+],
+"ミニシアターの映画": [
+"movies"
+],
+"ヨガ": [
+"health"
+],
+"ライブ": [
+"music"
+],
+"ランニング": [
+"sports"
+],
+"レコード集め": [
+"music"
+],
+"ロボット研究者": [
+"tech",
+"science"
+],
+"一人旅": [
+"travel"
+],
+"下国际象棋": [
+"games"
+],
+"下西洋棋": [
+"games"
+],
+"中学校の先生": [
+"education"
+],
+"产品经理": [
+"business"
+],
+"人事マネージャー": [
+"business"
+],
+"人力资源经理": [
+"business"
+],
+"人資主管": [
+"business"
+],
+"会社経営者": [
+"business"
+],
+"会计": [
+"business"
+],
+"体育营销专员": [
+"business",
+"sports"
+],
+"保育士": [
+"education"
+],
+"做志愿者": [
+"social"
+],
+"做旅行攻略": [
+"travel"
+],
+"做木工": [
+"art"
+],
+"做陶": [
+"art"
+],
+"做陶瓷": [
+"art"
+],
+"做饭": [
+"food"
+],
+"健身教练": [
+"health",
+"sports"
+],
+"养花": [
+"outdoor"
+],
+"写代码": [
+"tech"
+],
+"写日记": [
+"books"
+],
+"写真": [
+"photo"
+],
+"写诗": [
+"books"
+],
+"冲浪": [
+"sports",
+"outdoor"
+],
+"创业公司老板": [
+"business"
+],
+"参加读书会": [
+"books",
+"social"
+],
+"參加讀書會": [
+"books",
+"social"
+],
+"友達との飲み会": [
+"food",
+"social"
+],
+"发型师": [
+"fashion"
+],
+"古本屋の店員": [
+"books"
+],
+"古着屋巡り": [
+"fashion"
+],
+"吃美食": [
+"food"
+],
+"听古典音乐": [
+"music"
+],
+"听财经播客": [
+"business"
+],
+"咖啡师": [
+"food"
+],
+"咖啡師": [
+"food"
+],
+"咨询顾问": [
+"business"
+],
+"唱K": [
+"music"
+],
+"唱KTV": [
+"music"
+],
+"商业书": [
+"books",
+"business"
+],
+"商業書": [
+"books",
+"business"
+],
+"喫茶店巡り": [
+"food"
+],
+"図書館司書": [
+"books",
+"education"
+],
+"围棋": [
+"games"
+],
+"图书管理员": [
+"books"
+],
+"國中老師": [
+"education"
+],
+"國小老師": [
+"education"
+],
+"圍棋": [
+"games"
+],
+"圖書館員": [
+"books"
+],
+"大学院生": [
+"education",
+"science"
+],
+"宇宙のドキュメンタリー": [
+"science"
+],
+"家具職人": [
+"art"
+],
+"家具設計師": [
+"art"
+],
+"家具设计师": [
+"art"
+],
+"寫日記": [
+"books"
+],
+"寫程式": [
+"tech"
+],
+"寫詩": [
+"books"
+],
+"将棋": [
+"games"
+],
+"專案經理": [
+"business"
+],
+"小学校の先生": [
+"education"
+],
+"小学老师": [
+"education"
+],
+"屋台巡り": [
+"food",
+"travel"
+],
+"幼儿园老师": [
+"education"
+],
+"幼兒園老師": [
+"education"
+],
+"広告プランナー": [
+"business",
+"art"
+],
+"底片相機": [
+"photo"
+],
+"弹吉他": [
+"music"
+],
+"彈吉他": [
+"music"
+],
+"影片企劃": [
+"photo"
+],
+"心理咨询师": [
+"health"
+],
+"打保齡球": [
+"sports"
+],
+"打保龄球": [
+"sports"
+],
+"打排球": [
+"sports"
+],
+"打篮球": [
+"sports"
+],
+"打籃球": [
+"sports"
+],
+"打網球": [
+"sports"
+],
+"打网球": [
+"sports"
+],
+"打羽毛球": [
+"sports"
+],
+"打羽球": [
+"sports"
+],
+"找好吃的": [
+"food"
+],
+"护士": [
+"health"
+],
+"拼拼图": [
+"games"
+],
+"拼拼圖": [
+"games"
+],
+"排旅遊行程": [
+"travel"
+],
+"探店": [
+"food"
+],
+"插画师": [
+"art"
+],
+"插畫家": [
+"art"
+],
+"摄影": [
+"photo"
+],
+"摄影师": [
+"photo"
+],
+"摩托车修理师": [
+"cars"
+],
+"攀岩": [
+"sports"
+],
+"攝影": [
+"photo"
+],
+"攝影師": [
+"photo"
+],
+"收集黑胶唱片": [
+"music"
+],
+"收集黑膠唱片": [
+"music"
+],
+"放送作家": [
+"movies"
+],
+"散步": [
+"outdoor"
+],
+"散歩": [
+"outdoor"
+],
+"数据分析师": [
+"tech"
+],
+"文艺片": [
+"movies"
+],
+"料理": [
+"food"
+],
+"新しいカフェ巡り": [
+"food"
+],
+"新創公司老闆": [
+"business"
+],
+"旅行の計画": [
+"travel"
+],
+"旅行博主": [
+"travel",
+"photo"
+],
+"旅遊部落客": [
+"travel",
+"photo"
+],
+"日記を書くこと": [
+"books"
+],
+"晶片工程師": [
+"tech"
+],
+"會計師": [
+"business"
+],
+"朋友聚会": [
+"social"
+],
+"朋友聚餐": [
+"social",
+"food"
+],
+"機車師傅": [
+"cars"
+],
+"水彩画": [
+"art"
+],
+"水泳": [
+"sports"
+],
+"游泳": [
+"sports"
+],
+"滑雪": [
+"sports"
+],
+"潛水教練": [
+"outdoor",
+"sports"
+],
+"烘焙": [
+"food"
+],
+"煮飯": [
+"food"
+],
+"爬山": [
+"outdoor"
+],
+"物流マネージャー": [
+"business"
+],
+"物理研究生": [
+"science"
+],
+"犬の散歩": [
+"animals"
+],
+"独立书店店员": [
+"books"
+],
+"獨立書店店員": [
+"books"
+],
+"獨立電影": [
+"movies"
+],
+"玩剧本杀": [
+"games"
+],
+"玩密室逃脫": [
+"games"
+],
+"玩桌游": [
+"games"
+],
+"玩桌遊": [
+"games"
+],
+"玩滑板": [
+"sports"
+],
+"画画": [
+"art"
+],
+"畫畫": [
+"art"
+],
+"當志工": [
+"social"
+],
+"登山": [
+"outdoor"
+],
+"看书": [
+"books"
+],
+"看宇宙紀錄片": [
+"science"
+],
+"看宇宙纪录片": [
+"science"
+],
+"看展": [
+"art"
+],
+"看展覽": [
+"art"
+],
+"看推理小說": [
+"books"
+],
+"看推理小说": [
+"books"
+],
+"看書": [
+"books"
+],
+"看棒球": [
+"sports"
+],
+"看球赛": [
+"sports"
+],
+"看護師": [
+"health"
+],
+"短视频编导": [
+"photo"
+],
+"研究生": [
+"education"
+],
+"科学ポッドキャスト": [
+"science"
+],
+"科幻小說": [
+"books"
+],
+"科幻小说": [
+"books"
+],
+"科普Podcast": [
+"science"
+],
+"科普播客": [
+"science"
+],
+"税务师": [
+"business"
+],
+"税理士": [
+"business"
+],
+"種花": [
+"outdoor"
+],
+"算法工程师": [
+"tech"
+],
+"管理顧問": [
+"business"
+],
+"約朋友吃火鍋": [
+"food",
+"social"
+],
+"経営コンサルタント": [
+"business"
+],
+"経済ポッドキャスト": [
+"business"
+],
+"経理": [
+"business"
+],
+"絵を描くこと": [
+"art"
+],
+"練瑜珈": [
+"health"
+],
+"練皮拉提斯": [
+"health"
+],
+"约朋友吃火锅": [
+"food",
+"social"
+],
+"练普拉提": [
+"health"
+],
+"练瑜伽": [
+"health"
+],
+"美容師": [
+"fashion"
+],
+"聽古典音樂": [
+"music"
+],
+"聽財經Podcast": [
+"business"
+],
+"背包旅行": [
+"travel"
+],
+"脫口秀": [
+"movies"
+],
+"脱口秀": [
+"movies"
+],
+"自由潛水": [
+"sports",
+"outdoor"
+],
+"舞蹈老师": [
+"dance"
+],
+"舞蹈老師": [
+"dance"
+],
+"芯片研究员": [
+"tech"
+],
+"药剂师": [
+"health"
+],
+"薬剤師": [
+"health"
+],
+"藥師": [
+"health"
+],
+"行銷企劃": [
+"business"
+],
+"衝浪": [
+"outdoor"
+],
+"衝浪教練": [
+"outdoor",
+"sports"
+],
+"解謎遊戲": [
+"games"
+],
+"解谜游戏": [
+"games"
+],
+"記帳士": [
+"business"
+],
+"詩を書くこと": [
+"books"
+],
+"読書": [
+"books"
+],
+"読書会": [
+"books",
+"social"
+],
+"謎解きイベント": [
+"games"
+],
+"護理師": [
+"health"
+],
+"資料分析師": [
+"tech"
+],
+"跑步": [
+"sports"
+],
+"跑音樂祭": [
+"music"
+],
+"跳舞": [
+"dance"
+],
+"踢足球": [
+"sports"
+],
+"軟體工程師": [
+"tech"
+],
+"輔導老師": [
+"education"
+],
+"辩论": [
+"social"
+],
+"辯論": [
+"social"
+],
+"逛二手書店": [
+"books"
+],
+"逛咖啡廳": [
+"food"
+],
+"逛夜市": [
+"food"
+],
+"逛旧书店": [
+"books"
+],
+"逛音乐节": [
+"music"
+],
+"遛狗": [
+"animals"
+],
+"酒店经理": [
+"business"
+],
+"野球観戦": [
+"sports"
+],
+"釣り": [
+"outdoor"
+],
+"釣魚": [
+"outdoor"
+],
+"钓鱼": [
+"outdoor"
+],
+"陶艺师": [
+"art"
+],
+"陶芸": [
+"art"
+],
+"陶芸家": [
+"art"
+],
+"陶藝家": [
+"art"
+],
+"露營": [
+"outdoor"
+],
+"露营": [
+"outdoor"
+],
+"音楽フェス": [
+"music"
+],
+"项目经理": [
+"business"
+],
+"食べ歩き": [
+"food"
+],
+"飯店經理": [
+"business"
+],
+"騎機車": [
+"cars"
+],
+"骑摩托": [
+"cars"
+],
+"高中老师": [
+"education"
+],
+"髮型設計師": [
+"fashion"
+],
+"가구 디자이너": [
+"art"
+],
+"간호사": [
+"health"
+],
+"강아지 산책": [
+"animals"
+],
+"경영 컨설턴트": [
+"business"
+],
+"경제 뉴스": [
+"business"
+],
+"경제 팟캐스트": [
+"business"
+],
+"골프": [
+"sports"
+],
+"공무원": [],
+"과학 유튜브": [
+"science"
+],
+"그림 그리기": [
+"art"
+],
+"글쓰기": [
+"books"
+],
+"기타 연주": [
+"music"
+],
+"낚시": [
+"outdoor"
+],
+"노래방": [
+"music"
+],
+"농구": [
+"sports"
+],
+"대학원 연구원": [
+"science"
+],
+"댄스 강사": [
+"dance"
+],
+"데이터 분석가": [
+"tech"
+],
+"도예 작가": [
+"art"
+],
+"도자기 만들기": [
+"art"
+],
+"독립서점 직원": [
+"books"
+],
+"독립영화": [
+"movies"
+],
+"독서 모임": [
+"books"
+],
+"동네 맛집 모임": [
+"food"
+],
+"등산": [
+"outdoor"
+],
+"러닝": [
+"sports"
+],
+"마케터": [
+"business"
+],
+"맛집 탐방": [
+"food"
+],
+"목공": [
+"art"
+],
+"물류팀 팀장": [
+"business"
+],
+"뮤지컬 배우": [
+"movies"
+],
+"바다 산책": [
+"outdoor"
+],
+"바둑": [
+"games"
+],
+"바이크": [
+"cars"
+],
+"반도체 연구원": [
+"science"
+],
+"방탈출": [
+"games"
+],
+"배낭여행": [
+"travel"
+],
+"백엔드 개발자": [
+"tech"
+],
+"베이킹": [
+"food"
+],
+"보드게임": [
+"games"
+],
+"볼링": [
+"sports"
+],
+"봉사활동": [
+"social"
+],
+"사진 찍기": [
+"photo"
+],
+"사진작가": [
+"photo"
+],
+"사회복지사": [
+"social"
+],
+"상담 교사": [
+"education"
+],
+"서핑": [
+"outdoor"
+],
+"세무사": [
+"business"
+],
+"수영": [
+"sports"
+],
+"스노보드": [
+"sports"
+],
+"스타트업 대표": [
+"business"
+],
+"스탠드업 코미디": [
+"movies"
+],
+"스포츠 마케터": [
+"sports",
+"business"
+],
+"시 쓰기": [
+"books"
+],
+"식물 키우기": [
+"outdoor"
+],
+"야구 직관": [
+"sports"
+],
+"야시장 구경": [
+"food"
+],
+"약사": [
+"health"
+],
+"여행 계획 짜기": [
+"travel"
+],
+"여행 유튜버": [
+"travel",
+"photo"
+],
+"요가": [
+"health"
+],
+"요리": [
+"food"
+],
+"우주 다큐": [
+"science"
+],
+"유치원 교사": [
+"education"
+],
+"유튜브 PD": [
+"photo"
+],
+"음악 페스티벌": [
+"music"
+],
+"인디 음악": [
+"music"
+],
+"인사팀 매니저": [
+"business"
+],
+"일러스트레이터": [
+"art"
+],
+"자동차 정비사": [
+"cars"
+],
+"전시 구경": [
+"art"
+],
+"중학교 교사": [
+"education"
+],
+"직소 퍼즐": [
+"games"
+],
+"체스": [
+"games"
+],
+"초등학교 교사": [
+"education"
+],
+"추리 소설": [
+"books"
+],
+"춤": [
+"dance"
+],
+"친구들 모임": [
+"social"
+],
+"카페 바리스타": [
+"food"
+],
+"카페 투어": [
+"food"
+],
+"캠핑": [
+"outdoor"
+],
+"코딩": [
+"tech"
+],
+"크로스핏": [
+"sports"
+],
+"클라이밍": [
+"sports"
+],
+"클래식 음악": [
+"music"
+],
+"테니스": [
+"sports"
+],
+"토론": [
+"social"
+],
+"팝업스토어 구경": [
+"fashion"
+],
+"풋살": [
+"sports"
+],
+"필라테스": [
+"health"
+],
+"필름 카메라": [
+"photo"
+],
+"필사": [
+"books"
+],
+"헬스 트레이너": [
+"health",
+"sports"
+],
+"호텔 지배인": [
+"travel",
+"business"
+]
+}

@@ -4,6 +4,7 @@ import '../../widgets/bot_avatar.dart';
 
 import '../../data/bot_repository.dart';
 import '../../l10n/tr.dart';
+import '../search/bot_search_screen.dart';
 import '../discover/discover_screen.dart' show botChatRoom;
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
@@ -219,7 +220,11 @@ class _ChatsScreenState extends State<ChatsScreen> {
               children: [
                 Text('Messages', style: Theme.of(context).textTheme.headlineSmall),
                 const Spacer(),
-                IconButton(onPressed: () {}, icon: const Icon(Icons.search_rounded, color: AppColors.ink)),
+                IconButton(
+                  key: const Key('chats_search'),
+                  onPressed: () => openScreen(context, (_) => const BotSearchScreen()).then((_) => setState(() {})),
+                  icon: const Icon(Icons.search_rounded, color: AppColors.ink),
+                ),
               ],
             ),
           ),

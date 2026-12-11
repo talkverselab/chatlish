@@ -124,6 +124,23 @@ void main() {
     await idle(2500); // 얼굴 사진 받기
     await shot('02_learn');
 
+    // AI 친구 찾기(SHOT_SEARCH=1 일 때만 — 스토어 화면에는 안 넣음)
+    if (const bool.fromEnvironment('SHOT_SEARCH')) {
+      await tap(find.byKey(const ValueKey('learn_search')));
+      await idle(800);
+      await tester.enterText(find.byKey(const ValueKey('bot_search_field')), 'AI 챗봇');
+      await idle(1500);
+      await shot('x1_search_ai');
+      await tester.enterText(find.byKey(const ValueKey('bot_search_field')), '음악 여자');
+      await idle(1500);
+      await shot('x2_search_music');
+      await tester.enterText(find.byKey(const ValueKey('bot_search_field')), 'ENFP');
+      await idle(1500);
+      await shot('x3_search_enfp');
+      await tester.pageBack();
+      await idle(1000);
+    }
+
     final learnScroll = find.descendant(of: find.byType(LearnScreen), matching: find.byType(Scrollable)).first;
     Future<bool> bringUp(Finder f) async {
       for (var i = 0; i < 40 && f.evaluate().isEmpty; i++) {

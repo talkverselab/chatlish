@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../l10n/tr.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
+import 'persona_tags.dart';
 
 /// AI 봇 한 명 — 친구(MBTI × 나라 128명) 또는 전문 코치·레벨 튜터(12명).
 /// 카탈로그는 `tools/build_personas.py` 가 만든 `assets/data/personas.json`.
@@ -21,6 +22,7 @@ class Bot {
   final int drive; // 적극성 1 차분 · 2 보통 · 3 적극 (코치는 0)
   final String name;
   final int age;
+  final String gender; // 'F' · 'M'
   final String city;
   final String jobRaw; // JSON 원문(코치 직함은 한국어) — 화면에는 [job]
   final List<String> hobbies;
@@ -40,6 +42,7 @@ class Bot {
     this.drive = 0,
     required this.name,
     required this.age,
+    this.gender = '',
     required this.city,
     required String job,
     required this.hobbies,
@@ -61,6 +64,7 @@ class Bot {
         drive: (m['drive'] as num?)?.toInt() ?? 0,
         name: m['name'] as String,
         age: (m['age'] as num).toInt(),
+        gender: (m['gender'] as String?) ?? '',
         city: (m['city'] as String?) ?? '',
         job: (m['job'] as String?) ?? '',
         hobbies: ((m['hobbies'] as List?) ?? const []).cast<String>(),
@@ -274,7 +278,7 @@ class Bot {
         learning: [appState.nativeLang],
         level: level,
         bio: isCoach ? '$job\n$intro' : '$mbti${drive > 0 ? ' · $driveKo' : ''} · $job\n${hobbies.join(' · ')}',
-        interests: isCoach ? [job] : [mbti, ...hobbies],
+        interests: isCoach ? [job] : [mbti, ...PersonaTags.labelsOf(this), ...hobbies],
         prompts: [PromptCard(tr('첫 인사', 'First hello', ja: '最初のあいさつ', zh: '第一句问候', tw: '第一句問候'), opener)],
         online: true,
         botId: id,
@@ -294,6 +298,7 @@ class BotRepository {
     _byId
       ..clear()
       ..addEntries(all.map((b) => MapEntry(b.id, b)));
+    await PersonaTags.load();
   }
 
   static Bot? byId(String? id) => id == null ? null : _byId[id];
