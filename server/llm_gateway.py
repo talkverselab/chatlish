@@ -841,6 +841,29 @@ def suggest(body):
 
 
 SUG_INFLIGHT = {}
+# 추천 문장의 클라우드 경로 = Sonnet, 입력·출력은 리포트와 같은 표(cl_claude_log, kind "suggest")에 남긴다. 끄기 SUGGEST_TEACHER=0.
+SUGGEST_TEACHER = os.environ.get("SUGGEST_TEACHER", "1") == "1"
+SUGGEST_TEACHER_MODEL = os.environ.get("SUGGEST_TEACHER_MODEL", "claude-sonnet-5-5")
+
+
+def sonnet_suggest(prompt, body, lv):
+    d = anthropic_call({"model": SUGGEST_TEACHER_MODEL, "max_tokens": 500, "output_config": {"effort": "low"},
+                        "system": "Return one JSON object only. No prose, no code fences.",
+                        "messages": [{"role": "user", "content": prompt}]}, 30)
+    text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
+    a, b = text.find("{"), text.rfind("}")
+    if a < 0 or b <= a:
+        raise RuntimeError("no json")
+    raw = json.loads(text[a:b + 1])
+    if not raw.get("rungs"):
+        raise RuntimeError("empty")
+    mname, usage = d.get("model", SUGGEST_TEACHER_MODEL), d.get("usage") or {}
+    if not body.get("nolog"):      # 빼 달라는 계정·계정 없는 요청은 Worker 가 nolog 로 알린다
+        threading.Thread(target=lambda: _try(_spend_post, "claudelog-add", {
+            "kind": "suggest", "model": mname, "lang": str(body.get("targetLang") or "en"), "native": str(body.get("nativeLang") or "ko"), "level": lv,
+            "input": scrub(prompt), "output": scrub(json.dumps(raw, ensure_ascii=False)), "tout": usage.get("output_tokens", 0),
+            "tin": usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) + usage.get("cache_read_input_tokens", 0)}, 20), daemon=True).start()
+    return raw, mname
 
 
 def _suggest_make(body, target, native, lv, turns, ckey, last_bot):
@@ -849,8 +872,17 @@ def _suggest_make(body, target, native, lv, turns, ckey, last_bot):
     draft = ('The learner started typing (possibly in their own language): "%s". Build the ladder for THAT meaning.\n' % d.replace('"', "'")) if d else ""
     model = pick(body.get("targetLang"))
     prompt = SUGGEST_PROMPT.format(target=target, native=native, level=lv, chat=chat, draft=draft)
-    if model is None:   # 로컬 모델이 없으면 Haiku(2026-12-08)
-        raw, model = haiku_json(prompt, 400), ("cloud", "claude-haiku-5-5")
+    if model is None:   # 로컬 모델이 없으면 Sonnet(2026-12-13 사용자 "Haiku 말고 sonnet으로 바꾸고 학습셋으로") — 안 되면 Haiku(2026-12-08)
+        raw = None
+        if SUGGEST_TEACHER:
+            try:
+                raw, mname = sonnet_suggest(prompt, body, lv)
+                model = ("cloud", mname)
+            except Exception as e:
+                raw = None
+                sys.stderr.write("%s suggest: Sonnet 실패(%s) -> Haiku\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), e))
+        if raw is None:
+            raw, model = haiku_json(prompt, 400), ("cloud", "claude-haiku-5-5")
     else:
         req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
                           "options": {"temperature": 0.7, "num_predict": 220, "num_ctx": ctx(model[0])},
