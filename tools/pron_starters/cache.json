@@ -1,0 +1,2801 @@
+{
+"en": {
+"A1": [
+"Hi, how are you today?",
+"I like my new red bike.",
+"We eat dinner at seven o'clock.",
+"Can you open the window, please?",
+"My sister has a small blue car.",
+"I drink water every morning.",
+"The weather is nice and warm.",
+"Where is the bathroom, please?",
+"I go to work by bus.",
+"This coffee is very hot today."
+],
+"A2": [
+"I've been learning to cook at home lately.",
+"Could you tell me how to get to the station?",
+"We're planning to visit our cousins next summer.",
+"I usually go running before I start work.",
+"The movie we watched last night was really funny.",
+"If it rains tomorrow, we'll stay inside and relax.",
+"She asked me whether I wanted to join them.",
+"I haven't finished my homework because I was tired.",
+"Let's meet outside the café around half past six.",
+"My brother works in a hospital near the city center."
+],
+"B1": [
+"I wish I had more time to read during the week.",
+"Although the trip was long, everyone enjoyed the scenery.",
+"You should have told me earlier so I could help.",
+"The new bus route makes my commute much shorter now.",
+"I'm not sure whether we can afford a bigger apartment.",
+"By the time we arrived, the concert had already started.",
+"He suggested that we try the restaurant downtown instead.",
+"I've been thinking about changing jobs, but I'm nervous.",
+"If I were you, I'd book the tickets before they sell out.",
+"The problem is that nobody really knows who to ask."
+],
+"B2": [
+"Given the recent delays, I'd rather reschedule the meeting for next week.",
+"I can't help feeling that we've overlooked something important in the plan.",
+"Not only did she finish the project early, but she also trained the team.",
+"The more I think about it, the less convinced I am by his argument.",
+"Had we left earlier, we wouldn't have ended up stuck in that traffic.",
+"It's worth considering whether the benefits really outweigh the long-term costs.",
+"She's been so preoccupied lately that she barely notices what's going on.",
+"I'd appreciate it if you could clarify what you meant by that comment.",
+"Despite the warnings, they went ahead with the outdoor event anyway.",
+"What really bothers me is how little anyone seems to care about it."
+]
+},
+"ja": {
+"A1": [
+"こんにちは、元気ですか。",
+"私は学生です。",
+"今日はとても暑いですね。",
+"コーヒーを一杯ください。",
+"これは私の本です。",
+"駅はどこですか。",
+"明日は雨が降るでしょう。",
+"私は日本語を勉強しています。",
+"トイレはあちらです。",
+"ありがとうございます、また来週。"
+],
+"A2": [
+"週末に友達と映画を見に行く予定です。",
+"この料理は少し辛いけど、おいしいです。",
+"電車が遅れていたので、会社に遅刻しました。",
+"来月から新しい仕事を始めるつもりです。",
+"日本の四季の中で、秋が一番好きです。",
+"もう一度ゆっくり説明していただけますか。",
+"昨日は家で映画を見て過ごしました。",
+"この店は安くて、料理も美味しいと思います。",
+"週末は天気がよければ、公園を散歩したいです。",
+"日本語で話すのはまだ難しいけれど、楽しいです。"
+],
+"B1": [
+"最近は忙しくて、運動する時間がなかなか取れません。",
+"もし時間があったら、一緒に買い物に行きませんか。",
+"彼の意見には賛成ですが、もう少し考える必要があると思います。",
+"留学してから、物事の見方が少し変わったような気がします。",
+"約束の時間に遅れそうなので、先に行っていてもらえますか。",
+"このプロジェクトは予定より早く終わりそうだと聞きました。",
+"健康のためには、毎日よく寝ることが大切だと思います。",
+"せっかく来たのだから、もう少しゆっくりしていきましょう。",
+"この地域は交通が便利なので、住みやすいと感じています。",
+"失敗を恐れずに挑戦することが、成長につながるのではないでしょうか。"
+],
+"B2": [
+"景気の先行きが不透明な中で、慎重に判断する必要があるでしょう。",
+"彼女がそこまで努力していたとは、正直なところ想像もしていませんでした。",
+"環境問題は一人ひとりの小さな行動の積み重ねで解決に近づくと考えています。",
+"もっと早く相談してくれていれば、違う方法も検討できたのではないでしょうか。",
+"その計画には確かに魅力がありますが、実現するにはまだ課題が多すぎます。",
+"文化の違いを理解することは、異なる国の人と信頼関係を築くうえで欠かせません。",
+"結果がどうであれ、やるべきことを全力でやったという事実は残るはずです。",
+"情報があふれる時代だからこそ、何が本当に大切なのかを見極める力が求められています。",
+"もし仮に予算が増えたとしても、優先順位を考えなければ問題は解決しないと思います。",
+"あの時の決断がなければ、今のような充実した毎日は送れていなかったかもしれません。"
+]
+},
+"zh": {
+"A1": [
+"你好，你叫什么名字？",
+"我今天很高兴。",
+"我喜欢喝茶。",
+"这是我的书。",
+"我住在北京。",
+"你吃饭了吗？",
+"我想去商店买水。",
+"今天天气很好。",
+"我会说一点儿中文。",
+"请再说一遍好吗？"
+],
+"A2": [
+"我昨天和朋友一起去看了电影。",
+"如果明天不下雨，我们就去公园散步。",
+"这家餐厅的菜又便宜又好吃。",
+"我已经学习中文两年了，但还是觉得很难。",
+"周末你通常做什么？",
+"我的手机没电了，能借你的充电器用一下吗？",
+"虽然工作很忙，他每天还是坚持锻炼身体。",
+"我们打算下个月搬到新的公寓去。",
+"你觉得这个颜色适合我吗？",
+"坐地铁比开车快多了，而且不用找停车位。"
+],
+"B1": [
+"要是我早点儿出门，就不会错过那班火车了。",
+"虽然这个方案有一些问题，但总体来说还是值得尝试的。",
+"我觉得现在年轻人越来越重视工作和生活的平衡。",
+"你说的那件事我想了很久，还是决定听你的建议。",
+"公司把培训时间改到了下午，大家都有点儿不太习惯。",
+"随着网上购物越来越方便，很多人已经很少去实体店了。",
+"如果你能提前告诉我，我就可以安排好时间来帮忙。",
+"他的解释听起来很合理，所以我暂时不想再追问下去。",
+"学习一门语言最重要的是多听、多说，而不是只背单词。",
+"我们是不是应该先讨论一下预算，再决定去哪里旅行？"
+],
+"B2": [
+"与其在这里抱怨，不如想办法把问题尽快解决掉。",
+"尽管大家对这项政策意见不一，但它确实在一定程度上改善了交通状况。",
+"说实话，我并不认为一次考试就能真正反映一个人的能力。",
+"这件事情牵涉到很多部门，要协调起来恐怕不是一朝一夕的事。",
+"如果当初我们多花点心思做调查，现在就不至于陷入这样被动的局面。",
+"与其说他是因为能力不足而失败，不如说是因为缺乏经验和耐心。",
+"随着城市规模不断扩大，如何兼顾发展速度和环境保护成了一个棘手的问题。",
+"我倒是觉得，过分依赖手机导航，反而会削弱人们认路的能力。",
+"无论结果如何，能够坦然面对自己的选择，本身就是一种成长。",
+"要不是你及时提醒，我差点儿就把这份重要的合同忘在家里了。"
+]
+},
+"ko": {
+"A1": [
+"안녕하세요, 만나서 반갑습니다.",
+"저는 학생이에요.",
+"오늘 날씨가 정말 좋아요.",
+"커피 한 잔 주세요.",
+"이것은 제 가방이에요.",
+"지금 몇 시예요?",
+"저는 아침에 빵을 먹어요.",
+"화장실이 어디에 있어요?",
+"저는 한국 음식을 좋아해요.",
+"내일 또 만나요."
+],
+"A2": [
+"주말에 친구들과 영화를 보러 갈 거예요.",
+"지하철이 복잡해서 버스를 탔어요.",
+"이 식당은 음식이 맛있고 값도 싸요.",
+"어제 늦게 자서 오늘 너무 피곤해요.",
+"다음 달에 제주도로 여행을 가려고 해요.",
+"시간이 있으면 같이 점심 먹을래요?",
+"한국어 공부는 어렵지만 재미있어요.",
+"비가 오니까 우산을 가져가는 게 좋겠어요.",
+"이번 주말에는 집에서 쉬고 싶어요.",
+"회사까지 걸어서 가면 삼십 분쯤 걸려요."
+],
+"B1": [
+"요즘 운동을 꾸준히 했더니 몸이 훨씬 가벼워진 것 같아요.",
+"친구가 약속 시간에 늦어서 한참 기다렸어요.",
+"주말에 날씨가 좋으면 한강에서 자전거를 타려고 생각 중이에요.",
+"그 영화는 기대했던 것만큼 재미있지는 않았어요.",
+"회의 자료를 미리 준비하지 않아서 발표가 조금 걱정돼요.",
+"이 동네는 교통이 편리해서 살기에 아주 좋은 것 같아요.",
+"월급이 오르면 여행 경비를 더 넉넉하게 잡을 수 있을 거예요.",
+"발표를 잘하려면 연습을 충분히 해야 한다고 생각해요.",
+"계획을 미리 세워 두지 않으면 시간이 금방 지나가 버리더라고요.",
+"그 가게는 평일에는 괜찮은데 주말에는 사람이 너무 많아요."
+],
+"B2": [
+"솔직히 말씀드리면 이번 프로젝트의 일정은 현실적으로 지키기 어렵다고 생각합니다.",
+"그 문제는 단순히 개인의 노력만으로 해결될 수 있는 성격이 아니라고 봅니다.",
+"처음에는 반대했지만 자세한 설명을 듣고 나니 그 방안이 꽤 합리적이라는 생각이 들었어요.",
+"환경 문제에 관심이 많아지면서 일상에서 실천할 수 있는 작은 습관들을 하나씩 바꿔 보고 있어요.",
+"그렇게 중요한 결정을 혼자 내리기보다는 팀원들의 의견을 충분히 듣는 편이 나을 것 같아요.",
+"요즘 물가가 계속 오르다 보니 소비 습관을 다시 점검하지 않을 수 없게 됐어요.",
+"그 작가의 작품은 겉으로 드러나지 않은 사회적 갈등을 섬세하게 그려내서 인상적이었어요.",
+"무리하게 일정을 잡기보다는 우선순위를 정해서 차근차근 진행하는 것이 결국 더 효율적일 거예요.",
+"제가 잘 모르는 분야라서 함부로 판단하기는 어렵지만 말씀하신 내용에는 일리가 있는 것 같습니다.",
+"이 제도가 실제로 어떤 효과를 낼지는 몇 년 지나 봐야 알 수 있을 것 같아요."
+]
+},
+"id": {
+"A1": [
+"Selamat pagi, apa kabar hari ini?",
+"Saya suka makan nasi goreng setiap pagi.",
+"Di mana toilet itu, ya?",
+"Saya tinggal di sebuah kota kecil.",
+"Hari ini cuacanya panas sekali.",
+"Tolong bicara pelan-pelan, saya belum mengerti.",
+"Saya pergi ke sekolah naik motor.",
+"Kamu mau minum teh atau kopi?",
+"Terima kasih banyak, sampai jumpa besok.",
+"Adik saya senang bermain bola di lapangan."
+],
+"A2": [
+"Kemarin saya pergi ke pasar untuk membeli sayur dan buah.",
+"Kalau hujan turun, kita batal piknik di taman.",
+"Saya sudah belajar bahasa Inggris selama dua tahun.",
+"Menurut saya, film itu lebih seru daripada bukunya.",
+"Besok pagi saya harus bangun lebih awal untuk kerja.",
+"Restoran di dekat kantor saya makanannya enak sekali.",
+"Ibu saya sedang memasak sup ayam di dapur sekarang.",
+"Sudah lama saya tidak bertemu teman-teman waktu SMA.",
+"Coba kamu tanya petugas stasiun, jadwal kereta ada di mana.",
+"Akhir pekan ini kami mau menginap di rumah nenek."
+],
+"B1": [
+"Walaupun sibuk, saya tetap berusaha meluangkan waktu untuk olahraga.",
+"Menurut pendapat saya, transportasi umum perlu diperbaiki supaya lebih nyaman.",
+"Kalau saya punya lebih banyak waktu luang, saya akan belajar memainkan gitar.",
+"Saya kira keputusan itu sudah dipikirkan dengan matang oleh atasan kita.",
+"Setiap kali liburan, keluarga kami selalu memilih tempat yang tenang di pegunungan.",
+"Sebenarnya saya ingin pindah kerja, tetapi masih ragu dengan gajinya.",
+"Meskipun harganya agak mahal, kualitas barang di toko itu memang bagus.",
+"Tadi pagi jalan raya macet sekali karena ada perbaikan jembatan.",
+"Dia bilang proyek ini harus selesai sebelum akhir bulan depan.",
+"Kita sebaiknya membawa payung karena sepertinya sebentar lagi akan hujan."
+],
+"B2": [
+"Seandainya pemerintah lebih serius menangani sampah, lingkungan kota ini pasti jauh lebih bersih.",
+"Dalam rapat kemarin, banyak anggota tim yang menyampaikan kekhawatiran tentang target yang terlalu ambisius.",
+"Saya merasa pendidikan karakter seharusnya mendapat perhatian yang sama besarnya dengan nilai akademis.",
+"Ketika berbicara soal investasi, kamu perlu mempertimbangkan risiko dan tujuan jangka panjang secara seksama.",
+"Hubungan antara kebiasaan membaca dan kemampuan berpikir kritis sebenarnya cukup erat, menurut banyak penelitian.",
+"Andaikan saya tahu lebih awal bahwa acara itu dibatalkan, saya tidak akan datang jauh-jauh.",
+"Meskipun teknologi membawa banyak kemudahan, kita tetap perlu menjaga keseimbangan dalam penggunaannya.",
+"Pelayanan di kantor itu sebenarnya sudah membaik, hanya saja prosesnya masih terlalu berbelit-belit.",
+"Kalau dipikir-pikir lagi, mungkin pendekatan yang kita pakai sebelumnya memang kurang tepat sasaran.",
+"Sulit dipercaya bagaimana masyarakat bisa beradaptasi dengan perubahan sebesar itu dalam waktu singkat."
+]
+},
+"tw": {
+"A1": [
+"你好，你今天好嗎？",
+"我想喝一杯水。",
+"我是學生。",
+"這個多少錢？",
+"我不太會說中文。",
+"請再說一次。",
+"今天天氣很好。",
+"我喜歡吃蘋果。",
+"洗手間在哪裡？",
+"明天見，謝謝你。"
+],
+"A2": [
+"我昨天去市場買了很多水果。",
+"因為下雨，所以我們坐計程車回家。",
+"你週末通常都做什麼？",
+"我正在學習煮一些簡單的菜。",
+"這家餐廳的牛肉麵非常好吃。",
+"如果明天不下雨，我們就去爬山。",
+"我已經等你十分鐘了。",
+"你可以幫我把這個箱子拿上樓嗎？",
+"我覺得這部電影比小說更有意思。",
+"我每天早上都會搭捷運去上班。"
+],
+"B1": [
+"雖然工作很忙，但我還是會抽時間運動。",
+"我本來打算週末去看展覽，結果臨時有事取消了。",
+"如果早點出門，就不會在路上遇到這麼嚴重的塞車。",
+"我覺得大家應該多關心身邊需要幫忙的人。",
+"這份報告我還需要再檢查一遍，才能交給主管。",
+"他們說這家店的服務態度很好，所以我想試試看。",
+"要是你有空的話，我們可以一起去整理房間。",
+"我不太確定這個方法是否真的有效，不過值得一試。",
+"學語言最重要的是每天持續練習，而不是一次學很多。",
+"比起搭飛機，我更喜歡坐火車慢慢欣賞沿途的風景。"
+],
+"B2": [
+"儘管結果不如預期，我仍然認為這次的經驗對未來很有幫助。",
+"與其一直抱怨環境不好，不如主動想辦法改善現況。",
+"這個政策看似合理，但實際執行可能牽涉許多複雜問題。",
+"如果當初多討論一下，或許就不會產生這麼大的誤會。",
+"我不是反對你的提議，只是擔心預算不夠支撐長期計畫。",
+"隨著科技發展，很多工作的型態都在悄悄地發生改變。",
+"他對自己的要求非常嚴格，這也是他能持續進步的主要原因。",
+"說實話，我一開始對這個團隊沒有很大期待，現在看法改變了。",
+"無論最後能不能成功，至少我們已經盡了全力去嘗試。",
+"若不是你提醒我，我幾乎忘了今天還要繳交申請文件。"
+]
+},
+"fil": {
+"A1": [
+"Kumusta ka na?",
+"Magandang umaga po sa inyong lahat.",
+"Gusto ko ng kape tuwing umaga.",
+"Saan ka pupunta ngayong hapon?",
+"Masarap ang pagkain dito sa bahay.",
+"Pagod na ako pagkatapos ng trabaho.",
+"Mahal ko ang pamilya ko.",
+"Anong oras ka natutulog gabi-gabi?",
+"Hindi ko alam ang sagot sa tanong.",
+"Tara, kain tayo sa labas mamaya."
+],
+"A2": [
+"Kailangan kong magising nang maaga bukas para sa klase.",
+"Madalas kaming magkwentuhan ng mga kaibigan kapag weekend.",
+"Mas gusto ko ang tahimik na lugar kaysa sa maingay na siyudad.",
+"Sana hindi umulan bukas para makapunta kami sa parke.",
+"Nakalimutan ko ang payong ko kaya nabasa ako kanina.",
+"Puwede mo bang ipaliwanag ulit ang leksyon na ito?",
+"Dalawang taon na akong nagtatrabaho sa kompanyang iyan.",
+"Kapag may oras ako, nagbabasa ako ng mga libro.",
+"Parang masarap magluto ng sinigang sa malamig na panahon.",
+"Hindi ako sigurado kung makakasama ako sa lakad natin."
+],
+"B1": [
+"Kung natapos ko agad ang report, sana nakapagpahinga na ako ngayon.",
+"Sa tingin ko mas magiging maayos ang sistema kung may malinaw na panuntunan.",
+"Matagal ko nang gustong mag-aral ng ibang wika para sa trabaho ko.",
+"Hindi naman sa ayaw ko, pero kailangan ko munang tapusin ang mga gawain.",
+"Nakakainis kapag traffic at na-late tayo sa mahalagang pulong.",
+"Pinag-isipan ko nang mabuti ang desisyon bago ako nagpasya na lumipat.",
+"Kahit mahirap, natutunan ko na ang pagiging matiyaga ay mahalaga.",
+"Ipinaalala sa akin ng lola ko na dapat laging maging mapagpasalamat.",
+"Kung may bakanteng oras ka next week, pwede tayong magkita para sa merienda.",
+"Ang totoo, mas nakakatulong sa akin ang pag-eehersisyo kapag may kasama."
+],
+"B2": [
+"Bagaman marami ang nagsasabing mahirap ang buhay sa siyudad, marami pa rin ang pumipiling manirahan dito dahil sa mga oportunidad.",
+"Kung hindi lang sana naging ganoon kabilis ang pagbabago ng presyo, hindi sana mahihirapan ang mga pamilyang may maliit na kita.",
+"Para sa akin, ang tunay na tagumpay ay nasusukat hindi lamang sa pera kundi sa kapayapaan ng loob.",
+"Napag-usapan namin ng mga kasamahan ko ang posibleng epekto ng bagong patakaran sa ating mga operasyon.",
+"Dapat siguro nating pag-isipang mabuti kung paano natin mapapanatili ang balanse sa pagitan ng trabaho at pamilya.",
+"Hindi maikakaila na malaki ang naitulong ng teknolohiya sa paraan ng ating pakikipag-ugnayan sa isa't isa.",
+"Kung ako ang tatanungin, mas makabuluhan ang edukasyon kapag natututo tayong mag-isip nang kritikal at malaya.",
+"Naniniwala akong kailangang magkaroon ng malinaw na plano bago natin simulan ang proyektong ito upang maiwasan ang pagkakamali.",
+"Sa kabila ng pagod, pinilit pa rin niyang tapusin ang gawain dahil alam niyang maraming umaasa sa kanya.",
+"Mahalagang maunawaan natin na ang bawat desisyon ay may kaakibat na responsibilidad na dapat nating harapin nang may katapatan."
+]
+},
+"hi": {
+"A1": [
+"नमस्ते, आप कैसे हैं?",
+"मैं ठीक हूँ, धन्यवाद।",
+"मुझे चाय पसंद है।",
+"आज मौसम बहुत अच्छा है।",
+"मैं रोज़ सुबह छह बजे उठता हूँ।",
+"यह मेरी किताब है।",
+"क्या तुम्हें पानी चाहिए?",
+"मैं दफ़्तर पैदल जाता हूँ।",
+"वह घर पर है।",
+"कृपया थोड़ा धीरे बोलिए।"
+],
+"A2": [
+"कल हम बाज़ार जाने का प्लान बना रहे हैं।",
+"मेरी हिंदी धीरे-धीरे अच्छी हो रही है।",
+"आपने खाना खा लिया है क्या?",
+"बारिश होने वाली है, छाता ले लो।",
+"मेरी बहन दिल्ली में नौकरी करती है।",
+"इस बस से स्टेशन कितनी देर में पहुँचेंगे?",
+"मैं पिछले हफ़्ते बीमार था।",
+"अगर समय मिला तो हम फ़िल्म देखने चलेंगे।",
+"यह दुकान शाम सात बजे बंद होती है।",
+"मुझे लगता है कि यह रास्ता छोटा है।"
+],
+"B1": [
+"अगर आप मदद करेंगे तो मैं यह काम जल्दी खत्म कर सकता हूँ।",
+"मुझे लगता है कि शहर की ज़िंदगी में भागदौड़ बहुत ज़्यादा है।",
+"पिछली बार जब हम वहाँ गए थे, तब बहुत मज़ा आया था।",
+"मैं चाहता हूँ कि मेरा बेटा अच्छी पढ़ाई करे।",
+"ट्रैफ़िक की वजह से मैं ऑफ़िस देर से पहुँचा।",
+"अगर मौसम ठीक रहा तो हम पिकनिक पर चलेंगे।",
+"मुझे इस नई योजना के बारे में अपनी राय देनी है।",
+"वह हमेशा समय पर आता है, इसलिए सब उस पर भरोसा करते हैं।",
+"काश मेरे पास थोड़ा और खाली समय होता।",
+"इतनी गर्मी में बाहर निकलना मुश्किल लगता है।"
+],
+"B2": [
+"अगर सरकार यह योजना ठीक से लागू करे, तो लोगों को फ़ायदा होगा।",
+"मुझे लगता है कि उसने अपनी गलती मानकर अच्छा किया।",
+"प्रदूषण बढ़ने के बावजूद लोग गाड़ी छोड़ने को तैयार नहीं हैं।",
+"मैंने सोचा था कि परीक्षा आसान होगी, लेकिन वह काफ़ी कठिन निकली।",
+"हालात चाहे जैसे भी हों, हमें अपने उसूलों से समझौता नहीं करना चाहिए।",
+"अगर तुम पहले बताते, तो मैं अपना प्लान बदल सकता था।",
+"इस फ़ैसले के पीछे की वजह मुझे अभी तक पूरी तरह समझ नहीं आई।",
+"बच्चों को स्क्रीन से दूर रखना आज के समय में एक बड़ी चुनौती है।",
+"यदि कंपनी अपनी नीतियाँ नहीं बदलेगी, तो ग्राहक धीरे-धीरे दूर चले जाएँगे।",
+"मेरी राय में किताबें पढ़ने की आदत इंसान की सोच को गहरा बनाती है।"
+]
+},
+"gu": {
+"A1": [
+"નમસ્તે, તમે કેમ છો?",
+"મારું નામ રાજ છે.",
+"હું ઘરે જાઉં છું.",
+"આજે હવામાન સારું છે.",
+"મને ચા ગમે છે.",
+"આ મારું પુસ્તક છે.",
+"તમે ક્યાં રહો છો?",
+"મને ભૂખ લાગી છે.",
+"કાલે હું શાળાએ જઈશ.",
+"આભાર, ફરી મળીશું."
+],
+"A2": [
+"હું દરરોજ સવારે વહેલો ઊઠું છું.",
+"આપણે બજારમાં જઈને શાકભાજી લઈએ?",
+"મારી બહેન અમદાવાદમાં નોકરી કરે છે.",
+"વરસાદ પડવાને કારણે અમે મોડા પહોંચ્યા.",
+"તમે મને આ શબ્દનો અર્થ સમજાવી શકશો?",
+"આવતા અઠવાડિયે અમે પિકનિક પર જવાના છીએ.",
+"આ ફિલ્મ મને બહુ ગમી કારણ કે તે રસપ્રદ હતી.",
+"ગાડી ઠીક કરાવવા મારે ગેરેજ જવું પડશે.",
+"મને લાગે છે કે આપણે થોડી વધારે મહેનત કરવી જોઈએ.",
+"જમ્યા પછી આપણે થોડી વાર ચાલવા જઈશું."
+],
+"B1": [
+"જો સમય મળશે તો હું તમારી સાથે મંદિરે આવીશ.",
+"મને લાગે છે કે ઓનલાઇન શીખવાથી ઘણો ફાયદો થાય છે.",
+"તેમણે છેલ્લી ઘડીએ પ્રોજેક્ટ બદલવાનો નિર્ણય કર્યો.",
+"જો તમે વહેલા નીકળશો તો ટ્રાફિકમાંથી બચી શકશો.",
+"આપણા શહેરમાં પ્રદૂષણ વધતું જાય છે, એ ચિંતાની વાત છે.",
+"મેં ગયા વર્ષે જ આ નોકરી છોડવાનું વિચાર્યું હતું.",
+"જો વરસાદ બંધ થશે તો આપણે બગીચામાં જઈશું.",
+"તમારી વાત સાચી છે, પણ મને હજી થોડો સમય જોઈએ છે.",
+"મારે ઘરના બધા કામ પૂરા કરીને પછી જ બહાર જવાનું છે.",
+"એ વ્યક્તિ હંમેશાં બધાની મદદ કરવા તૈયાર રહે છે."
+],
+"B2": [
+"જો સરકાર શિક્ષણ પર વધારે ધ્યાન આપે તો સમાજનો વિકાસ ઝડપથી થઈ શકે.",
+"મને લાગે છે કે આપણે પરિસ્થિતિને સમજ્યા વિના કોઈ નિર્ણય લેવો ન જોઈએ.",
+"જો મેં એ વાત વહેલી જાણી હોત તો હું આટલી મુશ્કેલીમાં ન પડત.",
+"પરિવારના સભ્યો વચ્ચે સારો સંવાદ હોય તો ઘણા પ્રશ્નો આપમેળે ઉકેલાઈ જાય છે.",
+"ઓફિસમાં કામનું દબાણ વધી ગયું હોવાથી મને આરામ માટે સમય ઓછો મળે છે.",
+"આજકાલ લોકો સ્વાસ્થ્ય પ્રત્યે વધુ જાગૃત થયા છે, જે ખૂબ સારી વાત છે.",
+"તમે જો થોડી ધીરજ રાખશો તો પરિણામ તમારી અપેક્ષા કરતાં વધુ સારું આવશે.",
+"ટેકનોલોજીના ઉપયોગથી કામ સરળ બન્યું છે, પણ તેની આદત પણ વધી ગઈ છે.",
+"મારા મતે દરેક વિદ્યાર્થીએ પોતાની રુચિ પ્રમાણે વિષય પસંદ કરવાની સ્વતંત્રતા મળવી જોઈએ.",
+"જે રીતે તમે આ સમસ્યાને સંભાળી, તે જોઈને મને તમારા પર ખૂબ ગર્વ થયો."
+]
+},
+"mr": {
+"A1": [
+"नमस्कार, तुम्ही कसे आहात?",
+"मी आता घरी जात आहे.",
+"मला चहा आवडतो.",
+"आज हवामान छान आहे.",
+"तुमचे नाव काय आहे?",
+"मला भूक लागली आहे.",
+"ही बस कुठे जाते?",
+"मी मराठी शिकत आहे.",
+"आपण उद्या भेटू.",
+"माझे घर जवळ आहे."
+],
+"A2": [
+"काल मी बाजारात जाऊन भाजी आणली.",
+"तुम्ही दुपारी जेवण केले का?",
+"मला पुढच्या आठवड्यात सुट्टी मिळणार आहे.",
+"हा रस्ता खूप गर्दीचा असतो नेहमी.",
+"मी रोज सकाळी लवकर उठतो.",
+"आपण संध्याकाळी चित्रपट पाहायला जाऊया का?",
+"माझ्या बहिणीला गाणी गायला खूप आवडते.",
+"पावसामुळे आम्ही घरातच थांबलो होतो.",
+"तुम्ही मला या पत्त्यावर जायचा मार्ग सांगाल का?",
+"गाडी दुरुस्त करायला दोन दिवस लागतील."
+],
+"B1": [
+"जर वेळ मिळाला तर मी नक्की तुमच्याबरोबर प्रवासाला येईन.",
+"मला वाटते की शहरातील वाहतूक आता आधीपेक्षा जास्त वाईट झाली आहे.",
+"परीक्षेसाठी मी गेले तीन महिने रोज अभ्यास करत आहे.",
+"तुम्ही सांगितलेली कल्पना चांगली आहे, पण खर्च जास्त होईल.",
+"घरातील सर्व कामे झाल्यावरच मी थोडा वेळ विश्रांती घेतो.",
+"मला असे वाटते की मुलांनी मैदानात जास्त खेळले पाहिजे.",
+"ऑफिसमधून निघायला उशीर झाल्यामुळे मी बैठक चुकवली.",
+"जर पाऊस थांबला नाही तर आपण सहलीची तारीख बदलू.",
+"आजीने बनवलेल्या पदार्थाची चव मला अजूनही आठवते.",
+"तुम्ही नवीन नोकरीबद्दल काय विचार करत आहात?"
+],
+"B2": [
+"सरकारने जाहीर केलेल्या नवीन धोरणामुळे लहान व्यापाऱ्यांना अडचणी येऊ शकतात असे मला वाटते.",
+"एवढ्या कमी पगारात घराचे भाडे आणि इतर खर्च भागवणे खरोखर कठीण झाले आहे.",
+"तुम्ही म्हणता तसे असले तरी निर्णय घेण्यापूर्वी सर्व बाजूंचा नीट विचार करायला हवा.",
+"गेल्या काही वर्षांत शहरांचा झपाट्याने विस्तार झाल्याने पर्यावरणावर मोठा परिणाम दिसत आहे.",
+"मी तुमच्या मताशी पूर्णपणे सहमत नाही, कारण त्याचे दीर्घकालीन परिणाम गंभीर असू शकतात.",
+"आपल्याला प्रकल्पाची अंतिम मुदत पाळायची असेल तर आजपासूनच नियोजन सुरू करावे लागेल.",
+"कामाचा ताण वाढल्यामुळे अनेक लोक आरोग्याकडे दुर्लक्ष करतात, हे दुःखद आहे.",
+"जरी सुरुवातीला अवघड वाटले तरी सरावाने भाषा बोलणे नक्कीच सोपे होते.",
+"त्यांनी आपली चूक मान्य केली असती तर हा वाद इतका वाढला नसता.",
+"शिक्षणाचे खरे मूल्य पदवीमध्ये नसून विचार करण्याच्या क्षमतेत असते, असे मला वाटते."
+]
+},
+"ur": {
+"A1": [
+"السلام علیکم، آپ کیسے ہیں؟",
+"میرا نام احمد ہے۔",
+"میں چائے پیتا ہوں۔",
+"آج موسم بہت اچھا ہے۔",
+"یہ میری کتاب ہے۔",
+"مجھے پانی چاہیے۔",
+"وہ گھر جا رہی ہے۔",
+"آپ کا شکریہ، خدا حافظ۔",
+"ہم کل بازار جائیں گے۔",
+"کیا آپ اردو بولتے ہیں؟"
+],
+"A2": [
+"میں ہر صبح سات بجے اٹھتا ہوں۔",
+"کل ہم دوستوں کے ساتھ فلم دیکھنے گئے تھے۔",
+"مجھے کھانا پکانا بہت پسند ہے۔",
+"کیا آپ مجھے اسٹیشن کا راستہ بتا سکتے ہیں؟",
+"بارش کی وجہ سے ہم دیر سے پہنچے۔",
+"میری بہن اسکول میں انگریزی پڑھاتی ہے۔",
+"اگر وقت ملا تو میں آپ سے ملنے آؤں گا۔",
+"یہ ریستوران کھانا تو اچھا بناتا ہے لیکن مہنگا ہے۔",
+"میں نے ابھی تک ناشتہ نہیں کیا۔",
+"چلو، آج شام پارک میں چہل قدمی کرتے ہیں۔"
+],
+"B1": [
+"اگر آپ مدد کریں تو میرا کام جلدی ختم ہو سکتا ہے۔",
+"مجھے لگتا ہے کہ شہر کی ٹریفک دن بہ دن بڑھتی جا رہی ہے۔",
+"پچھلے سال ہم نے چھٹیاں پہاڑوں پر گزاریں اور بہت لطف آیا۔",
+"اگرچہ وہ تھکے ہوئے تھے، پھر بھی وہ تقریب میں شریک ہوئے۔",
+"میرا خیال ہے کہ ہمیں اس مسئلے پر دوبارہ غور کرنا چاہیے۔",
+"جب میں یونیورسٹی میں تھا تو روزانہ لائبریری جاتا تھا۔",
+"آپ کو فیصلہ کرنے سے پہلے تمام پہلوؤں کو دیکھنا چاہیے۔",
+"ملازمت کے لیے انٹرویو کی تیاری کرنا مشکل کام ہے۔",
+"میرے خیال میں اس نئے قانون سے عام لوگوں کو فائدہ ہوگا۔",
+"ہم نے سوچا تھا کہ بارش رکے گی تو باہر نکلیں گے۔"
+],
+"B2": [
+"اگر حکومت تعلیم پر زیادہ توجہ دیتی تو آج صورتحال مختلف ہوتی۔",
+"ان تمام دلائل کے باوجود میں اس فیصلے سے پوری طرح متفق نہیں ہوں۔",
+"کاروبار شروع کرنے کے لیے سرمائے سے زیادہ صبر اور منصوبہ بندی درکار ہوتی ہے۔",
+"وہ اکثر کہتا ہے کہ اصل کامیابی وہ ہے جو محنت کے ذریعے حاصل ہو۔",
+"سوشل میڈیا نے لوگوں کی رائے بنانے کے طریقے کو کافی حد تک بدل دیا ہے۔",
+"اس مسئلے کا حل تلاش کرنے کے لیے ہمیں مختلف طبقات کی رائے لینی ہوگی۔",
+"اگر موسم خراب نہ ہوتا تو ہم پہاڑی علاقے کی سیر کو ضرور جاتے۔",
+"ماحولیاتی تبدیلی کے اثرات اب ہمارے روزمرہ زندگی میں واضح طور پر محسوس ہونے لگے ہیں۔",
+"میں سمجھتا ہوں کہ کسی بھی بات پر رائے دینے سے پہلے اسے پوری طرح سمجھنا ضروری ہے۔",
+"اگرچہ مشکلات بہت تھیں، لیکن ٹیم نے ہمت نہیں ہاری اور منزل تک پہنچ گئی۔"
+]
+},
+"te": {
+"A1": [
+"నమస్కారం, మీరు ఎలా ఉన్నారు?",
+"నా పేరు రవి, నేను విద్యార్థిని.",
+"ఈ రోజు వాతావరణం చాలా బాగుంది.",
+"నాకు టీ అంటే ఇష్టం.",
+"మీరు నీళ్లు తాగుతారా?",
+"ఇది నా ఇల్లు, అక్కడ మా బడి ఉంది.",
+"నేను ఇప్పుడు ఇంటికి వెళ్తున్నాను.",
+"మా అమ్మ వంట బాగా చేస్తుంది.",
+"దయచేసి ఆ పుస్తకం ఇవ్వండి.",
+"రేపు మనం కలుద్దామా?"
+],
+"A2": [
+"నిన్న సాయంత్రం నేను మార్కెట్కు వెళ్లి కూరగాయలు కొన్నాను.",
+"నాకు ఉదయం త్వరగా లేవడం కష్టంగా ఉంటుంది.",
+"మేము వచ్చే వారం కొత్త ఇంటికి మారాలని అనుకుంటున్నాం.",
+"ఈ బస్సు ఎక్కడికి వెళ్తుందో నాకు తెలియదు.",
+"మీరు ఇంతకుముందు హైదరాబాద్ వెళ్ళారా?",
+"వర్షం పడుతుందని అనుకుంటున్నాను, గొడుగు తీసుకుందాం.",
+"నా స్నేహితురాలు నాకు ఫోన్ చేసి సినిమాకు రమ్మని అడిగింది.",
+"మీరు చెప్పిన దారిలో వెళ్తే త్వరగా చేరుకోవచ్చు.",
+"ఈ పని పూర్తి చేయడానికి ఇంకో గంట పడుతుంది.",
+"నేను రోజూ యోగా చేస్తే మనసు ప్రశాంతంగా ఉంటుంది."
+],
+"B1": [
+"ఉద్యోగంలో కొత్త బాధ్యతలు వచ్చినప్పటి నుంచి నాకు సమయం దొరకడం లేదు.",
+"ప్రభుత్వం ఈ కొత్త పథకాన్ని ఎంత వరకు సమర్థంగా అమలు చేస్తుందో చూడాలి.",
+"మీరు చెప్పినట్లు చేస్తే ఖర్చు తగ్గుతుందని నాకు కూడా అనిపిస్తోంది.",
+"పిల్లలు ఎక్కువ సమయం మొబైల్ ఫోన్లతో గడపడం ఆందోళన కలిగిస్తోంది.",
+"అనుకున్న సమయానికి ప్రాజెక్ట్ పూర్తవ్వకపోతే మనం కొత్త ప్రణాళిక వేయాలి.",
+"మా ఊరిలో చెరువు చుట్టూ ఉన్న చెట్లు ఇప్పుడు చాలా వరకు తగ్గిపోయాయి.",
+"పరీక్షలకు బాగా సిద్ధమవ్వాలంటే ప్రతి రోజూ కొంత సమయం కేటాయించాలి.",
+"మీ అభిప్రాయం నాకు నచ్చింది, కానీ ఇంకొంచెం ఆలోచించాల్సి ఉంటుంది.",
+"ఇంత దూరం ప్రయాణం చేసినా ఆ ఊరి ప్రజల ఆతిథ్యం మర్చిపోలేనిది.",
+"డబ్బును జాగ్రత్తగా ఖర్చు చేయడం నేర్చుకుంటే భవిష్యత్తులో ఇబ్బంది ఉండదు."
+],
+"B2": [
+"ఆర్థిక ఒత్తిడి పెరిగిన ఈ కాలంలో కుటుంబ సభ్యులు ఒకరికొకరు మద్దతుగా నిలబడటం చాలా ముఖ్యం.",
+"నగరాల్లో ట్రాఫిక్ సమస్యను పరిష్కరించాలంటే ప్రజా రవాణాను మెరుగుపరచడం అనివార్యంగా కనిపిస్తోంది.",
+"ఆన్‌లైన్ తరగతులు సౌకర్యంగా ఉన్నప్పటికీ విద్యార్థులు ఉపాధ్యాయులతో నేరుగా మాట్లాడే అవకాశం కోల్పోతున్నారు.",
+"ఇంత తక్కువ సమయంలో ఈ లక్ష్యాన్ని చేరుకోవడం సాధ్యమేనా అన్నది ఇప్పుడు అందరి మనసులో ఉన్న ప్రశ్న.",
+"పర్యావరణాన్ని కాపాడాలనే ఉద్దేశంతో చాలామంది ప్లాస్టిక్ వాడకాన్ని తగ్గించడానికి ప్రయత్నిస్తున్నారు.",
+"నిర్ణయం తీసుకునే ముందు అన్ని కోణాలను పరిశీలించకపోతే తరువాత పశ్చాత్తాపపడాల్సి వస్తుంది.",
+"మా తాత తరచూ చెప్పే మాటలు ఇప్పుడు అర్థమవుతున్నాయి, అప్పట్లో నేను వాటిని పట్టించుకోలేదు.",
+"సాంకేతికత ఎంత వేగంగా మారుతున్నా మానవ సంబంధాల విలువ ఎప్పటికీ తగ్గదని నేను నమ్ముతాను.",
+"ఉద్యోగం, కుటుంబం రెండింటినీ సమతుల్యం చేయడం అంత సులభం కాదు, కానీ అసాధ్యం కూడా కాదు.",
+"అతను ఎంత ప్రయత్నించినా ఫలితం ఆశించినట్లు రాకపోవడంతో కొంత నిరాశకు లోనయ్యాడు."
+]
+},
+"ar-sa": {
+"A1": [
+"مرحباً، كيف حالك اليوم؟",
+"أنا من الرياض، وأنت من أين؟",
+"أحب القهوة العربية كثيراً في الصباح.",
+"هذا بيتي، وهذه سيارتي الجديدة.",
+"أنا أعمل في مستشفى قريب من البيت.",
+"عندي أخ وأختان يسكنون في جدة.",
+"الجو حار جداً اليوم، أليس كذلك؟",
+"أريد كوب ماء بارد من فضلك.",
+"نذهب إلى السوق بعد صلاة العصر.",
+"هل تتكلم الإنجليزية أم العربية؟"
+],
+"A2": [
+"كنت أدرس الهندسة في الجامعة قبل سنتين تقريباً.",
+"إذا أمطرت غداً، سنبقى في البيت ونشاهد فيلماً.",
+"أفضل أن أتمشى في الكورنيش مع أصدقائي عصراً.",
+"لا أستطيع الحضور إلى الاجتماع لأن عندي موعد طبيب.",
+"الطعام في هذا المطعم لذيذ، لكن الخدمة بطيئة قليلاً.",
+"ممكن تساعدني في حجز تذكرة الطيران إلى دبي؟",
+"تعلمت الطبخ من والدتي، وأصبح أكلها مفضلاً عندي.",
+"بدأت أمارس الرياضة كل يوم منذ الشهر الماضي.",
+"يجب أن نخرج مبكراً حتى لا نتأخر على الفيلم.",
+"أتمنى أن أسافر إلى أوروبا في الصيف القادم."
+],
+"B1": [
+"رأيي أن العمل عن بعد يوفر وقتاً كبيراً، لكنه يحتاج إلى انضباط.",
+"لو كنت أعرف أن الطريق مزدحم، لخرجت قبل ذلك بساعة.",
+"من المهم أن نحافظ على البيئة ونقلل استخدام البلاستيك في حياتنا.",
+"على الرغم من التعب، قررت أن أكمل المشروع حتى النهاية.",
+"أعتقد أن التعليم الجيد يبدأ من البيت قبل المدرسة.",
+"كلما زادت ساعات النوم، شعرت بنشاط أكبر خلال النهار.",
+"هل سبق لك أن زرت المتحف الوطني في العاصمة؟",
+"بعد أن انتهيت من الدراسة، بدأت أبحث عن وظيفة مناسبة.",
+"يبدو أن الأسعار ارتفعت كثيراً في الأسواق هذا العام.",
+"لولا المطر الغزير، لكنا قد وصلنا إلى المزرعة في الوقت المحدد."
+],
+"B2": [
+"كان من المفترض أن تُنجز المهمة قبل نهاية الأسبوع، لكن الظروف حالت دون ذلك.",
+"لا شك أن التوازن بين العمل والحياة الأسرية يتطلب مرونة وصبراً كبيرين.",
+"لو أُتيحت لي فرصة أخرى، لاخترت التخصص في الطب بدلاً من الهندسة.",
+"يرى البعض أن الاعتماد الكامل على التكنولوجيا قد يُضعف مهارات التفكير لدى الشباب.",
+"بالرغم من اختلاف وجهات النظر، استطعنا في النهاية التوصل إلى حل يرضي الجميع.",
+"ما كان ليحدث هذا التغيير لولا الجهود المتواصلة التي بذلها فريق العمل.",
+"أصبحت المدن الكبرى تواجه تحديات كبيرة تتعلق بالمواصلات والإسكان والتلوث.",
+"إن لم تتوفر الموارد اللازمة، فسيكون من الصعب تنفيذ الخطة كما هي مخطط لها.",
+"يتوقف نجاح المشروع على مدى قدرتنا على التنسيق والتواصل المستمر بين الأقسام.",
+"كلما فكرت في الموضوع أكثر، تبين لي أن الحل الأبسط هو الأنسب."
+]
+},
+"ar-eg": {
+"A1": [
+"أنا اسمي أحمد وأنا من القاهرة.",
+"صباح الخير، عامل إيه النهارده؟",
+"أنا بحب الشاي بالنعناع أوي.",
+"فين الحمام من فضلك؟",
+"إحنا رايحين السوق بعد الضهر.",
+"ده بيتي وده أخويا الصغير.",
+"المطعم ده قريب من البيت.",
+"أنا مش فاهم، ممكن تعيد تاني؟",
+"بكام الكيلو ده النهارده؟",
+"تصبح على خير يا ماما."
+],
+"A2": [
+"لو مفيش مواصلات، هاخد تاكسي عشان أوصل بدري.",
+"أنا كنت عايز أتصل بيك امبارح بس الشبكة كانت وحشة.",
+"الجو النهارده حر جامد، فمش عايز أخرج من البيت.",
+"ممكن تقولي إزاي أروح لمحطة الأوتوبيس من هنا؟",
+"صاحبي اشتغل في شركة كبيرة من سنتين تقريباً.",
+"بعد ما أخلص الشغل، هروح أتمشى على الكورنيش.",
+"الأكل اللي عملتيه كان حلو أوي، تسلم إيدك.",
+"أنا هنزل السوق عشان أشتري خضار وفاكهة للأسبوع.",
+"لازم أذاكر كويس عشان الامتحان بعد بكره."
+],
+"B1": [
+"لو الجو هيفضل كده، الأحسن نأجل الرحلة لوقت تاني بدل ما نتعب في الطريق.",
+"أنا فاكر إن المدرسة اللي كنا بنروحها كانت قريبة من الميدان الكبير.",
+"بصراحة الشغل الجديد مرهق بس بيدّيني خبرة كويسة وهكمل فيه.",
+"كان المفروض نكون وصلنا بدري، بس الزحمة كانت مش طبيعية النهارده.",
+"أنا مش متأكد إذا كانت الدكتورة هتقدر تيجي بكرة ولا لأ.",
+"ممكن تفكرني أبعت الفلوس لصاحب الشقة قبل آخر الشهر؟",
+"الناس هنا بتحب تتكلم وتضحك كتير، وده بيخلي الجو حلو.",
+"لو اتصلت بيا قبل ما تيجي، كنت هجهزلك حاجة تشربها.",
+"رغم إن الأسعار زادت، لسه في أماكن بتبيع أكل بيت بسعر معقول.",
+"أنا عايز أتعلم أعزف على العود، بس مش عارف أبدأ منين."
+],
+"B2": [
+"كان من الواضح إن القرار ده هيأثر على الفريق كله، فكان لازم نفكر فيه بهدوء قبل ما نعلنه.",
+"مع إن الظروف كانت صعبة، إلا إنه قدر يحافظ على شغله ويطور مهاراته بشكل ملحوظ.",
+"لو كنت مكانك، كنت هراجع الميزانية تاني عشان نتأكد إن مفيش مصاريف زيادة مش محتاجينها.",
+"الفكرة إن الناس تتعلم لغة جديدة من خلال المسلسلات والأغاني، دي طريقة ممتعة بس محتاجة انضباط.",
+"أنا مش مقتنع إن الحل الأسهل هو الأفضل دايماً، لأن النتايج أحياناً بتظهر بعد وقت طويل.",
+"بعد النقاش الطويل اللي حصل في الاجتماع، اتفقنا على خطة تقلل التكلفة من غير ما نقلل الجودة.",
+"لما بفكر في المستقبل بتاعي، بحس إن لازم أحدد أولويات واضحة وأمشي عليها بجد.",
+"المشكلة مش في الفكرة نفسها، المشكلة في التنفيذ اللي بيتأجل كل مرة لأسباب مش مقنعة.",
+"لو الحكومة اتخذت إجراءات أوضح للمرور، الزحمة ممكن تقل بشكل كبير في الشوارع الرئيسية.",
+"كل ما أفتكر الرحلة اللي عملناها في الصعيد، بحس إنها كانت من أحسن التجارب اللي عشتها."
+]
+},
+"fa": {
+"A1": [
+"سلام، حال شما چطوره؟",
+"من امروز خیلی خسته‌ام.",
+"ببخشید، دستشویی کجاست؟",
+"من یک چای می‌خواهم، لطفاً.",
+"امروز هوا خیلی گرم است.",
+"فردا با دوستم به پارک می‌روم.",
+"این کتاب را دوست دارم.",
+"شما اهل کجا هستید؟",
+"من هر روز صبح قهوه می‌خورم.",
+"خداحافظ، فردا می‌بینمت."
+],
+"A2": [
+"دیروز به بازار رفتم و میوه‌های تازه خریدم.",
+"اگر وقت داشته باشی، با هم فیلم ببینیم.",
+"من از کار کردن در شب خوشم نمی‌آید.",
+"این رستوران غذای خوبی دارد، اما خیلی شلوغ است.",
+"باید زودتر بخوابم چون فردا کلاس دارم.",
+"آیا می‌توانی این نامه را برای من پست کنی؟",
+"هفته پیش سفر کوتاهی به شمال داشتم.",
+"به نظر من، ورزش کردن برای سلامتی مهم است.",
+"وقتی باران می‌آید، ترجیح می‌دهم در خانه بمانم.",
+"برای رسیدن به سر کار، از مترو استفاده می‌کنم."
+],
+"B1": [
+"اگر زودتر تصمیم می‌گرفتیم، الان کار تمام شده بود.",
+"با وجود اینکه خسته بودم، به مهمانی رفتم و خیلی خوش گذشت.",
+"به نظر من، یادگیری زبان با سفر کردن خیلی راحت‌تر می‌شود.",
+"قرار بود امروز پروژه را تحویل بدهم، ولی وقت کافی نداشتم.",
+"هرچه بیشتر تمرین کنی، تلفظت بهتر خواهد شد.",
+"اگر بلیط قطار پیدا نشود، مجبوریم با اتوبوس برویم.",
+"من فکر می‌کنم بهتر است قبل از خرید، نظرات دیگران را بخوانیم.",
+"چند وقت است که می‌خواهم کلاس نقاشی شرکت کنم، اما هنوز شروع نکرده‌ام.",
+"به محض اینکه به خانه رسیدم، به مادرم زنگ زدم.",
+"با این که قیمت‌ها بالا رفته، هنوز هم از این مغازه خرید می‌کنیم."
+],
+"B2": [
+"با توجه به شرایط فعلی بازار، به نظر می‌رسد که بهتر است سرمایه‌گذاری را تا ماه آینده به تعویق بیندازیم.",
+"اگر آن موقع تصمیم درستی می‌گرفتم، امروز وضعیت شغلی‌ام این‌قدر نامطمئن نبود.",
+"هرچند که طرح اولیه جذاب بود، اجرای آن در عمل با مشکلات زیادی روبه‌رو خواهد شد.",
+"از نظر من، مهم‌ترین عامل موفقیت در هر تیمی، اعتماد متقابل میان اعضاست.",
+"با این‌که می‌دانستم نتیجه مطلوب نخواهد بود، ترجیح دادم تجربه‌اش را امتحان کنم.",
+"اگر مدیر جلسه را زودتر برگزار می‌کرد، بسیاری از سوءتفاهم‌ها پیش نمی‌آمد.",
+"به نظرم بهتر است پیش از اعلام نهایی، نظر همه اعضای خانواده را جویا شویم.",
+"با وجود تمام تلاشی که کردیم، هنوز نتوانسته‌ایم مشکل اینترنت منزل را به‌طور کامل حل کنیم.",
+"اگر این پیشنهاد به نتیجه برسد، احتمالاً مجبور می‌شویم برنامه سفرمان را کاملاً تغییر دهیم.",
+"آن‌قدر درباره این موضوع فکر کرده‌ام که دیگر نمی‌دانم کدام گزینه واقعاً به صرفه است."
+]
+},
+"tr": {
+"A1": [
+"Merhaba, nasılsın bugün?",
+"Ben çok iyiyim, teşekkür ederim.",
+"Bu benim kardeşim.",
+"Kahvaltıda peynir ve ekmek yiyorum.",
+"Okula otobüsle gidiyorum.",
+"Bu kitap çok güzel.",
+"Çay istiyor musun?",
+"Evim burada, çok yakın.",
+"Yarın hava güneşli olacak.",
+"Lütfen bana su verir misin?"
+],
+"A2": [
+"Dün akşam arkadaşlarımla sinemaya gittik.",
+"Hafta sonu planın var mı?",
+"Bu sabah işe geç kaldığım için çok üzgünüm.",
+"Türkçeyi öğrenmek bana her gün biraz zor geliyor.",
+"Eğer vakit olursa seninle pazara gelebilirim.",
+"Bana en sevdiğin yemeği anlatır mısın?",
+"Otobüs durağı biraz uzakta, yürüyerek gidelim.",
+"Geçen yaz ailemle Antalya'ya tatile gittik.",
+"Bu telefonu almadan önce birkaç yoruma baktım.",
+"Bence akşam yemeğini dışarıda yemek daha keyifli."
+],
+"B1": [
+"Keşke daha erken yatıp sabah daha dinç uyanabilseydim.",
+"Projeyi zamanında bitirmek için bu hafta fazla çalışmak zorunda kaldım.",
+"Bence şehir hayatı güzel ama insanın huzur bulabileceği bir yer de lazım.",
+"Eğer yağmur yağmazsa yarın piknik yapmayı düşünüyoruz.",
+"Bu konuyla ilgili fikrini değiştirmene neden olan şey neydi?",
+"Müşteri hizmetlerini arayıp faturamdaki hatayı düzeltmeye çalıştım.",
+"Yeni işe başladığımdan beri kendimi biraz yorgun hissediyorum.",
+"Ailemle her yıl bayramda bir araya gelmek bizim için çok önemli.",
+"Bu kadar pahalı bir restoranda yemek yemeyi pek doğru bulmuyorum.",
+"Sence bu sorunu çözmek için en iyi yol ne olabilir?"
+],
+"B2": [
+"Teknolojinin hayatımızı bu kadar değiştirmesi bazen beni hem heyecanlandırıyor hem de endişelendiriyor.",
+"Yönetim kararını açıklamadan önce çalışanların görüşlerini alması gerektiğini düşünüyorum.",
+"Eğer bu proje onaylanmasaydı, ekibin motivasyonunun ciddi biçimde düşeceğinden endişeleniyorum.",
+"Yıllardır aynı işte çalışmama rağmen yeni bir alana geçmek için cesaret bulamadım.",
+"Çevre bilincinin artması, şehirlerin ulaşım politikalarını da kökten değiştirmeye başlamış durumda.",
+"Bence bu tartışmanın asıl sorunu, herkesin kendi haklı olduğuna inanmasından kaynaklanıyor.",
+"Sınavdan önce bu kadar stres yaşamasaydın belki konuları daha sakin bir şekilde tekrar edebilirdin.",
+"Her ne kadar zor olsa da kendi ayaklarının üzerinde durmayı öğrenmek insanı gerçekten olgunlaştırıyor.",
+"Şirketin yeni stratejisi, uzun vadede kârlılığı artırabilir ama kısa vadede ciddi maliyetler getirecek gibi görünüyor.",
+"Bu filmin sonunu beğenmedim, çünkü karakterlerin gelişimi bana yeterince inandırıcı gelmedi."
+]
+},
+"he": {
+"A1": [
+"שלום, מה שלומך היום?",
+"אני אוהב לשתות קפה בבוקר.",
+"הספר הזה מעניין מאוד.",
+"אני הולך לעבודה באוטובוס.",
+"תודה רבה על העזרה שלך.",
+"היום יש שמש בחוץ.",
+"אני גר בתל אביב עם החברה שלי.",
+"בבקשה תגיד לי איפה השירותים.",
+"אני לא מבין, אפשר לחזור על זה?",
+"הילדים אוכלים ארוחת צהריים בבית ספר."
+],
+"A2": [
+"אתמול הלכתי לסופר לקנות ירקות ופירות טריים.",
+"אני מתכנן לנסוע לים בסוף השבוע הבא.",
+"למה לא באת לפגישה שקבענו אתמול בערב?",
+"כשהייתי קטן, תמיד שיחקתי כדורגל בחצר.",
+"אני חושב שהמסעדה הזאת יקרה מדי בשבילנו.",
+"אם יהיה גשם מחר, נישאר בבית ונראה סרט.",
+"הרכבת אִחרה היום בגלל עבודות תחזוקה בתחנה.",
+"אני צריך ללמוד יותר כדי לעבור את המבחן.",
+"אפשר לשאול אותך משהו על הדירה שאתה משכיר?",
+"בפעם הבאה כדאי שנזמין מונית כדי לחסוך זמן."
+],
+"B1": [
+"למרות שהעבודה הייתה קשה, אני מרוצה מההישגים שהשגנו השנה.",
+"לדעתי, המדינה צריכה להשקיע יותר בתחבורה ציבורית איכותית.",
+"אילו הייתי יודע שהפגישה תתבטל, הייתי נשאר במיטה עוד שעה.",
+"הוא תמיד אומר שהוא יתחיל לעשות ספורט, אבל אף פעם לא עושה את זה.",
+"אחרי שסיימתי את הלימודים, החלטתי לחפש עבודה בתחום אחר לגמרי.",
+"כדאי לך לחשוב פעמיים לפני שאתה קונה מכונית חדשה בהלוואה.",
+"המורה הסבירה את החומר בצורה כל כך ברורה שהכול נראה פשוט.",
+"אני לא בטוח שזו הדרך הנכונה, אבל אני מוכן לנסות ולראות מה קורה.",
+"לפני שנצא לטיול, צריך לוודא שיש לנו מספיק מים ואוכל לדרך.",
+"הבעיה היא שאנשים לא מוכנים להקשיב לדעות של מי שחושב אחרת."
+],
+"B2": [
+"למרות הלחץ המתמשך בעבודה, היא הצליחה לשמור על איזון בין החיים המקצועיים לאישיים.",
+"אם הממשלה תחליט להפחית את המסים, הכלכלה עשויה להתאושש מהר יותר משציפינו.",
+"לדעתי, הדיון הציבורי על הנושא הזה התמקד בשאלות הלא נכונות ופספס את העיקר.",
+"היה אפשר להימנע מהטעות הזאת לו היינו בודקים את הנתונים לפני שקיבלנו את ההחלטה.",
+"כשאני חושב על זה לעומק, אני מבין למה הוא התנגד לתוכנית מלכתחילה.",
+"ככל שהטכנולוגיה מתקדמת, קשה יותר לדעת מה אמיתי ומה מזויף באינטרנט.",
+"הסיבה שהם איחרו היא שהכביש נסגר בגלל תאונה חמורה שקרתה בבוקר.",
+"לא הייתי מצפה שהספר הזה יהיה כל כך מורכב, אבל הוא שינה את הדרך שבה אני רואה דברים.",
+"מבחינתי, החשוב ביותר הוא שהילדים ירגישו בטוחים ושיהיו להם הזדמנויות שוות.",
+"אחרי כל מה שעברנו השנה, אני מרגיש שהגיע הזמן לעצור רגע ולהסתכל על מה שבנינו."
+]
+},
+"sw-ke": {
+"A1": [
+"Habari yako leo?",
+"Jina langu ni Amina.",
+"Nina njaa sana sasa.",
+"Tunaenda sokoni kesho asubuhi.",
+"Chai hii ni tamu sana.",
+"Mimi ninapenda kusoma vitabu.",
+"Wewe unaishi wapi?",
+"Leo hali ya hewa ni nzuri.",
+"Tafadhali nipe maji kidogo.",
+"Ninaenda nyumbani sasa hivi."
+],
+"A2": [
+"Jana nilienda kwenye soko kubwa la Kariakoo.",
+"Ningependa kujifunza kupika vyakula vya pwani.",
+"Watoto wamecheza mpira uwanjani tangu alasiri.",
+"Kama mvua itanyesha, tutabaki nyumbani siku nzima.",
+"Sijui kwa nini basi limechelewa tena leo.",
+"Tulipofika hotelini, tulikuta chumba kimesafishwa vizuri.",
+"Unaweza kunisaidia kubeba mizigo hii kidogo?",
+"Mama yangu anapenda kusikiliza taarab kila jioni.",
+"Nitakupigia simu baada ya kumaliza kazi yangu.",
+"Wiki iliyopita tulitembelea shamba la babu huko Kisii."
+],
+"B1": [
+"Ingawa bei za vyakula zimepanda, watu wengi bado wanategemea masoko ya mtaani.",
+"Kama ungekuwa umeniambia mapema, ningeweza kupanga safari vizuri zaidi.",
+"Serikali inasema itaboresha barabara za vijijini ili wakulima wafikishe mazao sokoni haraka.",
+"Mimi naamini kwamba elimu bora ndiyo msingi wa maendeleo ya kweli.",
+"Nilijaribu kumpigia simu lakini simu yake ilikuwa imezimwa tangu jana usiku.",
+"Wakati wa mvua kubwa, mitaa mingi ya Nairobi hujaa maji na magari hukwama.",
+"Kwa maoni yangu, wanafunzi wanapaswa kufanya mazoezi ya kuzungumza Kiingereza mara nyingi zaidi.",
+"Ukitaka kufika mapema, ondoka nyumbani kabla ya saa mbili asubuhi.",
+"Ingekuwa vyema kama tungepanga mkutano huu wiki ijayo badala ya leo.",
+"Licha ya changamoto nyingi, vijana wengi wamejiajiri kupitia biashara ndogo ndogo."
+],
+"B2": [
+"Ingawa uchumi umeyumba kwa miaka kadhaa, sekta ya teknolojia imeendelea kuvutia wawekezaji wengi kutoka nje ya nchi.",
+"Endapo serikali ingewekeza zaidi katika mifumo ya usafiri wa umma, msongamano wa magari mjini ungepungua kwa kiasi kikubwa.",
+"Sijawahi kuona mabadiliko ya tabianchi yakiathiri maisha ya wakulima kwa kiwango hiki, hasa katika maeneo kame.",
+"Kwa mtazamo wangu, tatizo si ukosefu wa rasilimali bali ni usimamizi mbovu wa fedha za umma na ukosefu wa uwajibikaji.",
+"Ingawa wazazi wengi wanataka watoto wao wasome sayansi, mimi nadhani sanaa pia ina nafasi muhimu katika jamii.",
+"Mradi huo ungekamilika mapema kama wahandisi wangepewa vifaa vya kutosha na muda wa kutosha wa kufanya kazi.",
+"Tunapozungumzia haki za wanawake, ni muhimu kusikiliza sauti zao wenyewe badala ya kuwazungumzia kwa niaba yao.",
+"Licha ya kwamba nilikuwa nimechoka sana baada ya safari ndefu, nilisisitiza tuendelee na mjadala kuhusu bajeti hiyo.",
+"Kadiri jamii inavyozidi kuwa na watu wenye elimu ya juu, ndivyo inavyopaswa kuwa na mijadala yenye hoja zilizopimwa kwa makini.",
+"Sioni sababu ya kuendelea kuahirisha uamuzi huu, kwani gharama za kusubiri zinaendelea kuongezeka kila wiki."
+]
+},
+"de": {
+"A1": [
+"Guten Morgen, wie geht es dir heute?",
+"Ich trinke jeden Morgen einen Kaffee.",
+"Wo ist der Bahnhof, bitte?",
+"Das Wetter ist heute sehr schön.",
+"Ich wohne in einer kleinen Stadt.",
+"Kannst du mir bitte helfen?",
+"Wir essen gleich zusammen Abendbrot.",
+"Mein Bruder spielt gern Fußball.",
+"Entschuldigung, ich verstehe das nicht.",
+"Ich habe heute keine Zeit."
+],
+"A2": [
+"Gestern bin ich mit meiner Freundin ins Kino gegangen.",
+"Könntest du mir bitte die Speisekarte geben?",
+"Am Wochenende möchte ich endlich wandern gehen.",
+"Ich muss morgen früh aufstehen, weil ich einen Termin habe.",
+"Der Zug hatte heute leider zehn Minuten Verspätung.",
+"Wenn es regnet, bleibe ich lieber zu Hause.",
+"Mir gefällt die neue Wohnung viel besser als die alte.",
+"Hast du schon gewusst, dass das Museum am Montag geschlossen ist?",
+"Ich fahre im Sommer mit dem Fahrrad an den See.",
+"Sie hat mir erzählt, dass sie bald umzieht."
+],
+"B1": [
+"Ich finde, man sollte im Alltag mehr auf die Umwelt achten.",
+"Obwohl ich müde war, habe ich den Film bis zum Ende gesehen.",
+"Wenn du Lust hast, können wir nächste Woche zusammen kochen.",
+"Die Arbeit macht mir Spaß, aber der Weg dorthin ist sehr anstrengend.",
+"Ich hätte gern gewusst, warum der Termin kurzfristig verschoben wurde.",
+"Seit ich regelmäßig Sport treibe, fühle ich mich deutlich fitter.",
+"Es wäre schön, wenn wir uns am Wochenende einmal richtig erholen könnten.",
+"Meiner Meinung nach sind Smartphones für Kinder oft zu früh verfügbar.",
+"Man muss sich die Zeit gut einteilen, sonst wird alles stressig.",
+"Ich habe mich über das Geschenk so sehr gefreut, dass ich fast geweint habe."
+],
+"B2": [
+"Angesichts der steigenden Mieten fällt es vielen Familien zunehmend schwer, eine passende Wohnung zu finden.",
+"Hätte ich gewusst, wie aufwendig das Projekt wird, hätte ich mich deutlich früher darauf vorbereitet.",
+"Die Diskussion ist so festgefahren, dass ein Kompromiss kaum noch realistisch erscheint.",
+"Je länger ich darüber nachdenke, desto unsicherer werde ich, ob die Entscheidung richtig war.",
+"Ich bin der Ansicht, dass man Kritik sachlich äußern sollte, statt die Person anzugreifen.",
+"Sofern sich die Lage nicht verbessert, werden wir unsere Pläne für den Sommer grundlegend überdenken müssen.",
+"Es ist erstaunlich, wie stark die Erwartungen der Eltern die Berufswahl junger Leute beeinflussen können.",
+"Wären die Bahnverbindungen zuverlässiger, würden deutlich mehr Menschen auf das Auto verzichten.",
+"Du hast den Ernst der Situation offenbar unterschätzt, obwohl alle Beteiligten davor gewarnt hatten.",
+"Gerade weil das Thema so komplex ist, lohnt es sich, verschiedene Perspektiven ernsthaft abzuwägen."
+]
+},
+"sw-tz": {
+"A1": [
+"Habari yako leo?",
+"Jina langu ni Amina.",
+"Ninapenda chai ya asubuhi.",
+"Tunaenda sokoni kesho.",
+"Nina njaa sana sasa.",
+"Huyu ni rafiki yangu.",
+"Unaishi wapi?",
+"Maji haya ni baridi.",
+"Naomba kitabu hiki.",
+"Asante sana kwa msaada wako."
+],
+"A2": [
+"Jana nilikwenda kazini kwa basi kwa sababu mvua ilinyesha.",
+"Ningependa kujifunza kupika vyakula vya pwani.",
+"Ukienda Arusha, tutakutana kwenye mgahawa karibu na stendi.",
+"Mama yangu hupenda kusoma magazeti kila jioni.",
+"Tafadhali nisaidie kubeba mizigo hii hadi gari.",
+"Sijui kama wenzangu watakuja kwenye sherehe ya kesho.",
+"Kila asubuhi mimi huamka mapema kufanya mazoezi nje.",
+"Duka hili limefungwa leo, labda tutarudi wiki ijayo.",
+"Nilipomwona, alikuwa amevaa koti jekundu na kofia nyeusi.",
+"Shule yetu imepata walimu wapya wanaofundisha hisabati vizuri."
+],
+"B1": [
+"Ingawa bei ya nyumba imepanda, watu wengi bado wanataka kuishi mjini kwa ajili ya fursa za kazi.",
+"Kama ungeniambia mapema kuhusu mkutano, ningeweza kuandaa ripoti kwa wakati.",
+"Serikali inapaswa kuboresha barabara za vijijini ili wakulima wapeleke mazao sokoni kwa urahisi.",
+"Nimekuwa nikifikiria kubadilisha kazi, lakini sina uhakika kama ni wakati mwafaka.",
+"Wazazi wangu walinifundisha kwamba heshima ni muhimu kuliko utajiri wowote.",
+"Mradi huu ungekamilika mapema kama vifaa vingefika kwa wakati uliopangwa.",
+"Licha ya changamoto nyingi, wanafunzi wengi wamefaulu mitihani yao mwaka huu.",
+"Unadhani ni bora kusafiri kwa treni au kwa basi wakati wa msimu wa mvua?",
+"Tulipofika hotelini, tuligundua kwamba chumba chetu hakikuwa tayari bado.",
+"Watu wanapaswa kutunza mazingira kwa kupunguza matumizi ya mifuko ya plastiki."
+],
+"B2": [
+"Ingawa uchumi wa nchi umekua kwa kasi, pengo kati ya matajiri na maskini bado linahitaji suluhisho la kudumu na la haki.",
+"Kama mtu angeanza kujifunza lugha mapema, leo angekuwa na uwezo wa kuwasiliana vizuri na wageni wengi.",
+"Mabadiliko ya tabianchi yameathiri kilimo kiasi kwamba wakulima wengi wanalazimika kutafuta mbinu mpya za kuhifadhi maji.",
+"Nilipokuwa nikisubiri foleni ndefu asubuhi hii, nilifikiria jinsi miji yetu inavyohitaji mipango bora ya usafiri.",
+"Haijalishi tutakubaliana vipi, ni lazima tuheshimu maoni ya kila mwanachama wa kamati hii.",
+"Vijana wengi wanaona kwamba elimu peke yake haitoshi bila ujuzi wa vitendo unaoweza kutumika katika soko la ajira.",
+"Ungekuwa umetuambia mapema kuhusu mabadiliko ya ratiba, tungepanga safari yetu kwa njia tofauti kabisa.",
+"Ni vigumu kueleza hisia zangu kwa maneno, lakini naamini kwamba urafiki wa kweli hujengwa kwa uaminifu wa muda mrefu.",
+"Wakati wa sherehe za kitaifa, mji mzima hubadilika na kuwa mahali pa furaha, muziki, na kumbukumbu za kudumu.",
+"Kwa maoni yangu, mjadala huu ungefaa zaidi kama kila upande ungetoa ushahidi badala ya kushambuliana binafsi."
+]
+},
+"fr-fr": {
+"A1": [
+"Bonjour, comment ça va aujourd'hui ?",
+"Je m'appelle Julie et j'habite à Lyon.",
+"Je voudrais un café, s'il vous plaît.",
+"Il fait beau, on peut sortir dehors.",
+"Tu aimes le chocolat chaud le matin ?",
+"Où est la gare, s'il vous plaît ?",
+"J'ai faim, on mange à midi.",
+"Mon frère travaille dans un grand magasin.",
+"Nous allons au marché le samedi matin.",
+"Merci beaucoup, à bientôt !"
+],
+"A2": [
+"Hier, je suis allé au cinéma avec mes amis.",
+"Si tu veux, on peut se retrouver devant la mairie.",
+"Je n'ai pas le temps de faire les courses ce soir.",
+"Mon train est en retard depuis vingt minutes environ.",
+"Est-ce que tu as déjà goûté cette spécialité régionale ?",
+"Je pense qu'il va pleuvoir cet après-midi.",
+"Ma sœur vient de commencer un nouveau travail.",
+"Quand j'étais petit, je passais mes étés à la campagne.",
+"Tu peux m'expliquer comment fonctionne cette machine ?",
+"On devrait réserver une table avant d'arriver au restaurant."
+],
+"B1": [
+"Même si le trajet est long, je préfère prendre le train.",
+"J'aurais aimé venir à la fête, mais j'étais malade.",
+"Il faudrait que tu fasses attention à ton budget ce mois-ci.",
+"Bien qu'elle soit fatiguée, elle a tenu à finir le travail.",
+"À mon avis, les transports en commun devraient être gratuits le week-end.",
+"Si j'avais plus de temps, je apprendrais à jouer du piano.",
+"Ça dépend surtout de la météo et de l'humeur de chacun.",
+"Je me suis rendu compte que j'avais oublié mes clés.",
+"Il vaut mieux partir tôt pour éviter les embouteillages sur la route.",
+"Tu crois vraiment qu'il acceptera de nous aider demain ?"
+],
+"B2": [
+"Compte tenu de la situation, il est difficile de prendre une décision rapide.",
+"Je ne suis pas certain que cette réforme améliore réellement la vie des gens.",
+"Quoi qu'on en dise, le débat autour de l'environnement reste très animé.",
+"Si l'on considère les coûts, le projet semble moins intéressant qu'au départ.",
+"Elle reprochait à son collègue de ne jamais anticiper les problèmes qui surgissaient.",
+"Il aurait fallu que nous nous organisions mieux pour éviter ce malentendu.",
+"Plus j'y réfléchis, plus je trouve que votre proposition tient la route.",
+"Les résultats, bien qu'encourageants, restent à confirmer par une étude plus approfondie.",
+"Je ne m'attendais pas à ce que la discussion prenne une tournure aussi houleuse.",
+"Sans un soutien financier solide, ce genre d'initiative risque de s'essouffler rapidement."
+]
+},
+"fr-ca": {
+"A1": [
+"Bonjour, comment ça va aujourd'hui?",
+"Je m'appelle Marc et j'habite à Montréal.",
+"Il fait beau, on peut sortir au parc.",
+"Je mange une pomme le matin.",
+"Tu aimes le café ou le thé?",
+"Mon frère travaille dans une grande banque.",
+"Nous allons à l'école en autobus.",
+"Est-ce que tu as un stylo, s'il te plaît?",
+"J'ai faim, on mange quoi ce soir?",
+"Le chat dort sur le canapé du salon."
+],
+"A2": [
+"Hier, je suis allé au marché pour acheter des légumes frais.",
+"Si le temps est bon demain, on pourra faire du vélo.",
+"Je ne comprends pas pourquoi le train est encore en retard.",
+"Ma sœur vient de commencer un nouveau travail en ville.",
+"Est-ce que tu veux venir avec nous au cinéma samedi soir?",
+"Pendant les vacances, nous avons visité plusieurs villages au bord du fleuve.",
+"Il faut que je finisse mes devoirs avant le souper.",
+"On se retrouve devant la bibliothèque vers quatre heures?",
+"Je trouve que ce restaurant est un peu trop bruyant.",
+"Quand j'étais petit, je passais mes étés chez mes grands-parents."
+],
+"B1": [
+"À mon avis, il faudrait que la ville améliore les transports en commun l'hiver.",
+"Si j'avais plus de temps libre, je m'inscrirais à un cours de peinture.",
+"Bien que la situation soit difficile, je reste optimiste pour l'avenir.",
+"Je suis déçu que notre projet n'ait pas été accepté par le comité.",
+"Les gens se plaignent souvent du prix des loyers dans les grandes villes.",
+"Il est important de bien dormir avant un examen si on veut réussir.",
+"J'aurais aimé te accompagner, mais j'avais déjà pris un autre engagement.",
+"Depuis qu'il fait du sport, il se sent beaucoup plus en forme.",
+"Penses-tu que les écrans nuisent vraiment au sommeil des adolescents?",
+"On devrait planifier le voyage tôt, sinon tous les billets seront vendus."
+],
+"B2": [
+"Compte tenu des récents changements, il serait judicieux de revoir notre stratégie budgétaire.",
+"Je ne suis pas certain que cette décision soit la meilleure, même si elle semble raisonnable.",
+"Bien qu'il ait beaucoup travaillé, le résultat final ne reflète pas vraiment ses efforts.",
+"Si les prix continuent d'augmenter, de nombreuses familles risquent de ne plus pouvoir se loger.",
+"Il faudrait que les autorités prennent des mesures concrètes pour protéger les espaces verts urbains.",
+"J'ai l'impression que nous nous sommes laissé emporter par l'enthousiasme sans vraiment réfléchir.",
+"Quoi qu'on en dise, le télétravail a profondément transformé nos habitudes quotidiennes.",
+"Si j'avais su que la réunion serait annulée, je ne me serais pas levé si tôt.",
+"Les conséquences de cette politique sont loin d'être évidentes pour la plupart des citoyens.",
+"Pour être honnête, je doute que nous parvenions à respecter l'échéance fixée."
+]
+},
+"es-mx": {
+"A1": [
+"Hola, ¿cómo estás hoy?",
+"Me llamo Ana y soy de Guadalajara.",
+"Quiero un café con leche, por favor.",
+"¿Dónde está el baño?",
+"Me gusta mucho la comida mexicana.",
+"Vivo cerca del parque con mi familia.",
+"Mañana voy a la tienda con mi mamá.",
+"No entiendo, ¿puedes repetir despacio?",
+"Hace mucho calor en Monterrey en verano.",
+"Nos vemos el sábado en la escuela."
+],
+"A2": [
+"Ayer fui al mercado y compré muchas frutas frescas.",
+"Creo que el examen de mañana va a estar difícil.",
+"Cuando llego a casa, siempre me relajo viendo televisión.",
+"¿Te gustaría ir al cine conmigo este fin de semana?",
+"Mi hermana estudia medicina y trabaja por las tardes.",
+"Si llueve mañana, nos quedamos en casa a cocinar.",
+"Necesito cambiar dinero antes de viajar a Oaxaca.",
+"El autobús tardó más de una hora por el tráfico.",
+"Estoy aprendiendo a tocar la guitarra desde hace un año.",
+"Me encantaría probar los tacos al pastor de la ciudad."
+],
+"B1": [
+"Aunque el trabajo es cansado, me gusta lo que hago cada día.",
+"Si hubiera tenido más tiempo, habría visitado a mis abuelos en Puebla.",
+"Creo que deberíamos reservar el hotel antes de que se llene.",
+"Me molesta que la gente llegue tarde sin avisar a nadie.",
+"El año pasado empecé a correr por las mañanas para mejorar mi salud.",
+"Ojalá el gobierno invierta más en el transporte público de la ciudad.",
+"No estoy seguro de que el plan funcione con tan poco presupuesto.",
+"Cuando era niño, pasaba los veranos en el rancho de mi tío.",
+"Preferiría quedarme en casa, pero ya prometí acompañarte.",
+"Han subido mucho los precios de la renta en esta colonia."
+],
+"B2": [
+"A pesar de las críticas, el proyecto logró cambiar la forma en que la gente usa el centro histórico.",
+"Si no hubiéramos perdido el vuelo, habríamos llegado a tiempo para la ceremonia de boda.",
+"Es preocupante que tantos jóvenes abandonen la universidad por falta de recursos económicos.",
+"Me cuesta creer que una decisión tan importante se haya tomado sin consultar a nadie.",
+"Para cuando termines el informe, ya habré revisado todos los datos con el equipo.",
+"Lo que más me sorprendió del viaje fue la hospitalidad de la gente en los pueblos pequeños.",
+"Dudo que el nuevo reglamento resuelva los problemas de contaminación que sufre la zona metropolitana.",
+"Hubiera preferido que me avisaras con antelación, porque ya había organizado mi agenda.",
+"Por más que lo intento, no logro acostumbrarme a los horarios tan irregulares de este trabajo.",
+"Se rumora que la empresa recortará personal, aunque la dirección todavía no lo ha confirmado."
+]
+},
+"it": {
+"A1": [
+"Ciao, come stai oggi?",
+"Mi chiamo Luca e abito a Roma.",
+"Io bevo il caffè ogni mattina.",
+"Il gatto dorme sul divano.",
+"Vorrei un bicchiere d'acqua, per favore.",
+"Oggi fa molto caldo qui.",
+"Dove si trova la stazione?",
+"Mi piace cucinare la pasta.",
+"Non capisco, puoi ripetere?",
+"Andiamo al mare domenica prossima."
+],
+"A2": [
+"Ieri sono andato al mercato con mia sorella.",
+"Se piove domani, resteremo a casa a guardare un film.",
+"Mi sono svegliata tardi perché non ho sentito la sveglia.",
+"Secondo me questo ristorante è davvero economico e buono.",
+"Ho bisogno di comprare del pane e del latte.",
+"Stiamo cercando un appartamento più vicino al centro.",
+"Quando sei libero per prendere un caffè insieme?",
+"Mio padre lavora in banca da quindici anni.",
+"Preferisco viaggiare in treno piuttosto che in macchina.",
+"Non so ancora cosa fare per le vacanze estive."
+],
+"B1": [
+"Se avessi più tempo, imparerei a suonare il pianoforte.",
+"Mi sembra che il progetto stia andando nella direzione giusta.",
+"Nonostante la stanchezza, siamo riusciti a finire il lavoro in tempo.",
+"Ti consiglio di prenotare il biglietto prima che i prezzi salgano.",
+"Credo che la situazione del traffico sia peggiorata negli ultimi mesi.",
+"Mi sarebbe piaciuto venire alla festa, ma avevo un impegno.",
+"Appena avrò finito di studiare, ti chiamo per organizzarci.",
+"Non pensavo che il film fosse così emozionante e divertente.",
+"Avrei dovuto ascoltare il consiglio di mia madre ieri.",
+"Sono sicura che troverai un lavoro adatto alle tue capacità."
+],
+"B2": [
+"Per quanto io cerchi di essere paziente, certe situazioni mi fanno perdere la pazienza facilmente.",
+"Se il governo avesse investito di più nei trasporti, oggi avremmo meno problemi di congestione.",
+"Non è affatto scontato che la nuova legge venga approvata entro la fine dell'anno.",
+"Mi rendo conto che avrei potuto gestire meglio la discussione con i colleghi.",
+"Pur essendo consapevole dei rischi, ho deciso di accettare comunque l'offerta di lavoro.",
+"Dato che le condizioni meteorologiche sono incerte, conviene rimandare la gita di qualche giorno.",
+"Ammetto che all'inizio ero scettico, però adesso devo riconoscere che il metodo funziona.",
+"Qualunque cosa succeda, spero che tu non smetta mai di credere nei tuoi sogni.",
+"Sarebbe stato opportuno avvisarci prima di cambiare i piani all'ultimo momento.",
+"Tra tutte le opzioni che abbiamo valutato, questa mi sembra la più sostenibile sul lungo periodo."
+]
+},
+"pt-br": {
+"A1": [
+"Oi, tudo bem com você?",
+"Eu moro perto do centro da cidade.",
+"Eu gosto de café com leite de manhã.",
+"Você fala português ou inglês?",
+"Hoje o tempo está muito quente.",
+"Eu trabalho de segunda a sexta.",
+"Onde fica o banheiro, por favor?",
+"Meu irmão tem um cachorro pequeno.",
+"Eu quero uma água gelada, obrigado.",
+"Até amanhã, a gente se vê na aula."
+],
+"A2": [
+"Ontem eu fui ao mercado comprar frutas e legumes.",
+"Eu estou aprendendo a tocar violão há dois meses.",
+"Você já visitou o museu que abriu perto da praça?",
+"Se chover amanhã, a gente pode ficar em casa.",
+"Minha mãe sempre prepara um almoço muito gostoso no domingo.",
+"Eu acordei cedo porque tinha uma reunião importante.",
+"Vamos pegar o ônibus das oito para não chegar atrasados.",
+"Eu não entendi direito a explicação do professor ontem.",
+"Quando eu era criança, eu brincava na rua com os vizinhos.",
+"Você poderia me ajudar a escolher um presente para ela?"
+],
+"B1": [
+"Eu acho que seria melhor resolver isso por telefone antes de viajar.",
+"Apesar do cansaço, eu decidi continuar estudando para a prova de sábado.",
+"Se eu tivesse mais tempo livre, faria um curso de fotografia.",
+"A cidade mudou muito nos últimos anos, com mais prédios e trânsito.",
+"Eu já tinha ouvido falar desse restaurante, mas nunca fui até lá.",
+"Ela disse que o projeto só vai ficar pronto se todos colaborarem.",
+"Dependendo do preço das passagens, a gente talvez mude o destino da viagem.",
+"Eu preferiria trabalhar de casa, porque perco muito tempo no transporte.",
+"Por mais que eu tente, ainda tenho dificuldade para entender notícias rápidas.",
+"Acho que a gente deveria conversar com calma antes de tomar essa decisão."
+],
+"B2": [
+"Embora a situação econômica seja complicada, muitas famílias conseguiram se organizar melhor este ano.",
+"Se a gente tivesse planejado a viagem com mais antecedência, teríamos evitado todos esses imprevistos.",
+"Não é justo culpar os funcionários quando o problema começou na direção da empresa.",
+"Por causa da chuva forte, o jogo foi adiado, o que frustrou bastante a torcida.",
+"Considerando os custos e o prazo, acredito que a proposta inicial ainda é a mais viável.",
+"Eu só consegui terminar o relatório porque passei a madrugada inteira revisando os dados.",
+"Seria interessante se o governo investisse mais em transporte público de qualidade para a periferia.",
+"Mesmo que você não concorde comigo, respeito muito a sua opinião sobre esse assunto.",
+"A reunião de ontem deixou claro que ninguém sabia exatamente quais seriam as próximas etapas.",
+"Quanto mais eu pratico a pronúncia, mais natural fica o meu jeito de falar português."
+]
+},
+"pt-pt": {
+"A1": [
+"Bom dia, como está?",
+"Eu chamo-me Ana e sou de Lisboa.",
+"Gosto muito de café com leite.",
+"Onde fica a estação de comboios?",
+"Hoje está um dia bonito, não está?",
+"Tenho um irmão e duas irmãs.",
+"Podes falar mais devagar, por favor?",
+"A minha casa é pequena mas confortável.",
+"Vou ao mercado comprar peixe e legumes.",
+"Obrigado, até amanhã!"
+],
+"A2": [
+"Ontem fui ao cinema com os meus amigos.",
+"Se chover amanhã, vamos ficar em casa.",
+"Já almoçaste ou queres comer alguma coisa comigo?",
+"Costumo acordar cedo porque trabalho longe do centro.",
+"Não percebi bem o que disseste sobre a reunião.",
+"Quando era criança, passava as férias na aldeia dos avós.",
+"Preciso de marcar uma consulta no centro de saúde.",
+"O autocarro estava cheio, por isso fui a pé.",
+"Acho que este restaurante tem a melhor sardinha da cidade.",
+"Podias dizer-me as horas do próximo comboio para Porto?"
+],
+"B1": [
+"Se tivesse mais tempo, começava a aprender a tocar guitarra.",
+"Apesar de estar cansado, decidi ir ao ginásio depois do trabalho.",
+"Não me parece que o projeto consiga terminar antes do verão.",
+"Quando chegámos à praia, já tinha começado a chover bastante.",
+"Acho que devias falar com o teu chefe sobre esse assunto.",
+"Os preços das casas aumentaram tanto que muitos jovens saem de casa tarde.",
+"Se soubesse que havia greve, teria saído mais cedo de casa.",
+"Gostava que o governo fizesse mais para melhorar os transportes públicos.",
+"Foi a primeira vez que comi um prato tão picante na minha vida.",
+"Ainda não decidi se vou estudar fora ou ficar a trabalhar aqui."
+],
+"B2": [
+"Por mais que tente organizar-me, acabo sempre por adiar as tarefas mais importantes.",
+"Caso o tempo melhore durante o fim de semana, poderíamos fazer um piquenique junto ao rio.",
+"Era de esperar que a empresa reconhecesse os erros, mas preferiu ignorar as queixas dos clientes.",
+"Embora reconheça o esforço de todos, sinto que o resultado final ficou aquém das expectativas.",
+"Se os preços continuarem a subir desta maneira, será difícil manter um nível de vida razoável.",
+"Teria sido preferível que nos tivessem avisado com antecedência sobre a alteração do horário.",
+"Não é que não goste da ideia, mas acho que precisamos de analisar melhor os custos envolvidos.",
+"À medida que os dias passam, vou percebendo que a adaptação a uma cidade nova exige paciência.",
+"Dificilmente conseguiremos concluir o relatório a tempo se a equipa não tiver mais apoio.",
+"Quanto mais penso na proposta, mais me convenço de que deveríamos aceitá-la com algumas condições."
+]
+},
+"zu": {
+"A1": [
+"Sawubona, unjani namhlanje?",
+"Ngiyaphila, ngiyabonga. Wena unjani?",
+"Igama lami ngingu Thandi.",
+"Ngiyathanda ukudla isinkwa.",
+"Ngiya esikoleni ekuseni.",
+"Yebo, ngiyakuzwa.",
+"Hamba kahle, ngizokubona kamuva.",
+"Lapha kunamanzi amahle.",
+"Ngifuna amanzi, ngiyacela.",
+"Ibhasi liyafika manje."
+],
+"A2": [
+"Ngicabanga ukuthi kuzoshisa kusasa.",
+"Ngingathanda ukuhamba ngesitimela kunebhasi.",
+"Ngake ngabona lo mfana emakethe izolo.",
+"Uyazi ukuthi ivenkile ivulekile kuze kube yisikhathi sini?",
+"Sicela ungisize ngalo msebenzi ngesikhathi sasemini.",
+"Ngiyahlala eduze kwesikhungo somtholampilo.",
+"Ake sihlanganele ekhofi ngeMgqibelo.",
+"Akuyona into engiyithandayo ukuhamba emvuleni.",
+"Ngifuna ukufunda isiZulu ukuze ngikwazi ukukhuluma nomndeni wami.",
+"Kwakunzima ukuthola indawo yokupaka leli langa."
+],
+"B1": [
+"Uma ngingakwazi ukuthola isikhathi, ngizokuhambisa ngemoto yami.",
+"Nakuba kushisa kangaka, abantu baseduze bahlala bejabulile.",
+"Ngicabanga ukuthi kufanele sicwaninge kahle ngaphambi kokuthatha isinqumo.",
+"Uthe uzofika ngesikhathi, kodwa kuze kube manje akekho.",
+"Ngifisa ukuthi sifunde ndawonye ukuze singaphoqeleki ukuthi senze kabili.",
+"Kubalulekile ukuthi sihloniphe abadala emphakathini wethu.",
+"Imali yami isiphelile, ngakho akusenangqondo ukuthenga into entsha namhlanje.",
+"Lapho sifika edolobheni, sahlangana nabangane bakudala endaweni yokudlela.",
+"Uma imvula iqhubeka, sizophinda sikhethe ukuhlala ekhaya.",
+"Ngiyazi ukuthi ukuphila kwasemakhaya kunzima, kodwa abantu bayazama kakhulu."
+],
+"B2": [
+"Noma ngabe ukhetho lwethu luzobonakala lunzima, kufanele silwenze ngokucophelela ukuze singalahlekelwa yilokho esikukhulise isikhathi eside.",
+"Kuyinselele ukuthi abaholi bethu bazibonakalise bethembekile, ikakhulu lapho izinkinga zomnotho zisiphatha kabi kangaka.",
+"Ngiyabona ukuthi ukufunda ngokuqhubekayo kusiza kakhulu, kepha kudinga ukuzinikela okungaphezu kwalokho engilungele ukukwenza ngomzuzu.",
+"Uma singazama ukuxazulula lolu daba ngokuhlonipha abanye, sizothola ukuthula okungahlala isikhathi eside emphakathini.",
+"Akumangalisi ukuthi abaningi bakhathazeka ngekusasa labantwana babo, njengoba izindleko zokuphila zisanda kakhulu.",
+"Nakuba ngangazi ukuthi lolu hlelo luzodinga isikhathi esiningi, ngangicabanga ukuthi sekuyisikhathi sokuqala ukusebenza ngokuhlanganyela.",
+"Ukube sasihlela kangcono ngaphambi kwalokhu, bekungeke sikhathazeke kangaka ngemizuzu yokugcina nangomsebenzi wansuku zonke.",
+"Ngiyethemba ukuthi uzokwazi ukuvumelana nathi, ngoba sonke sinesifiso sokuthi indawo yethu ibe nokuthula nentuthuko.",
+"Yingakho ngithi kufanele sikhulume ngokucacile, ukuze kungabikho ukuqonda okungalungile phakathi kwethu emihlanganweni yomphakathi.",
+"Ukukhetha ukuhlala eduze nomndeni kuyinto ebaluleke kakhulu kimi, nakuba umsebenzi wami ungiphoqa ukuthi ngihambe kaningi."
+]
+},
+"nl": {
+"A1": [
+"Hallo, hoe gaat het met jou?",
+"Ik woon in een klein huis.",
+"Wil je koffie met melk?",
+"Ik heb vandaag geen tijd.",
+"Waar is het station?",
+"Mijn zus werkt in een winkel.",
+"Het is koud vandaag, hè?",
+"Ik eet graag brood met kaas.",
+"Kun je mij even helpen?",
+"Tot morgen, fijne avond!"
+],
+"A2": [
+"Gisteren ben ik met de fiets naar mijn werk gegaan.",
+"Ik zou graag eens naar Amsterdam willen reizen.",
+"Als het morgen regent, blijven we gewoon thuis.",
+"Heb jij al gegeten, of wil je eerst iets drinken?",
+"Mijn broer heeft sinds vorig jaar een nieuwe baan.",
+"We moeten om half negen op het station zijn.",
+"Ik vind het best lastig om vroeg op te staan.",
+"Kun je me vertellen hoe ik bij het museum kom?",
+"Die film was eigenlijk veel leuker dan ik dacht.",
+"Ik ga volgende week met mijn vrienden naar het strand."
+],
+"B1": [
+"Hoewel het druk was in de trein, vond ik toch een rustige plek.",
+"Ik denk dat we beter kunnen wachten tot het weer opklaart.",
+"Als je meer wilt sparen, moet je misschien minder uitgeven aan eten.",
+"Ik heb er lang over nagedacht, maar ik ga toch verhuizen.",
+"Het is belangrijk dat iedereen zijn mening mag zeggen tijdens de vergadering.",
+"Zonder jouw hulp had ik dit project nooit op tijd afgekregen.",
+"Ik was verrast dat de winkel al om zes uur dichtging.",
+"Volgens mij moeten we de planning nog even aanpassen.",
+"Die discussie over het nieuwe parkeerbeleid blijft me bezighouden.",
+"Ik zou graag wat meer bewegen, maar ik vind het moeilijk om te beginnen."
+],
+"B2": [
+"Naarmate de technologie zich verder ontwikkelt, verandert onze manier van communiceren voortdurend.",
+"Het is maar de vraag of die maatregelen daadwerkelijk zullen leiden tot minder files.",
+"Had ik geweten hoeveel werk het zou kosten, dan had ik het project misschien niet aangenomen.",
+"Ondanks de vele kritiek blijft de gemeente vasthouden aan het oorspronkelijke plan.",
+"Het verbaasde me hoe weinig mensen zich bewust zijn van de gevolgen van hun keuzes.",
+"Wat er ook gebeurt, ik blijf geloven dat we samen een oplossing kunnen vinden.",
+"Zij beweert dat de nieuwe wet vooral de kleine ondernemers zal benadelen.",
+"Naast het werk heb ik weinig tijd om mezelf te ontspannen en bij te komen.",
+"Als we de kosten eerlijk verdelen, hoeft niemand zich financieel overvraagd te voelen.",
+"Hoewel ik het niet altijd eens ben met zijn standpunt, respecteer ik zijn open houding."
+]
+},
+"ca-es": {
+"A1": [
+"Bon dia, com estàs?",
+"Em dic Marta i sóc de Girona.",
+"Vull un cafè amb llet, si us plau.",
+"Tinc gana, anem a dinar?",
+"Aquest autobús va al centre?",
+"Me'n vaig a casa ara mateix.",
+"Els gats dormen a la cadira.",
+"Hi ha molta gent al mercat.",
+"No entenc gaire bé, pot repetir?",
+"Avui fa sol i fa calor."
+],
+"A2": [
+"Ahir vaig anar al cinema amb els amics.",
+"Si plou demà, em quedaré a casa.",
+"Necessito comprar pa, llet i fruita.",
+"Ens hem trobat a la feina fa uns dies.",
+"Quan era petit, vivíem davant del mar.",
+"M'agradaria aprendre a tocar la guitarra.",
+"Han arribat tard perquè hi havia retencions.",
+"Creus que hauríem de reservar taula?",
+"Fa temps que no et veig, com va tot?",
+"Aquest restaurant és més barat que l'altre."
+],
+"B1": [
+"Si hagués sabut la hora, hauria vingut abans.",
+"Crec que el canvi de feina li anirà molt bé.",
+"Malgrat el cansament, vam decidir seguir caminant.",
+"Ja fa tres anys que treballo en aquesta empresa.",
+"Els veïns es van queixar perquè el soroll no parava.",
+"Podries explicar-me com funciona aquesta aplicació?",
+"No m'imagino passar el cap de setmana sense sortir.",
+"Cal que portis documentació per a la gestió.",
+"Tot i que costa, la setmana es fa més llarga.",
+"Espero que els resultats siguin millors aquest any."
+],
+"B2": [
+"Si l'empresa hagués escoltat els treballadors, el conflicte s'hauria evitat.",
+"Hi ha qui pensa que la ciutat ha perdut part de la seva identitat.",
+"Sempre que hi penso, em sorprèn com ha canviat el barri.",
+"Encara que no ho sembli, aquesta decisió tindrà conseqüències importants.",
+"Potser si ens organitzéssim millor, no ens estressaríem tant.",
+"La qüestió és que ningú no es va atrevir a dir-ho en veu alta.",
+"Reconec que vaig subestimar la dificultat del projecte des del principi.",
+"Cada vegada que surt el tema, es generen discussions molt intenses.",
+"Costa de creure que una idea tan senzilla hagi causat tanta confusió.",
+"Hauríem d'haver previst el retard, perquè ja era bastant previsible."
+]
+},
+"da": {
+"A1": [
+"Hej, hvordan har du det i dag?",
+"Jeg hedder Anna og bor i København.",
+"Kan du sige det igen, tak?",
+"Jeg drikker kaffe om morgenen.",
+"Vi spiser middag klokken seks.",
+"Det er koldt i dag, så jeg tager en jakke på.",
+"Har du en blyant, jeg kan låne?",
+"Min søster har en rød cykel.",
+"Hvor ligger toilettet, er du sød?",
+"Vi ses i morgen, farvel!"
+],
+"A2": [
+"Jeg skal købe ind, fordi køleskabet er tomt.",
+"Hvis det regner i weekenden, bliver vi hjemme.",
+"Jeg har boet her i to år nu.",
+"Kan du hjælpe mig med at finde bussen til centrum?",
+"Vi plejer at gå en tur i parken efter arbejde.",
+"Han sagde, at mødet var flyttet til fredag.",
+"Jeg synes, det er svært at lære dansk uden at tale det.",
+"Har du lyst til at komme med til biografen i aften?",
+"Min kollega er blevet syg, så jeg tager hendes vagt.",
+"Det var en god film, men lidt for lang for mig."
+],
+"B1": [
+"Hvis jeg havde mere tid, ville jeg tage på rejse til Norge.",
+"Jeg er ikke helt sikker på, hvad jeg skal vælge til studiet.",
+"Selvom vejret har været dårligt, har vi nydt ferien meget.",
+"Det er vigtigt, at man lærer at tage hensyn til andre i en lejlighed.",
+"Jeg har prøvet at ringe til hende flere gange, men hun svarer ikke.",
+"Efter at have arbejdet hele dagen var jeg alt for træt til at lave mad.",
+"Det virker, som om priserne stiger hele tiden, og det bekymrer mig.",
+"Jeg synes, at man burde kunne cykle sikkert uden at være bange.",
+"Hvis du kommer lidt tidligere, kan vi nå at drikke en kop kaffe først.",
+"Han har lovet at hjælpe med flytningen, så den er ordnet."
+],
+"B2": [
+"Set i lyset af den nye aftale virker det ikke længere realistisk at afslutte projektet inden sommer.",
+"Det havde nok været klogere at spørge om lov, før vi besluttede at ændre planen uden at sige noget.",
+"Jeg kan godt forstå din frustration, men jeg tror, at problemet ligger i kommunikationen mellem teamene.",
+"Uanset hvad regeringen beslutter, vil det sandsynligvis påvirke boligmarkedet i de kommende år.",
+"Hun var så koncentreret om opgaven, at hun slet ikke bemærkede, at alle andre allerede var gået hjem.",
+"Hvis man virkelig ønsker at forbedre sit sprog, må man turde tale, selv når man laver fejl.",
+"Det er svært at sige, om den løsning holder på lang sigt, eftersom vi endnu ikke har set resultaterne.",
+"Jeg havde forventet, at forhandlingerne ville tage længere tid, men de blev afsluttet ret hurtigt.",
+"Med den stigende efterspørgsel på grønne produkter er det nok kun et spørgsmål om tid, før firmaet ændrer strategi.",
+"Når man ser tilbage, er det tydeligt, at vi burde have lyttet mere til dem, der advarede os."
+]
+},
+"sv": {
+"A1": [
+"Hej, hur mår du idag?",
+"Jag heter Anna och jag bor här.",
+"Jag vill ha en kaffe, tack.",
+"Var är toaletten?",
+"Det är en fin dag.",
+"Jag gillar att äta äpplen.",
+"Har du en penna till mig?",
+"Vi ses i morgon.",
+"Jag förstår inte, kan du säga det igen?",
+"Mitt hus är stort och gult."
+],
+"A2": [
+"Igår gick jag till affären för att köpa mjölk och bröd.",
+"Jag skulle vilja boka ett bord för två personer klockan sju.",
+"Kan du hjälpa mig att hitta busshållplatsen till stationen?",
+"Vi åkte till stranden förra helgen och det var väldigt varmt.",
+"Jag brukar promenera med hunden varje morgon innan jag går till jobbet.",
+"Om det regnar imorgon stannar vi hemma och tittar på film.",
+"Min syster har precis flyttat till en ny lägenhet i centrum.",
+"Jag tycker att svensk mat är ganska enkel men god.",
+"Har du redan ätit lunch eller ska vi gå tillsammans?",
+"Vi måste komma ihåg att ta med paraplyer eftersom det ser ut att regna."
+],
+"B1": [
+"Jag hade tänkt att åka på semester i sommar, men jag har inte bestämt mig för var jag ska resa.",
+"Trots att vädret var dåligt bestämde vi oss för att gå ut och äta middag på en restaurang.",
+"Det skulle vara bra om du kunde ringa mig när du har hunnit läsa igenom dokumenten.",
+"Jag har svårt att förstå varför så många människor väljer att cykla även när det är kallt.",
+"Om jag hade mer tid skulle jag börja träna på gymmet två gånger i veckan.",
+"Min kollega berättade att företaget ska anställa flera nya personer under hösten.",
+"Det känns lite konstigt att vi inte har setts på så länge, så vi borde ta en fika snart.",
+"Jag är inte säker på om jag hinner med mötet, men jag försöker komma dit i tid.",
+"Efter att ha bott i Stockholm i fem år har jag lärt mig att uppskatta lugnet på landet.",
+"Man brukar säga att det är bättre att vara försiktig än att ångra sig i efterhand."
+],
+"B2": [
+"Hade vi haft bättre planering från början hade vi sluppit alla dessa onödiga förseningar och missförstånd.",
+"Det är svårt att säga om reformen kommer att fungera, eftersom den bygger på antaganden som många experter ifrågasätter.",
+"Trots att han var nervös inför presentationen lyckades han hålla ett lugnt och välstrukturerat anförande.",
+"Jag tycker att debatten om arbetstid har fått alltför lite uppmärksamhet, särskilt med tanke på hur mycket folk faktiskt arbetar.",
+"Hade jag vetat hur krångligt det skulle bli att byta bank hade jag nog låtit bli att börja alls.",
+"Det som oroar mig mest är att man ibland tar beslut utan att riktigt ha övervägt konsekvenserna för de inblandade.",
+"Om vi lyckas få med alla i projektgruppen kan vi troligen leverera resultatet innan deadline, men det kräver disciplin.",
+"Den här typen av diskussioner blir ofta onödigt känslomässiga när ingen är beredd att lyssna på andra synpunkter.",
+"Visserligen är det dyrt att renovera gamla hus, men i längden lönar sig investeringen eftersom värdet ökar stadigt.",
+"Ju mer jag tänker på saken, desto tydligare blir det att vi behöver omvärdera hela vår strategi för nästa år."
+]
+},
+"no": {
+"A1": [
+"Hei, hvordan har du det i dag?",
+"Jeg heter Anna og jeg bor her.",
+"Jeg liker å drikke kaffe om morgenen.",
+"Vil du ha litt vann?",
+"Det er kaldt ute, så jeg tar på meg jakken.",
+"Har du en bror eller en søster?",
+"Vi spiser middag klokken sju hver kveld.",
+"Kan du hjelpe meg med leksene?",
+"Jeg har ikke tid nå, kanskje senere.",
+"Takk for maten, den var veldig god."
+],
+"A2": [
+"I helgen pleier jeg å gå tur i skogen med hunden.",
+"Kan du si meg hvor togstasjonen ligger?",
+"Jeg synes det er vanskelig å lære norsk, men det går bedre nå.",
+"Vi skal reise til Bergen neste sommer hvis været er fint.",
+"Det regnet hele dagen, så vi ble hjemme og så på film.",
+"Hvis du har tid i morgen, kan vi møtes på kafeen.",
+"Jeg har jobbet i dette firmaet siden i fjor høst.",
+"Han sa at bussen kommer om ti minutter, men den er sen.",
+"Mange nordmenn liker å bade i sjøen når det er varmt.",
+"Jeg må huske å kjøpe melk og brød på vei hjem."
+],
+"B1": [
+"Hadde jeg visst at det ville bli så kaldt, hadde jeg tatt med en varmere jakke.",
+"Det er vanskelig å si om prosjektet blir ferdig før fristen, men vi prøver.",
+"Jeg har egentlig ikke bestemt meg ennå, for det avhenger litt av hva sjefen sier.",
+"Selv om det er dyrt å bo i byen, trives jeg godt med å være nær alt.",
+"Det hadde vært fint om du kunne komme tidligere, for vi har mye å rekke.",
+"Etter at vi flyttet til et nytt område, har jeg blitt kjent med flere naboer.",
+"Jeg tror ikke han helt forstod hva vi mente med forslaget vårt.",
+"Det er viktig å ta pauser underveis, ellers blir man fort utslitt og irritert.",
+"Vi kunne kanskje prøve en annen restaurant denne gangen, om du har lyst.",
+"Hvis det fortsetter å regne, må vi utsette grillfesten til neste helg."
+],
+"B2": [
+"Hadde regjeringen lyttet mer til folk i distriktene, ville kanskje mange av konfliktene vært unngått.",
+"Det som bekymrer meg mest er at vi stadig utsetter de viktige avgjørelsene, selv når alle vet hva som må gjøres.",
+"Jeg er ikke helt overbevist om at den nye løsningen er bedre, med mindre vi får se tydelige resultater først.",
+"Dersom vi hadde startet tidligere med planleggingen, hadde vi sluppet å stresse så mye de siste ukene.",
+"Det er nesten umulig å forklare hvor mye forskjell små vaner kan gjøre over tid, men det er sant.",
+"Man kan jo spørre seg om det egentlig er verdt å jobbe så hardt når lønnen ikke står i forhold til innsatsen.",
+"Hvis du virkelig mener at forslaget er urimelig, bør du si det tydelig på møtet i stedet for å klage i gangene.",
+"Det har vært en lang vinter, og jeg merker at humøret mitt svinger mer enn vanlig, særlig når det er mørkt.",
+"Selv om vi var uenige i begynnelsen, har diskusjonen gjort at jeg ser saken fra flere sider nå.",
+"Skulle det vise seg at prisene fortsetter å stige, må familien revurdere både budsjettet og reiseplanene for neste år."
+]
+},
+"fi": {
+"A1": [
+"Hei, mitä kuuluu?",
+"Minä olen Anna ja asun Helsingissä.",
+"Tämä kahvi on todella hyvää.",
+"Missä on lähin kauppa?",
+"Haluan kaksi lippua, kiitos.",
+"Minulla on kissa ja koira.",
+"Tänään on kylmä päivä.",
+"Voisitko puhua hitaammin, kiitos?",
+"Menen kotiin nyt.",
+"Mikä sinun nimesi on?"
+],
+"A2": [
+"Olen käynyt Suomessa kaksi kertaa, ja se on ollut upea kokemus.",
+"Jos sää on hyvä huomenna, menemme uimaan järvelle.",
+"Minun pitää muistaa ostaa maitoa ennen kuin kaupat sulkeutuvat.",
+"Tykkään lukea kirjoja illalla, kun kaikki on rauhallista.",
+"Bussi myöhästyi taas, joten olin töissä melkein tunnin myöhässä.",
+"Voitko auttaa minua valitsemaan sopivan lahjan äidilleni?",
+"Me aiotaan käydä Lapissa talvella katsomassa revontulia.",
+"Opiskelen suomea, koska haluan työskennellä täällä joskus.",
+"Ruoka oli hyvää, mutta palvelu oli aika hidasta tänään.",
+"Eilen satoi koko päivän, eikä kukaan halunnut lähteä ulos."
+],
+"B1": [
+"Vaikka työ on välillä stressaavaa, pidän siitä edelleen paljon ja opin koko ajan uusia asioita.",
+"Jos olisin tiennyt, että juna on peruttu, olisin ottanut taksin jo aikaisemmin.",
+"Minusta julkinen liikenne Helsingissä toimii yllättävän hyvin verrattuna moniin muihin kaupunkeihin.",
+"Kun muutin tänne, minun oli vaikea ymmärtää murretta, mutta nyt se alkaa sujua.",
+"Meidän pitäisi varata pöytä etukäteen, koska viikonloppuisin ravintolat ovat yleensä täynnä.",
+"Hän sanoi, että projekti valmistuu ensi kuussa, jos kaikki sujuu suunnitellusti.",
+"En oikein ymmärrä, miksi kaikki kaupat sulkeutuvat jo kuudelta sunnuntaisin.",
+"Olisi kiva joskus nähdä, miltä Suomi näyttää kesällä, kun päivää riittää.",
+"Vaikka en ole kovin urheilullinen, käyn kuntosalilla melkein joka viikko.",
+"Minun mielestäni ihmisten pitäisi käyttää enemmän aikaa perheelle ja ystäville."
+],
+"B2": [
+"Vaikka hintojen nousu on rasittavaa, ihmiset ovat yleensä ymmärtäneet, että tilanne ei ole kenenkään oma vika.",
+"Jos työnantaja olisi kuunnellut meitä ajoissa, projektia ei olisi tarvinnut aloittaa alusta kahdesti.",
+"Minusta on hämmentävää, miten nopeasti digitaaliset palvelut ovat muuttaneet sitä, miten asioimme viranomaisten kanssa.",
+"Kävin viime talvena lääkärissä, ja hän neuvoi minua vähentämään kahvin juomista sekä lisäämään liikuntaa arjessa.",
+"Ymmärrän kyllä huolesi, mutta mielestäni asiaa kannattaisi pohtia rauhassa ennen kuin teemme lopullisen päätöksen.",
+"Ympäristöasiat ovat nykyään niin keskeisiä, että yritysten on pakko perustella tuotantonsa avoimesti asiakkaille.",
+"Olisin varmasti päässyt paremmin perille, jos olisin kysynyt ohjeita jo heti alussa eikä vasta myöhemmin.",
+"Suomalaisessa sauna-kulttuurissa on jotain sellaista rentouttavaa, että sen merkitystä on vaikea selittää kenelle tahansa.",
+"Vaikka lapset olivat väsyneitä, he jaksoivat kävellä koko matkan metsän läpi ja nauttia pitkästä retkestä.",
+"Pidän siitä, että täällä ihmiset kunnioittavat toistensa yksityisyyttä, vaikka ulkopuolisesta se saattaa näyttää kylmältä."
+]
+},
+"is": {
+"A1": [
+"Halló, hvernig hefurðu það?",
+"Ég heiti Anna og ég er frá Íslandi.",
+"Takk fyrir hjálpina í dag.",
+"Ég drekk kaffi á morgnana.",
+"Hvar er næsta strætóstoppistöð?",
+"Mér finnst veðrið mjög fallegt.",
+"Ég á tvo bræður og eina systur.",
+"Við borðum kvöldmat klukkan sjö.",
+"Get ég fengið vatn, takk?",
+"Á morgun ætla ég í sund."
+],
+"A2": [
+"Ég var að vinna allan daginn og er mjög þreytt núna.",
+"Hefurðu einhvern tíma farið til Akureyrar á veturna?",
+"Þegar það rignir fer ég alltaf með regnhlíf í vinnuna.",
+"Við ætlum að hittast á kaffihúsi eftir skóla.",
+"Mig langar að læra að elda íslenskan fisk betur.",
+"Bókin sem ég las í síðustu viku var mjög spennandi.",
+"Getur þú sagt mér hvernig ég kemst niður í bæ?",
+"Ég held að lestin fari á slaginu klukkan tíu.",
+"Eftir hádegi fórum við í göngutúr við sjóinn.",
+"Mér finnst gaman að spila fótbolta með vinum mínum."
+],
+"B1": [
+"Ef veðrið verður gott um helgina förum við saman í útilegu.",
+"Ég er búin að reyna að panta tíma hjá lækni í tvo daga.",
+"Mér fannst myndin ekki eins góð og ég hafði búist við.",
+"Þrátt fyrir að það sé dýrt að búa í Reykjavík elska ég borgina.",
+"Hann sagðist ætla að koma seinna en hefur enn ekki látið sjá sig.",
+"Það væri gaman ef við gætum skipulagt ferð norður í sumar.",
+"Ég hef aldrei smakkað hákarl en ég er forvitin um hann.",
+"Núna þegar skólinn er búinn ætla ég að finna mér sumarvinnu.",
+"Þú ættir að segja yfirmanninum frá vandamálinu sem fyrst.",
+"Mér líður betur eftir að ég fór að hreyfa mig á hverjum morgni."
+],
+"B2": [
+"Ég hefði kannski valið öðruvísi nám ef ég hefði vitað hvernig starfið yrði.",
+"Miðað við það sem fram kom á fundinum virðist málið vera flóknara en við héldum.",
+"Þótt stjórnvöld hafi lofað úrbótum hefur lítið breyst í húsnæðismálum undanfarin ár.",
+"Ég get varla trúað að tíminn hafi liðið svona hratt síðan við hittumst síðast.",
+"Það er erfitt að segja til um hvort breytingin muni skila sér til almennings.",
+"Ef þú hefðir hlustað á ráðleggingar mínar hefðirðu sloppið við þessi leiðindi.",
+"Umræðurnar á netinu hafa orðið svo harkalegar að margir eru hættir að taka þátt.",
+"Hvernig ætlar þú að tryggja að verkefnið klárist innan settra tímamarka?",
+"Sama hvað öðrum finnst held ég fast við þá ákvörðun sem ég tók.",
+"Eftir allt sem á undan var gengið kom mér mjög á óvart hversu rólegur hann var."
+]
+},
+"lv": {
+"A1": [
+"Labdien, kā jums klājas?",
+"Es esmu no Rīgas.",
+"Man patīk kafija ar pienu.",
+"Šodien ir silts laiks.",
+"Vai tu runā angliski?",
+"Mans brālis strādā veikalā.",
+"Lūdzu, runājiet lēnāk.",
+"Es ceru, ka tev garšo.",
+"Mēs ejam uz parku rīt.",
+"Paldies, ka palīdzi man."
+],
+"A2": [
+"Vakar mēs nopirkām jaunas biksītes pilsētas centrā.",
+"Ja rīt lis, tad paliksim mājās un skatīsimies filmu.",
+"Man šķiet, ka šis restorāns ir pārāk dārgs.",
+"Vai tu zini, kur var nopirkt labu maizi?",
+"Pēc darba es parasti braucu ar velosipēdu uz sporta zāli.",
+"Es gribētu rezervēt galdiņu divām personām vakaram.",
+"Mana māsa mācās universitātē un dzīvo kopmītnē.",
+"Diemžēl autobuss kavējas, tāpēc es nokavēšu sanāksmi.",
+"Vai varu jums palīdzēt atrast ceļu uz staciju?",
+"Man ir jāpērk dāvana draudzenes dzimšanas dienai."
+],
+"B1": [
+"Ja man būtu vairāk laika, es noteikti iemācītos spēlēt ģitāru.",
+"Neskatoties uz lietu, mēs nolēmām doties pastaigā pa jūrmalu.",
+"Man ir grūti saprast, kāpēc viņi nepiekrīt šim plānam.",
+"Pirms došanās ceļojumā pārbaudi, vai pasei vēl ir derīguma termiņš.",
+"Es domāju, ka valsts valodas kursi būtu lietderīgi visiem jaunajiem darbiniekiem.",
+"Ja būtu zinājis par sapulci, es būtu ieradies laikus.",
+"Kad mēs pārcelsimies uz jauno dzīvokli, mums vajadzēs daudz palīgu.",
+"Viņa vienmēr saka, ka labākā atpūta ir klusums un dabas skaistums.",
+"Lai iegūtu labāku darbu, ieteicams uzlabot savas prasmes un pieredzi.",
+"Man šķiet, ka mums vajadzētu pārdomāt, vai šis projekts tiešām ir vajadzīgs."
+],
+"B2": [
+"Neraugoties uz visām grūtībām, viņa turpina strādāt pie sava pētījuma un necenšas atrast vieglus risinājumus.",
+"Ja valdība būtu ieviesusi šīs reformas agrāk, daudzi cilvēki tagad justos drošāk.",
+"Manuprāt, digitālo tehnoloģiju straujā attīstība ir mainījusi ne tikai darba vidi, bet arī ikdienas paradumus.",
+"Tiklīdz būsim saņēmuši visus dokumentus, varēsim sākt sarunas par jaunā līguma nosacījumiem.",
+"Es nespēju noticēt, ka pēc tik ilgas gaidīšanas viņi beidzot nolēma atzīt savu kļūdu.",
+"Lai gan vides aizsardzība prasa papildu izmaksas, ilgtermiņā tā tomēr atmaksājas sabiedrībai.",
+"Ja tu būtu pietiekami agri pateicis par problēmu, mēs jau sen būtu to atrisinājuši.",
+"Vai tu domā, ka mūsu komandai izdosies pabeigt projektu noteiktajā termiņā, ja mēs strādāsim nogalēs?",
+"Kaut arī ceļojums bija garš un nogurdinošs, mēs visi atzinām, ka tas bija vērts katra centa.",
+"Es ļoti cienu cilvēkus, kuri spēj atzīt savas kļūdas un mācīties no tām bez liekas pašapmierinātības."
+]
+},
+"et": {
+"A1": [
+"Tere, mina olen Anna.",
+"Kuidas sul läheb täna?",
+"Mul on väga hea meel sind näha.",
+"Ma elan Tallinnas koos perega.",
+"Kas sa räägid inglise keelt?",
+"Vabandust, ma ei saa aru.",
+"Ma joon hommikul kohvi ja süüa leiba.",
+"See raamat on minu jaoks huvitav.",
+"Homme lähen poodi ostma piima.",
+"Head ööd, magama on aeg."
+],
+"A2": [
+"Eile käisin sõbraga kinos ja film oli väga põnev.",
+"Ma tahaksin õppida eesti keelt, sest see on minu jaoks oluline.",
+"Kui ilm on ilus, siis läheme laupäeval randa.",
+"Minu vend töötab arstina ja tal on alati palju tööd.",
+"Ma ei tea, kas bussi peatus on siin lähedal.",
+"Me kohtusime eelmisel nädalal kohvikus ja rääkisime pikalt.",
+"Kas sa oled kunagi käinud Tartus või Pärnus?",
+"Ma olen juba mitu päeva köhinud, aga arst ütles, et see läheb üle.",
+"Pärast tööd tahan natuke puhata ja vaadata telekat.",
+"Kas me võiksime kokku saada pärast lõunat, et arutada plaane?"
+],
+"B1": [
+"Kuigi reisimine on kallis, arvan, et kogemus on seda väärt.",
+"Kui ma oleksin rohkem maganud, poleks ma eile nii väsinud olnud.",
+"Mulle meeldib talvel suusatada, aga sel aastal pole veel piisavalt lund.",
+"Ma pole kindel, kas jõuan koosolekule õigeks ajaks, sest ummik on suur.",
+"Tööl on viimasel ajal palju muutusi ja see on mind natuke närvi ajanud.",
+"Minu arvates peaks koolis rohkem tähelepanu pöörama praktilistele oskustele.",
+"Enne kui otsustad, mõtle hoolega, mis sulle tegelikult oluline on.",
+"Ta ütles, et tuleb meile külla, aga ma ei usu, et ta tõesti tuleb.",
+"Kui sa saaksid valida, kas elaksid maal või linnas?",
+"Ma olen hakanud hommikuti jooksma, et tunda end paremini ja energilisemana."
+],
+"B2": [
+"Vaatamata sellele, et projekt oli keeruline, õnnestus meeskonnal tähtaeg peaaegu täpselt kinni pidada.",
+"Minu meelest on ebaselge, kuidas valitsus plaanib sellist reformi rahastada, ning see tekitab palju küsimusi.",
+"Oleks ilus, kui inimesed suhtuksid üksteisesse rohkem mõistvalt, eriti praegustes rasketes oludes.",
+"Kujuta ette, et sa oled välismaal ja kogu su raha on varastatud – mida sa esimesena teeksid?",
+"Ma olen veendunud, et keeleõppe edu sõltub rohkem järjepidevusest kui sellest, kui andekas sa oled.",
+"Kuna ilmaprognoos lubas tugevat tuult, otsustasime matka edasi lükata ja jääda linna.",
+"Pole mõtet vaidlema hakata, sest meie arvamused on selles küsimuses lihtsalt väga erinevad.",
+"Kui ma oleksin teadnud, kui palju see remont maksab, oleksin ehk hoopis uue korteri ostnud.",
+"Sinu ettepanek kõlab hea, aga ma kardan, et meeskond ei jõua seda nii lühikese ajaga ellu viia.",
+"Ühiskonnas, kus tööjõudu napib, peaksid tööandjad pakkuma paindlikumaid tingimusi ja koolitusvõimalusi."
+]
+},
+"ru": {
+"A1": [
+"Привет, как дела?",
+"Я живу в большом городе.",
+"Мне нравится пить чай по утрам.",
+"Где здесь туалет, пожалуйста?",
+"Я работаю в офисе недалеко от дома.",
+"Сегодня очень холодно, надень куртку.",
+"У меня есть брат и сестра.",
+"Я люблю читать книги вечером.",
+"Можно мне меню, пожалуйста?",
+"Завтра я пойду в магазин."
+],
+"A2": [
+"Извини, я опоздал, в метро было много людей.",
+"Ты не знаешь, где можно купить хороший хлеб?",
+"Мы собираемся поехать на дачу в эти выходные.",
+"Мне кажется, этот фильм был довольно скучным.",
+"Я уже две недели учу русский язык каждый день.",
+"Если будет солнечно, давай пойдём гулять в парк.",
+"Моя мама готовит очень вкусный борщ по особенному рецепту.",
+"Я не могу прийти на встречу, потому что заболел.",
+"Ты когда-нибудь был в Петербурге зимой?",
+"Давай встретимся возле метро у входа."
+],
+"B1": [
+"По-моему, нам стоит заранее забронировать столик, иначе мест не будет.",
+"Я бы хотел научиться играть на гитаре, но пока не нахожу времени.",
+"Несмотря на дождь, мы решили продолжить поход и дошли до вершины.",
+"Если бы я знал о пробке, выехал бы раньше и не опоздал.",
+"Мне непонятно, почему все так спешат в последний день перед отпуском.",
+"Говорят, новый кафе на углу готовит очень необычные десерты.",
+"Хотя цена немного высокая, качество товара полностью оправдывает её.",
+"Ты не против, если я приглашу друга на наш семейный ужин?",
+"Мне кажется, что в этом году зима наступила гораздо позже обычного.",
+"Как только закончу проект, сразу же возьму несколько дней отдыха."
+],
+"B2": [
+"При всём уважении, я считаю, что такое решение без обсуждения с командой вряд ли окажется удачным.",
+"Учитывая сложившуюся ситуацию, нам, пожалуй, стоит пересмотреть бюджет и отказаться от части расходов.",
+"Если бы не его вовремя сделанное предупреждение, мы вряд ли избежали бы серьёзных проблем с документами.",
+"Меня постоянно раздражает, когда люди обещают что-то сделать и потом просто забывают о своих словах.",
+"Разумеется, у каждого из нас есть право на собственное мнение, но аргументы всё же должны быть убедительными.",
+"Признаться, я до сих пор не могу поверить, что проект удалось завершить в такие сжатые сроки.",
+"Чем больше я слушаю эту лекцию, тем яснее понимаю, насколько сложной оказалась тема.",
+"Несмотря на усталость, она всё равно настояла на том, чтобы довести начатое дело до конца.",
+"Было бы неправильно делать выводы, не выслушав всех участников этого затянувшегося спора.",
+"Пожалуй, стоило бы сначала уточнить условия договора, прежде чем подписывать хоть что-нибудь."
+]
+},
+"uk": {
+"A1": [
+"Привіт, як справи?",
+"Я живу в Києві.",
+"Мені подобається кава без цукру.",
+"Це мій брат, він дуже високий.",
+"Ми йдемо до парку сьогодні.",
+"Де тут найближча аптека?",
+"Я люблю читати книжки вечорами.",
+"Вибачте, я не розумію.",
+"Сьогодні дуже холодно на вулиці.",
+"Дякую, що допоміг мені."
+],
+"A2": [
+"Минулого тижня я був у гостях у бабусі.",
+"Я хотів би замовити столик на двох.",
+"Якщо буде гарна погода, поїдемо за місто.",
+"Мені важко встигати на роботу вранці.",
+"Ти вже пробувала новий ресторан на розі?",
+"Мій телефон розрядився, тому я не відповідав.",
+"Здається, цей фільм нам обом сподобається.",
+"Коли я був дитиною, часто грав на вулиці.",
+"Давай зустрінемося біля метро о шостій.",
+"Мені потрібно купити подарунок для сестри."
+],
+"B1": [
+"Я б радше залишився вдома, ніж їхав у центр через пробки.",
+"Незважаючи на дощ, ми вирішили пройтися старою частиною міста.",
+"Якщо б я знав про concert раніше, обов'язково прийшов би.",
+"Мені здається, що нам варто переглянути свій бюджет на наступний місяць.",
+"Вона обіцяла подзвонити, але досі не отримала відповіді від лікаря.",
+"Чим більше я вчуся, тим краще розумію, наскільки мало знаю.",
+"Хоча квитки коштували дорого, концерт виявився справді вартим уваги.",
+"Я б хотів, щоб ми частіше збиралися всією родиною за святковим столом.",
+"Після роботи мені важко змусити себе займатися спортом.",
+"Минулої суботи ми довго обговорювали, куди поїхати у відпустку."
+],
+"B2": [
+"Попри всі труднощі, команда зуміла вийти з цієї ситуації з гідністю і честю.",
+"Якби уряд раніше взявся за реформу, сьогодні ми мали б значно менше проблем.",
+"Мені складно погодитися з твоєю думкою, адже дані свідчать про протилежне.",
+"Ця ідея здавалася блискучою, доки ми не почали підраховувати реальні витрати.",
+"Не можна судити про людину лише за першим враженням, бо воно часто оманливе.",
+"Вона так захопилася проєктом, що забула про обід і про час.",
+"Ринок праці змінюється настільки швидко, що навички доводиться оновлювати щороку.",
+"Якщо б не його підтримка, я ніколи не наважився б змінити роботу.",
+"Хай там як, але рішення вже ухвалене, і назад дороги немає.",
+"Побачивши результати аналізу, лікар порадив переглянути весь режим харчування."
+]
+},
+"pl": {
+"A1": [
+"Dzień dobry, jak się pan nazywa?",
+"Mam na imię Anna i mieszkam w Krakowie.",
+"Lubię czytać książki wieczorem.",
+"Poproszę kawę z mlekiem.",
+"Gdzie jest najbliższa apteka?",
+"Nie rozumiem, proszę mówić wolniej.",
+"Dziś jest bardzo zimno na dworze.",
+"Mój brat ma psa o imieniu Max.",
+"Idę do sklepu po chleb.",
+"Czy masz ochotę na spacer?"
+],
+"A2": [
+"Wczoraj byłem w kinie z przyjaciółmi i było naprawdę fajnie.",
+"Muszę wstać wcześnie, bo jutro mam ważne spotkanie w pracy.",
+"Chciałbym się nauczyć gotować, ale nie mam dużo czasu.",
+"Pogoda się zmieniła, więc wziąłem parasol na wszelki wypadek.",
+"Czy mógłbyś mi pokazać, jak działa ten telefon?",
+"W weekend planujemy wyjazd nad morze, jeśli pogoda dopisze.",
+"Moja siostra pracuje w szpitalu i bardzo dużo się uczy.",
+"Nie znam tego miasta, więc często się gubię.",
+"Kiedy skończysz pracę, zadzwoń do mnie, dobrze?",
+"Najbardziej lubię jesień, bo wtedy jest spokojniej."
+],
+"B1": [
+"Gdybym miał więcej pieniędzy, kupiłbym mieszkanie bliżej centrum miasta.",
+"Od kilku miesięcy staram się chodzić na siłownię regularnie, ale idzie mi różnie.",
+"Myślę, że większość ludzi za bardzo przejmuje się tym, co myślą inni.",
+"Zanim podejmiesz decyzję, warto porozmawiać z kimś, kto ma podobne doświadczenia.",
+"Chociaż praca jest męcząca, nauczyłem się w niej bardzo dużo cennych rzeczy.",
+"Szkoda, że nie udało nam się spotkać podczas twojej wizyty w Polsce.",
+"Nie jestem pewien, czy ten plan będzie realistyczny przy tak napiętym harmonogramie.",
+"Im dłużej mieszkam za granicą, tym bardziej tęsknię za domem.",
+"Jeśli dobrze pamiętam, pociąg odjeżdża z tego peronu około południa.",
+"Trudno mi zrozumieć, dlaczego ludzie tak chętnie oglądają takie programy."
+],
+"B2": [
+"Gdyby nie korki na obwodnicy, dojechalibyśmy na lotnisko dużo szybciej i spokojniej.",
+"Uważam, że kwestia edukacji finansowej powinna być poruszana już w szkole podstawowej.",
+"Mimo że początkowo byłem sceptyczny, muszę przyznać, że projekt okazał się wyjątkowo udany.",
+"Nie wiem, czy zdążę dokończyć raport do piątku, bo klient ciągle zmienia wymagania.",
+"Gdybyś wcześniej mnie uprzedził, zorganizowałbym wszystko zupełnie inaczej i bez pośpiechu.",
+"Z perspektywy czasu widzę, że popełniłem kilka poważnych błędów w tej sprawie.",
+"Choć rozumiem twoje obawy, uważam, że ryzyko jest w tym przypadku wyraźnie przesadzone.",
+"Wielu znajomych twierdzi, że bez znajomości języka angielskiego trudno o dobrą pracę.",
+"Gdyby ceny mieszkań nadal rosły w tym tempie, młodym ludziom będzie coraz trudniej.",
+"Nie sądzę, żeby ktokolwiek mógł przewidzieć, jak potoczą się wydarzenia w przyszłym roku."
+]
+},
+"lt": {
+"A1": [
+"Labas, kaip sekasi?",
+"Aš esu iš Lietuvos.",
+"Man patinka kava be cukraus.",
+"Kur yra artimiausia parduotuvė?",
+"Šiandien labai šilta diena.",
+"Aš dirbu biure netoli centro.",
+"Ar tu kalbi angliškai?",
+"Prašau vieną bilietą į miestą.",
+"Noriu valgyti obuolį.",
+"Atsiprašau, nesuprantu."
+],
+"A2": [
+"Vakar su draugais ilgai kalbėjomės telefonu apie kelionę.",
+"Jei rytoj nelis, eisime į parką pasivaikščioti.",
+"Man reikia nusipirkti naujus batus, nes seni jau suplyšo.",
+"Ar galėtumėte man pasakyti, kiek kainuoja šis bilietas?",
+"Mano sesuo mokosi universitete ir labai daug skaito.",
+"Kitą savaitę ketinu pradėti lankyti lietuvių kalbos kursus.",
+"Autobusas vėlavo, todėl atvykau į susitikimą pavėluotai.",
+"Man labiau patinka vasara, nes galima ilgai būti lauke.",
+"Kai grįžau namo, jau buvo tamsu ir visi miegojo.",
+"Ar žinai, kur galima geriau pavalgyti šalia stoties?"
+],
+"B1": [
+"Jei būčiau turėjęs daugiau laiko, tikrai išmokčiau groti gitara.",
+"Manau, kad darbo pokyčiai šiais metais buvo labai naudingi visiems.",
+"Nors oras buvo blogas, nusprendėme vis tiek išvykti į kalnus.",
+"Man atrodo, kad žmonėms vis labiau trūksta laiko pabūti su šeima.",
+"Kadangi mano kompiuteris sugedo, šiandien negaliu dirbti iš namų.",
+"Gal galėtume susitikti vakare, kai baigsi visus reikalus?",
+"Mokytojas paaiškino taisyklę, bet aš vis dar nelabai ją suprantu.",
+"Jeigu rytoj nebus lietaus, pakviesiu tave į piknikį prie ežero.",
+"Ne visada lengva rasti gerą darbą, todėl reikia kantrybės.",
+"Man įdomu sužinoti, kaip kiti žmonės organizuoja savo kasdienybę."
+],
+"B2": [
+"Nors ekonominė padėtis pastaraisiais metais gerėja, daugelis vis dar jaučia finansinį spaudimą.",
+"Jei būtume anksčiau pradėję planuoti kelionę, galbūt būtume gavę pigesnius bilietus ir geresnį viešbutį.",
+"Man atrodo, kad visuomenei reikėtų daugiau diskutuoti apie tai, kaip mažinti švietimo atotrūkį tarp miestų ir kaimų.",
+"Kiek aš prisimenu, tas projektas buvo atidėtas dėl nepakankamo finansavimo, bet vadovybė žada grįžti prie jo.",
+"Jaučiuosi keistai, nes visi aplinkui kalba apie technologijas, o aš nesu tikras, ar jos mums tikrai pagerina gyvenimą.",
+"Ar tu nemanai, kad vietoj ilgų susirinkimų būtų protingiau tiesiog trumpai susirašyti ir sutarti dėl svarbiausių dalykų?",
+"Kai kurie mano kolegos sako, kad sveika mityba yra brangi, tačiau aš įsitikinęs, kad planavimas padeda sutaupyti.",
+"Nebūčiau tikėjęsis, kad tokia maža kavinė gali pasiūlyti tokį įvairų meniu ir taip draugišką aptarnavimą.",
+"Vis dėlto, jei norime rasti bendrą sprendimą, turime išklausyti ir tuos, su kuriais nesutinkame iš esmės.",
+"Man labai rūpi, kad mūsų vaikai išmoktų kritiškai vertinti informaciją, kurią gauna iš interneto kasdien."
+]
+},
+"cs": {
+"A1": [
+"Ahoj, jak se máš?",
+"Dobré ráno, jak jsi spal?",
+"Já jsem z Prahy a bydlím tady.",
+"Mám rád kávu bez cukru.",
+"Kde je nejbližší obchod?",
+"Dnes je hezky, že?",
+"Chci si koupit chleba a mléko.",
+"Promiň, nerozumím tomu.",
+"Můžeš mluvit trochu pomaleji?",
+"Večer jdu domů a vařím večeři."
+],
+"A2": [
+"Včera jsem byl s kamarádkou v kině na novém filmu.",
+"Až budu mít volno, chtěl bych se naučit lyžovat.",
+"Myslím, že tenhle restaurant má docela dobré jídlo.",
+"Kdybych měl více času, každé ráno bych chodil běhat.",
+"Musím zavolat mamince, protože má narozeniny.",
+"Autobus jede každých deset minut, takže nemusíme spěchat.",
+"Při cestě do práce poslouchám podcasty o historii.",
+"Můžeme se sejít v kavárně u nádraží, pokud ti to vyhovuje?",
+"Minulý týden jsme byli na výletě v horách a počasí bylo skvělé.",
+"Nevím, co si mám obléct na tu svatbu."
+],
+"B1": [
+"Myslím, že kdybychom začali šetřit dříve, teď bychom měli menší starosti s penězi.",
+"Přestože je práce náročná, baví mě, protože se pořád něco nového učím.",
+"Podle mě by se město mělo více zaměřit na veřejnou dopravu a cyklistické stezky.",
+"Kdybys mi byl řekl o té změně dřív, mohl jsem se na ni lépe připravit.",
+"Z toho, co říkáš, mi vyplývá, že bychom měli počkat na další informace.",
+"Nejsem si jistý, jestli se nám podaří stihnout termín, ale zkusíme to.",
+"Když jsem byl malý, trávili jsme léta u babičky na venkově každé léto.",
+"Kvůli špatnému počasí jsme museli výlet odložit na příští víkend.",
+"Čím víc o tom přemýšlím, tím větší mám pochybnosti o tom plánu.",
+"Bylo by fajn, kdybychom se příští měsíc sešli a probrali všechny detaily."
+],
+"B2": [
+"Vzhledem k tomu, že se ceny nájmů neustále zvyšují, mnoho mladých lidí odkládá stěhování od rodičů na neurčito.",
+"Nechápu, proč se lidé tolik rozčilují kvůli věcem, které nakonec nemají téměř žádný dopad na jejich každodenní život.",
+"Kdyby se vláda rozhodla investovat do vzdělávání, dlouhodobě by to přineslo větší prospěch než krátkodobé dotace.",
+"Ačkoli jsem se snažil být opatrný, během prezentace jsem se zamotal a musel jsem se několikrát omluvit.",
+"Podle průzkumu se většina zaměstnanců cítí přetížená, což se ve výsledku odráží na kvalitě jejich práce.",
+"Upřímně řečeno, nemyslím si, že bychom měli zavádět tak radikální změny, aniž bychom si je předtím pořádně promysleli.",
+"Pokud se nám podaří domluvit s dodavatelem lepší podmínky, celý projekt se může ukázat jako mnohem výnosnější.",
+"Jeho argumenty byly přesvědčivé, ale nedokázal vysvětlit, jak chce financovat celý ten ambiciózní plán.",
+"Čím déle o tom přemýšlím, tím víc si uvědomuji, že jsme některé důležité souvislosti úplně přehlédli.",
+"S ohledem na všechny okolnosti bych doporučil počkat, dokud nebudeme mít k dispozici spolehlivější data."
+]
+},
+"sk": {
+"A1": [
+"Ahoj, ako sa máš?",
+"Dobré ráno, pán profesor.",
+"Volám sa Peter a bývam v Bratislave.",
+"Ja mám rád kávu bez cukru.",
+"Idem domov, je už neskoro.",
+"Môžem si sadnúť vedľa teba?",
+"Ďakujem, je to veľmi milé.",
+"Dnes je pekné počasie na prechádzku.",
+"Máš rád zmrzlinu?",
+"Prosím, kde je najbližšia stanica?"
+],
+"A2": [
+"Včera som išiel do obchodu, ale nič som nekúpil.",
+"Keď mám voľno, rád čítam knihy v parku.",
+"Myslím, že zajtra bude pršať, tak si vezmi dáždnik.",
+"Ešte nevieme, kam pôjdeme na dovolenku v lete.",
+"Môžeš mi prosím pomôcť s týmto úlohou?",
+"Chcela by som si objednať kávu a niečo sladké.",
+"Autobus meškal, preto som prišla na stretnutie neskoro.",
+"Ak budeš mať čas, zavolaj mi večer.",
+"Moja sestra pracuje v nemocnici a veľmi sa za ňu teším.",
+"Táto reštaurácia má výborné jedlo, ale je drahá."
+],
+"B1": [
+"Keby som mal viac peňazí, kúpil by som si nový byt bližšie k mestu.",
+"Podľa mňa by sme mali začať šetriť, lebo ceny stále rastú.",
+"Nebol som si istý, či mi ten film bude sa páčiť, ale nakoniec bol skvelý.",
+"Ľudia v tejto štvrti sú veľmi priateľskí, hoci sa navzájom málo poznajú.",
+"Ak sa nám podarí dokončiť projekt včas, šéf nám určite poďakuje.",
+"Už dlho chcem začať chodiť do posilňovne, ale stále nemám dostatok motivácie.",
+"Myslíš, že by sme mohli zmeniť termín stretnutia na budúci týždeň?",
+"Hoci je počasie chladné, väčšina turistov sa rozhodla ísť na výlet.",
+"Keď som bol dieťa, každé leto sme trávili na chate pri jazere.",
+"Nerozumiem, prečo sa musíme stále hádať o tak malých veciach."
+],
+"B2": [
+"Vzhľadom na to, že sa situácia rýchlo mení, musíme prehodnotiť naše pôvodné plány.",
+"Bolo by naivné myslieť si, že jediné riešenie problému spočíva v zvýšení platov.",
+"Keby sme boli o tom informovaní skôr, mohli sme sa na túto situáciu lepšie pripraviť.",
+"Hoci sa mi jeho argumenty zdajú presvedčivé, stále mám určité pochybnosti o ich praktickej realizácii.",
+"Z dlhodobého hľadiska sa ukazuje, že kvalitné vzdelanie prináša najväčšiu návratnosť.",
+"Nie je úplne jasné, do akej miery môžeme dôverovať výsledkom tohto prieskumu.",
+"Pokiaľ by sa nám podarilo získať dostatočné financovanie, projekt by mohol pokračovať bez väčších komplikácií.",
+"Ja osobne si myslím, že táto debata nemá zmysel, pokiaľ nebudeme vychádzať z fakty.",
+"Len čo sa vrátime z cesty, musíme sa pozrieť na to, čo sa za ten čas zmenilo.",
+"Napriek tomu, že sme sa snažili, výsledok nebol taký, aký sme očakávali."
+]
+},
+"sl": {
+"A1": [
+"Dobro jutro, kako si?",
+"Jaz sem iz Ljubljane.",
+"Rad imam kavo z mlekom.",
+"Kje je najbližja trgovina?",
+"Danes je lepo vreme.",
+"Ne razumem, prosim, počasi govorite.",
+"Imam dva brata in sestro.",
+"Vstanem ob sedmih zjutraj.",
+"Ali greš z menoj v kino?",
+"Hvala, z veseljem pridem."
+],
+"A2": [
+"Včeraj sem šel na tržnico in kupil sadje.",
+"Ne vem, ali bo jutri deževalo.",
+"Moram še pospraviti sobo, preden pride mama.",
+"Ta restavracija ima zelo dobro hrano, a je draga.",
+"Lani sem se naučil plavati v morju.",
+"Če bo lepo, bomo šli na izlet v hribe.",
+"Ali lahko prosim še eno kavo in vodo?",
+"Zdi se mi, da je film bil precej dolgočasen.",
+"Vsak dan hodim v službo z vlakom.",
+"Ko bom imel več časa, bom začel igrati kitaro."
+],
+"B1": [
+"Če bi vedel, da bo tako zapleteno, bi raje ostal doma.",
+"Mislim, da bi morali več vlagati v javni prevoz.",
+"Kljub utrujenosti sem se odločila, da grem na tek.",
+"Prijatelj mi je rekel, da se je selil v Maribor.",
+"Čeprav je bilo vreme slabo, smo imeli lep vikend.",
+"Ne moreš pričakovati, da bo šef vedno razumel tvoje težave.",
+"Zanima me, kako so se ljudje tukaj navadili na mraz.",
+"Si že kdaj razmišljal o tem, da bi zamenjal službo?",
+"Večino časa porabim za pripravo obrokov za družino.",
+"Bilo bi super, če bi se vsi zbrali na pikniku v soboto."
+],
+"B2": [
+"Glede na to, kar si povedal, se mi zdi odločitev precej tvegana.",
+"Težko verjamem, da so projekt končali brez večjih zapletov in napak.",
+"Če bi zdaj začeli varčevati, bi do konca leta lahko kaj prihranili.",
+"Pogovor se je hitro prevesil v razpravo o tem, kdo nosi odgovornost.",
+"Njegova razlaga se mi ni zdela prepričljiva, zato sem ostal skeptičen.",
+"Ob takšnem tempu dela bo kolektiv kmalu povsem izčrpan in naveličan.",
+"Dobro bi bilo, da bi pred sprejetjem odločitve pogledali še druge možnosti.",
+"Nisem prepričan, ali bi bilo smiselno nadaljevati z najemom stanovanja.",
+"Kar je najbolj presenetilo, je bila njegova iskrenost pri priznanju napake.",
+"Ko bi se enkrat sprostil in pustil preteklost za seboj, bi bil veliko srečnejši."
+]
+},
+"hr": {
+"A1": [
+"Dobar dan, kako ste?",
+"Ja sam iz Zagreba.",
+"Imam jednog brata i sestru.",
+"Volim kavu bez šećera.",
+"Gdje je najbliža trgovina?",
+"Danas je lijep dan.",
+"Možete li mi pomoći?",
+"Idem na posao autobusom.",
+"Ne razumijem baš dobro.",
+"Hvala, vidimo se sutra."
+],
+"A2": [
+"Jučer sam bio na plaži s prijateljima.",
+"Mogu li rezervirati stol za dvoje?",
+"Moram kupiti mlijeko i kruh na putu kući.",
+"Kad ste došli u Hrvatsku prvi put?",
+"Ovaj film mi se nije svidio jer je bio dosadan.",
+"Sutra ćemo ići u šetnju ako bude sunčano.",
+"Oprostite, koliko košta ova karta do centra?",
+"Stalno zaboravljam gdje sam ostavio ključeve.",
+"Mislim da bi trebao češće vježbati hrvatski.",
+"Vikendom volim čitati knjige u parku."
+],
+"B1": [
+"Da sam znao za promet, krenuo bih ranije od kuće.",
+"Iako je posao naporan, zadovoljan sam što radim s timom.",
+"Mislim da bismo trebali razmisliti o drugoj opciji prije odluke.",
+"Kad završim fakultet, želim raditi u inozemstvu nekoliko godina.",
+"Nisam siguran hoće li se vlak zakasniti zbog snijega.",
+"Bilo bi lijepo da se više family vremena provodimo zajedno.",
+"Ako nam se javi, reći ću mu da smo već otišli.",
+"Upravo sam pročitao članak koji objašnjava zašto cijene rastu.",
+"Čim dobijem plaću, planiram kupiti bicikl za posao.",
+"Mislim da je važnije biti iskren nego biti savršen."
+],
+"B2": [
+"Iako se mnogi slažu s tim prijedlogom, još uvijek postoje ozbiljni prigovori koje treba uzeti u obzir.",
+"Da su nas ranije obavijestili o promjeni, mogli bismo bolje isplanirati cijeli projekt.",
+"Sve dok ne dobijemo jasne upute, nema smisla žuriti s donošenjem konačne odluke.",
+"Njegovo objašnjenje bilo je toliko zbunjujuće da nitko u sobi nije bio siguran što točno želi reći.",
+"Premda je grad lijep, život u njemu postaje sve skuplji pa mnogi razmišljaju o odlasku.",
+"Kad bi sustav bio bolje organiziran, građani ne bi morali čekati satima na osnovne usluge.",
+"Ne mogu vjerovati da su svi propusti otkriveni tek nakon što je projekt već završen.",
+"Što se više približava rok, to je atmosfera u uredu napetija i nervoznija.",
+"Bez obzira na sve poteškoće, odlučila sam nastaviti učiti jezik jer mi on mnogo znači.",
+"Ukoliko se situacija ne popravi do kraja mjeseca, morat ćemo drugačije preraspodijeliti zadatke."
+]
+},
+"sr": {
+"A1": [
+"Добар дан, како сте?",
+"Ја сам из Београда.",
+"Волим да пијем кафу ујутро.",
+"Где је најближа апотека?",
+"Имам брата и сестру.",
+"Овај ауто је веома велики.",
+"Идем кући сада.",
+"Молим вас, можете ли да говорите спорије?",
+"Данас је топло и сунчано.",
+"Не разумем баш добро српски."
+],
+"A2": [
+"Јуче сам био у позоришту са пријатељима.",
+"Могу ли да вам помогнем нешто?",
+"Сутра ћемо отићи на излет ако буде лепо време.",
+"Мој посао почиње рано, па одем у кревет раније.",
+"Мислим да је ова књига много занимљивија од филма.",
+"Колико кошта карта за воз до Новог Сада?",
+"Када сам био дете, живео сам у малом селу.",
+"Морам да купим хлеб и млеко у продавници.",
+"Волео бих да научим да свирам гитару.",
+"Нисам сигуран, али мислим да он већ стиже."
+],
+"B1": [
+"Да сам знао за промену termina, раније бих ти рекао.",
+"Иако је било кишно, одлучили смо да шетамо по парку.",
+"Мислим да би требало више улагати у јавни превоз у граду.",
+"Прошле године сам почео редовно да вежбам, и осећам се боље.",
+"Ако бисте могли да дођете раније, био бих вам захвалан.",
+"Нема смисла да се љутиш на њега због те ситуације.",
+"Колико год да радим, увек ми недостаје времена за одмор.",
+"Чим завршимо посао, можемо отићи негде на ручак.",
+"Пре него што одлучиш, размисли о свим последицама.",
+"Мислим да је важно да деца рано науче да буду одговорна."
+],
+"B2": [
+"Да је пројекат био боље планиран, не бисмо имали толико проблема на крају.",
+"Упркос свим тешкоћама, он је успео да заврши факултет са одличним успехом.",
+"Често се питам да ли би наше друштво било другачије да смо раније почели да разговарамо о овоме.",
+"Чини ми се да многи људи подцењују колико стрпљења захтева учење страног језика.",
+"Под условом да добијемо одобрење, почећемо са радовима већ следећег месеца.",
+"Тешко је рећи шта ће донети будућност, али надам се да ћемо бити спремни.",
+"Да сам знао колико ће путовање бити напорно, вероватно бих одложио полазак.",
+"Што више читам о историји овог краја, то ми он постаје занимљивији.",
+"Не сматрам да је исправно доносити одлуке о туђим животима без консултације са њима.",
+"Иако се трудимо да будемо објективни, наша мишљења често зависе од искустава из детињства."
+]
+},
+"bg": {
+"A1": [
+"Здравей, как си днес?",
+"Казвам се Мария и живея тук.",
+"Искам една кафе, моля.",
+"Къде е банята?",
+"Обичам да ям плодове.",
+"Утре ще ходя на магазина.",
+"Това е мojата котка.",
+"Колко струва този хляб?",
+"Много ми харесва това място.",
+"Лека нощ, до утре."
+],
+"A2": [
+"Вчера отидох на кино с приятелите си.",
+"Ако е слънчево, ще отидем на разходка в парка.",
+"Не разбирам много добре, моля, говорете по-бавно.",
+"Мисля, че този филм е по-интересен от книгата.",
+"Трябва да купя подарък за рождения ден на сестра ми.",
+"Всяка сутрин пия чай, преди да тръгна на работа.",
+"Можеш ли да ми покажеш пътя до гарата?",
+"Миналата седмица бях болен и останах вкъщи.",
+"Харесва ми да готвя, особено пилешка супа.",
+"Ще се видим в петък пред библиотеката."
+],
+"B1": [
+"Въпреки дъжда, решихме да излезем и да разгледаме стария град.",
+"Ако бях по-внимателен, нямаше да забравя ключовете си вкъщи.",
+"Според мен трябва да пестим повече, защото цените стават все по-високи.",
+"Когато се прибера от работа, обичам да чета някоя книга на балкона.",
+"Мисля, че ще е по-добре да изчакаме още малко, преди да решим.",
+"Не знам дали ще успея да дойда на срещата, но ще се опитам.",
+"Тази работа изисква търпение, но ми дава много нови познанства.",
+"Беше толкова хубав ден, че прекарахме целия следобед на плажа.",
+"Ако имаш време този уикенд, може да отидем заедно до планината.",
+"Надявам се, че ремонтът на апартамента ще приключи скоро."
+],
+"B2": [
+"Независимо от трудностите, той винаги намира начин да помогне на другите.",
+"Ако бяхме получили навреме известието, щяхме да успеем да се подготвим за пътуването.",
+"Мисля, че образованието трябва да развива не само знанията, но и критичното мислене у учениците.",
+"Не е изключено проектът да бъде отложен, тъй като липсват необходимите средства и хора.",
+"Колкото повече се замислям за този въпрос, толкова по-сложен ми изглежда.",
+"Той се оплака, че никой не го е уведомил за промяната в графика на срещите.",
+"Въпреки че времето беше неприятно, организаторите решиха фестивалът да продължи по план.",
+"Ако хората бяха по-отворени към различните мнения, споровете щяха да бъдат по-конструктивни.",
+"Признавам, че първоначално бях скептичен, но резултатите ме убедиха напълно.",
+"Би било разумно да проверим всички документи, преди да подпишем окончателния договор."
+]
+},
+"ro": {
+"A1": [
+"Bună ziua, mă numesc Ana.",
+"Îmi place mult cafeaua dimineața.",
+"Unde este toaleta, vă rog?",
+"Eu sunt din București.",
+"Mâine merg la piață.",
+"Acesta este fratele meu.",
+"Nu înțeleg, puteți repeta?",
+"Am un câine mic și negru.",
+"Ce faci astăzi după școală?",
+"Mulțumesc, sunt foarte bine."
+],
+"A2": [
+"Ieri am fost la cumpărături cu prietena mea.",
+"Dacă plouă mâine, rămânem acasă să vedem un film.",
+"Îmi place să gătesc paste în weekend.",
+"Trebuie să ajung la serviciu până la nouă.",
+"Autobuzul a întârziat din cauza traficului aglomerat.",
+"Ți-ar plăcea să mergem împreună la munte vara aceasta?",
+"Nu am mai văzut o astfel de priveliște niciodată.",
+"Cred că această carte este foarte interesantă.",
+"Când eram copil, locuiam într-un sat mic.",
+"Putem să ne întâlnim la cafenea lângă parc?"
+],
+"B1": [
+"Dacă aș avea mai mult timp, aș învăța să cânt la pian.",
+"Mi-a fost greu să mă obișnuiesc cu noul oraș la început.",
+"Cred că ar trebui să ne gândim mai bine înainte de a decide.",
+"Deși era obosit, a venit la petrecere ca să ne facă o surpriză.",
+"Sper că vremea se va îmbunătăți înainte de weekendul viitor.",
+"Mi se pare că tinerii folosesc prea mult telefonul mobil.",
+"Am citit un articol interesant despre schimbările climatice recent.",
+"Dacă ai nevoie de ajutor cu proiectul, spune-mi din timp.",
+"Nu cred că este corect să criticăm oamenii fără să îi cunoaștem.",
+"Ne-am propus să economisim bani pentru o vacanță la mare."
+],
+"B2": [
+"Ar fi fost mai bine dacă am fi plecat mai devreme de la birou.",
+"Dacă guvernul ar lua măsuri serioase, poluarea s-ar reduce considerabil.",
+"Deși înțeleg argumentele tale, nu sunt încă convins de soluția propusă.",
+"Pe măsură ce trece timpul, îmi dau seama cât de important este echilibrul.",
+"Ar fi trebuit să te anunț mai devreme că nu pot veni la reuniune.",
+"Este greu de spus dacă această strategie va funcționa pe termen lung.",
+"Dacă nu ne grăbim, riscăm să pierdem ultimul tren spre casă.",
+"Mă întreb dacă ar fi fost diferit să fi ales o altă facultate.",
+"Odată ce vei înțelege mecanismul, totul va părea mult mai simplu.",
+"Cu toate că piața s-a schimbat, tradiția meșteșugărească rămâne foarte apreciată."
+]
+},
+"el": {
+"A1": [
+"Γεια σου, τι κάνεις σήμερα;",
+"Καλημέρα, πώς είστε;",
+"Θέλω ένα καφέ με γάλα, παρακαλώ.",
+"Μένω σε ένα μικρό διαμέρισμα.",
+"Αυτό το βιβλίο είναι πολύ ωραίο.",
+"Πάω στη δουλειά με το λεωφορείο.",
+"Δεν καταλαβαίνω, μπορείς να μιλήσεις πιο αργά;",
+"Της αρέσει να τρώει φρούτα το πρωί.",
+"Έχουμε ένα μεγάλο σκύλο στο σπίτι.",
+"Τι ώρα είναι τώρα, συγγνώμη;"
+],
+"A2": [
+"Χθες πήγα στην αγορά και αγόρασα λαχανικά για το φαγητό.",
+"Αύριο θα έρθω νωρίτερα γιατί έχουμε συνάντηση.",
+"Αν βρέχει, δεν θα βγούμε έξω το βράδυ.",
+"Μου αρέσει να περπατάω στην παραλία όταν έχει ήλιο.",
+"Ο καιρός σήμερα είναι πολύ κρύος, πάρε μπουφάν.",
+"Θέλω να μάθω να οδηγώ, αλλά φοβάμαι λίγο.",
+"Η μητέρα μου μαγειρεύει πάντα τα καλύτερα φαγητά.",
+"Πόσο κοστίζει το εισιτήριο για το τρένο;",
+"Δεν έχω χρόνο σήμερα, ίσως την επόμενη εβδομάδα.",
+"Το μάθημα τελειώνει στις τρεις και μετά πάμε για φαγητό."
+],
+"B1": [
+"Νομίζω ότι θα ήταν καλύτερα να αλλάξουμε το πρόγραμμα της εκδρομής.",
+"Όταν ήμουν παιδί, περνούσα τα καλοκαίρια στο χωριό του παππού μου.",
+"Αν είχα περισσότερα χρήματα, θα ταξίδευα σε πολλές χώρες.",
+"Δεν είμαι σίγουρος αν μπορώ να έρθω στο γάμο, αλλά θα προσπαθήσω.",
+"Η κυκλοφορία στο κέντρο της πόλης είναι απαράδεκτη τις ώρες αιχμής.",
+"Μόλις τελειώσω τη δουλειά, θα σε πάρω τηλέφωνο για να το συζητήσουμε.",
+"Παρόλο που είναι κουρασμένος, πάντα βοηθάει τους φίλους του.",
+"Θα ήθελα να ξέρω πώς γίνεται η αίτηση για την άδεια παραμονής.",
+"Ό,τι και να λένε, πιστεύω ότι η εκπαίδευση είναι το σημαντικότερο πράγμα.",
+"Νιώθω ότι το φαγητό σε αυτό το εστιατόριο έχει χειροτερέψει τον τελευταίο καιρό."
+],
+"B2": [
+"Θεωρώ ότι, με τις σημερινές συνθήκες, η εργασία από το σπίτι θα γίνει πιο συνηθισμένη στο μέλλον.",
+"Αν είχα σκεφτεί καλύτερα τις συνέπειες, πιθανότατα δεν θα είχα πάρει εκείνη την απόφαση.",
+"Η συζήτηση για το περιβάλλον έχει πάρει τέτοιες διαστάσεις που δύσκολα αποφεύγεται πια.",
+"Δεν μπορώ να καταλάβω γιατί η κυβέρνηση επέμενε τόσο πολύ σε αυτό το σχέδιο.",
+"Όσο περισσότερο μελετούσα το θέμα, τόσο περισσότερο συνειδητοποιούσα την πολυπλοκότητά του.",
+"Θα έπρεπε να είχαμε ενημερώσει έγκαιρα όλους τους συναδέλφους για την αλλαγή του ωραρίου.",
+"Παρότι το σχέδιο φαινόταν εφικτό στην αρχή, οι δυσκολίες άρχισαν να εμφανίζονται σύντομα.",
+"Με όλο τον σεβασμό, νομίζω ότι η πρότασή σου χρειάζεται πιο προσεκτική εξέταση πριν την εγκρίνουμε.",
+"Ήταν τόσο εντυπωσιακή η παράσταση που ξέχασα εντελώς τον χρόνο και το τρένο μου.",
+"Αν και το ταξίδι ήταν κουραστικό, η εμπειρία άξιζε κάθε λεπτό της προσπάθειας."
+]
+},
+"hu": {
+"A1": [
+"Szia, hogy vagy ma?",
+"Jó reggelt kívánok, hogy aludtál?",
+"Én most a boltba megyek.",
+"Kérek egy kávét tejjel.",
+"Ez a könyv nagyon érdekes.",
+"Holnap esni fog az eső.",
+"Szeretem a magyar ételeket.",
+"Hol van a legközelebbi busz megálló?",
+"Köszönöm szépen, ez nagyon kedves tőled.",
+"Mikor kezdődik a film?"
+],
+"A2": [
+"Tegnap a barátommal moziba mentünk, és nagyon jól éreztük magunkat.",
+"Szerintem a hétvégén érdemes lenne kirándulni a hegyekbe.",
+"Sajnos el kell mondanom, hogy ma nem érek rá délután.",
+"Ha lesz időd, nézzük meg együtt az új kiállítást.",
+"Mindig reggel iszom meg a kávémat, mielőtt munkába indulok.",
+"Az anyukám tegnap főzött egy finom levest a családnak.",
+"Nem tudom, hogy mit vegyek a húgomnak születésnapjára.",
+"Már régen nem találkoztunk, pedig sokat gondoltam rád.",
+"Kérlek, mondd meg, hogy hol lehet parkolni errefelé.",
+"Azt hiszem, hogy a vonat körülbelül tíz perc múlva indul."
+],
+"B1": [
+"Ha jobban odafigyelnél a tanulásra, biztosan könnyebben menne a nyelvvizsga.",
+"Bár sokat dolgozom, mégis igyekszem minden hónapban félretenni valamennyi pénzt.",
+"Azon gondolkodom, hogy jövőre költözöm-e egy nagyobb városba a munka miatt.",
+"Szerintem az lenne a legjobb, ha előbb megbeszélnénk a részleteket mindannyiunkkal.",
+"Amióta elkezdtem futni, sokkal jobban érzem magam reggelente az egész napra.",
+"A főnököm azt mondta, hogy a jövő héten új projektbe kezdünk majd.",
+"Mivel esett az eső, inkább otthon maradtunk és társasjátékoztunk egész délután.",
+"Emlékszem, hogy gyerekkoromban minden nyáron a nagyszüleimnél töltöttem a szünidőt.",
+"Nem értem, miért nem jöttél el a múlt heti találkozóra, pedig előre szóltál.",
+"Ha az időjárás megengedi, szombaton szeretnénk elmenni a Balatonhoz piknikezni."
+],
+"B2": [
+"Noha a technológia sokat könnyít az életünkön, úgy vélem, a személyes kapcsolatok pótolhatatlanok maradnak.",
+"Ahogy a helyzet alakult, kénytelenek voltunk átírni az egész üzleti tervünket a piaci változások miatt.",
+"Ha tudtam volna, hogy ilyen hosszú lesz a sor, valószínűleg nem álltam volna be ide egyáltalán.",
+"A kormány döntése számos kérdést vet fel, és sokan attól tartanak, hogy hosszú távon károsnak bizonyulhat.",
+"Bármennyire is szeretném elhinni, hogy minden rendben lesz, a tapasztalataim alapján inkább óvatosnak kell lennünk.",
+"Az lenne a helyes megoldás, ha a csapat minden tagja időben megkapná a szükséges információkat a döntés előtt.",
+"Miután évekig külföldön éltem, most nehezen szokom vissza a hazai életmódhoz és a helyi szokásokhoz.",
+"Bizonyos értelemben érthető a félelmed, de szerintem érdemes nyíltan beszélni az érzéseidről a családdal.",
+"Ha a bizottság jóváhagyja a javaslatot, az már a következő év elejétől komoly változásokat hozhat.",
+"Nem állítom, hogy könnyű volt, de a nehézségek ellenére mindig büszke lennék arra, amit elértünk."
+]
+},
+"bn": {
+"A1": [
+"আমি ভালো আছি, ধন্যবাদ।",
+"তুমি কেমন আছো?",
+"আমার নাম রহিম না, আমি করিম।",
+"আজ আমি বাড়িতে আছি।",
+"এটা আমার বই।",
+"আমি চা খেতে পছন্দ করি।",
+"আজ খুব গরম লাগছে।",
+"তোমার বাড়ি কোথায়?",
+"আমি এখন স্কুলে যাচ্ছি।",
+"দয়া করে পানিটা দাও।"
+],
+"A2": [
+"গতকাল আমি বাজারে গিয়েছিলাম আর অনেক সবজি কিনেছিলাম।",
+"আমি আগামী সপ্তাহে বন্ধুর সাথে সিনেমা দেখতে যাব।",
+"বৃষ্টি হচ্ছে, তাই ছাতাটা সাথে নিয়ে যেও।",
+"তুমি কি জানো বাসটা কখন ছাড়বে?",
+"আমার মনে হয় এই রেস্টুরেন্টের খাবারটা অনেক ভালো।",
+"যদি সময় পাই, তাহলে আমি তোমার সাথে দেখা করব।",
+"আমি প্রতিদিন সকালে এক ঘণ্টা হাঁটার চেষ্টা করি।",
+"ডাক্তার বলেছেন আমাকে বেশি পানি খেতে হবে।",
+"আমরা সবাই মিলে রবিবার পিকনিকে যাওয়ার পরিকল্পনা করছি।",
+"তোমার ফোনটা চার্জ দিতে ভুলো না, রাতে দরকার হবে।"
+],
+"B1": [
+"আমার মনে হয় নতুন অফিসে কাজের পরিবেশটা আগের চেয়ে অনেক বেশি ভালো লাগছে।",
+"যদি আগে জানতাম রাস্তায় এত জ্যাম হবে, তাহলে আমি ট্রেনে আসতাম।",
+"পরীক্ষার জন্য প্রস্তুতি নিতে গিয়ে আমি প্রায়ই রাত জেগে পড়াশোনা করি।",
+"তুমি যদি একটু আগে বলতে, তাহলে আমরা অন্যভাবে পরিকল্পনা করতে পারতাম।",
+"শহরের দূষণ দিন দিন বাড়ছে, তাই আমাদের সচেতন হওয়া দরকার।",
+"আমি ভাবছি ছুটিতে গ্রামের বাড়িতে যাব, কারণ অনেকদিন পরিবারকে দেখিনি।",
+"সিদ্ধান্তটা নেওয়ার আগে তোমার সাথে একবার আলোচনা করা উচিত ছিল।",
+"অনলাইনে কেনাকাটা করার সময় দাম আর রিভিউ দুটোই ভালো করে দেখা উচিত।",
+"মানুষ এখন স্বাস্থ্যের প্রতি আগের চেয়ে অনেক বেশি মনোযোগ দিচ্ছে।",
+"যতই কঠিন হোক, আমি হাল ছাড়তে চাই না, কারণ এটা আমার স্বপ্ন।"
+],
+"B2": [
+"সরকারের নতুন নীতিটি নিয়ে সাধারণ মানুষের মধ্যে নানা রকম প্রতিক্রিয়া দেখা যাচ্ছে, যা স্বাভাবিকও বটে।",
+"যদি কোম্পানি কর্মীদের মতামতকে গুরুত্ব দিত, তাহলে এমন অসন্তোষ হয়তো তৈরি হতো না।",
+"প্রযুক্তির দ্রুত উন্নতির ফলে আমাদের জীবনযাপনে যে পরিবর্তন এসেছে, তা অস্বীকার করা কঠিন।",
+"আমার বিশ্বাস, শিক্ষার্থীদের শুধু মুখস্থ না করে বিষয়টা বোঝার দিকে বেশি জোর দেওয়া উচিত।",
+"এত বছর পর দেশে ফিরে এসে দেখলাম, শহরটা এমনভাবে বদলে গেছে যে চেনাই যায় না।",
+"অর্থনৈতিক চাপ থাকা সত্ত্বেও তিনি তাঁর পরিবারের জন্য সবকিছু সামলে নিয়েছেন, সত্যিই প্রশংসার যোগ্য।",
+"আমাদের প্রকল্পের সময়সীমা এমনভাবে ঠিক করা হয়েছে যে প্রতিটি ধাপে পর্যালোচনার সুযোগ থাকে।",
+"পরিবেশ রক্ষায় ব্যক্তিগত উদ্যোগের পাশাপাশি রাষ্ট্রের কার্যকর পদক্ষেপও সমান গুরুত্বপূর্ণ।",
+"বন্ধুদের সাথে দীর্ঘদিন পর দেখা হওয়ায় পুরনো স্মৃতিগুলো নতুন করে মনে পড়ে গেল।",
+"আলোচনাটা যে এত দীর্ঘ হবে তা ভাবিনি, তবে শেষ পর্যন্ত একটা সমাধান বেরিয়ে এসেছে।"
+]
+},
+"pa": {
+"A1": [
+"ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?",
+"ਮੇਰਾ ਨਾਮ ਰਾਜ ਹੈ।",
+"ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ।",
+"ਇਹ ਮੇਰਾ ਘਰ ਹੈ।",
+"ਅੱਜ ਮੌਸਮ ਬਹੁਤ ਗਰਮ ਹੈ।",
+"ਮੈਂ ਸਕੂਲ ਜਾਂਦਾ ਹਾਂ।",
+"ਕੀ ਤੁਸੀਂ ਪਾਣੀ ਪੀਓਗੇ?",
+"ਧੰਨਵਾਦ, ਫਿਰ ਮਿਲਾਂਗੇ।",
+"ਮੇਰੀ ਮਾਂ ਰਸੋਈ ਵਿੱਚ ਹੈ।",
+"ਇਹ ਕਿਤਾਬ ਬਹੁਤ ਚੰਗੀ ਹੈ।"
+],
+"A2": [
+"ਮੈਂ ਕੱਲ੍ਹ ਬਾਜ਼ਾਰ ਜਾਣ ਦੀ ਸੋਚ ਰਿਹਾ ਹਾਂ।",
+"ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਇਹ ਸ਼ਬਦ ਸਮਝਾ ਸਕਦੇ ਹੋ?",
+"ਬੱਸ ਅੱਜ ਦੇਰ ਨਾਲ ਆਈ ਸੀ।",
+"ਮੈਨੂੰ ਇਸ ਸ਼ਹਿਰ ਦਾ ਖਾਣਾ ਬਹੁਤ ਪਸੰਦ ਆਇਆ।",
+"ਅਸੀਂ ਸ਼ਾਮ ਨੂੰ ਪਾਰਕ ਵਿੱਚ ਸੈਰ ਕਰਨ ਗਏ ਸੀ।",
+"ਮੇਰਾ ਭਰਾ ਹਰ ਰੋਜ਼ ਜਿੰਮ ਜਾਂਦਾ ਹੈ।",
+"ਤੁਸੀਂ ਇਹ ਕੰਮ ਇੰਨੀ ਜਲਦੀ ਕਿਵੇਂ ਕੀਤਾ?",
+"ਮੈਂ ਅਗਲੇ ਹਫ਼ਤੇ ਛੁੱਟੀ ਲੈਣੀ ਹੈ।",
+"ਰੇਲ ਗੱਡੀ ਦਾ ਸਮਾਂ ਬਦਲ ਗਿਆ ਹੈ।",
+"ਮੈਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਮੀਂਹ ਪੈਣ ਵਾਲਾ ਹੈ।"
+],
+"B1": [
+"ਜੇ ਮੌਸਮ ਠੀਕ ਰਿਹਾ ਤਾਂ ਅਸੀਂ ਪਹਾੜਾਂ ਵੱਲ ਚੱਲਾਂਗੇ।",
+"ਮੈਨੂੰ ਸਮਝ ਨਹੀਂ ਆਉਂਦੀ ਕਿ ਉਹ ਇਸ ਤਰ੍ਹਾਂ ਕਿਉਂ ਕਰਦਾ ਹੈ।",
+"ਪਿਛਲੇ ਸਾਲ ਅਸੀਂ ਆਪਣਾ ਘਰ ਨਵੇਂ ਸਿਰਿਓਂ ਬਣਵਾਇਆ ਸੀ।",
+"ਜੇ ਤੁਹਾਨੂੰ ਬੁਰਾ ਨਾ ਲੱਗੇ ਤਾਂ ਮੈਂ ਇੱਕ ਗੱਲ ਕਹਾਂ?",
+"ਭਾਵੇਂ ਕੰਮ ਬਹੁਤ ਸੀ, ਪਰ ਉਸਨੇ ਸਮੇਂ ਸਿਰ ਪੂਰਾ ਕਰ ਲਿਆ।",
+"ਮੇਰੇ ਖ਼ਿਆਲ ਵਿੱਚ ਇਹ ਫ਼ੈਸਲਾ ਸੋਚ-ਸਮਝ ਕੇ ਲੈਣਾ ਚਾਹੀਦਾ ਹੈ।",
+"ਜਦੋਂ ਮੈਂ ਛੋਟਾ ਸੀ, ਮੈਨੂੰ ਪਤੰਗ ਉਡਾਉਣ ਦਾ ਬਹੁਤ ਸ਼ੌਕ ਸੀ।",
+"ਜੇ ਤੁਸੀਂ ਕਹੋ ਤਾਂ ਮੈਂ ਕੱਲ੍ਹ ਤੁਹਾਡੇ ਨਾਲ ਚੱਲ ਸਕਦਾ ਹਾਂ।",
+"ਇਹ ਨੌਕਰੀ ਚੰਗੀ ਹੈ, ਪਰ ਤਨਖ਼ਾਹ ਥੋੜ੍ਹੀ ਘੱਟ ਹੈ।",
+"ਮੈਂ ਸੋਚਿਆ ਸੀ ਕਿ ਬੱਸ ਸਮੇਂ ਸਿਰ ਆਵੇਗੀ, ਪਰ ਨਹੀਂ ਆਈ।"
+],
+"B2": [
+"ਜੇ ਸਰਕਾਰ ਇਸ ਯੋਜਨਾ ਨੂੰ ਠੀਕ ਢੰਗ ਨਾਲ ਲਾਗੂ ਕਰਦੀ ਤਾਂ ਲੋਕਾਂ ਨੂੰ ਬਹੁਤ ਫ਼ਾਇਦਾ ਹੁੰਦਾ।",
+"ਉਸ ਦੀਆਂ ਗੱਲਾਂ ਸੁਣ ਕੇ ਲੱਗਦਾ ਹੈ ਕਿ ਉਹ ਹਾਲਾਤ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਜਾਣੂ ਹੈ।",
+"ਜਿੰਨਾ ਮੈਂ ਇਸ ਮਾਮਲੇ ਬਾਰੇ ਸੋਚਦਾ ਹਾਂ, ਓਨਾ ਹੀ ਮੈਨੂੰ ਉਲਝਣ ਹੁੰਦੀ ਹੈ।",
+"ਜੇ ਅਸੀਂ ਸਮੇਂ ਸਿਰ ਫ਼ੈਸਲਾ ਕਰ ਲੈਂਦੇ ਤਾਂ ਇਹ ਨੁਕਸਾਨ ਨਾ ਹੁੰਦਾ।",
+"ਭਾਵੇਂ ਉਹ ਮੰਨਦਾ ਨਹੀਂ, ਪਰ ਉਸਦੀ ਗੱਲ ਵਿੱਚ ਦਮ ਜ਼ਰੂਰ ਹੈ।",
+"ਮੈਨੂੰ ਅਫ਼ਸੋਸ ਹੈ ਕਿ ਮੈਂ ਉਸ ਦਿਨ ਤੁਹਾਡੀ ਗੱਲ ਧਿਆਨ ਨਾਲ ਨਹੀਂ ਸੁਣੀ ਸੀ।",
+"ਇਸ ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਸਾਨੂੰ ਟੀਮ ਵਜੋਂ ਮਿਲ ਕੇ ਕੰਮ ਕਰਨਾ ਪਵੇਗਾ।",
+"ਜੇ ਇਹ ਤਰੀਕਾ ਕਾਰਗਰ ਨਾ ਹੋਇਆ ਤਾਂ ਅਸੀਂ ਕੋਈ ਹੋਰ ਰਾਹ ਲੱਭਾਂਗੇ।",
+"ਸ਼ਹਿਰ ਦੀ ਭੀੜ ਤੋਂ ਬਚਣ ਲਈ ਲੋਕ ਅਕਸਰ ਸਵੇਰੇ ਜਲਦੀ ਨਿਕਲ ਜਾਂਦੇ ਹਨ।",
+"ਉਹ ਇੰਨਾ ਮਿਹਨਤੀ ਹੈ ਕਿ ਹਰ ਕੋਈ ਉਸਦੀ ਤਾਰੀਫ਼ ਕਰਦਾ ਹੈ।"
+]
+},
+"vi": {
+"A1": [
+"Xin chào, bạn khỏe không?",
+"Tôi là sinh viên.",
+"Hôm nay trời rất đẹp.",
+"Tôi thích uống cà phê sữa.",
+"Bạn ăn cơm chưa?",
+"Tôi đi làm bằng xe máy.",
+"Cảm ơn bạn rất nhiều.",
+"Nhà tôi ở gần trường học.",
+"Bạn có thích xem phim không?",
+"Chúc bạn một ngày vui vẻ."
+],
+"A2": [
+"Cuối tuần này tôi định đi biển với gia đình.",
+"Mình nghĩ quyển sách này khá thú vị.",
+"Hôm qua tôi bị kẹt xe rất lâu.",
+"Bạn có thể giúp tôi mang cái va li này không?",
+"Tôi đang học tiếng Anh để đi làm ở nước ngoài.",
+"Lần sau chúng ta nên đặt bàn trước.",
+"Mẹ tôi nấu món canh chua rất ngon.",
+"Nếu trời mưa thì chúng ta ở nhà nhé.",
+"Tôi không quen với thời tiết lạnh ở đây.",
+"Bạn đã từng đi du lịch Đà Nẵng chưa?"
+],
+"B1": [
+"Nếu có thời gian, tôi muốn học thêm một ngôn ngữ nữa.",
+"Theo tôi, làm việc từ xa có cả ưu điểm lẫn nhược điểm.",
+"Dù công việc bận rộn, tôi vẫn cố gắng tập thể dục mỗi sáng.",
+"Lẽ ra hôm qua tôi phải gọi cho bạn để xin lỗi.",
+"Tôi không chắc chắn kế hoạch này có khả thi hay không.",
+"Càng sống lâu ở thành phố, tôi càng thấy nhớ quê.",
+"Bạn có nghĩ rằng mạng xã hội ảnh hưởng nhiều đến giới trẻ không?",
+"Mặc dù giá nhà cao, nhiều người vẫn muốn mua căn hộ riêng.",
+"Tôi đã quyết định nghỉ việc để theo đuổi đam mê vẽ tranh.",
+"Nếu bạn đồng ý, chúng ta sẽ bàn bạc chi tiết vào tuần sau."
+],
+"B2": [
+"Xét về mặt kinh tế, chính sách này chưa thực sự mang lại hiệu quả lâu dài.",
+"Nói thật lòng, tôi cảm thấy cách giải quyết vấn đề của anh ấy hơi thiếu thuyết phục.",
+"Nếu không có sự hỗ trợ từ cộng đồng, dự án này khó có thể duy trì được.",
+"Tôi phải thừa nhận rằng mình đã đánh giá thấp độ phức tạp của công việc.",
+"Cân bằng công việc và cuộc sống thật sự không hề dễ dàng.",
+"Dù đã cố gắng hết sức, kết quả cuối cùng vẫn không như chúng tôi kỳ vọng.",
+"Thói quen đọc sách đang dần mai một trong giới trẻ hiện nay.",
+"Nếu giá xăng tiếp tục tăng, người dân buộc phải tiết kiệm hơn.",
+"Điều khiến tôi băn khoăn là liệu chúng ta có đủ khả năng tài chính không.",
+"Thay vì phàn nàn mãi, chúng ta nên tìm ra giải pháp thiết thực hơn."
+]
+},
+"ta": {
+"A1": [
+"வணக்கம், எப்படி இருக்கிறீர்கள்?",
+"எனக்கு தமிழ் பிடிக்கும்.",
+"நான் இன்று வீட்டில் இருக்கிறேன்.",
+"இது என் அம்மா.",
+"எனக்கு தண்ணீர் வேண்டும்.",
+"நாளை நான் பள்ளிக்குப் போவேன்.",
+"உங்கள் பெயர் என்ன?",
+"இன்று வானிலை நன்றாக இருக்கிறது.",
+"நான் காபி குடிக்கிறேன்.",
+"மீண்டும் சொல்லுங்கள், எனக்குப் புரியவில்லை."
+],
+"A2": [
+"நேற்று நாங்கள் கடைக்குச் சென்று காய்கறிகள் வாங்கினோம்.",
+"எனக்கு இந்த ஊரில் வாழ்வது மிகவும் பிடிக்கிறது.",
+"நாளை மழை பெய்யும் என்று சொன்னார்கள்.",
+"உங்களுக்கு எந்த நேரம் வசதியாக இருக்கும்?",
+"நான் இந்த வாரம் நண்பர்களோடு சினிமாவுக்குப் போகப் போகிறேன்.",
+"பஸ் வருவதற்கு ரொம்ப நேரம் ஆகிவிட்டது.",
+"அவள் சமையல் செய்வதில் மிகவும் திறமையானவள்.",
+"வீட்டுக்கு வரும்போது பால் வாங்கி வாருங்கள்.",
+"எனக்கு இன்று கொஞ்சம் தலைவலியாக இருக்கிறது.",
+"நீங்கள் சொல்வது எனக்கு நன்றாகப் புரிகிறது."
+],
+"B1": [
+"அந்த புதிய படம் எதிர்பார்த்ததை விட நன்றாக இருந்தது.",
+"வேலை அதிகமாக இருந்ததால் நேற்று என்னால் வர முடியவில்லை.",
+"நகரத்தில் போக்குவரத்து நெரிசல் நாளுக்கு நாள் அதிகரித்து வருகிறது.",
+"நீங்கள் சொன்னது சரி, நாம் முன்கூட்டியே திட்டமிட்டிருக்க வேண்டும்.",
+"குழந்தைகள் அதிக நேரம் கைபேசி பார்ப்பது கவலையாக இருக்கிறது.",
+"இந்த பிரச்சனையைப் பற்றி இன்னும் கொஞ்சம் விளக்க முடியுமா?",
+"பணத்தைச் சேமிப்பது எவ்வளவு முக்கியம் என்பதை இப்போதுதான் உணர்ந்தேன்.",
+"அவர்கள் வீடு மாற்றினால் எங்களுக்கு ரொம்ப வருத்தமாக இருக்கும்.",
+"ஒவ்வொரு நாளும் கொஞ்சம் உடற்பயிற்சி செய்தால் உடல் நலமாக இருக்கும்.",
+"பரீட்சைக்கு நன்றாகப் படித்திருந்தாலும் கேள்விகள் கடினமாக இருந்தன."
+],
+"B2": [
+"அரசாங்கம் கொண்டுவந்த புதிய விதிமுறைகள் சிறு வணிகர்களை எவ்வளவு பாதித்திருக்கின்றன என்று தெரியவில்லை.",
+"தொழில்நுட்பம் வளர்ந்தாலும் மனிதர்களிடையே நேரடி உரையாடல் இன்னும் முக்கியமானது என்று நினைக்கிறேன்.",
+"அவர் எடுத்த முடிவைப் பற்றி குடும்பத்தினர் பலவிதமான கருத்துகளைத் தெரிவித்தனர்.",
+"சுற்றுச்சூழலைப் பாதுகாப்பதற்கு ஒவ்வொருவரும் தங்களால் இயன்ற சிறு முயற்சிகளையாவது எடுக்க வேண்டும்.",
+"கடந்த சில ஆண்டுகளில் இந்த நகரம் எவ்வளவு மாறியிருக்கிறது என்பது வியப்பாக இருக்கிறது.",
+"நீங்கள் கூறும் கருத்தில் உண்மை இருந்தாலும் அதை நடைமுறைப்படுத்துவது சுலபமல்ல.",
+"வேலைப்பளுவை சமாளிக்க முடியாமல் போனால் முதலில் முன்னுரிமைகளை மறுபரிசீலனை செய்யலாம்.",
+"இவ்வளவு தாமதமாக தகவல் கிடைத்ததால்தான் எல்லாத் திட்டங்களும் குழம்பிவிட்டன.",
+"பழைய நண்பர்களைச் சந்தித்தபோது நாங்கள் கடந்து வந்த காலங்களை நினைவுகூர்ந்தோம்.",
+"உடனடி லாபத்தைவிட நீண்டகால நன்மையை மனதில் வைத்து முடிவெடுப்பது நல்லது."
+]
+},
+"th": {
+"A1": [
+"สวัสดีครับ คุณสบายดีไหม",
+"ฉันกินข้าวแล้ว",
+"วันนี้อากาศร้อนมาก",
+"ฉันไปโรงเรียนทุกวัน",
+"เธอชอบกินผลไม้",
+"ขอบคุณมากครับ",
+"ฉันอยากดื่มน้ำ",
+"บ้านฉันอยู่ใกล้ตลาด",
+"คุณพูดช้าๆ ได้ไหม",
+"ฉันไม่เข้าใจ ขอโทษนะ"
+],
+"A2": [
+"เมื่อวานฉันไปเดินห้างกับเพื่อน",
+"ถ้าฝนไม่ตก พรุ่งนี้เราจะไปทะเล",
+"ฉันทำงานที่บริษัทแถวสีลมมาสองปีแล้ว",
+"ช่วยบอกทางไปสถานีรถไฟหน่อยได้ไหม",
+"ฉันคิดว่าอาหารร้านนี้อร่อยมาก",
+"ตอนนี้ฉันกำลังเรียนทำอาหารไทย",
+"ร้านนี้ปิดแล้วตอนนี้",
+"เราต้องรีบไปเพราะจะตกรถ",
+"ฉันเคยไปเชียงใหม่ตอนเด็กๆ",
+"ชอบดูหนังเรื่องนี้ไหม ฉันว่าสนุกมาก"
+],
+"B1": [
+"ถ้าฉันมีเวลามากกว่านี้ ฉันคงเรียนภาษาไทยให้เก่งขึ้น",
+"ฉันรู้สึกว่างานช่วงนี้เยอะเกินไปจนนอนไม่พอ",
+"แม้ว่าค่าครองชีพจะสูงขึ้น แต่ฉันยังอยากอยู่กรุงเทพฯ",
+"ฉันไม่แน่ใจว่าควรซื้อคอนโดหรือเช่าห้องต่อดี",
+"เขาบอกว่าจะมาถึงช้าหน่อยเพราะรถติดมาก",
+"ถ้าไม่ได้รับการตอบกลับภายในสัปดาห์นี้ ฉันจะโทรไปถามอีกครั้ง",
+"ความจริงแล้วฉันไม่ค่อยชอบการทำงานที่ต้องเข้าออฟฟิศทุกวัน",
+"ฉันว่าการออกกำลังกายตอนเช้าช่วยให้สมองปลอดโปร่งขึ้น",
+"ตอนนั้นฉันเพิ่งย้ายมาอยู่ที่นี่ จึงยังปรับตัวไม่ค่อยได้",
+"ฉันอยากให้เธอลองคิดดูอีกทีก่อนตัดสินใจนะ"
+],
+"B2": [
+"หากรัฐบาลลดภาษีนำเข้า ราคาสินค้าบางอย่างน่าจะถูกลงอย่างเห็นได้ชัด",
+"ฉันคิดว่าปัญหาการจราจรในเมืองนี้ไม่สามารถแก้ได้ด้วยวิธีเดียว",
+"ถึงแม้โครงการจะล่าช้า แต่ผลลัพธ์ที่ได้ก็คุ้มค่ากับความพยายามทั้งหมด",
+"ฉันรู้สึกเสียดายที่ไม่ได้ตัดสินใจตั้งแต่ตอนที่โอกาสยังเปิดอยู่",
+"การเปลี่ยนแปลงนโยบายครั้งนี้อาจส่งผลต่อธุรกิจขนาดเล็กมากกว่าที่คาดไว้",
+"ถ้าเราวางแผนให้รอบคอบตั้งแต่ต้น ก็คงไม่ต้องมาแก้ปัญหาทีหลังแบบนี้",
+"ฉันเห็นด้วยบ้างในบางประเด็น แต่ยังมีข้อกังวลที่ยังไม่ได้รับคำตอบ",
+"เขาอธิบายเหตุผลได้น่าเชื่อถือจนทำให้ทุกคนในห้องประชุมเปลี่ยนความคิด",
+"ระบบนี้มีประสิทธิภาพก็จริง แต่การใช้งานจริงยังมีข้อจำกัดหลายอย่าง",
+"ถ้าไม่ติดธุระ ฉันอยากลองไปดูนิทรรศการศิลปะที่เปิดใหม่ในย่านนั้นสักครั้ง"
+]
+},
+"ml": {
+"A1": [
+"നമസ്കാരം, ഇന്ന് നിങ്ങൾക്ക് സുഖമാണോ?",
+"എനിക്ക് ചായ വേണം, പഞ്ചസാര കുറച്ച് മതി.",
+"ഞാൻ ഇന്ന് രാവിലെ ഓഫീസിൽ പോയി.",
+"എനിക്ക് മലയാളം പഠിക്കാൻ ഇഷ്ടമാണ്.",
+"ഈ പുസ്തകം എന്റേതാണ്, അത് അവന്റേതാണ്.",
+"നാളെ മഴ പെയ്യുമോ എന്ന് അറിയാമോ?",
+"വണ്ടി എവിടെയാണ് പാർക്ക് ചെയ്തത്?",
+"എനിക്ക് വെള്ളം വേണം, ദയവായി തരാമോ?",
+"നമുക്ക് ഇന്ന് വൈകുന്നേരം സിനിമയ്ക്ക് പോകാം.",
+"ഇത് വളരെ നല്ല ഭക്ഷണമാണ്."
+],
+"A2": [
+"കഴിഞ്ഞ ആഴ്ച ഞാൻ കുടുംബത്തോടൊപ്പം ഊട്ടിയിൽ പോയിരുന്നു.",
+"ബസ് വരാൻ ഇനിയും കുറെ നേരം എടുക്കുമെന്ന് തോന്നുന്നു.",
+"എന്റെ സഹോദരി ഇപ്പോൾ ബാംഗ്ലൂരിൽ ജോലി ചെയ്യുന്നു.",
+"മഴ കാരണം ഇന്നലെ ഞങ്ങൾക്ക് പുറത്തു പോകാൻ കഴിഞ്ഞില്ല.",
+"നിനക്ക് എന്തെങ്കിലും സഹായം വേണമെങ്കിൽ എന്നോട് പറയൂ.",
+"ഈ ആഴ്ച അവസാനം നമുക്ക് ഒരുമിച്ച് ബീച്ചിൽ പോകാം.",
+"ഞാൻ ഇതുവരെ ആ സിനിമ കണ്ടിട്ടില്ല, അതിന് നല്ല അഭിപ്രായമാണ്.",
+"പരീക്ഷയ്ക്ക് വേണ്ടി ഞാൻ എല്ലാ ദിവസവും രണ്ടു മണിക്കൂർ പഠിക്കുന്നു.",
+"അവൾ പറഞ്ഞത് ശരിയാണെന്ന് എനിക്ക് തോന്നുന്നില്ല.",
+"ഓഫീസിലേക്ക് പോകാൻ ഞാൻ സാധാരണയായി ട്രെയിനാണ് ഉപയോഗിക്കുന്നത്."
+],
+"B1": [
+"നിങ്ങൾ പറഞ്ഞതിനോട് ഞാൻ പൂർണ്ണമായി യോജിക്കുന്നില്ല, കാരണം സാഹചര്യം വ്യത്യസ്തമാണ്.",
+"വീടിന്റെ അറ്റകുറ്റപ്പണികൾ തീർക്കാൻ ഇനിയും ഒരുപാട് സമയം വേണ്ടി വരും.",
+"ഇത്രയും തിരക്കുള്ള ദിവസങ്ങളിൽ വ്യായാമത്തിന് സമയം കണ്ടെത്തുന്നത് പ്രയാസമാണ്.",
+"ഓൺലൈനിൽ സാധനങ്ങൾ വാങ്ങുമ്പോൾ റിവ്യൂ നോക്കുന്നത് നല്ലതാണെന്ന് ഞാൻ കരുതുന്നു.",
+"അവൻ ജോലി മാറാൻ തീരുമാനിച്ചത് എല്ലാവരെയും അത്ഭുതപ്പെടുത്തി.",
+"ഈ സ്ഥലത്തെ കാലാവസ്ഥ ഏറ്റവും നല്ലത് ശൈത്യകാലത്താണ് എന്ന് തോന്നുന്നു.",
+"നമ്മുടെ നാട്ടിൽ ഇപ്പോൾ വിദ്യാഭ്യാസത്തിന് വലിയ പ്രാധാന്യം കൊടുക്കുന്നുണ്ട്.",
+"കുട്ടികൾ കൂടുതൽ സമയം മൊബൈൽ ഫോണിൽ ചെലവഴിക്കുന്നത് ആശങ്കയുണ്ടാക്കുന്നു.",
+"യാത്ര പോകുന്നതിനു മുമ്പ് ടിക്കറ്റ് ഉറപ്പാക്കിയാൽ പിന്നീട് ബുദ്ധിമുട്ടില്ലാതെ പോകാം.",
+"നിങ്ങൾക്ക് സമയമുണ്ടെങ്കിൽ നാളെ വൈകുന്നേരം ഒരുമിച്ച് ചായ കുടിക്കാൻ വരാമോ?"
+],
+"B2": [
+"സാമ്പത്തിക പ്രതിസന്ധി ഉണ്ടായിരുന്നിട്ടും അവർ കുടുംബത്തിന്റെ ആവശ്യങ്ങൾ മുടക്കാതെ നോക്കി.",
+"പുതിയ നിയമം നടപ്പിലാക്കുന്നതിന്റെ ഗുണദോഷങ്ങളെക്കുറിച്ച് ഇനിയും വിശദമായ ചർച്ച വേണം.",
+"ജോലിയും പഠനവും ഒരുമിച്ച് കൊണ്ടുപോകുന്നത് എത്രത്തോളം സമ്മർദ്ദമുണ്ടാക്കുമെന്ന് ഞാൻ അനുഭവിച്ചറിഞ്ഞിട്ടുണ്ട്.",
+"നാട്ടിൽ നടന്ന ഉത്സവത്തിന്റെ ദൃശ്യങ്ങൾ കണ്ടപ്പോൾ ഓർമ്മകൾ ഒരുപാട് തിരിച്ചുവന്നു.",
+"പരിസ്ഥിതി സംരക്ഷണത്തിനായി ഓരോരുത്തരും ചെറിയ മാറ്റങ്ങൾ വരുത്തേണ്ടത് അത്യാവശ്യമാണ്.",
+"നിങ്ങളുടെ അഭിപ്രായത്തെ ഞാൻ മാനിക്കുന്നു, പക്ഷേ ഈ വിഷയത്തിൽ എനിക്ക് വ്യത്യസ്തമായ കാഴ്ചപ്പാടുണ്ട്.",
+"തിരക്കേറിയ നഗരത്തിൽ നിന്ന് മാറി ഒരു ഗ്രാമത്തിൽ താമസിക്കാൻ കൊതി തോന്നാറുണ്ട്.",
+"അവതരണം നന്നായിരുന്നെങ്കിലും സമയനിയന്ത്രണത്തിൽ കുറച്ചുകൂടി ശ്രദ്ധിക്കേണ്ടിയിരുന്നു.",
+"ഓൺലൈൻ പഠനം സൗകര്യപ്രദമാണെങ്കിലും നേരിട്ടുള്ള ക്ലാസുകളുടെ പ്രാധാന്യം ഒന്നും ഇല്ലാതാകുന്നില്ല.",
+"ഭാവിയിൽ എന്ത് ചെയ്യണമെന്ന് തീരുമാനിക്കുന്നതിന് മുമ്പ് ഞാൻ കുറച്ചുകൂടി ആലോചിക്കാൻ ആഗ്രഹിക്കുന്നു."
+]
+},
+"kn": {
+"A1": [
+"ನಮಸ್ಕಾರ, ಇವತ್ತು ನೀವು ಹೇಗಿದ್ದೀರಿ?",
+"ನಾನು ಈಗ ಮನೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ.",
+"ದಯವಿಟ್ಟು ನನಗೆ ಒಂದು ಕಪ್ ಚಹಾ ಕೊಡಿ.",
+"ಇವತ್ತು ಮಳೆ ಬರುತ್ತಿದೆ.",
+"ನಾನು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಯೋಗ ಮಾಡುತ್ತೇನೆ.",
+"ಈ ಪುಸ್ತಕ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.",
+"ನೀವು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ?",
+"ನನಗೆ ಕನ್ನಡ ಕಲಿಯಲು ಇಷ್ಟ.",
+"ಬಸ್ ಸ್ಟಾಪ್ ಎಲ್ಲಿದೆ ಎಂದು ಹೇಳಬಹುದೇ?",
+"ಧನ್ಯವಾದ, ನಾಳೆ ಮತ್ತೆ ಭೇಟಿಯಾಗೋಣ."
+],
+"A2": [
+"ನಾನು ಕಳೆದ ವಾರ ನನ್ನ ಸ್ನೇಹಿತೆಯ ಮನೆಗೆ ಹೋಗಿದ್ದೆ.",
+"ಮುಂದಿನ ತಿಂಗಳು ನಾವು ಕುಟುಂಬದೊಂದಿಗೆ ಊರಿಗೆ ಹೋಗೋಣ ಅಂದುಕೊಂಡಿದ್ದೇವೆ.",
+"ಬಸ್ ತಡವಾಗಿ ಬಂದಿದ್ದರಿಂದ ನಾನು ಆಫೀಸಿಗೆ ತಡವಾಗಿ ಹೋದೆ.",
+"ನೀವು ಹೇಳಿದ ಹೋಟೆಲ್ ತುಂಬಾ ರುಚಿಯಾಗಿತ್ತು.",
+"ಬೆಂಗಳೂರಿನಲ್ಲಿ ಟ್ರಾಫಿಕ್ ತುಂಬಾ ಜಾಸ್ತಿ ಇರುತ್ತದೆ ಅಲ್ಲವೇ?",
+"ನಾನು ಈ ವಾರ ಪರೀಕ್ಷೆಗೆ ಓದಬೇಕು, ಹಾಗಾಗಿ ಬರಲು ಆಗುವುದಿಲ್ಲ.",
+"ಅವನು ಮಾತನಾಡುವಾಗ ಯಾವಾಗಲೂ ನಗುತ್ತಾನೆ.",
+"ನಿನ್ನೆ ರಾತ್ರಿ ನಾನು ಬೇಗ ಮಲಗಿದ್ದರಿಂದ ಚೆನ್ನಾಗಿ ನಿದ್ದೆ ಬಂತು.",
+"ನಿಮ್ಮ ಸಲಹೆ ನಿಜವಾಗಿಯೂ ಉಪಯೋಗವಾಯಿತು, ಧನ್ಯವಾದಗಳು.",
+"ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ತರಕಾರಿ ಬೆಲೆ ಈ ಸಲ ಏರಿಕೆಯಾಗಿದೆ."
+],
+"B1": [
+"ನಮ್ಮ ಕಂಪನಿ ಹೊಸ ನೀತಿಯನ್ನು ಜಾರಿಗೆ ತಂದಿರುವುದರಿಂದ ಎಲ್ಲರೂ ಗೊಂದಲದಲ್ಲಿದ್ದಾರೆ.",
+"ಸಮಯ ಸಿಕ್ಕರೆ ನಾನು ಆ ಸಿನಿಮಾವನ್ನು ನೋಡಬೇಕೆಂದು ಯೋಚಿಸುತ್ತಿದ್ದೇನೆ.",
+"ಪ್ರತಿದಿನ ಸ್ವಲ್ಪ ಸಮಯ ಓದಿದರೆ ಭಾಷೆ ಬೇಗ ಬರುತ್ತದೆ ಎಂದು ನನಗನ್ನಿಸುತ್ತದೆ.",
+"ಇಷ್ಟು ದೂರ ಪ್ರಯಾಣ ಮಾಡುವುದಕ್ಕಿಂತ ರೈಲಿನಲ್ಲಿ ಹೋಗುವುದೇ ಒಳ್ಳೆಯದು.",
+"ಅವರು ಹೇಳಿದ್ದು ಸರಿಯೋ ತಪ್ಪೋ ಎಂದು ನಾನು ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ.",
+"ಆರೋಗ್ಯ ಚೆನ್ನಾಗಿರಬೇಕಾದರೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಊಟ ಮಾಡುವುದು ಮುಖ್ಯ.",
+"ನೀನು ಹೇಳಿದಂತೆ ಮಾಡಿದ್ದರೆ ಈ ಸಮಸ್ಯೆ ಆಗುತ್ತಿರಲಿಲ್ಲ.",
+"ಮನೆ ಬಾಡಿಗೆ ತುಂಬಾ ಹೆಚ್ಚಾಗಿರುವುದರಿಂದ ಬೇರೆ ಏರಿಯಾ ನೋಡಬೇಕಿದೆ.",
+"ಕೆಲಸದ ಒತ್ತಡ ಜಾಸ್ತಿಯಾದರೂ ಕುಟುಂಬಕ್ಕೆ ಸಮಯ ಕೊಡುವುದನ್ನು ಬಿಡಬಾರದು.",
+"ನಿನ್ನ ಅಭಿಪ್ರಾಯವನ್ನು ಕೇಳಿದ ಮೇಲೆ ನನ್ನ ಯೋಚನೆ ಸ್ವಲ್ಪ ಬದಲಾಯಿತು."
+],
+"B2": [
+"ಹವಾಮಾನ ಬದಲಾವಣೆಯಿಂದಾಗಿ ಕೃಷಿ ಚಟುವಟಿಕೆಗಳ ಮೇಲೆ ದೊಡ್ಡ ಪರಿಣಾಮ ಬೀರುತ್ತಿದೆ.",
+"ಸರ್ಕಾರ ಈ ಯೋಜನೆಯನ್ನು ಜಾರಿಗೆ ತಂದರೂ ಅದರ ಲಾಭ ಎಲ್ಲರಿಗೂ ತಲುಪುತ್ತದೆಯೇ ಎಂಬ ಅನುಮಾನವಿದೆ.",
+"ಆನ್‌ಲೈನ್ ಕಲಿಕೆ ಅನುಕೂಲಕರವಾದರೂ ಮುಖಾಮುಖಿ ತರಗತಿಯ ಅನುಭವ ಬೇರೆಯೇ ಆಗಿರುತ್ತದೆ.",
+"ಅವನು ತನ್ನ ತಪ್ಪನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಲು ಹಿಂಜರಿದರೂ ಕೊನೆಗೆ ಕ್ಷಮೆ ಕೇಳಿದ.",
+"ನಗರದ ವೇಗದ ಜೀವನದಲ್ಲಿ ನಿಧಾನವಾಗಿ ಬದುಕುವುದು ಕಷ್ಟವಾಗಿದೆ ಎಂದು ಅನಿಸುತ್ತದೆ.",
+"ಆ ನಿರ್ಧಾರವನ್ನು ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಎಲ್ಲ ಆಯ್ಕೆಗಳನ್ನು ಗಂಭೀರವಾಗಿ ಪರಿಶೀಲಿಸಬೇಕು.",
+"ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮದ ಪ್ರಭಾವ ಯುವ ಪೀಳಿಗೆಯ ಮೇಲೆ ಹೆಚ್ಚುತ್ತಿರುವುದು ಆತಂಕಕಾರಿ.",
+"ಮಾತನಾಡುವಾಗ ಎದುರಿನವರ ಭಾವನೆಗಳನ್ನು ಗೌರವಿಸಿದರೆ ಸಂಬಂಧ ಗಟ್ಟಿಯಾಗುತ್ತದೆ.",
+"ಪರಿಸ್ಥಿತಿ ಎಷ್ಟೇ ಕಷ್ಟವಾಗಿದ್ದರೂ ಪ್ರಾಮಾಣಿಕತೆಯನ್ನು ಬಿಡಬಾರದೆಂದು ಅಜ್ಜಿ ಹೇಳುತ್ತಿದ್ದರು.",
+"ತಂತ್ರಜ್ಞಾನ ಮುಂದುವರಿದಿದ್ದರೂ ಮಾನವೀಯ ಸಂಪರ್ಕದ ಮಹತ್ವ ಕಡಿಮೆಯಾಗಬಾರದು."
+]
+}
+}

@@ -56,6 +56,12 @@ class PronService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> stop() async {
+    try {
+      await _tts.stop();
+    } catch (_) {}
+  }
+
   /// 폰에 들어 있는 음성(TTS)으로 읽어 준다. 그 언어 음성이 폰에 없으면 false.
   Future<bool> speak(String text, String lang) async {
     try {

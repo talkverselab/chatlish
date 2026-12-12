@@ -158,6 +158,24 @@ void main() {
       return;
     }
 
+    if (const bool.fromEnvironment('SHOT_PRON')) {
+      await tap(find.byKey(const ValueKey('learn_pron')));
+      await idle(1200);
+      await shot('xp1_pron');
+      await tap(find.byKey(const ValueKey('pron_own')));
+      await idle(600);
+      await tester.enterText(find.byType(TextField).last, 'I usually go hiking with my friends on weekends.');
+      await idle(300);
+      await tap(find.byType(TextButton).last);
+      await idle(600);
+      await tap(find.byKey(const ValueKey('pron_mic')));
+      final got = await waitFor(find.byKey(const ValueKey('pron_next')), seconds: 50);
+      note('pron result=$got');
+      await idle(800);
+      await shot('xp2_pron_result');
+      return;
+    }
+
     // AI 친구 찾기(SHOT_SEARCH=1 일 때만 — 스토어 화면에는 안 넣음)
     if (const bool.fromEnvironment('SHOT_SEARCH')) {
       await tap(find.byKey(const ValueKey('learn_search')));

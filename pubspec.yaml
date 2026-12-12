@@ -105,6 +105,7 @@ flutter:
     - assets/data/ladder_master.jsonl
     - assets/data/personas.json
     - assets/data/persona_tags.json
+    - assets/data/pron_starters.json
     - assets/data/testprep/
     - assets/images/
 

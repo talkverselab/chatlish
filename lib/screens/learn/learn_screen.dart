@@ -1,3 +1,5 @@
+import '../../l10n/pron_strings.dart';
+import '../pron/pron_screen.dart';
 import 'lang_sheet.dart';
 import 'dart:math';
 
@@ -146,6 +148,12 @@ class _LearnScreenState extends State<LearnScreen> {
                   () => openScreen(context, (_) => const ReportScreen())),
             ),
           ]),
+          const SizedBox(height: 12),
+          KeyedSubtree(
+            key: const Key('learn_pron'),
+            child: _tile(Icons.record_voice_over_rounded, AppColors.coral, pl('title'), pl('tile_sub'),
+                () => openScreen(context, (_) => const PronScreen())),
+          ),
           const SizedBox(height: 26),
           _header(tr('코치와 수업', 'Lessons with a coach', ja: 'コーチとレッスン', zh: '跟教练上课', tw: '跟教練上課'), tr('문제를 풀고 바로 교정받아요', 'Answer questions and get corrected right away',
               ja: '問題を解いて、すぐに添削してもらえます',
