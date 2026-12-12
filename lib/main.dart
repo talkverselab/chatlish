@@ -11,6 +11,7 @@ import 'services/flashcard_service.dart';
 import 'services/memory_service.dart';
 import 'services/people_service.dart';
 import 'services/photo_verify_service.dart';
+import 'services/presence_service.dart';
 import 'services/pron_service.dart';
 import 'services/purchase_service.dart';
 import 'state/app_state.dart';
@@ -48,6 +49,7 @@ Future<void> main() async {
     purchases.init();
     if (account.peopleEnabled) people.init(); // 언어 친구(사람) 프로필·방 목록 — 서버에서 열려 있을 때만
   });
+  presence.start(); // 머문 시간(초)·연 횟수를 서버의 날짜별 합계로
   runApp(const TalkverseApp());
 }
 

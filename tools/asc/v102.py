@@ -3,7 +3,7 @@
   python3 v102.py submit — 제출(승인 후 자동 출시)
 스크린샷은 l10n_store.py shots (V·ORDER·폴더를 환경변수로) 로 올린다."""
 import asc, json, os, sys, re
-APP='6840123062'; PREV='cf440858-421e-4f4b-af96-8314c0fd1b88'; VER='1.0.2'; BUILD='67'
+APP='6840123062'; PREV='cf440858-421e-4f4b-af96-8314c0fd1b88'; VER='1.0.2'; BUILD='68'
 LOC={'ko':'ko','en':'en-US','ja':'ja','zh':'zh-Hans','tw':'zh-Hant','ar':'ar-SA','de':'de-DE','el':'el','es':'es-MX','fr':'fr-FR','hi':'hi','hu':'hu','id':'id','it':'it','pl':'pl','pt':'pt-BR','ru':'ru','th':'th','tr':'tr','vi':'vi'}
 HOME=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'l10n','home')
 KO=['한 번 누르면, 같은 말이 세 단계로.','대화하다 말이 막힐 일이 없습니다. AI가 대화를 읽고 내가 다음에 할 말을 쉬운 문장부터 수준 높은 문장까지 써 줍니다.']
