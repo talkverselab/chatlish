@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/mock_data.dart';
+import '../../l10n/multi_lang_strings.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../state/app_state.dart';
@@ -179,6 +180,8 @@ class _StepShell extends StatelessWidget {
   }
 }
 
+bool _targetTouched = false; // 배울 언어를 한 번이라도 눌렀는지(첫 선택은 기본값을 바꾼다)
+
 class _LanguageStep extends StatelessWidget {
   const _LanguageStep({required this.isNative});
   final bool isNative;
@@ -197,23 +200,46 @@ class _LanguageStep extends StatelessWidget {
               ja: 'アプリの表示と翻訳がこの言語になります。',
               zh: '应用界面和翻译将使用这种语言。',
               tw: 'App 介面和翻譯會使用這個語言。')
-          : tr('채팅방마다 학습 언어를 명시해요. 이 언어로 입력한 발화만 평가·기록돼요.',
+          : ml('pick_multi') + '\n' + tr('채팅방마다 학습 언어를 명시해요. 이 언어로 입력한 발화만 평가·기록돼요.',
               'Each chat shows the language you\'re learning. Only what you say in that language is reviewed and saved.',
               ja: 'チャットごとに学習言語が表示されます。この言語で話した内容だけが評価・記録されます。',
               zh: '每个聊天都会标明学习语言。只有用这种语言说的话才会被评估和记录。',
               tw: '每個聊天都會標示學習語言。只有用這個語言說的話才會被評估和記錄。'),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final l in Language.all)
+          if (!isNative && appState.targetLangs.length > 1)
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _LangRow(
-                lang: l,
-                selected: selected == l.code,
-                onTap: () =>
-                    isNative ? appState.setNative(l.code) : appState.setTarget(l.code),
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(
+                ml('pick_count')
+                    .replaceAll('{n}', '${appState.targetLangs.length}')
+                    .replaceAll('{first}', Language.byCode(appState.targetLangs.first).native),
+                key: const Key('onb_pick_count'),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.coral),
               ),
             ),
+          for (final l in Language.all)
+            if (isNative || l.code != appState.nativeLang)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _LangRow(
+                  lang: l,
+                  selected: isNative ? selected == l.code : appState.targetLangs.contains(l.code),
+                  order: isNative || appState.targetLangs.length < 2 ? 0 : appState.targetLangs.indexOf(l.code) + 1,
+                  onTap: () {
+                    if (isNative) return appState.setNative(l.code);
+                    // 처음 누를 때는 기본으로 골라져 있던 언어를 바꾸고, 그 뒤로는 더하거나 뺀다.
+                    if (!_targetTouched) {
+                      _targetTouched = true;
+                      if (!appState.targetLangs.contains(l.code)) return appState.setOnlyTarget(l.code);
+                      return;
+                    }
+                    appState.toggleTarget(l.code);
+                    if (appState.targetLang != appState.targetLangs.first) appState.setTarget(appState.targetLangs.first);
+                  },
+                ),
+              ),
         ],
       ),
     );
@@ -221,7 +247,8 @@ class _LanguageStep extends StatelessWidget {
 }
 
 class _LangRow extends StatelessWidget {
-  const _LangRow({required this.lang, required this.selected, required this.onTap});
+  const _LangRow({required this.lang, required this.selected, required this.onTap, this.order = 0});
+  final int order; // 여러 개 골랐을 때의 순서(0 = 표시 안 함)
   final Language lang;
   final bool selected;
   final VoidCallback onTap;
@@ -261,8 +288,16 @@ class _LangRow extends StatelessWidget {
               scale: selected ? 1 : 0,
               duration: const Duration(milliseconds: 180),
               curve: Curves.easeOutBack,
-              child: const Icon(Icons.check_circle_rounded,
-                  color: AppColors.coral, size: 22),
+              child: order > 0
+                  ? Container(
+                      width: 22,
+                      height: 22,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(color: AppColors.coral, shape: BoxShape.circle),
+                      child: Text('$order', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                    )
+                  : const Icon(Icons.check_circle_rounded,
+                      color: AppColors.coral, size: 22),
             ),
           ],
         ),

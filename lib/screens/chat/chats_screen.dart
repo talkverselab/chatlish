@@ -220,13 +220,13 @@ class _ChatsScreenState extends State<ChatsScreen> {
               children: [
                 Text('Messages', style: Theme.of(context).textTheme.headlineSmall),
                 const Spacer(),
-                IconButton(
-                  key: const Key('chats_search'),
-                  onPressed: () => openScreen(context, (_) => const BotSearchScreen()).then((_) => setState(() {})),
-                  icon: const Icon(Icons.search_rounded, color: AppColors.ink),
-                ),
+                const SizedBox(height: 48),
               ],
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 6, 20, 8),
+            child: BotSearchEntry(key: const Key('chats_search'), onClosed: () => setState(() {})),
           ),
           _cardsBanner(),
           _reportBanner(),

@@ -1,3 +1,4 @@
+import 'lang_sheet.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -98,18 +99,31 @@ class _LearnScreenState extends State<LearnScreen> {
           Row(children: [
             const BrandMark(size: 26),
             const Spacer(),
-            LangFlag(lang: appState.targetLang, size: 20),
-            const SizedBox(width: 6),
-            Text(lang.native, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
-            const SizedBox(width: 8),
-            Tag(text: appState.level, color: AppColors.teal),
-            IconButton(
-              key: const Key('learn_search'),
-              onPressed: () => openScreen(context, (_) => const BotSearchScreen()).then((_) => _changed()),
-              icon: const Icon(Icons.search_rounded, color: AppColors.ink),
+            // 누르면 배우는 언어를 바꾸거나 더한다(여러 언어를 함께 배울 수 있다).
+            Tappable(
+              key: const Key('learn_lang'),
+              onTap: () => showLangSheet(context),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(10, 7, 6, 7),
+                decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(20)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  LangFlag(lang: appState.targetLang, size: 20),
+                  const SizedBox(width: 6),
+                  Text(lang.native, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  const SizedBox(width: 8),
+                  Tag(text: appState.level, color: AppColors.teal),
+                  if (appState.targetLangs.length > 1) ...[
+                    const SizedBox(width: 6),
+                    Text('+${appState.targetLangs.length - 1}', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.coral)),
+                  ],
+                  const Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: AppColors.inkSoft),
+                ]),
+              ),
             ),
           ]),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
+          BotSearchEntry(key: const Key('learn_search'), tags: true, onClosed: _changed),
+          const SizedBox(height: 22),
           Text(tr('오늘의 학습', 'Today', ja: '今日の学習', zh: '今日学习', tw: '今日學習'), style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 12),
           Row(children: [

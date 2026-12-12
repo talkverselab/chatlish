@@ -14,7 +14,8 @@ import '../learn/learn_screen.dart' show showBotPreview;
 /// AI 친구·코치 찾기(2026-12-11). 학습 언어를 쓰는 봇 안에서 이름·나라·도시·직업·취미·MBTI·
 /// 관심사 태그(21개 언어 이름)·성별·나이대로 찾는다. 'AI 챗봇' 처럼 치면 모두 나온다.
 class BotSearchScreen extends StatefulWidget {
-  const BotSearchScreen({super.key});
+  const BotSearchScreen({super.key, this.initialTag});
+  final String? initialTag;
 
   @override
   State<BotSearchScreen> createState() => _BotSearchScreenState();
@@ -23,7 +24,7 @@ class BotSearchScreen extends StatefulWidget {
 class _BotSearchScreenState extends State<BotSearchScreen> {
   final _ctl = TextEditingController();
   String _q = '';
-  String? _tag;
+  late String? _tag = widget.initialTag;
   int _shown = 40;
 
   late final List<Bot> _pool = [
@@ -80,7 +81,7 @@ class _BotSearchScreenState extends State<BotSearchScreen> {
         title: TextField(
           key: const Key('bot_search_field'),
           controller: _ctl,
-          autofocus: true,
+          autofocus: widget.initialTag == null,
           textInputAction: TextInputAction.search,
           onChanged: (v) => setState(() {
             _q = v.trim();
@@ -88,32 +89,7 @@ class _BotSearchScreenState extends State<BotSearchScreen> {
           }),
           decoration: InputDecoration(
             border: InputBorder.none,
-            hintText: tr(
-              '이름 · 나라 · 관심사 · MBTI',
-              'Name · country · interest · MBTI',
-              ja: '名前 · 国 · 趣味 · MBTI',
-              zh: '名字 · 国家 · 兴趣 · MBTI',
-              tw: '名字 · 國家 · 興趣 · MBTI',
-              /*L10N*/ x: {
-                'ar': 'الاسم · البلد · الاهتمام · MBTI',
-                'de': 'Name · Land · Interesse · MBTI',
-                'el': 'Όνομα · χώρα · ενδιαφέρον · MBTI',
-                'es': 'Nombre · país · interés · MBTI',
-                'fa': 'نام · کشور · علاقه · MBTI',
-                'fil': 'Pangalan · bansa · hilig · MBTI',
-                'fr': 'Nom · pays · intérêt · MBTI',
-                'hi': 'नाम · देश · रुचि · MBTI',
-                'hu': 'Név · ország · érdeklődés · MBTI',
-                'id': 'Nama · negara · minat · MBTI',
-                'it': 'Nome · paese · interesse · MBTI',
-                'pl': 'Imię · kraj · zainteresowanie · MBTI',
-                'pt': 'Nome · país · interesse · MBTI',
-                'ru': 'Имя · страна · интерес · MBTI',
-                'th': 'ชื่อ · ประเทศ · ความสนใจ · MBTI',
-                'tr': 'Ad · ülke · ilgi alanı · MBTI',
-                'vi': 'Tên · quốc gia · sở thích · MBTI',
-              } /*END*/,
-            ),
+            hintText: botSearchHint(),
             hintStyle: const TextStyle(color: AppColors.inkFaint),
           ),
           style: const TextStyle(fontSize: 16, color: AppColors.ink),
@@ -316,5 +292,124 @@ class _BotSearchScreenState extends State<BotSearchScreen> {
         ),
       ),
     );
+  }
+}
+
+String botSearchHint() => tr(
+              '이름 · 나라 · 관심사 · MBTI',
+              'Name · country · interest · MBTI',
+              ja: '名前 · 国 · 趣味 · MBTI',
+              zh: '名字 · 国家 · 兴趣 · MBTI',
+              tw: '名字 · 國家 · 興趣 · MBTI',
+              /*L10N*/ x: {
+                'ar': 'الاسم · البلد · الاهتمام · MBTI',
+                'de': 'Name · Land · Interesse · MBTI',
+                'el': 'Όνομα · χώρα · ενδιαφέρον · MBTI',
+                'es': 'Nombre · país · interés · MBTI',
+                'fa': 'نام · کشور · علاقه · MBTI',
+                'fil': 'Pangalan · bansa · hilig · MBTI',
+                'fr': 'Nom · pays · intérêt · MBTI',
+                'hi': 'नाम · देश · रुचि · MBTI',
+                'hu': 'Név · ország · érdeklődés · MBTI',
+                'id': 'Nama · negara · minat · MBTI',
+                'it': 'Nome · paese · interesse · MBTI',
+                'pl': 'Imię · kraj · zainteresowanie · MBTI',
+                'pt': 'Nome · país · interesse · MBTI',
+                'ru': 'Имя · страна · интерес · MBTI',
+                'th': 'ชื่อ · ประเทศ · ความสนใจ · MBTI',
+                'tr': 'Ad · ülke · ilgi alanı · MBTI',
+                'vi': 'Tên · quốc gia · sở thích · MBTI',
+              } /*END*/,
+            );
+
+String botSearchTitle() => tr('AI 친구 찾기', 'Find an AI friend', ja: 'AIフレンドを探す', zh: '找 AI 朋友', tw: '找 AI 朋友', /*L10N*/ x: {
+      'ar': 'ابحث عن صديق AI', 'de': 'AI-Freund finden', 'el': 'Βρες AI φίλο', 'es': 'Busca un amigo AI',
+      'fa': 'پیدا کردن دوست AI', 'fil': 'Maghanap ng AI friend', 'fr': 'Trouver un ami AI', 'hi': 'AI दोस्त खोजें',
+      'hu': 'AI-barát keresése', 'id': 'Cari teman AI', 'it': 'Trova un amico AI', 'pl': 'Znajdź znajomego AI',
+      'pt': 'Encontre um amigo AI', 'ru': 'Найти AI-друга', 'th': 'ค้นหาเพื่อน AI', 'tr': 'AI arkadaş bul', 'vi': 'Tìm bạn AI',
+    } /*END*/);
+
+/// 탭 화면에 두는 큰 찾기 칸(2026-12-12 "AI 챗봇 찾기 기능을 좀 더 크게"). 누르면 찾기 화면이 열리고,
+/// [tags] 를 켜면 아래에 관심사 태그 줄이 붙어 누른 태그로 바로 걸러 연다.
+class BotSearchEntry extends StatelessWidget {
+  const BotSearchEntry({super.key, this.tags = false, this.onClosed});
+  final bool tags;
+  final VoidCallback? onClosed;
+
+  void _go(BuildContext context, [String? tag]) =>
+      openScreen(context, (_) => BotSearchScreen(initialTag: tag)).then((_) => onClosed?.call());
+
+  @override
+  Widget build(BuildContext context) {
+    final bar = Tappable(
+      onTap: () => _go(context),
+      child: Container(
+        height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.teal.withValues(alpha: 0.55), width: 1.5),
+          boxShadow: [BoxShadow(color: AppColors.teal.withValues(alpha: 0.10), blurRadius: 14, offset: const Offset(0, 4))],
+        ),
+        child: Row(children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(colors: [AppColors.teal, AppColors.coral]),
+            ),
+            child: const Icon(Icons.search_rounded, color: Colors.white, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(botSearchTitle(), maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                const SizedBox(height: 1),
+                Text(botSearchHint(), maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12.5, color: AppColors.inkFaint)),
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+    if (!tags) return bar;
+    final count = <String, int>{};
+    for (final b in BotRepository.all.where((b) => !b.isCoach && b.lang == appState.targetLang)) {
+      for (final k in PersonaTags.of(b.id)) {
+        count[k] = (count[k] ?? 0) + 1;
+      }
+    }
+    final keys = count.keys.toList()..sort((a, b) => count[b]!.compareTo(count[a]!));
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      bar,
+      if (keys.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 36,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: keys.length > 12 ? 12 : keys.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (context, i) => Tappable(
+              onTap: () => _go(context, keys[i]),
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(18)),
+                child: Text('#${PersonaTags.label(keys[i])}',
+                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.coral)),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ]);
   }
 }

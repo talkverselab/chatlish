@@ -69,7 +69,7 @@ void main() {
     // SHOT_NATIVE = 화면 언어가 될 모국어 코드(es-mx, pt-br, ja …), SHOT_TARGET = 학습 언어. 앱이 설정을 읽은 뒤 덮어쓴다.
     await tester.pump(const Duration(milliseconds: 1500));
     if (shotNative.isNotEmpty) appState.setNative(shotNative);
-    if (shotTarget.isNotEmpty) appState.setTarget(shotTarget);
+    if (shotTarget.isNotEmpty) appState.setOnlyTarget(shotTarget);
     await tester.pump(const Duration(milliseconds: 500));
     note('ui=$uiLang native=${appState.nativeLang} target=${appState.targetLang}');
     final wide = tester.view.physicalSize.width / tester.view.devicePixelRatio >= 640;
@@ -85,6 +85,17 @@ void main() {
     await idle(800);
     await shot('x1_onboarding_lang');
     await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 모국어 한국어
+    if (const bool.fromEnvironment('SHOT_MULTI')) {
+      // 여러 언어 고르기: 영어(기본) + 일본어
+      await tap(find.text('English').first);
+      await tester.ensureVisible(find.text('日本語').first);
+      await tap(find.text('日本語').first);
+      await idle(500);
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, 600));
+      await idle(600);
+      note('langs=${appState.targetLangs} active=${appState.targetLang}');
+      await shot('xm1_onboarding_multi');
+    }
     await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 학습 영어
     await tap(find.text(tr('일상대화하기', 'Everyday conversation', ja: '日常会話', zh: '日常对话', tw: '日常對話')));
     await tap(find.text(tr('회화실력늘리기', 'Improve my speaking', ja: '会話力を伸ばす', zh: '提高口语', tw: '提升口說')));
@@ -122,6 +133,30 @@ void main() {
     await tap(find.byIcon(Icons.school_outlined));
     await idle(2500); // 얼굴 사진 받기
     await shot('02_learn');
+
+    if (const bool.fromEnvironment('SHOT_MULTI')) {
+      await tap(find.byKey(const ValueKey('learn_lang')));
+      await idle(900);
+      await shot('xm2_lang_sheet');
+      await tap(find.byKey(const ValueKey('lang_mine_ja')));
+      await idle(2500);
+      note('active=${appState.targetLang} level=${appState.level}');
+      await shot('xm3_learn_ja');
+      await tap(find.byKey(const ValueKey('learn_lang')));
+      await idle(600);
+      await tap(find.byKey(const ValueKey('lang_mine_en')));
+      await idle(1500);
+      note('active=${appState.targetLang} level=${appState.level}');
+      await tap(find.byKey(const ValueKey('learn_search')));
+      await idle(900);
+      await shot('xm4_search');
+      await tester.pageBack();
+      await idle(800);
+      await tap(find.byIcon(Icons.mode_comment_outlined));
+      await idle(1200);
+      await shot('xm5_chats');
+      return;
+    }
 
     // AI 친구 찾기(SHOT_SEARCH=1 일 때만 — 스토어 화면에는 안 넣음)
     if (const bool.fromEnvironment('SHOT_SEARCH')) {

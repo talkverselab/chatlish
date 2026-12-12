@@ -16,7 +16,11 @@ class AppState extends ChangeNotifier {
   SharedPreferences? _prefs;
 
   String nativeLang = 'ko';
-  String targetLang = 'en';
+  String targetLang = 'en'; // 지금 보는(배우는) 언어
+  /// 배우는 언어들(2026-12-12: 여러 개 고를 수 있다). 첫 칸 = 처음 고른 것, [targetLang] 은 항상 이 안에 있다.
+  final List<String> targetLangs = ['en'];
+  /// 언어별 수준. [level] 은 지금 보는 언어의 수준.
+  final Map<String, String> levels = {};
   final Set<String> goals = {};
   String level = 'B1';
   Persona persona = Mock.personaForLang('en');
@@ -48,6 +52,9 @@ class AppState extends ChangeNotifier {
       pick = Language.all.any((l) => l.code == pick) ? pick : (region[dev] ?? pick);
       nativeLang = dev == 'ko' ? 'ko' : (Language.all.any((l) => l.code == pick) ? pick : 'en');
       if (nativeLang == targetLang) targetLang = nativeLang == 'en' ? 'ko' : 'en';
+      targetLangs
+        ..clear()
+        ..add(targetLang);
       return;
     }
     try {
@@ -58,6 +65,13 @@ class AppState extends ChangeNotifier {
         ..clear()
         ..addAll(((m['goals'] as List?) ?? const []).cast<String>());
       level = (m['level'] as String?) ?? level;
+      targetLangs
+        ..clear()
+        ..addAll(((m['targets'] as List?) ?? const []).cast<String>());
+      if (!targetLangs.contains(targetLang)) targetLangs.insert(0, targetLang);
+      levels
+        ..clear()
+        ..addAll(((m['levels'] as Map?) ?? const {}).map((k, v) => MapEntry('$k', '$v')));
       _displayName = (m['name'] as String?) ?? _displayName;
       mbti = (m['mbti'] as String?) ?? mbti;
       myMbti = (m['myMbti'] as String?) ?? '';
@@ -78,11 +92,14 @@ class AppState extends ChangeNotifier {
   }
 
   void _save() {
+    levels[targetLang] = level;
     _prefs?.setString(
         _prefsKey,
         jsonEncode({
           'native': nativeLang,
           'target': targetLang,
+          'targets': targetLangs,
+          'levels': levels,
           'goals': goals.toList(),
           'level': level,
           'name': _displayName,
@@ -103,17 +120,50 @@ class AppState extends ChangeNotifier {
 
   void setNative(String c) {
     nativeLang = c;
+    // 모국어는 배우는 언어가 될 수 없다.
+    if (targetLangs.remove(c) && targetLangs.isEmpty) targetLangs.add(c == 'en' ? 'ko' : 'en');
+    if (targetLang == c) {
+      targetLang = targetLangs.first;
+      level = levels[targetLang] ?? level;
+    }
     _save();
     notifyListeners();
   }
 
   void setTarget(String c) {
+    if (c != targetLang) {
+      levels[targetLang] = level; // 지금 언어의 수준을 적어 두고
+      level = levels[c] ?? 'A2'; // 새 언어는 적어 둔 수준, 처음이면 A2 부터
+    }
+    if (!targetLangs.contains(c)) targetLangs.add(c);
     targetLang = c;
     // 시험 메뉴는 학습언어를 따른다 — 언어를 바꾸면 안 맞는 시험 목표는 정리하고
     // 그 언어를 쓰는 일상대화 친구를 기본 추천으로 바꿔준다.
     final valid = Mock.goalsFor(c).map((g) => g.$1).toSet();
     goals.removeWhere((g) => !valid.contains(g));
     if (persona.id != 'coach') persona = Mock.personaForLang(c);
+    _save();
+    notifyListeners();
+  }
+
+  /// 온보딩: 배울 언어를 하나만 남긴다(기본으로 골라져 있던 것을 첫 선택이 바꿀 때).
+  void setOnlyTarget(String c) {
+    targetLangs
+      ..clear()
+      ..add(c);
+    setTarget(c);
+  }
+
+  /// 배우는 언어에 넣거나 뺀다. 하나는 남아야 하고, 지금 보던 언어를 빼면 첫 언어로 바꾼다.
+  void toggleTarget(String c) {
+    if (targetLangs.contains(c)) {
+      if (targetLangs.length == 1) return;
+      targetLangs.remove(c);
+      if (targetLang == c) return setTarget(targetLangs.first);
+    } else {
+      if (c == nativeLang) return;
+      targetLangs.add(c);
+    }
     _save();
     notifyListeners();
   }

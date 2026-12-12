@@ -3,7 +3,7 @@
   python3 l10n_store.py shots     — ~/chatlish-data/store_shots/v59/{iphone,ipad}/<언어>/ 를 로케일마다(있던 세트는 지우고 다시)
 fa·fil 은 App Store 에 로케일이 없어 건너뛴다."""
 import asc, json, os, sys, glob, hashlib, subprocess
-APP='6840123062'; V='6579d9f4-5d88-4554-a850-21672066f5ab'; GROUP='22677311'
+APP='6840123062'; V=os.environ.get('ASC_V','6579d9f4-5d88-4554-a850-21672066f5ab'); GROUP='22677311'
 SUBS={'6844383290':'sub_yearly_name','6844383334':'sub_monthly_name'}
 LOC={'ar':'ar-SA','de':'de-DE','el':'el','es':'es-MX','fr':'fr-FR','hi':'hi','hu':'hu','id':'id','it':'it','pl':'pl','pt':'pt-BR','ru':'ru','th':'th','tr':'tr','vi':'vi'}
 OLD={'ko':'ko','en':'en-US','ja':'ja','zh':'zh-Hans','tw':'zh-Hant'}
@@ -30,7 +30,7 @@ def text():
         if loc not in gl: ok(*asc.iris('POST','/subscriptionGroupLocalizations',{'data':{'type':'subscriptionGroupLocalizations','attributes':{'name':'chatlish+','locale':loc},'relationships':{'subscriptionGroup':{'data':{'type':'subscriptionGroups','id':GROUP}}}}}),f'{loc} group')
         for sub,key in SUBS.items():
             if loc not in sl[sub]: ok(*asc.iris('POST','/subscriptionLocalizations',{'data':{'type':'subscriptionLocalizations','attributes':{'name':st[key],'description':st['sub_description'],'locale':loc},'relationships':{'subscription':{'data':{'type':'subscriptions','id':sub}}}}}),f'{loc} sub {key}')
-ORDER=['04_friend_chat','05_friend_chat_translation','06_ai_suggestion','07_coach_lesson','02_learn','03_friend_profile','01_welcome']
+ORDER=['06_ai_suggestion','04_friend_chat','05_friend_chat_translation','07_coach_lesson','02_learn','03_friend_profile','01_welcome']  # 추천 문장(사다리)이 맨 앞
 SETS={'APP_IPHONE_67':'iphone','APP_IPAD_PRO_3GEN_129':'ipad'}
 def put(ops,path):
     data=open(path,'rb').read()
@@ -47,7 +47,7 @@ def upload(sid,path):
     s,d=asc.iris('PATCH',f'/appScreenshots/{i}',{'data':{'type':'appScreenshots','id':i,'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(open(path,'rb').read()).hexdigest()}}})
     if s>=300: print('  commit',s,json.dumps(d)[:200])
 def shots(only=None):
-    base=os.path.expanduser('~/chatlish-data/store_shots/v59')
+    base=os.path.expanduser('~/chatlish-data/store_shots/'+os.environ.get('SHOTS_DIR','v59'))
     s,d=asc.iris('GET',f'/appStoreVersions/{V}/appStoreVersionLocalizations?limit=50'); vl={x['attributes']['locale']:x['id'] for x in d['data']}
     for l,loc in {**OLD,**LOC}.items():
         if only and l not in only: continue
