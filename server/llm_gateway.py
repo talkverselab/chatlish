@@ -712,6 +712,9 @@ def _report_run(rid, body):
         if not out["summary"]:
             raise RuntimeError("empty")
         REPORTS[rid].update(status="done", result=out, t=time.time())
+        # 만들어진 리포트 세기(2026-12-13 어플관리앱 요청): 성공했을 때만, 날짜(KST)·출처·모델별. src = app(계정 있는 앱 요청)·anon(계정 없음)·direct(게이트웨이 직접 = 시험)
+        cnt = {"day": time.strftime("%Y-%m-%d"), "src": str(body.get("src") or "direct")[:8], "model": str(model[1])[:60], "shots": bool(body.get("shots"))}
+        threading.Thread(target=lambda: _try(_spend_post, "reportmade-add", cnt), daemon=True).start()
         REPORT_AVG[0] = REPORT_AVG[0] * 0.8 + (time.time() - t_run) * 0.2
     except ValueError as e:
         REPORTS[rid].update(status="error", error="too_few" if str(e) == "too_few" else "ValueError", t=time.time())
