@@ -99,6 +99,98 @@ class _ChatRoomState extends State<ChatRoom> {
   int _recSec = 0;
   String? _recPath;
   Timer? _recTimer;
+
+  // 10초 동안 입력이 없으면 ✦ 단추를 가리키는 작은 안내를 띄운다(방에 들어와 3번까지).
+  final _sparkLink = LayerLink();
+  final _hintCtl = OverlayPortalController();
+  Timer? _idleTimer;
+  Timer? _hintHide;
+  int _hintCount = 0;
+
+  void _hideHint() {
+    _hintHide?.cancel();
+    if (_hintCtl.isShowing) _hintCtl.hide();
+  }
+
+  void _armIdleHint() {
+    _idleTimer?.cancel();
+    _hideHint();
+    if (_hintCount >= 3) return;
+    _idleTimer = Timer(const Duration(seconds: 10), () {
+      if (!mounted || _suggestionOpen || _recording) return;
+      _hintCount++;
+      _hintCtl.show();
+      _hintHide = Timer(const Duration(seconds: 8), () {
+        if (mounted) _hideHint();
+      });
+    });
+  }
+
+  Widget _sparkHint() {
+    final rtl = uiRtl;
+    final arrow = Padding(
+      padding: EdgeInsets.only(left: rtl ? 16 : 0, right: rtl ? 0 : 16),
+      child: Transform.translate(
+        offset: const Offset(0, -6),
+        child: Transform.rotate(
+          angle: 0.785398,
+          child: Container(width: 11, height: 11, color: AppColors.ink),
+        ),
+      ),
+    );
+    return Positioned(
+      left: 0,
+      top: 0,
+      child: CompositedTransformFollower(
+        link: _sparkLink,
+        showWhenUnlinked: false,
+        targetAnchor: Alignment.topCenter,
+        followerAnchor: rtl ? Alignment.bottomLeft : Alignment.bottomRight,
+        offset: Offset(rtl ? -18 : 24, 2),
+        child: GestureDetector(
+          key: const ValueKey('spark_hint'),
+          onTap: () {
+            _hideHint();
+            _openSuggestion();
+          },
+          child: Material(
+            color: Colors.transparent,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: rtl ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.ink,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 10, offset: const Offset(0, 3))],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.auto_awesome_rounded, size: 14, color: Colors.amber),
+                      const SizedBox(width: 6),
+                      Text(
+                        tr('AI 추천 글', 'AI suggestions', ja: 'AIのおすすめ文', zh: 'AI 推荐句子', tw: 'AI 推薦句子', /*L10N*/ x: {
+                          'ar': 'اقتراحات AI', 'de': 'AI-Vorschläge', 'el': 'Προτάσεις AI', 'es': 'Sugerencias de AI',
+                          'fa': 'پیشنهادهای AI', 'fil': 'Mga mungkahi ng AI', 'fr': 'Suggestions AI', 'hi': 'AI सुझाव',
+                          'hu': 'AI-javaslatok', 'id': 'Saran AI', 'it': 'Suggerimenti AI', 'pl': 'Podpowiedzi AI',
+                          'pt': 'Sugestões de AI', 'ru': 'Подсказки AI', 'th': 'ประโยคแนะนำจาก AI', 'tr': 'AI önerileri', 'vi': 'Gợi ý từ AI',
+                        } /*END*/),
+                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+                arrow,
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
   static const _maxVoiceSec = 30;
 
   // 플래시카드 자동 추출 — 방을 나갈 때 이 인덱스 이후 턴만 보낸다(중복 추출 방지).
@@ -140,7 +232,11 @@ class _ChatRoomState extends State<ChatRoom> {
     }
     // Only update the send/mic button as the user types — the ladder stays put
     // while composing (it refreshes on a new turn or manual ↻, not per keystroke).
-    _input.addListener(() => setState(() {}));
+    _input.addListener(() {
+      _armIdleHint();
+      setState(() {});
+    });
+    _armIdleHint();
   }
 
   /// First message per persona — each friend opens in their own language so
@@ -204,6 +300,8 @@ class _ChatRoomState extends State<ChatRoom> {
   }
 
   void _openSuggestion() {
+    _idleTimer?.cancel();
+    _hideHint();
     setState(() => _suggestionOpen = true);
     if (_aiLadder && _aiSuggestion == null && !_aiLoading) _fetchAiSuggestion();
   }
@@ -460,6 +558,7 @@ class _ChatRoomState extends State<ChatRoom> {
   }
 
   void _send() {
+    _armIdleHint();
     final text = _input.text.trim();
     if (text.isEmpty) return;
     final level = _pendingLevel;
@@ -1093,9 +1192,16 @@ class _ChatRoomState extends State<ChatRoom> {
                         ),
                       ),
                       // The "✦" suggestion trigger — pulses to invite the ladder.
-                      _SparkleButton(
-                        active: _suggestionOpen,
-                        onTap: () => _suggestionOpen ? _closeSuggestion() : _openSuggestion(),
+                      CompositedTransformTarget(
+                        link: _sparkLink,
+                        child: OverlayPortal(
+                          controller: _hintCtl,
+                          overlayChildBuilder: (_) => _sparkHint(),
+                          child: _SparkleButton(
+                            active: _suggestionOpen,
+                            onTap: () => _suggestionOpen ? _closeSuggestion() : _openSuggestion(),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -1646,6 +1752,8 @@ class _ChatRoomState extends State<ChatRoom> {
     _persist();
     _stt.stop();
     _recTimer?.cancel();
+    _idleTimer?.cancel();
+    _hintHide?.cancel();
     _rec.dispose();
     _scroll.dispose();
     _input.dispose();
