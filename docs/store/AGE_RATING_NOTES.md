@@ -34,7 +34,12 @@
 5. 앱 안 웹 보기(WebView)로 임의 주소를 열게 만들지 않는다.
 6. 설문 답을 바꾸면 `docs/STORE_LISTING.md` 의 연령 등급 표와 `docs/store/REVIEW_HISTORY.md` 에 적는다.
 
-## 아직 안 한 것
+## ASC 에 들어 있는 답(2026-12-13 iris 로 읽음)
 
-- ASC 설문의 새 질문 두 개에 실제로 답 넣기(12-13 현재 9244 크롬의 ASC 로그인이 풀려 있어 화면·현재 답을 확인하지 못함). 로그인되면 둘 다 "아니오"로 넣는다.
+배포 중인 판과 1.0.2 준비 판 모두: `sharedLocation=false`, `datingAndRelationships=false`, `messagingAndChat=false`, `userGeneratedContent=false`, `socialMedia=false`, `ageAssurance=false`, `parentalControls=false`, `advertising=false`, `unrestrictedWebAccess=false`, 내용 항목 전부 NONE → 4+.
+새 질문 두 개는 값이 이미 "아니오"로 들어 있다. 화면의 "새로운 질문 검토" 안내가 남아 있으면 앱 정보 > 연령 등급에서 한 번 열어 저장하면 된다(화면에서는 확인하지 않음).
+읽기: `asc.iris('GET','/apps/6840123062/appInfos?include=ageRatingDeclaration')`, 고치기: `PATCH /ageRatingDeclarations/<appInfo id>`.
+
+## 그 밖
+
 - 플레이 콘솔의 콘텐츠 등급 설문은 이 메모와 별개다.
