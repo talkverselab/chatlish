@@ -103,6 +103,7 @@ class _ChatRoomState extends State<ChatRoom> {
   // 10초 동안 입력이 없으면 ✦ 단추를 가리키는 작은 안내를 띄운다(방에 들어와 3번까지).
   final _sparkLink = LayerLink();
   final _hintCtl = OverlayPortalController();
+  final _hintKey = GlobalKey(); // 입력줄이 다시 짜일 때 안내가 새로 만들어지지 않고 옮겨지게(컨트롤러가 두 번 붙는 오류 방지)
   Timer? _idleTimer;
   Timer? _hintHide;
   int _hintCount = 0;
@@ -1195,6 +1196,7 @@ class _ChatRoomState extends State<ChatRoom> {
                       CompositedTransformTarget(
                         link: _sparkLink,
                         child: OverlayPortal(
+                          key: _hintKey,
                           controller: _hintCtl,
                           overlayChildBuilder: (_) => _sparkHint(),
                           child: _SparkleButton(

@@ -52,6 +52,7 @@ void main() {
       // ignore: avoid_print
       print('SHOT $name');
       final f = File('$reqDir/$name');
+      f.parent.createSync(recursive: true); // 안드로이드는 앱 안 폴더라 처음엔 없다
       f.writeAsStringSync('x');
       final end = DateTime.now().add(const Duration(seconds: 30));
       while (f.existsSync() && DateTime.now().isBefore(end)) {
