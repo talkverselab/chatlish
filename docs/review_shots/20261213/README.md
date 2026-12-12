@@ -12,5 +12,5 @@
 
 접는 아이폰(iPhone Duo)은 시뮬레이터 문제로 아직 없다.
 
-파일 순서: `x0`~`x3` 튜토리얼·온보딩 → `01` 학습 탭 → `04` AI 친구 대화 → `06_ai_suggestion` 추천 문장(핵심 기능) → 코치·리포트·발음 연습·구독·프로필.
+파일: `01_welcome` 시작 화면 · `02_learn` 학습 탭 · `03`~`05` AI 친구 프로필·대화·번역 · `06_ai_suggestion` 추천 문장(핵심 기능) · `07_coach_lesson` 코치 수업 · `08_subscription` 구독 · `09_profile` 프로필 · `x0`~`x3` 튜토리얼·온보딩 · `x4`·`x7` 추천 문장 만드는 중·다시 열기 · `x6` 코치 프로필 · `xa` 리포트 · `xb` 복습 카드 · `xc` 대화 탭.
 찍는 법: iOS `tools/store_shots.sh`, 안드로이드 `tools/store_shots_android.sh`.
