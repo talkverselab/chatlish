@@ -445,6 +445,14 @@ class ReportScreen extends StatelessWidget {
                         '${Language.byCode(target).native} öğrenenlerin sık düştüğü tuzaklar — kendi sohbetlerindeki zayıf noktaları görmek için yukarıdan rapor oluştur',
                     'vi':
                         'Những cái bẫy thường gặp với người học ${Language.byCode(target).native} — tạo báo cáo ở trên để xem điểm yếu từ chính cuộc trò chuyện của bạn',
+                        'kk': 'Үйренушілерге тән тұзақтар (${Language.byCode(target).native}) — өз чаттарыңыздағы әлсіз тұстарды көру үшін жоғарыда есеп жасаңыз',
+                        'km': 'អន្ទាក់ទូទៅសម្រាប់អ្នករៀន ${Language.byCode(target).native} — បង្កើតរបាយការណ៍ខាងលើ ដើម្បីមើលចំណុចខ្សោយពីការជជែករបស់អ្នកផ្ទាល់',
+                        'lo': 'ກັບດັກທີ່ຜູ້ຮຽນ ${Language.byCode(target).native} ພົບເລື້ອຍ — ສ້າງລາຍງານຢູ່ຂ້າງເທິງ ເພື່ອເບິ່ງຈຸດອ່ອນຈາກແຊັດຂອງທ່ານເອງ',
+                        'mn': '${Language.byCode(target).native} хэл сурагчдын түгээмэл урхи — өөрийн чатаас олдсон сул талыг харахын тулд дээрээс тайлан гаргаарай',
+                        'ms': 'Perangkap lazim bagi pelajar ${Language.byCode(target).native} — buat laporan di atas untuk melihat kelemahan daripada sembang anda sendiri',
+                        'my': '${Language.byCode(target).native} သင်ယူသူတွေ ကြုံလေ့ရှိတဲ့ ထောင်ချောက်များ — သင့်ချတ်ထဲက အားနည်းချက်တွေ ကြည့်ဖို့ အပေါ်မှာ အစီရင်ခံစာ ပြုလုပ်ပါ',
+                        'nl': 'Bekende valkuilen voor wie ${Language.byCode(target).native} leert — maak hierboven een rapport om de zwakke punten uit je eigen chats te zien',
+                        'uz': '${Language.byCode(target).native} oʻrganuvchilar uchun odatiy tuzoqlar — oʻz suhbatlaringizdagi zaif joylarni koʻrish uchun yuqorida hisobot yarating',
                   } /*END*/,
                 ),
                 style: Theme.of(context).textTheme.bodySmall,
@@ -553,6 +561,14 @@ class ReportScreen extends StatelessWidget {
                                         'th': 'คุณพูดว่า: ${it.heard}',
                                         'tr': 'Söylediğin: ${it.heard}',
                                         'vi': 'Bạn đã nói: ${it.heard}',
+                                        'kk': 'Сіз айттыңыз: ${it.heard}',
+                                        'km': 'អ្នកបាននិយាយ៖ ${it.heard}',
+                                        'lo': 'ທ່ານເວົ້າວ່າ: ${it.heard}',
+                                        'mn': 'Таны хэлсэн: ${it.heard}',
+                                        'ms': 'Anda sebut: ${it.heard}',
+                                        'my': 'သင်ပြောခဲ့တာ: ${it.heard}',
+                                        'nl': 'Jij zei: ${it.heard}',
+                                        'uz': 'Siz aytdingiz: ${it.heard}',
                                       } /*END*/,
                                     )
                                   : tr(
@@ -596,6 +612,14 @@ class ReportScreen extends StatelessWidget {
                                             'Duyulan: ${it.heard} · ${pronLabel(it.score)}',
                                         'vi':
                                             'Nghe được: ${it.heard} · ${pronLabel(it.score)}',
+                                            'kk': 'Естілгені: ${it.heard} · ${pronLabel(it.score)}',
+                                            'km': 'បានឮ៖ ${it.heard} · ${pronLabel(it.score)}',
+                                            'lo': 'ທີ່ໄດ້ຍິນ: ${it.heard} · ${pronLabel(it.score)}',
+                                            'mn': 'Сонсогдсон: ${it.heard} · ${pronLabel(it.score)}',
+                                            'ms': 'Didengar: ${it.heard} · ${pronLabel(it.score)}',
+                                            'my': 'ကြားရတာ: ${it.heard} · ${pronLabel(it.score)}',
+                                            'nl': 'Gehoord: ${it.heard} · ${pronLabel(it.score)}',
+                                            'uz': 'Eshitildi: ${it.heard} · ${pronLabel(it.score)}',
                                       } /*END*/,
                                     ),
                               style: AppType.micro,
@@ -1119,6 +1143,14 @@ class ReportScreen extends StatelessWidget {
                                   'th': 'ความถี่ $severity%',
                                   'tr': 'Sıklık %$severity',
                                   'vi': 'Tần suất $severity%',
+                                  'kk': 'Жиілігі $severity%',
+                                  'km': 'ភាពញឹកញាប់ $severity%',
+                                  'lo': 'ຄວາມຖີ່ $severity%',
+                                  'mn': 'Давтамж $severity%',
+                                  'ms': 'Kekerapan $severity%',
+                                  'my': 'ကြိမ်နှုန်း $severity%',
+                                  'nl': 'Frequentie $severity%',
+                                  'uz': 'Uchrashi: $severity%',
                                 } /*END*/,
                               ),
                               style: AppType.micro,
@@ -1637,6 +1669,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
               'Raporun sırada (önünde ${s.ahead} rapor var, yaklaşık $min dk). Hazır olunca haber vereceğiz — başka ekranları kullanabilir veya uygulamayı kapatabilirsin. chatlish+ raporları sıra beklemez.',
           'vi':
               'Báo cáo của bạn đang chờ đến lượt (còn ${s.ahead} báo cáo phía trước, khoảng $min phút). Chúng tôi sẽ báo khi xong — bạn có thể dùng màn hình khác hoặc đóng ứng dụng. Báo cáo của chatlish+ không phải chờ.',
+              'kk': 'Есебіңіз кезекте (алда ${s.ahead}, шамамен $min мин). Дайын болғанда хабарлаймыз — басқа экрандарды қолдануға немесе қолданбаны жабуға болады. chatlish+ есептері кезексіз жасалады.',
+              'km': 'របាយការណ៍របស់អ្នកកំពុងរង់ចាំជួរ (${s.ahead} នៅខាងមុខ ប្រហែល $min នាទី)។ យើងនឹងប្រាប់អ្នកពេលរួចរាល់ — អ្នកអាចប្រើអេក្រង់ផ្សេង ឬបិទកម្មវិធីបាន។ របាយការណ៍ chatlish+ មិនចាំបាច់រង់ចាំជួរទេ។',
+              'lo': 'ລາຍງານຂອງທ່ານກຳລັງລໍຖ້າຄິວ (ອີກ ${s.ahead} ຄິວ, ປະມານ $min ນາທີ) ພວກເຮົາຈະແຈ້ງເມື່ອພ້ອມ — ໃຊ້ໜ້າອື່ນ ຫຼື ປິດແອັບໄດ້ເລີຍ ລາຍງານຂອງ chatlish+ ບໍ່ຕ້ອງລໍຖ້າຄິວ',
+              'mn': 'Таны тайлан дараалалд байна (өмнө нь ${s.ahead}, ойролцоогоор $min мин). Бэлэн болмогц мэдэгдэнэ — та бусад дэлгэцийг ашиглах эсвэл аппыг хааж болно. chatlish+ тайлан дараалалгүй гарна.',
+              'ms': 'Laporan anda dalam giliran (${s.ahead} di hadapan, kira-kira $min min). Kami akan maklumkan apabila sedia — anda boleh menggunakan skrin lain atau menutup aplikasi. Laporan chatlish+ tidak perlu menunggu giliran.',
+              'my': 'သင့်အစီရင်ခံစာ တန်းစီနေပါတယ် (ရှေ့မှာ ${s.ahead} ခု၊ $min မိနစ်ခန့်)။ အသင့်ဖြစ်ရင် အသိပေးပါမယ် — တခြားစခရင်တွေ သုံးနိုင်သလို အက်ပ်ကိုလည်း ပိတ်ထားနိုင်ပါတယ်။ chatlish+ အစီရင်ခံစာတွေက တန်းစီစရာမလိုပါ။',
+              'nl': 'Je rapport staat in de wachtrij (${s.ahead} voor je, ongeveer $min min). Je hoort het als het klaar is — je kunt andere schermen gebruiken of de app sluiten. Rapporten met chatlish+ slaan de wachtrij over.',
+              'uz': 'Hisobotingiz navbatda (oldinda ${s.ahead} ta, taxminan $min daqiqa). Tayyor boʻlgach xabar beramiz — boshqa ekranlardan foydalanishingiz yoki ilovani yopishingiz mumkin. chatlish+ hisobotlari navbatsiz tayyorlanadi.',
         } /*END*/,
       );
     } else if (s.running) {
@@ -1681,6 +1721,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
               'Sohbetlerin inceleniyor… ${s.elapsed} sn (genelde 1–3 dk. Uygulamadan çıkıp geri dönebilirsin.)',
           'vi':
               'Đang phân tích cuộc trò chuyện… ${s.elapsed} giây (thường mất 1–3 phút. Bạn có thể rời ứng dụng rồi quay lại.)',
+              'kk': 'Чаттарыңыз талдануда… ${s.elapsed} с (әдетте 1–3 мин. Қолданбадан шығып, қайта оралуға болады.)',
+              'km': 'កំពុងវិភាគការជជែករបស់អ្នក… ${s.elapsed} វិនាទី (ជាធម្មតា 1–3 នាទី។ អ្នកអាចចេញពីកម្មវិធី ហើយត្រឡប់មកវិញបាន។)',
+              'lo': 'ກຳລັງວິເຄາະແຊັດຂອງທ່ານ… ${s.elapsed} ວິນາທີ (ປົກກະຕິ 1–3 ນາທີ ອອກຈາກແອັບແລ້ວກັບມາໃໝ່ໄດ້)',
+              'mn': 'Чатыг тань шинжилж байна… ${s.elapsed} сек (ихэвчлэн 1–3 мин. Аппаас гараад буцаж ирж болно.)',
+              'ms': 'Menganalisis sembang anda… ${s.elapsed} saat (biasanya 1–3 min. Anda boleh keluar dari aplikasi dan kembali semula.)',
+              'my': 'သင့်ချတ်များကို ခွဲခြမ်းစိတ်ဖြာနေပါတယ်… ${s.elapsed} စက္ကန့် (ပုံမှန် 1–3 မိနစ်။ အက်ပ်ကနေ ထွက်ပြီး ပြန်လာနိုင်ပါတယ်။)',
+              'nl': 'Je chats worden geanalyseerd… ${s.elapsed} s (meestal 1–3 min. Je kunt de app verlaten en terugkomen.)',
+              'uz': 'Suhbatlaringiz tahlil qilinmoqda… ${s.elapsed} soniya (odatda 1–3 daqiqa. Ilovadan chiqib, qaytib kelishingiz mumkin.)',
         } /*END*/,
       );
     } else if (s.error != null) {
@@ -1730,6 +1778,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                     '$mine yeni cümle bekliyor — en eski $n tanesi sonraki raporuna girer',
                 'vi':
                     '$mine câu mới đang chờ — $n câu cũ nhất sẽ vào báo cáo tiếp theo',
+                    'kk': '$mine жаңа сөйлем күтуде — ең ескі $n сөйлем келесі есебіңізге кіреді',
+                    'km': 'ប្រយោគថ្មី $mine កំពុងរង់ចាំ — $n ចាស់ជាងគេនឹងចូលក្នុងរបាយការណ៍បន្ទាប់',
+                    'lo': 'ມີປະໂຫຍກໃໝ່ລໍຖ້າຢູ່ $mine ປະໂຫຍກ — $n ປະໂຫຍກທີ່ເກົ່າທີ່ສຸດຈະຢູ່ໃນລາຍງານຕໍ່ໄປ',
+                    'mn': '$mine шинэ өгүүлбэр хүлээж байна — хамгийн эртний $n нь дараагийн тайланд орно',
+                    'ms': '$mine ayat baharu menunggu — $n yang paling lama dimasukkan ke laporan seterusnya',
+                    'my': 'ဝါကျသစ် $mine ခု စောင့်နေပါတယ် — အဟောင်းဆုံး $n ခုက နောက်အစီရင်ခံစာထဲ ပါပါမယ်',
+                    'nl': '$mine nieuwe zinnen wachten — de oudste $n komen in je volgende rapport',
+                    'uz': '$mine ta yangi gap kutmoqda — eng eski $n tasi keyingi hisobotingizga kiradi',
               } /*END*/,
             )
           : tr(
@@ -1781,6 +1837,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                 'Bugünkü ücretsiz raporunu oluşturdun — daha fazlası için chatlish+ al\n$wait',
             'vi':
                 'Bạn đã tạo báo cáo miễn phí hôm nay — dùng chatlish+ để tạo thêm\n$wait',
+                'kk': 'Бүгінгі тегін есебіңізді жасадыңыз — көбірек жасау үшін chatlish+ алыңыз\n$wait',
+                'km': 'អ្នកបានបង្កើតរបាយការណ៍ឥតគិតថ្លៃរបស់ថ្ងៃនេះហើយ — ជាវ chatlish+ ដើម្បីបង្កើតបន្ថែម\n$wait',
+                'lo': 'ທ່ານສ້າງລາຍງານຟຣີຂອງມື້ນີ້ແລ້ວ — ສະໝັກ chatlish+ ເພື່ອສ້າງເພີ່ມ\n$wait',
+                'mn': 'Өнөөдрийн үнэгүй тайлангаа гаргасан — илүүг авах бол chatlish+\n$wait',
+                'ms': 'Laporan percuma hari ini sudah dibuat — dapatkan chatlish+ untuk lebih banyak\n$wait',
+                'my': 'ဒီနေ့အတွက် အခမဲ့အစီရင်ခံစာ ပြုလုပ်ပြီးပါပြီ — ထပ်လုပ်ဖို့ chatlish+ ရယူပါ\n$wait',
+                'nl': 'Je hebt het gratis rapport van vandaag gemaakt — met chatlish+ krijg je er meer\n$wait',
+                'uz': 'Bugungi bepul hisobotni yaratdingiz — koʻprogʻi uchun chatlish+ ga oʻting\n$wait',
           } /*END*/,
         );
       } else if (r != null) {
@@ -1827,6 +1891,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                 '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} cümle incelendi\n$wait',
             'vi':
                 '${r.at.day} ${_months[r.at.month - 1]}, $hm · đã phân tích ${r.turns} câu\n$wait',
+                'kk': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} сөйлем талданды\n$wait',
+                'km': '${r.at.day} ${_months[r.at.month - 1]} $hm · វិភាគ ${r.turns} ប្រយោគ\n$wait',
+                'lo': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ວິເຄາະ ${r.turns} ປະໂຫຍກ\n$wait',
+                'mn': '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} өгүүлбэр шинжилсэн\n$wait',
+                'ms': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} ayat dianalisis\n$wait',
+                'my': '${_months[r.at.month - 1]} ${r.at.day} ရက်၊ $hm · ဝါကျ ${r.turns} ခု ခွဲခြမ်းစိတ်ဖြာပြီး\n$wait',
+                'nl': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} zinnen geanalyseerd\n$wait',
+                'uz': '${r.at.day}-${_months[r.at.month - 1]}, $hm · ${r.turns} ta gap tahlil qilindi\n$wait',
           } /*END*/,
         );
       } else {
@@ -1864,6 +1936,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
             'th': 'รายงานแต่ละฉบับสร้างจาก $n ประโยคที่คุณเขียนเอง\n$wait',
             'tr': 'Her rapor, kendi yazdığın $n cümleden oluşturulur\n$wait',
             'vi': 'Mỗi báo cáo được tạo từ $n câu do chính bạn viết\n$wait',
+            'kk': 'Әр есеп өзіңіз жазған $n сөйлемнен жасалады\n$wait',
+            'km': 'របាយការណ៍នីមួយៗបង្កើតពីប្រយោគ $n ដែលអ្នកសរសេរខ្លួនឯង\n$wait',
+            'lo': 'ລາຍງານແຕ່ລະສະບັບສ້າງຈາກ $n ປະໂຫຍກທີ່ທ່ານຂຽນເອງ\n$wait',
+            'mn': 'Тайлан бүрийг таны өөрөө бичсэн $n өгүүлбэрээс гаргана\n$wait',
+            'ms': 'Setiap laporan dibuat daripada $n ayat yang anda tulis sendiri\n$wait',
+            'my': 'အစီရင်ခံစာတစ်ခုစီကို သင်ကိုယ်တိုင်ရေးတဲ့ ဝါကျ $n ခုနဲ့ ပြုလုပ်ပါတယ်\n$wait',
+            'nl': 'Elk rapport wordt gemaakt van $n zinnen die je zelf hebt geschreven\n$wait',
+            'uz': 'Har bir hisobot oʻzingiz yozgan $n ta gapdan tuziladi\n$wait',
           } /*END*/,
         );
       }
@@ -2051,6 +2131,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                       'th': 'ระดับจากแชตของคุณ: ${r.level}',
                       'tr': 'Sohbetlerine göre seviyen: ${r.level}',
                       'vi': 'Trình độ qua trò chuyện: ${r.level}',
+                      'kk': 'Чаттарыңыз бойынша деңгей: ${r.level}',
+                      'km': 'កម្រិតពីការជជែករបស់អ្នក៖ ${r.level}',
+                      'lo': 'ລະດັບຈາກແຊັດຂອງທ່ານ: ${r.level}',
+                      'mn': 'Чатаар тань гарсан түвшин: ${r.level}',
+                      'ms': 'Tahap daripada sembang anda: ${r.level}',
+                      'my': 'သင့်ချတ်များအရ အဆင့်: ${r.level}',
+                      'nl': 'Niveau volgens je chats: ${r.level}',
+                      'uz': 'Suhbatlaringiz boʻyicha daraja: ${r.level}',
                     } /*END*/,
                   ),
                   style: const TextStyle(

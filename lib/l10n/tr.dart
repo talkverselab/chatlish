@@ -8,7 +8,7 @@ import 'tr_table.dart';
 /// ja·zh·tw 가 빠진 문구는 영어로 나온다(tw 가 없으면 zh). const 위젯 안에서는 못 쓰므로 const 를 뗀다.
 bool get uiKo => appState.nativeLang == 'ko';
 
-/// 화면 언어 코드: ko · en · ja · zh · tw + 표로 번역한 언어([trTable] 의 키 — ar de el es fa fil fr hi hu id it pl pt ru th tr vi, 2026-12-10).
+/// 화면 언어 코드: ko · en · ja · zh · tw + 표로 번역한 언어([trTable] 의 키 — ar de el es fa fil fr hi hu id it pl pt ru th tr vi, 2026-12-10 · kk km lo mn ms my nl uz, 2026-12-13).
 /// 모국어 코드의 지역 꼬리(es-mx, pt-br, fr-ca, ar-eg …)는 떼고 본다.
 String get uiLang {
   final n = appState.nativeLang;
