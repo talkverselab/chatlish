@@ -377,16 +377,9 @@ class _LevelStep extends StatelessWidget {
           ];
     return _StepShell(
       title: tr('현재 실력은 어느 정도인가요?', 'What\'s your level right now?', ja: '今のレベルはどのくらいですか？', zh: '你现在的水平如何？', tw: '你現在的程度如何？'),
-      subtitle: isOpic
-          ? tr('OPIc 등급 기준이에요. 지금 대충 골라도 30초 진단으로 자동 보정돼요.',
-              'Based on OPIc levels. A rough guess is fine — a 30-second check will adjust it.',
-              ja: 'OPIcのレベル基準です。今はだいたいで大丈夫。30秒の診断で自動調整されます。',
-              zh: '以 OPIc 等级为准。现在大概选一下就行，30 秒测试会自动校准。',
-              tw: '以 OPIc 等級為準。現在大概選一下就好，30 秒測驗會自動校正。')
-          : tr('지금 대충 골라도 30초 진단으로 자동 보정돼요.', 'A rough guess is fine — a 30-second check will adjust it.',
-              ja: '今はだいたいで大丈夫。30秒の診断で自動調整されます。',
-              zh: '现在大概选一下就行，30 秒测试会自动校准。',
-              tw: '現在大概選一下就好，30 秒測驗會自動校正。'),
+      // '30초 진단으로 자동 보정' 문구는 뺐다 — 그런 기능이 없다(2026-12-13). 수준은 학습 탭의 언어 단추에서 바꾼다.
+      subtitle: (isOpic ? '${tr('OPIc 등급 기준이에요.', 'Based on OPIc levels.', ja: 'OPIcの等級基準です。', zh: '以 OPIc 等级为准。', tw: '以 OPIc 等級為準。', /*L10N*/ x: {'ar': 'وفقًا لمستويات OPIc.', 'de': 'Basierend auf den OPIc-Stufen.', 'el': 'Βάσει των επιπέδων του OPIc.', 'es': 'Según los niveles de OPIc.', 'fa': 'بر اساس سطوح OPIc.', 'fil': 'Batay sa mga antas ng OPIc.', 'fr': 'Selon les niveaux de l\'OPIc.', 'hi': 'OPIc स्तरों के आधार पर।', 'hu': 'Az OPIc szintjei alapján.', 'id': 'Berdasarkan level OPIc.', 'it': 'In base ai livelli OPIc.', 'pl': 'Na podstawie poziomów OPIc.', 'pt': 'Com base nos níveis do OPIc.', 'ru': 'По уровням OPIc.', 'th': 'อิงตามระดับของ OPIc', 'tr': 'OPIc seviyelerine göre.', 'vi': 'Theo các cấp độ OPIc.'} /*END*/)} ' : '') +
+          tr('지금 대충 골라도 괜찮아요. 나중에 언제든 바꿀 수 있어요.', 'A rough guess is fine — you can change it anytime.', ja: '今はざっくり選んで大丈夫です。あとでいつでも変更できます。', zh: '现在大概选一下就行，之后随时可以更改。', tw: '現在大概選一下就好，之後隨時都能更改。', /*L10N*/ x: {'ar': 'لا بأس باختيار تقريبي الآن، يمكنك تغييره في أي وقت.', 'de': 'Eine grobe Schätzung reicht – du kannst es jederzeit ändern.', 'el': 'Μια πρόχειρη επιλογή αρκεί — μπορείτε να την αλλάξετε οποτεδήποτε.', 'es': 'Basta con una idea aproximada; puedes cambiarlo cuando quieras.', 'fa': 'فعلاً یک انتخاب تقریبی کافی است؛ هر زمان بخواهید می‌توانید آن را تغییر دهید.', 'fil': 'Ayos lang ang tantiya muna — puwede mo itong baguhin anumang oras.', 'fr': 'Une estimation approximative suffit — vous pourrez la modifier à tout moment.', 'hi': 'अभी अंदाज़े से चुनना ठीक है — आप इसे कभी भी बदल सकते हैं।', 'hu': 'Most elég egy hozzávetőleges választás – bármikor módosíthatod.', 'id': 'Pilih kira-kira saja dulu — kamu bisa mengubahnya kapan saja.', 'it': 'Va bene anche una scelta approssimativa: puoi cambiarla in qualsiasi momento.', 'pl': 'Wystarczy przybliżony wybór — możesz go zmienić w każdej chwili.', 'pt': 'Pode escolher de forma aproximada — dá para mudar a qualquer momento.', 'ru': 'Можно выбрать приблизительно — изменить это можно в любой момент.', 'th': 'เลือกคร่าว ๆ ไปก่อนก็ได้ เปลี่ยนได้ทุกเมื่อ', 'tr': 'Şimdilik kabaca seçmen yeterli — istediğin zaman değiştirebilirsin.', 'vi': 'Bây giờ chọn đại khái cũng được — bạn có thể đổi bất cứ lúc nào.'} /*END*/),
       child: Column(
         children: [
           for (final lv in levels)
@@ -550,7 +543,11 @@ class _PersonaStep extends StatelessWidget {
     // 시험 목표가 있으면 코치를 맨 위로, 아니면 학습언어 친구를 맨 위로.
     final hasExam = appState.goals
         .intersection({'TOEIC', 'TOEFL', 'OPIc', 'OPI'}).isNotEmpty;
-    final ordered = [...Mock.personas]..sort((a, b) {
+    // 배우는 언어와 맞는 상대만 보여 준다(2026-12-13 — 영어를 배우는데 한국어·일본어 친구가 같이 나왔다). 코치는 어느 언어든 맡는다.
+    final ordered = [
+      for (final p in Mock.personas)
+        if (p.id == 'coach' || appState.targetLangs.contains(p.targetLang)) p
+    ]..sort((a, b) {
         int rank(Persona p) {
           if (p.id == 'coach') return hasExam ? 0 : 9;
           return p.targetLang == appState.targetLang ? 1 : 5;

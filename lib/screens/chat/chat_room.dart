@@ -61,6 +61,9 @@ class ChatRoom extends StatefulWidget {
   State<ChatRoom> createState() => _ChatRoomState();
 }
 
+/// 기본 AI 친구의 첫 인사(대화 목록 미리 보기용).
+String personaOpener(String id) => _ChatRoomState.personaOpener(id);
+
 class _ChatRoomState extends State<ChatRoom> {
   final _scroll = ScrollController();
   final _input = TextEditingController();
@@ -200,6 +203,7 @@ class _ChatRoomState extends State<ChatRoom> {
 
   // 기억(2026-11-22) — 방별 이력을 폰에 저장하고, 이 인덱스 이후 턴으로 기억 메모를 갱신한다.
   int _memorizedUpTo = 0;
+  bool _finishing = false;
   bool _memorizing = false;
 
   /// 저장 키 — AI 봇 방·기본 페르소나 방만 저장한다('' = 저장 안 함).
@@ -242,6 +246,9 @@ class _ChatRoomState extends State<ChatRoom> {
 
   /// First message per persona — each friend opens in their own language so
   /// the room immediately demonstrates that language's register/ladder.
+  /// 기본 AI 친구의 첫 인사 — 대화 목록의 미리 보기도 이 글을 쓴다(지어낸 '안 읽은 메시지' 대신).
+  static String personaOpener(String id) => (_personaSeeds[id] ?? _personaSeeds['coach']!).$1;
+
   static const _personaSeeds = <String, (String, String)>{
     'coach': (
       '안녕! 난 시험 코치 Kai야. 목표 시험에 맞춰서 질문할게 — 상단 🎯시험모드를 켜면 실전 문제도 풀 수 있어.',
@@ -275,7 +282,7 @@ class _ChatRoomState extends State<ChatRoom> {
         ChatMessage(
             text: seed.$1,
             mine: false,
-            time: '14:00',
+            time: _now(),
             fromPersona: true,
             translation: seed.$2),
       ]);
@@ -330,7 +337,9 @@ class _ChatRoomState extends State<ChatRoom> {
       }, timeout: const Duration(seconds: 60));
       const order = ['A2', 'B1', 'B2'];
       final lv = appState.level.length >= 2 ? appState.level.substring(0, 2) : 'A2';
-      final next = order[(order.indexOf(lv) + 1).clamp(0, 2)]; // A1→A2, A2→B1, B1 이상→B2
+      var next = order[(order.indexOf(lv) + 1).clamp(0, 2)]; // A1→A2, A2→B1, B1 이상→B2
+      // 무료는 B2 가 잠겨 있다 — 잠긴 줄을 강조하면 첫 경험이 구독 안내로 끝나므로 열린 줄 중 가장 높은 B1 을 강조한다.
+      if (progress.rungLocked(next)) next = 'B1';
       final rungs = <LadderRung>[
         for (final r in (d['rungs'] as List? ?? const []))
           if (r is Map && '${r['text'] ?? ''}'.trim().isNotEmpty)
@@ -679,6 +688,11 @@ class _ChatRoomState extends State<ChatRoom> {
         time: _now(),
         fromPersona: widget.isPersona,
       ));
+      if (_aiLadder && !_suggestionOpen) {
+        _aiSuggestion = null;
+        _aiSeq++;
+        _aiLoading = false;
+      }
     });
     _afterReply();
   }
@@ -705,8 +719,7 @@ class _ChatRoomState extends State<ChatRoom> {
     return PopScope(
       // 뒤로 가기(버튼·제스처 모두) → 이번 세션 턴으로 플래시카드 추출을 백그라운드에 맡긴다.
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop && widget.isPersona && !_extracting) _extractCards(manual: false);
-        if (didPop) _memorize();
+        if (didPop) _wrapUp();
       },
       child: Scaffold(
       backgroundColor: AppColors.bg,
@@ -824,8 +837,7 @@ class _ChatRoomState extends State<ChatRoom> {
                 : const Icon(Icons.style_rounded, size: 21, color: AppColors.inkSoft),
           )
         else
-          IconButton(onPressed: () {}, icon: const Icon(Icons.flag_outlined, size: 20, color: AppColors.inkSoft)),
-        IconButton(onPressed: () {}, icon: const Icon(Icons.more_vert_rounded, size: 22)),
+          const SizedBox(width: 8),
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
@@ -1153,7 +1165,6 @@ class _ChatRoomState extends State<ChatRoom> {
           child: _recording ? _recordingBar() : Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              _composerIcon(Icons.add_rounded, () {}),
               _composerIcon(Icons.translate_rounded, _openTranslator),
               Expanded(
                 child: Container(
@@ -1323,7 +1334,8 @@ class _ChatRoomState extends State<ChatRoom> {
   }
 
   Future<void> _finishRecording({required bool send}) async {
-    if (!_recording) return;
+    if (!_recording || _finishing) return;
+    _finishing = true;
     _recTimer?.cancel();
     final sec = _recSec;
     String? path;
@@ -1331,6 +1343,7 @@ class _ChatRoomState extends State<ChatRoom> {
       path = await _rec.stop();
     } catch (_) {}
     path ??= _recPath;
+    _finishing = false;
     if (!mounted) return;
     setState(() => _recording = false);
     if (path == null) return;
@@ -1641,6 +1654,16 @@ class _ChatRoomState extends State<ChatRoom> {
     }
   }
 
+  /// 방을 떠날 때 한 번: 플래시카드 추출·기억 메모 갱신을 뒤에서 돌린다. 뒤로 가기(PopScope)와
+  /// 두 화면에서 다른 화면이 이 방을 밀어낼 때(dispose) 둘 다 여기로 온다.
+  bool _wrapped = false;
+  void _wrapUp() {
+    if (_wrapped) return;
+    _wrapped = true;
+    if (widget.isPersona && !_extracting) _extractCards(manual: false);
+    _memorize();
+  }
+
   /// 뒤로 가기 — 추출은 PopScope 콜백이 백그라운드로 보낸다(결과는 플래시카드 화면·배너에).
   void _leave() => Navigator.pop(context);
 
@@ -1752,6 +1775,7 @@ class _ChatRoomState extends State<ChatRoom> {
   @override
   void dispose() {
     _persist();
+    _wrapUp();
     _stt.stop();
     _recTimer?.cancel();
     _idleTimer?.cancel();

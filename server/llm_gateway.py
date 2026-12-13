@@ -9,7 +9,7 @@ PC 의 Ollama 는 무인증이라 직접 내놓지 않는다. 이 게이트웨�
 환경변수: CHATLISH_LLM_KEY(필수) · LLM_UPSTREAM(주력 GB10) · LLM_BACKUP_UPSTREAM(보조 2060) · LLM_MODEL · LLM_BACKUP_MODEL
           · TR_MODEL · TR_BACKUP_MODEL · LLM_PORT(기본 8791) · LLM_MAX_CONCURRENCY(기본 6)
 """
-import base64, hmac, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
+import base64, hashlib, hmac, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 import lookup
 import teach  # 파서 라우팅·룩업 수집(같은 폴더 lookup.py)
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -663,7 +663,8 @@ def _report_run(rid, body):
                         "kind": "report", "model": mname, "lang": tcode, "native": ncode, "level": rec["level"], "input": rec["prompt"],
                         "output": json.dumps(raw, ensure_ascii=False), "tout": usage.get("output_tokens", 0),
                         "tin": usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) + usage.get("cache_read_input_tokens", 0)}, 20), daemon=True).start()
-                threading.Thread(target=_shadow_local, args=(scrub(prompt), rec), daemon=True).start()
+                if not body.get("nolog"):      # 빼 달라는 계정은 비교본 파일(report_pairs)에도 남기지 않는다(2026-12-13 리뷰 5-2)
+                    threading.Thread(target=_shadow_local, args=(scrub(prompt), rec), daemon=True).start()
             except ValueError:
                 raise
             except Exception as e:
@@ -816,7 +817,8 @@ def suggest(body):
     turns = [t for t in (body.get("history") or [])[-8:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
     # 미리 만들어 둔 것(봇 답 직후 presuggest)이 있으면 바로 준다 — 쓰다 만 글이 없을 때만
     last_bot = next((str(t["text"]).strip() for t in reversed(turns) if not t.get("mine")), "")
-    ckey = (tcode, lv[:2], last_bot)
+    # 열쇠에 최근 대화 전체를 넣는다 — 봇의 마지막 말만 같고 흐름이 다른 사람에게 남의 추천이 가지 않게(2026-12-13 리뷰 5-10)
+    ckey = (tcode, lv[:2], ncode, hashlib.sha1("\n".join(("m:" if t.get("mine") else "b:") + str(t["text"]).strip() for t in turns).encode()).hexdigest())
     if not str(body.get("draft") or "").strip() and last_bot and not body.get("fresh"):
         with TR_LOCK:
             hit = SUG_CACHE.get(ckey)

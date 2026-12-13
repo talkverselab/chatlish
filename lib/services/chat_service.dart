@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import '../state/app_state.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -64,7 +65,8 @@ class Chat {
       case 'gemini':
         return GeminiChatService();
       default:
-        return MockChatService();
+        // 출시 빌드는 빌드 옵션을 빠뜨려도 모의 대화로 나가지 않는다(2026-12-13).
+        return kReleaseMode ? ProxyChatService() : MockChatService();
     }
   }
 }

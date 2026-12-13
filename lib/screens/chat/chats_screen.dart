@@ -172,22 +172,14 @@ class _ChatsScreenState extends State<ChatsScreen> {
     final personaThread = ChatThread(
       name: '${p.name} · ${p.tagline}',
       photoSeed: p.avatarSeed,
-      last: p.id == 'coach'
-          ? tr('오늘 실전 문제 하나 풀어볼까? 🎯', 'Want to try a practice question today? 🎯',
-              ja: '今日は実戦問題を1つ解いてみる？ 🎯',
-              zh: '今天来做一道实战题吧？🎯',
-              tw: '今天來做一道實戰題吧？🎯')
-          : tr('오늘 연습한 표현 3개 복습할까? ✨', 'Shall we review 3 expressions from today? ✨',
-              ja: '今日練習した表現、3つ復習しようか？ ✨',
-              zh: '复习一下今天练过的 3 个表达？✨',
-              tw: '複習一下今天練過的 3 個表達？✨'),
-      time: 'now',
-      unread: 2,
+      last: chatMemory.lastText('persona:${p.id}') ?? personaOpener(p.id),
+      time: '',
+      unread: 0,
       online: true,
       isPersona: true,
       nativeLang: pLang,
       learningLang: pLang,
-      needsReply: true,
+      needsReply: false,
     );
     // 콜드스타트: 목록 = 기본 AI 친구 + 매칭된 AI 봇. (가짜 사람 스레드는 뺐다 — AI 는 AI 로 표시)
     final botThreads = [
@@ -218,7 +210,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
             padding: const EdgeInsets.fromLTRB(20, 10, 12, 2),
             child: Row(
               children: [
-                Text('Messages', style: Theme.of(context).textTheme.headlineSmall),
+                Text(tr('대화', 'Chats', ja: 'チャット', zh: '聊天', tw: '聊天', /*L10N*/ x: {'ar': 'المحادثات', 'de': 'Chats', 'el': 'Συνομιλίες', 'es': 'Chats', 'fa': 'گفتگوها', 'fil': 'Mga Chat', 'fr': 'Discussions', 'hi': 'चैट', 'hu': 'Csevegések', 'id': 'Obrolan', 'it': 'Chat', 'pl': 'Czaty', 'pt': 'Conversas', 'ru': 'Чаты', 'th': 'แชต', 'tr': 'Sohbetler', 'vi': 'Trò chuyện'} /*END*/), style: Theme.of(context).textTheme.headlineSmall),
                 const Spacer(),
                 const SizedBox(height: 48),
               ],
@@ -444,7 +436,9 @@ class _ThreadRow extends StatelessWidget {
   Widget _avatar() {
     return Stack(
       children: [
-        if (thread.isPersona)
+        if (thread.botId != null)
+          BotAvatar(botId: thread.botId!, size: 52)
+        else if (thread.isPersona)
           Container(
             width: 52,
             height: 52,
@@ -464,8 +458,6 @@ class _ThreadRow extends StatelessWidget {
               size: 24,
             ),
           )
-        else if (thread.botId != null)
-          BotAvatar(botId: thread.botId!, size: 52)
         else
           ClipOval(
             child: SmartImage(url: Img.person(thread.photoSeed, w: 200, h: 200), seed: thread.photoSeed, width: 52, height: 52),

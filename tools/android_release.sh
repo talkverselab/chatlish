@@ -9,8 +9,6 @@ KS=~/.android/chatlish-upload.jks
 [ -f "$KS" ] || doppler secrets get SIGNKEY_CHATLISH_UPLOAD_B64 -p keys -c prd --plain --no-check-version | base64 -d > "$KS"
 doppler run -p keys -c prd --no-check-version --only-secrets CHATLISH_UPLOAD_KEY_PASSWORD -- \
   flutter build appbundle --release --dart-define=TRANSLATE_BACKEND=gemma \
-    --dart-define=TRANSLATE_ENDPOINT=http://100.84.94.23:11434/v1/chat/completions \
-    --dart-define=TRANSLATE_FALLBACK_ENDPOINT=http://100.127.143.37:11434/v1/chat/completions \
     --dart-define=CHAT_BACKEND=claude --dart-define=CHAT_ENDPOINT=https://talkverse.uk/api
 AAB=build/app/outputs/bundle/release/app-release.aab
 VER="$(grep '^version:' pubspec.yaml | awk '{print $2}')"

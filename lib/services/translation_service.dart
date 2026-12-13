@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -47,26 +48,11 @@ class Translation {
       case 'gemini':
         return GeminiFlashTranslationService();
       case 'gemma':
-        return FallbackTranslationService([
-          // 2026-11-26: 맨 앞 = 서버 경유(talkverse.uk/api/translate → GB10 TranslateGemma 27B). Tailscale 이 필요 없다.
-          // 아래 직접 연결 둘은 서버가 안 될 때의 예비(테일넷 안에서만 닿는다).
-          ChatlishTranslationService(),
-          // 주력 = GB10 TranslateGemma 27B(2026-11-25), 모델 이름은 TRANSLATE_MODEL 로 바꿀 수 있다.
-          TranslateGemmaService(
-            model: const String.fromEnvironment('TRANSLATE_MODEL', defaultValue: 'translategemma:27b'),
-            label: 'TranslateGemma 27B',
-          ),
-          TranslateGemmaService(
-            endpoint: const String.fromEnvironment('TRANSLATE_FALLBACK_ENDPOINT',
-                defaultValue: 'http://localhost:11434/v1/chat/completions'),
-            model: 'translategemma:4b',
-            label: 'TranslateGemma 4B',
-            // 2060 첫 로딩(HDD)이 ~60초 — 백업은 콜드 스타트까지 기다린다 (2026-09-28 실측 63초).
-            timeout: const Duration(seconds: 90),
-          ),
-        ]);
+        // 서버 경유만 쓴다(2026-12-13). 예전의 직접 연결 예비(테일넷 안 평문 주소)는 뺐다 — 그 모델들은 12-04 에 지웠고,
+        // 같은 주소 대역을 쓰는 다른 망에서 엉뚱한 기기로 평문 접속을 시도할 수 있었다.
+        return FallbackTranslationService([ChatlishTranslationService()]);
       default:
-        return MockTranslationService();
+        return kReleaseMode ? FallbackTranslationService([ChatlishTranslationService()]) : MockTranslationService();
     }
   }
 }

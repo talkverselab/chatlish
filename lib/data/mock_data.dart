@@ -106,10 +106,11 @@ class Mock {
     ),
   ];
 
-  /// 일상대화 친구 중 [lang]을 쓰는 페르소나 (없으면 Sophie).
+  /// 일상대화 친구 중 [lang]을 쓰는 페르소나. 그 언어 친구가 없으면 코치(코치는 학습 언어로 말한다) —
+  /// 예전에는 영어 친구 Sophie 로 떨어져 프랑스어 학습자의 첫 방이 영어였다(2026-12-13).
   static Persona personaForLang(String lang) => personas.firstWhere(
         (p) => p.id != 'coach' && p.targetLang == lang,
-        orElse: () => personas[2],
+        orElse: () => personas.firstWhere((p) => p.id == 'coach'),
       );
 
   // ---- Onboarding goals: 일상 3종 + 학습언어별 시험 + 비즈니스 ----

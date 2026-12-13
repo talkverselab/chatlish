@@ -16,8 +16,6 @@ OUT="build/ios/ipa_appstore"
 if [[ " $* " != *" --no-build "* ]]; then
   # 테스터·심사에 나가는 빌드라 TEST_UPGRADE(결제 없이 Pro 전환)는 넣지 않는다. 직접 시험할 때만: TEST_UPGRADE=1 bash tools/ios_release.sh
   flutter build ipa --release --no-codesign ${TEST_UPGRADE:+--dart-define=TEST_UPGRADE=true} --dart-define=TRANSLATE_BACKEND=gemma \
-    --dart-define=TRANSLATE_ENDPOINT=http://100.84.94.23:11434/v1/chat/completions \
-    --dart-define=TRANSLATE_FALLBACK_ENDPOINT=http://100.127.143.37:11434/v1/chat/completions \
     --dart-define=CHAT_BACKEND=claude --dart-define=CHAT_ENDPOINT=https://talkverse.uk/api
 fi
 [ -d "$ARCHIVE" ] || { echo "아카이브 없음: $ARCHIVE" >&2; exit 1; }
