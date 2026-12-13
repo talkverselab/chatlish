@@ -37,13 +37,12 @@ class _MainShellState extends State<MainShell> {
     super.initState();
     people.addListener(_onPeople);
     account.addListener(_onPeople);
-    if (widget.openPersonaChat) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        // 처음이면 사용 방법(튜토리얼)부터 보여 주고 대화방을 연다.
-        if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context, firstOnly: true);
-        if (mounted) _openPersonaChat();
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 기능 소개(튜토리얼)를 아직 안 본 사람에게 전부 보여 준다 — 새로 가입한 사람은 온보딩 직후,
+      // 이미 쓰던 사람은 업데이트 뒤 처음 열 때 한 번(2026-12-13). 그 뒤 새 가입자는 대화방을 연다.
+      if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context);
+      if (widget.openPersonaChat && mounted) _openPersonaChat();
+    });
   }
 
   void _onPeople() {

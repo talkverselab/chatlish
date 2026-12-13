@@ -110,7 +110,14 @@ void main() {
     if (await waitFor(tutNext)) {
       await idle(800);
       await shot('x0_tutorial_ladder'); // 첫 장 = 추천 문장(사다리)
-      await tap(find.byKey(const ValueKey('tutorial_skip')));
+      // 나머지 장도 넘기며 찍는다(마지막 장의 단추는 닫기).
+      for (var i = 1; i < 7; i++) {
+        await tap(tutNext);
+        await idle(700);
+        if (tutNext.evaluate().isEmpty) break;
+        await shot('x0_tutorial_p${i + 1}');
+      }
+      if (find.byKey(const ValueKey('tutorial_skip')).evaluate().isNotEmpty) await tap(find.byKey(const ValueKey('tutorial_skip')));
       await idle(2000);
     }
 
