@@ -14,7 +14,7 @@ import 'chatlish_api.dart';
 /// 스토어 구독 결제(1단계, 2026-11-26).
 ///
 /// 상품 = `chatlish_pro_monthly`(월 \$5.99) · `chatlish_pro_yearly`(연 \$44.99, 3일 무료 체험) — 스토어 콘솔에 같은 이름으로 만든다.
-/// 결제가 끝나면 영수증을 서버(`/api/iap/verify`)로 보내 스토어에 직접 확인하게 하고, 확인된 뒤에만 Pro 를 연다.
+/// 결제가 끝나면 영수증을 서버(`/api/iap/verify`)로 보내 스토어에 직접 확인하게 하고, 확인된 뒤에만 chatlish+ 를 연다.
 class PurchaseService extends ChangeNotifier {
   static const monthly = 'chatlish_pro_monthly';
   static const yearly = 'chatlish_pro_yearly';
@@ -154,7 +154,7 @@ class PurchaseService extends ChangeNotifier {
         case PurchaseStatus.restored:
           final ok = await _verify(p);
           busy = false;
-          // 서버 확인이 끝난 것만 스토어에 '받았다'고 알린다 — 확인 전에 알리면 돈만 나가고 Pro 가 안 열릴 수 있다.
+          // 서버 확인이 끝난 것만 스토어에 '받았다'고 알린다 — 확인 전에 알리면 돈만 나가고 chatlish+ 가 안 열릴 수 있다.
           if (ok && p.pendingCompletePurchase) await _iap.completePurchase(p);
       }
     }

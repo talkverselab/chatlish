@@ -8,8 +8,8 @@ enum Tier { free, basic, pro, master }
 
 extension TierX on Tier {
   String get label => const ['Free', 'Basic', 'chatlish+', 'Master'][index];
-  /// 가격(2026-11-26 사용자와 정함): 판매하는 유료 등급은 Pro 하나 — 월 \$5.99 / 연 \$44.99(처음 \$3.99 안에서 \$2 올림 — GB10 한 대 비용을 벌려면 \$3.99 는 너무 쌌다). 평생 이용권은 없음.
-  /// basic·master 는 예전 시험용 이름이라 팔지 않는다(저장된 값이 있으면 Pro 이상으로 취급).
+  /// 가격(2026-11-26 사용자와 정함): 판매하는 유료 등급은 chatlish+ 하나 — 월 \$5.99 / 연 \$44.99(처음 \$3.99 안에서 \$2 올림 — GB10 한 대 비용을 벌려면 \$3.99 는 너무 쌌다). 평생 이용권은 없음.
+  /// basic·master 는 예전 시험용 이름이라 팔지 않는다(저장된 값이 있으면 chatlish+ 이상으로 취급).
   String get price => const ['\$0', '\$5.99', '\$5.99', '\$5.99'][index];
   bool atLeast(Tier t) => index >= t.index;
 }

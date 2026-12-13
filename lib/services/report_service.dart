@@ -209,7 +209,7 @@ class ReportService extends ChangeNotifier {
     await _prefs?.setStringList(_seenKey, all.length > 600 ? all.sublist(all.length - 600) : all);
   }
 
-  // ---- 하루 1개 무료, 추가는 Pro(2026-11-26 사용자 지시 "하루한개 무료 추가는 유료") ----
+  // ---- 하루 1개 무료, 추가는 chatlish+(2026-11-26 사용자 지시 "하루한개 무료 추가는 유료") ----
   // 폰에서 먼저 세고, 서버(Worker cl_usage)도 계정별로 센다 — 서버가 402 를 주면 폰의 표시도 맞춘다.
   static const _dayKey = 'conv_report_day_v1';
 
@@ -220,7 +220,7 @@ class ReportService extends ChangeNotifier {
 
   bool get usedFreeToday => _prefs?.getString(_dayKey) == _today;
 
-  /// 새로 만들려면 Pro 가 필요한가(무료·Basic 이 오늘 1개를 이미 만들었을 때). 만들다 만 것을 이어받는 것은 해당 없음.
+  /// 새로 만들려면 chatlish+ 가 필요한가(무료·Basic 이 오늘 1개를 이미 만들었을 때). 만들다 만 것을 이어받는 것은 해당 없음.
   bool needsUpgrade(String lang) =>
       !progress.tier.atLeast(Tier.pro) && usedFreeToday && _pending(lang) == null && !running;
 
@@ -267,7 +267,7 @@ class ReportService extends ChangeNotifier {
           'Write $minTurns sentences of your own (3+ words each) to get a report. You have ${ids.length} so far.',
           ja: '自分で書いた文（3語以上）が$minTurns個たまると作れます（今${ids.length}個）',
           zh: '自己写的句子（3个词以上）攒够 $minTurns 句就能生成（目前 ${ids.length} 句）',
-          tw: '自己寫的句子（3個字詞以上）累積 $minTurns 句就能產生（目前 ${ids.length} 句）', /*L10N*/ x: {'ar': 'اكتب $minTurns جمل بنفسك (3 كلمات أو أكثر لكل جملة) لتحصل على تقرير. لديك ${ids.length} حتى الآن.', 'de': 'Schreib $minTurns eigene Sätze (je mindestens 3 Wörter), um einen Bericht zu bekommen. Bisher hast du ${ids.length}.', 'el': 'Γράψε $minTurns δικές σου προτάσεις (3+ λέξεις η καθεμία) για να πάρεις αναφορά. Έχεις ${ids.length} μέχρι τώρα.', 'es': 'Escribe $minTurns oraciones tuyas (de 3 palabras o más) para obtener un informe. Llevas ${ids.length}.', 'fa': 'برای گرفتن گزارش، $minTurns جمله از خودتان بنویسید (هر کدام دست‌کم ۳ واژه). تا الان ${ids.length} جمله دارید.', 'fil': 'Sumulat ng $minTurns sarili mong pangungusap (3+ salita bawat isa) para makakuha ng report. May ${ids.length} ka na sa ngayon.', 'fr': 'Écris $minTurns phrases toi-même (3 mots ou plus chacune) pour obtenir un rapport. Tu en as ${ids.length} pour l’instant.', 'hi': 'रिपोर्ट पाने के लिए अपने $minTurns वाक्य लिखें (हर एक में 3+ शब्द)। अब तक ${ids.length} हुए हैं।', 'hu': 'Írj $minTurns saját mondatot (egyenként legalább 3 szó), hogy jelentést kapj. Eddig ${ids.length} van.', 'id': 'Tulis $minTurns kalimatmu sendiri (masing-masing 3+ kata) untuk mendapat laporan. Sejauh ini ada ${ids.length}.', 'it': 'Scrivi $minTurns frasi tue (almeno 3 parole ciascuna) per avere un report. Per ora ne hai ${ids.length}.', 'pl': 'Napisz własne zdania ($minTurns, każde min. 3 słowa), aby dostać raport. Na razie masz ${ids.length}.', 'pt': 'Escreva $minTurns frases suas (com 3 ou mais palavras cada) para receber um relatório. Você tem ${ids.length} até agora.', 'ru': 'Чтобы получить отчёт, напиши своих предложений: $minTurns (от 3 слов в каждом). Пока есть: ${ids.length}.', 'th': 'เขียนประโยคของคุณเอง $minTurns ประโยค (ประโยคละ 3 คำขึ้นไป) เพื่อรับรายงาน ตอนนี้มี ${ids.length} ประโยคแล้ว', 'tr': 'Rapor almak için kendi yazdığın $minTurns cümle gerekir (her biri en az 3 kelime). Şimdiye kadar ${ids.length} cümlen var.', 'vi': 'Hãy tự viết $minTurns câu (mỗi câu từ 3 từ trở lên) để nhận báo cáo. Hiện bạn có ${ids.length} câu.'} /*END*/);
+          tw: '自己寫的句子（3個字詞以上）累積 $minTurns 句就能產生（目前 ${ids.length} 句）', /*L10N*/ x: {'ar': 'اكتب $minTurns جمل بنفسك (3 كلمات أو أكثر لكل جملة) لتحصل على تقرير. لديك ${ids.length} حتى الآن.', 'de': 'Schreib $minTurns eigene Sätze (je mindestens 3 Wörter), um einen Bericht zu bekommen. Bisher hast du ${ids.length}.', 'el': 'Γράψε $minTurns δικές σου προτάσεις (3+ λέξεις η καθεμία) για να πάρεις αναφορά. Έχεις ${ids.length} μέχρι τώρα.', 'es': 'Escribe $minTurns oraciones tuyas (de 3 palabras o más) para obtener un informe. Llevas ${ids.length}.', 'fa': 'برای گرفتن گزارش، $minTurns جمله از خودتان بنویسید (هر کدام دست‌کم ۳ واژه). تا الان ${ids.length} جمله دارید.', 'fil': 'Sumulat ng $minTurns sarili mong pangungusap (3+ salita bawat isa) para makakuha ng report. May ${ids.length} ka na sa ngayon.', 'fr': 'Écris $minTurns phrases toi-même (3 mots ou plus chacune) pour obtenir un rapport. Tu en as ${ids.length} pour l’instant.', 'hi': 'रिपोर्ट पाने के लिए अपने $minTurns वाक्य लिखें (हर एक में 3+ शब्द)। अब तक ${ids.length} हुए हैं।', 'hu': 'Írj $minTurns saját mondatot (egyenként legalább 3 szó), hogy jelentést kapj. Eddig ${ids.length} van.', 'id': 'Tulis $minTurns kalimatmu sendiri (masing-masing 3+ kata) untuk mendapat laporan. Sejauh ini ada ${ids.length}.', 'it': 'Scrivi $minTurns frasi tue (almeno 3 parole ciascuna) per avere un report. Per ora ne hai ${ids.length}.', 'pl': 'Napisz własne zdania ($minTurns, każde min. 3 słowa), aby dostać raport. Na razie masz ${ids.length}.', 'pt': 'Escreva $minTurns frases suas (com 3 ou mais palavras cada) para receber um relatório. Você tem ${ids.length} até agora.', 'ru': 'Чтобы получить отчёт, напиши своих предложений: $minTurns (от 3 слов в каждом). Пока есть: ${ids.length}.', 'th': 'เขียนประโยคของคุณเอง $minTurns ประโยค (ประโยคละ 3 คำขึ้นไป) เพื่อรับรายงาน ตอนนี้มี ${ids.length} ประโยคแล้ว', 'tr': 'Rapor almak için kendi yazdığın $minTurns cümle gerekir (her biri en az 3 kelime). Şimdiye kadar ${ids.length} cümlen var.', 'vi': 'Hãy tự viết $minTurns câu (mỗi câu từ 3 từ trở lên) để nhận báo cáo. Hiện bạn có ${ids.length} câu.', 'kk': 'Есеп алу үшін өзіңіз $minTurns сөйлем жазыңыз (әрқайсысы 3+ сөз). Әзірге ${ids.length} сөйлем бар.', 'km': 'សរសេរប្រយោគផ្ទាល់ខ្លួន $minTurns (មួយៗ 3 ពាក្យឡើងទៅ) ដើម្បីទទួលរបាយការណ៍។ ឥឡូវអ្នកមាន ${ids.length} ហើយ។', 'lo': 'ຂຽນປະໂຫຍກຂອງທ່ານເອງ $minTurns ປະໂຫຍກ (ປະໂຫຍກລະ 3 ຄຳຂຶ້ນໄປ) ເພື່ອຮັບລາຍງານ ຕອນນີ້ມີ ${ids.length} ປະໂຫຍກແລ້ວ', 'mn': 'Тайлан авахын тулд өөрөө $minTurns өгүүлбэр (тус бүр 3+ үгтэй) бичээрэй. Одоогоор ${ids.length} байна.', 'ms': 'Tulis $minTurns ayat anda sendiri (3+ perkataan setiap satu) untuk mendapat laporan. Setakat ini anda ada ${ids.length}.', 'my': 'အစီရင်ခံစာရဖို့ ကိုယ်တိုင်ရေးတဲ့ ဝါကျ $minTurns ခု (တစ်ခုလျှင် စကားလုံး 3 လုံးနဲ့အထက်) ရေးပါ။ အခု ${ids.length} ခု ရှိပါပြီ။', 'nl': 'Schrijf $minTurns eigen zinnen (elk minstens 3 woorden) voor een rapport. Je hebt er nu ${ids.length}.', 'uz': 'Hisobot olish uchun oʻzingiz $minTurns ta gap yozing (har biri kamida 3 soʻz). Hozircha ${ids.length} ta bor.'} /*END*/);
       notifyListeners();
       return;
     }
@@ -342,7 +342,7 @@ class ReportService extends ChangeNotifier {
       }
       final m = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e');
       if (m?.group(1) == '402') {
-        // 서버가 센 오늘 무료분을 이미 썼다(다른 폰·재설치 포함) — 화면이 Pro 안내를 띄운다.
+        // 서버가 센 오늘 무료분을 이미 썼다(다른 폰·재설치 포함) — 화면이 chatlish+ 안내를 띄운다.
         await _prefs?.setString(_dayKey, _today);
         error = tr('오늘 무료 리포트는 이미 만들었어요 — chatlish+ 는 더 만들 수 있어요', 'You’ve used today’s free report. Get more with chatlish+.',
             ja: '今日の無料レポートはもう作成済みです。chatlish+ ならもっと作れます',

@@ -51,7 +51,7 @@ class Person {
 
   bool get minor => zone == 'minor';
   String get place => [if (city.isNotEmpty) city, if (country.isNotEmpty) country].join(', ');
-  String get distance => km == null ? '' : (km == 0 ? tr('100km 이상', 'Over 100 km', ja: '100km以上', zh: '100公里以上', tw: '100公里以上') : tr('${km}km 이내', 'Within ${km} km', ja: '${km}km以内', zh: '${km}公里以内', tw: '${km}公里以內', /*L10N*/ x: {'ar': 'ضمن ${km} كم', 'de': 'Im Umkreis von ${km} km', 'el': 'Έως ${km} km', 'es': 'A menos de ${km} km', 'fa': 'تا ${km} کیلومتر', 'fil': 'Sa loob ng ${km} km', 'fr': 'À moins de ${km} km', 'hi': '${km} km के अंदर', 'hu': '${km} km-en belül', 'id': 'Dalam ${km} km', 'it': 'Entro ${km} km', 'pl': 'Do ${km} km', 'pt': 'Até ${km} km', 'ru': 'В пределах ${km} км', 'th': 'ภายใน ${km} กม.', 'tr': '${km} km içinde', 'vi': 'Trong vòng ${km} km'} /*END*/));
+  String get distance => km == null ? '' : (km == 0 ? tr('100km 이상', 'Over 100 km', ja: '100km以上', zh: '100公里以上', tw: '100公里以上') : tr('${km}km 이내', 'Within ${km} km', ja: '${km}km以内', zh: '${km}公里以内', tw: '${km}公里以內', /*L10N*/ x: {'ar': 'ضمن ${km} كم', 'de': 'Im Umkreis von ${km} km', 'el': 'Έως ${km} km', 'es': 'A menos de ${km} km', 'fa': 'تا ${km} کیلومتر', 'fil': 'Sa loob ng ${km} km', 'fr': 'À moins de ${km} km', 'hi': '${km} km के अंदर', 'hu': '${km} km-en belül', 'id': 'Dalam ${km} km', 'it': 'Entro ${km} km', 'pl': 'Do ${km} km', 'pt': 'Até ${km} km', 'ru': 'В пределах ${km} км', 'th': 'ภายใน ${km} กม.', 'tr': '${km} km içinde', 'vi': 'Trong vòng ${km} km', 'kk': '${km} км шегінде', 'km': 'ក្នុងរង្វង់ ${km} គ.ម.', 'lo': 'ພາຍໃນ ${km} ກມ.', 'mn': '${km} км дотор', 'ms': 'Dalam ${km} km', 'my': '${km} km အတွင်း', 'nl': 'Binnen ${km} km', 'uz': '${km} km ichida'} /*END*/));
 }
 
 class MyProfile extends Person {
@@ -369,7 +369,7 @@ class PeopleService extends ChangeNotifier {
     return p is Map<String, dynamic> ? Person.fromJson(p) : null;
   }
 
-  /// (받은 인사 수, Pro 면 사람들).
+  /// (받은 인사 수, chatlish+ 면 사람들).
   Future<(int, List<Person>?)> likesMeList() async {
     final r = await _post('likesme');
     final l = r['people'] as List?;
