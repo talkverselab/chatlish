@@ -21,7 +21,7 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   final _controller = PageController();
   int _step = 0;
-  static const _steps = 6;
+  static const _steps = 5; // MBTI 단계는 뺐다(2026-12-13) — 프로필 > 학습 설정 > 내 MBTI 에서 정한다
 
   void _next() {
     if (_step == _steps - 1) {
@@ -79,10 +79,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                     _LanguageStep(isNative: false),
                     _GoalsStep(),
                     _LevelStep(),
-                    _MbtiStep(onSkip: () {
-                      appState.setMyMbti('');
-                      _next();
-                    }),
                     _PersonaStep(),
                   ],
                 ),

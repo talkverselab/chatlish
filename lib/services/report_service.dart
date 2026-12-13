@@ -260,7 +260,7 @@ class ReportService extends ChangeNotifier {
     if (running) return;
     await init();
     var pend = _pending(lang);
-    if (pend == null && needsUpgrade(lang)) return; // 화면에서 Pro 안내를 띄운다
+    if (pend == null && needsUpgrade(lang)) return; // 화면에서 chatlish+ 안내를 띄운다
     final (turns, ids) = pend == null && shots == null ? nextBatch(lang) : (const <Map<String, dynamic>>[], const <String>[]);
     if (pend == null && shots == null && ids.length < minTurns) {
       error = tr('직접 쓴 문장(낱말 3개 이상)이 $minTurns개 모이면 만들 수 있어요(지금 ${ids.length}개)',
@@ -344,7 +344,7 @@ class ReportService extends ChangeNotifier {
       if (m?.group(1) == '402') {
         // 서버가 센 오늘 무료분을 이미 썼다(다른 폰·재설치 포함) — 화면이 Pro 안내를 띄운다.
         await _prefs?.setString(_dayKey, _today);
-        error = tr('오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요', 'You’ve used today’s free report. Get more with chatlish+.',
+        error = tr('오늘 무료 리포트는 이미 만들었어요 — chatlish+ 는 더 만들 수 있어요', 'You’ve used today’s free report. Get more with chatlish+.',
             ja: '今日の無料レポートはもう作成済みです。chatlish+ ならもっと作れます',
             zh: '今天的免费报告已经生成过了，chatlish+ 可以生成更多',
             tw: '今天的免費報告已經產生過了，chatlish+ 可以產生更多');

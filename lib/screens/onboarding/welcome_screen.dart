@@ -45,7 +45,8 @@ class WelcomeScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
               // 태블릿·가로 화면: 그림은 화면 가득, 글과 단추는 왼쪽 520 안에.
               child: Align(
-                alignment: Alignment.centerLeft,
+                // 넓은 화면에서는 가운데에 둔다(2026-12-13 — 왼쪽에 몰려 오른쪽 절반이 비어 보였다). 폰에서는 화면 너비를 다 쓰므로 그대로다.
+                alignment: Alignment.center,
                 child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
                 child: Column(

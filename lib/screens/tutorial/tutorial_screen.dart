@@ -7,14 +7,16 @@ import '../../theme/app_colors.dart';
 /// 처음 사용 방법(2026-12-11 사용자 "처음 사용방법 튜터리얼을 하나 넣자" · "AI 사다리가 제일 중요").
 /// 온보딩 직후 한 번 보이고(`tutorial_seen_v1`), 프로필 > 사용 방법에서 다시 볼 수 있다.
 class TutorialScreen extends StatefulWidget {
-  const TutorialScreen({super.key});
+  /// [firstOnly] = 온보딩 직후에는 첫 장(추천 문장)만 보인다(2026-12-13 — 첫 대화까지 화면 수 줄이기). 프로필 > 사용 방법은 네 장 모두.
+  const TutorialScreen({super.key, this.firstOnly = false});
+  final bool firstOnly;
 
   static const _key = 'tutorial_seen_v1';
 
   static Future<bool> seen() async => (await SharedPreferences.getInstance()).getBool(_key) ?? false;
 
-  static Future<void> open(BuildContext context) async {
-    await Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => const TutorialScreen()));
+  static Future<void> open(BuildContext context, {bool firstOnly = false}) async {
+    await Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => TutorialScreen(firstOnly: firstOnly)));
     (await SharedPreferences.getInstance()).setBool(_key, true);
   }
 
@@ -79,7 +81,8 @@ class _TutorialScreenState extends State<TutorialScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final last = _i == _pages.length - 1;
+    final pages = widget.firstOnly ? _pages.sublist(0, 1) : _pages;
+    final last = _i == pages.length - 1;
     return Directionality(
       textDirection: uiRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
@@ -101,15 +104,16 @@ class _TutorialScreenState extends State<TutorialScreen> {
                   Expanded(
                     child: PageView.builder(
                       controller: _pc,
-                      itemCount: _pages.length,
+                      itemCount: pages.length,
                       onPageChanged: (i) => setState(() => _i = i),
-                      itemBuilder: (_, i) => _page(_pages[i]),
+                      itemBuilder: (_, i) => _page(pages[i]),
                     ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      for (var i = 0; i < _pages.length; i++)
+                      if (pages.length > 1)
+                        for (var i = 0; i < pages.length; i++)
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
                           margin: const EdgeInsets.symmetric(horizontal: 4),

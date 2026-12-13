@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 
 import '../l10n/tr.dart';
 import '../state/progress_state.dart';
@@ -41,6 +42,29 @@ class PurchaseService extends ChangeNotifier {
     // 안드로이드는 조용히 지난 구매를 다시 확인한다(새 폰·재설치). iOS 는 로그인 창이 뜰 수 있어 버튼으로만.
     if (defaultTargetPlatform == TargetPlatform.android) {
       _iap.restorePurchases().catchError((_) {});
+    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+      _resendIos();
+    }
+  }
+
+  /// 아이폰: 지금 유효한 구독(자동 갱신된 최신 거래)을 서버에 다시 알린다 — 로그인 창 없이 조용히(2026-12-13).
+  /// 서버는 애플에 직접 묻지 못해, 앱이 새 거래를 보내야 만료일이 늘어난다. 이게 없으면 서버가 등급을 정하기 시작할 때
+  /// (IAP_ENFORCE) 갱신한 구독자가 첫 기간 뒤 무료로 내려간다.
+  Future<void> _resendIos() async {
+    try {
+      final list = await SK2Transaction.currentEntitlements();
+      for (final t in list) {
+        final jws = t.receiptData;
+        if ((t.productId != monthly && t.productId != yearly) || jws == null || jws.isEmpty) continue;
+        if (!account.ready) await account.refresh();
+        await ChatlishApi.post('/iap/verify', {'platform': 'ios', 'product': t.productId, 'token': jws},
+            timeout: const Duration(seconds: 25));
+        if (!progress.tier.atLeast(Tier.pro)) progress.upgrade(Tier.pro);
+        notifyListeners();
+        break;
+      }
+    } catch (_) {
+      // 스토어·네트워크가 안 되면 다음에 열 때 다시.
     }
   }
 

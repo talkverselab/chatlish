@@ -386,11 +386,11 @@ class _PeopleScreenState extends State<PeopleScreen> {
         Widget proRow(Widget child) => people.isPro
             ? child
             : GestureDetector(
-                onTap: () => showUpgradeSheet(ctx, trigger: tr('도시·나이·원어민만·인증된 사람만 필터는 Pro 기능이에요',
-                        'City, age, native-speakers-only and verified-only filters are Pro features',
-                        ja: '都市・年齢・ネイティブのみ・認証済みのみのフィルターはPro機能です',
-                        zh: '城市、年龄、仅母语者、仅已认证用户的筛选是 Pro 功能',
-                        tw: '城市、年齡、僅母語者、僅已認證使用者的篩選是 Pro 功能')),
+                onTap: () => showUpgradeSheet(ctx, trigger: tr('도시·나이·원어민만·인증된 사람만 필터는 chatlish+ 기능이에요',
+                        'City, age, native-speakers-only and verified-only filters are chatlish+ features',
+                        ja: '都市・年齢・ネイティブのみ・認証済みのみのフィルターはchatlish+機能です',
+                        zh: '城市、年龄、仅母语者、仅已认证用户的筛选是 chatlish+ 功能',
+                        tw: '城市、年齡、僅母語者、僅已認證使用者的篩選是 chatlish+ 功能')),
                 child: AbsorbPointer(child: Opacity(opacity: 0.45, child: child)),
               );
         return Padding(
@@ -422,7 +422,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
               if (!minor) ...[
                 const SizedBox(height: 14),
                 Row(children: [
-                  Text(tr('Pro 필터', 'Pro filters', ja: 'Proフィルター', zh: 'Pro 筛选', tw: 'Pro 篩選'),
+                  Text(tr('chatlish+ 필터', 'chatlish+ filters', ja: 'chatlish+フィルター', zh: 'chatlish+ 筛选', tw: 'chatlish+ 篩選'),
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.coral)),
                   if (!people.isPro) const Padding(padding: EdgeInsets.only(left: 6), child: Icon(Icons.lock_rounded, size: 14, color: AppColors.coral)),
                 ]),
@@ -534,19 +534,19 @@ class _PeopleScreenState extends State<PeopleScreen> {
                 ja: '「探す」で出会ってお互いにあいさつするとチャットが開きます。',
                 zh: '在“查找”中遇到并互相打招呼后，就会开启聊天。',
                 tw: '在「尋找」中遇到並互相打招呼後，就會開啟聊天。')
-            : tr('누가 인사했는지 보는 것은 Pro 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.',
-                'Seeing who said hi is a Pro feature.\nWhen you meet in Find and both say hi, a chat opens.',
-                ja: '誰があいさつしたかを見るのはPro機能です。\n「探す」で出会ってお互いにあいさつするとチャットが開きます。',
-                zh: '查看是谁打了招呼是 Pro 功能。\n在“查找”中遇到并互相打招呼后，就会开启聊天。',
-                tw: '查看是誰打了招呼是 Pro 功能。\n在「尋找」中遇到並互相打招呼後，就會開啟聊天。'),
+            : tr('누가 인사했는지 보는 것은 chatlish+ 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.',
+                'Seeing who said hi is a chatlish+ feature.\nWhen you meet in Find and both say hi, a chat opens.',
+                ja: '誰があいさつしたかを見るのはchatlish+機能です。\n「探す」で出会ってお互いにあいさつするとチャットが開きます。',
+                zh: '查看是谁打了招呼是 chatlish+ 功能。\n在“查找”中遇到并互相打招呼后，就会开启聊天。',
+                tw: '查看是誰打了招呼是 chatlish+ 功能。\n在「尋找」中遇到並互相打招呼後，就會開啟聊天。'),
         action: people.me!.minor
             ? null
             : GradientButton(
-                label: tr('Pro 로 모두 보기', 'See all with Pro', ja: 'Proですべて見る', zh: '用 Pro 查看全部', tw: '用 Pro 查看全部'),
+                label: tr('chatlish+ 로 모두 보기', 'See all with chatlish+', ja: 'chatlish+ですべて見る', zh: '用 chatlish+ 查看全部', tw: '用 chatlish+ 查看全部'),
                 height: 46,
                 onTap: () => showUpgradeSheet(context,
-                    trigger: tr('나에게 인사한 사람 보기는 Pro 기능이에요', 'Seeing who said hi to you is a Pro feature',
-                        ja: '自分にあいさつした人を見るのはPro機能です', zh: '查看向你打招呼的人是 Pro 功能', tw: '查看向你打招呼的人是 Pro 功能'))),
+                    trigger: tr('나에게 인사한 사람 보기는 chatlish+ 기능이에요', 'Seeing who said hi to you is a chatlish+ feature',
+                        ja: '自分にあいさつした人を見るのはchatlish+機能です', zh: '查看向你打招呼的人是 chatlish+ 功能', tw: '查看向你打招呼的人是 chatlish+ 功能'))),
       );
     }
     return ListView.separated(

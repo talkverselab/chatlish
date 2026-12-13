@@ -1,0 +1,691 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُستخدم الكاميرا لالتقاط صور سيلفي للتحقق من الصورة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera wird verwendet, um Selfies für die Fotoverifizierung aufzunehmen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η κάμερα χρησιμοποιείται για τη λήψη selfie για την επαλήθευση φωτογραφίας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The camera is used to take selfies for photo verification."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cámara se usa para tomar selfis para la verificación con foto."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از دوربین برای گرفتن سلفی جهت تأیید عکس استفاده می‌شود."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ang camera para kumuha ng selfie para sa photo verification."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil photo est utilisé pour prendre des selfies pour la vérification par photo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो सत्यापन के लिए सेल्फ़ी लेने हेतु कैमरे का उपयोग किया जाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kamerát a fotós ellenőrzéshez szükséges szelfik készítésére használjuk."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera digunakan untuk mengambil swafoto untuk verifikasi foto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fotocamera viene utilizzata per scattare selfie per la verifica tramite foto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真認証でセルフィーを撮影する際にカメラを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진인증에서 셀카를 찍을 때 카메라를 사용합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparat służy do robienia selfie w celu weryfikacji zdjęcia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmera é usada para tirar selfies para a verificação por foto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера используется для съёмки селфи при фотоверификации."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปใช้กล้องเพื่อถ่ายเซลฟี่สำหรับการยืนยันตัวตนด้วยรูปภาพ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera, fotoğraf doğrulaması için selfie çekmek amacıyla kullanılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera được dùng để chụp ảnh selfie khi xác minh bằng ảnh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在照片认证中拍摄自拍时将使用相机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在照片認證中拍攝自拍時將使用相機。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم موقعك التقريبي (منطقة بنحو 1 km) لعرض عدد شركاء اللغة في كل منطقة على خريطة تبادل اللغات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr ungefährer Standort (ein Bereich von etwa 1 km) wird verwendet, um auf der Sprachaustauschkarte anzuzeigen, wie viele Sprachpartner es in jedem Gebiet gibt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η κατά προσέγγιση τοποθεσία σας (περιοχή περίπου 1 km) χρησιμοποιείται για να εμφανίζεται πόσοι γλωσσικοί συνεργάτες υπάρχουν σε κάθε περιοχή στον χάρτη ανταλλαγής γλωσσών."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your approximate location (about a 1 km area) is used to show how many language partners are in each area on the language exchange map."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ubicación aproximada (un área de unos 1 km) se usa para mostrar cuántos compañeros de idiomas hay en cada zona en el mapa de intercambio de idiomas."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موقعیت تقریبی شما (محدوده‌ای حدود 1 km) برای نمایش تعداد هم‌زبان‌ها در هر منطقه روی نقشهٔ تبادل زبان استفاده می‌شود."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ang tinatayang lokasyon mo (mga 1 km na lugar) para ipakita kung ilan ang language partner sa bawat lugar sa language exchange map."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre position approximative (une zone d'environ 1 km) est utilisée pour afficher le nombre de partenaires linguistiques dans chaque zone sur la carte d'échange linguistique."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा विनिमय मानचित्र पर हर क्षेत्र में कितने भाषा साथी हैं, यह दिखाने के लिए आपके अनुमानित स्थान (लगभग 1 km क्षेत्र) का उपयोग किया जाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hozzávetőleges tartózkodási helyedet (kb. 1 km-es körzet) arra használjuk, hogy a nyelvcsere-térképen megmutassuk, hány nyelvi partner van az egyes területeken."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi perkiraan Anda (area sekitar 1 km) digunakan untuk menampilkan jumlah partner bahasa di setiap area pada peta pertukaran bahasa."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua posizione approssimativa (un'area di circa 1 km) viene utilizzata per mostrare quanti partner linguistici ci sono in ogni zona sulla mappa dello scambio linguistico."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語交換マップで地域ごとの言語パートナー数を表示するために、おおよその位置情報（約1 km の範囲）を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언어 교환 지도에서 지역별 언어 친구 수를 보여 줄 때 대략적인 위치(약 1km 구역)를 사용합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoja przybliżona lokalizacja (obszar około 1 km) służy do pokazywania na mapie wymiany językowej, ilu partnerów językowych jest w każdym obszarze."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua localização aproximada (uma área de cerca de 1 km) é usada para mostrar quantos parceiros de idioma há em cada região no mapa de intercâmbio de idiomas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваше приблизительное местоположение (область около 1 km) используется, чтобы показывать на карте языкового обмена, сколько языковых партнёров находится в каждом районе."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปใช้ตำแหน่งโดยประมาณของคุณ (พื้นที่ประมาณ 1 km) เพื่อแสดงจำนวนคู่ฝึกภาษาในแต่ละพื้นที่บนแผนที่แลกเปลี่ยนภาษา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık konumunuz (yaklaşık 1 km'lik bir alan), dil değişimi haritasında her bölgede kaç dil partneri olduğunu göstermek için kullanılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí gần đúng của bạn (khu vực khoảng 1 km) được dùng để hiển thị số bạn trao đổi ngôn ngữ ở từng khu vực trên bản đồ trao đổi ngôn ngữ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在语言交换地图上显示各区域的语伴人数时，将使用您的大致位置（约1 km 范围）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在語言交換地圖上顯示各區域的語伴人數時，將使用您的大致位置（約1 km 範圍）。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم الميكروفون لتسجيل صوتك من أجل التدرّب على التحدّث."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Mikrofon wird verwendet, um Ihre Stimme für Sprechübungen aufzunehmen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το μικρόφωνο χρησιμοποιείται για την ηχογράφηση της φωνής σας για εξάσκηση ομιλίας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The microphone is used to record your voice for speaking practice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El micrófono se usa para grabar tu voz para practicar la expresión oral."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از میکروفون برای ضبط صدای شما در تمرین مکالمه استفاده می‌شود."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ang mikropono para i-record ang boses mo para sa speaking practice."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le micro est utilisé pour enregistrer votre voix lors des exercices d'expression orale."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोलने के अभ्यास के लिए आपकी आवाज़ रिकॉर्ड करने हेतु माइक्रोफ़ोन का उपयोग किया जाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mikrofont a hangod rögzítésére használjuk a beszédgyakorláshoz."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon digunakan untuk merekam suara Anda untuk latihan berbicara."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il microfono viene utilizzato per registrare la tua voce per la pratica di conversazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピーキング練習で音声を録音するためにマイクを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "말하기 연습에서 음성을 입력할 때 마이크를 사용합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon służy do nagrywania Twojego głosu podczas ćwiczeń mówienia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O microfone é usado para gravar sua voz para a prática de conversação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Микрофон используется для записи вашего голоса во время разговорной практики."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปใช้ไมโครโฟนเพื่อบันทึกเสียงของคุณสำหรับการฝึกพูด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon, konuşma pratiği için sesinizi kaydetmek amacıyla kullanılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micrô được dùng để ghi âm giọng nói của bạn khi luyện nói."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在口语练习中录制您的声音时将使用麦克风。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在口說練習中錄製您的聲音時將使用麥克風。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُستخدم مكتبة الصور لاختيار صورة ملفك الشخصي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fotomediathek wird verwendet, um Ihr Profilfoto auszuwählen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η βιβλιοθήκη φωτογραφιών χρησιμοποιείται για την επιλογή της φωτογραφίας προφίλ σας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The photo library is used to choose your profile photo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fototeca se usa para elegir tu foto de perfil."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از کتابخانهٔ عکس برای انتخاب عکس نمایه استفاده می‌شود."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ang photo library para pumili ng iyong profile photo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La photothèque est utilisée pour choisir votre photo de profil."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल फ़ोटो चुनने के लिए फ़ोटो लाइब्रेरी का उपयोग किया जाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fotókönyvtárat a profilképed kiválasztására használjuk."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galeri foto digunakan untuk memilih foto profil Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La libreria foto viene utilizzata per scegliere la tua foto profilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロフィール写真を選ぶ際に写真ライブラリを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필 사진을 고를 때 사진 보관함을 사용합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteka zdjęć służy do wybrania zdjęcia profilowego."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A biblioteca de fotos é usada para escolher sua foto de perfil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медиатека используется для выбора фото профиля."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปใช้คลังรูปภาพเพื่อเลือกรูปโปรไฟล์ของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf arşivi, profil fotoğrafınızı seçmek için kullanılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thư viện ảnh được dùng để chọn ảnh hồ sơ của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择个人资料照片时将使用照片图库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇個人檔案照片時將使用照片圖庫。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم التعرّف على الكلام لتحويل ما تقوله إلى نص في الدردشة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Spracherkennung wird verwendet, um das Gesagte für den Chat in Text umzuwandeln."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η αναγνώριση ομιλίας χρησιμοποιείται για τη μετατροπή όσων λέτε σε κείμενο για τη συνομιλία."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Speech recognition is used to turn what you say into text for the chat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El reconocimiento de voz se usa para convertir lo que dices en texto para el chat."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از تشخیص گفتار برای تبدیل صحبت‌های شما به متن در گفتگو استفاده می‌شود."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ang speech recognition para gawing text ang sinasabi mo para sa chat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La reconnaissance vocale est utilisée pour convertir vos paroles en texte dans la discussion."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जो बोलते हैं उसे चैट के लिए टेक्स्ट में बदलने हेतु वाक् पहचान का उपयोग किया जाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A beszédfelismerést arra használjuk, hogy amit mondasz, szöveggé alakítsuk a csevegéshez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengenalan suara digunakan untuk mengubah ucapan Anda menjadi teks untuk obrolan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il riconoscimento vocale viene utilizzato per trasformare ciò che dici in testo per la chat."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "話した内容をテキストに変換してチャットに入力するために音声認識を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "말한 내용을 글로 바꿔 대화에 넣기 위해 음성 인식을 사용합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpoznawanie mowy służy do zamiany tego, co mówisz, na tekst w czacie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O reconhecimento de fala é usado para transformar o que você diz em texto no chat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распознавание речи используется, чтобы превращать сказанное вами в текст для чата."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปใช้การรู้จำเสียงพูดเพื่อแปลงสิ่งที่คุณพูดเป็นข้อความในแชท"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma tanıma, söylediklerinizi sohbet için metne dönüştürmek amacıyla kullanılır."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhận dạng giọng nói được dùng để chuyển lời bạn nói thành văn bản trong cuộc trò chuyện."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将使用语音识别把您说的话转换为文字并输入到聊天中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將使用語音辨識把您說的話轉換為文字並輸入到聊天中。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

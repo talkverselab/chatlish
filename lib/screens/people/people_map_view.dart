@@ -164,8 +164,8 @@ class _PeopleMapViewState extends State<PeopleMapView> {
     } on PeopleError catch (e) {
       if (!mounted) return;
       if (e.limit == 'pro') {
-        showUpgradeSheet(context, trigger: tr('다른 지역의 사람은 Pro 에서 볼 수 있어요', 'People in other areas are available with Pro',
-                ja: '他の地域の人はProで見られます', zh: '其他地区的人需 Pro 才能查看', tw: '其他地區的人需 Pro 才能查看'));
+        showUpgradeSheet(context, trigger: tr('다른 지역의 사람은 chatlish+ 에서 볼 수 있어요', 'People in other areas are available with chatlish+',
+                ja: '他の地域の人はchatlish+で見られます', zh: '其他地区的人需 chatlish+ 才能查看', tw: '其他地區的人需 chatlish+ 才能查看'));
       } else {
         toast(context, e.message);
       }
@@ -207,11 +207,11 @@ class _PeopleMapViewState extends State<PeopleMapView> {
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.94), borderRadius: BorderRadius.circular(12)),
           child: _proWall
               ? GestureDetector(
-                  onTap: () => showUpgradeSheet(context, trigger: tr('지도를 옮겨 다른 지역을 보는 것은 Pro 기능이에요', 'Moving the map to see other areas is a Pro feature',
-                          ja: '地図を動かして他の地域を見るのはPro機能です', zh: '移动地图查看其他地区是 Pro 功能', tw: '移動地圖查看其他地區是 Pro 功能')),
+                  onTap: () => showUpgradeSheet(context, trigger: tr('지도를 옮겨 다른 지역을 보는 것은 chatlish+ 기능이에요', 'Moving the map to see other areas is a chatlish+ feature',
+                          ja: '地図を動かして他の地域を見るのはchatlish+機能です', zh: '移动地图查看其他地区是 chatlish+ 功能', tw: '移動地圖查看其他地區是 chatlish+ 功能')),
                   child: Text(
-                      tr('무료는 내 주변만 볼 수 있어요 — Pro 는 어느 지역이든', 'Free shows only your area — Pro shows anywhere',
-                          ja: '無料は自分の周辺のみ — Proならどの地域でも', zh: '免费版只能看你附近 — Pro 可看任何地区', tw: '免費版只能看你附近 — Pro 可看任何地區'),
+                      tr('무료는 내 주변만 볼 수 있어요 — chatlish+ 는 어느 지역이든', 'Free shows only your area — chatlish+ shows anywhere',
+                          ja: '無料は自分の周辺のみ — chatlish+ならどの地域でも', zh: '免费版只能看你附近 — chatlish+ 可看任何地区', tw: '免費版只能看你附近 — chatlish+ 可看任何地區'),
                       style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.coral)),
                 )
               : Text(

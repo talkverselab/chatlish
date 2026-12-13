@@ -1,3 +1,4 @@
+import 'widgets/two_pane.dart';
 import 'services/reminder_service.dart';
 import 'package:flutter/material.dart';
 import 'l10n/tr.dart';
@@ -67,6 +68,7 @@ class TalkverseApp extends StatelessWidget {
       builder: (context, _) => MaterialApp(
         title: 'Chatlish',
         debugShowCheckedModeBanner: false,
+        navigatorObservers: [RootPushObserver()],
         theme: AppTheme.light(),
         // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(2026-12-10).
         builder: (context, child) => Directionality(textDirection: uiRtl ? TextDirection.rtl : TextDirection.ltr, child: child ?? const SizedBox.shrink()),

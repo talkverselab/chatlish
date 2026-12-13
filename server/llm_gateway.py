@@ -103,7 +103,7 @@ _SLOT = {"slot": "a", "at": 0.0}
 
 def _spend_post(action, body, timeout=8):
     req = urllib.request.Request(SPEND_URL + action, json.dumps(body).encode(), {
-        "content-type": "application/json", "authorization": "Bearer " + os.environ.get("CHATLISH_LLM_KEY", ""), "user-agent": "chatlish-gateway"})
+        "content-type": "application/json", "authorization": "Bearer " + (os.environ.get("CHATLISH_ADMIN_KEY") or os.environ.get("CHATLISH_LLM_KEY", "")), "user-agent": "chatlish-gateway"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
 
@@ -112,7 +112,9 @@ def _slot():
     if time.time() - _SLOT["at"] > 60:
         _SLOT["at"] = time.time()
         try:
-            _SLOT["slot"] = "b" if _spend_post("apispend-state", {}).get("slot") == "b" else "a"
+            st = _spend_post("apispend-state", {})
+            _SLOT["slot"] = "b" if st.get("slot") == "b" else "a"
+            _SLOT["stop"] = bool(st.get("stop"))      # 상한(API_HARD_CAP_USD)에 닿으면 유료 API 를 부르지 않는다
         except Exception:
             pass
     return _SLOT["slot"]
@@ -125,6 +127,8 @@ def _akey(slot):
 def anthropic_call(payload, timeout=30):
     """Claude 를 부른다. 고른 키가 인증·잔액·한도 오류를 내면 다른 키로 한 번 더. 쓴 토큰은 뒤에서 Worker 에 알린다."""
     slot = _slot()
+    if _SLOT.get("stop"):
+        raise RuntimeError("api budget reached")
     if not _akey(slot):
         slot = "b" if slot == "a" else "a"
     if not _akey(slot):

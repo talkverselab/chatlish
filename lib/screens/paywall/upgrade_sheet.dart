@@ -134,6 +134,11 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                 ],
               ),
             ),
+            // 무료로 되는 범위를 먼저 적는다 — '무제한'·'B2 열기'의 기준이 보이게(2026-12-13).
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 6, 22, 0),
+              child: Align(alignment: AlignmentDirectional.centerStart, child: Text(tr('무료: 추천 문장 A2·B1, 대화 리포트 하루 1장', 'Free: A2 and B1 suggested replies, one conversation report a day', ja: '無料：おすすめ文 A2·B1、会話レポート 1日1枚', zh: '免费：推荐句 A2·B1，对话报告每天1份', tw: '免費：推薦句 A2·B1，對話報告每天1份', /*L10N*/ x: {'ar': 'مجانًا: ردود مقترحة A2·B1، وتقرير محادثة واحد يوميًا', 'de': 'Kostenlos: Antwortvorschläge A2·B1, ein Gesprächsbericht pro Tag', 'el': 'Δωρεάν: προτεινόμενες απαντήσεις A2·B1, μία αναφορά συνομιλίας την ημέρα', 'es': 'Gratis: respuestas sugeridas A2·B1, un informe de conversación al día', 'fa': 'رایگان: پاسخ‌های پیشنهادی A2·B1، روزی یک گزارش گفتگو', 'fil': 'Libre: mga mungkahing sagot A2·B1, isang ulat ng usapan bawat araw', 'fr': 'Gratuit : réponses suggérées A2·B1, un rapport de conversation par jour', 'hi': 'मुफ़्त: सुझाए गए जवाब A2·B1, रोज़ एक बातचीत रिपोर्ट', 'hu': 'Ingyenes: javasolt válaszok A2·B1, napi egy beszélgetési jelentés', 'id': 'Gratis: saran balasan A2·B1, satu laporan percakapan per hari', 'it': 'Gratis: risposte suggerite A2·B1, un report di conversazione al giorno', 'pl': 'Za darmo: sugerowane odpowiedzi A2·B1, jeden raport z rozmowy dziennie', 'pt': 'Grátis: respostas sugeridas A2·B1, um relatório de conversa por dia', 'ru': 'Бесплатно: предложенные ответы A2·B1, один отчёт о беседе в день', 'th': 'ฟรี: ประโยคแนะนำ A2·B1, รายงานบทสนทนาวันละ 1 ฉบับ', 'tr': 'Ücretsiz: A2·B1 önerilen yanıtlar, günde bir sohbet raporu', 'vi': 'Miễn phí: câu gợi ý A2·B1, mỗi ngày một báo cáo hội thoại'} /*END*/), style: AppType.micro)),
+            ),
             const SizedBox(height: 14),
             Flexible(
               child: SingleChildScrollView(
@@ -173,6 +178,19 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                   _legalLink(tr('이용약관', 'Terms of Use', ja: '利用規約', zh: '使用条款', tw: '使用條款'), 'terms'),
                   const SizedBox(width: 16),
                   _legalLink(tr('개인정보처리방침', 'Privacy Policy', ja: 'プライバシーポリシー', zh: '隐私政策', tw: '隱私權政策'), 'privacy'),
+                  // 상품을 못 받아 구매 단추가 없을 때도 구매 복원은 보인다.
+                  if (!purchases.canBuy && !PurchaseService.testUpgrade) ...[
+                    const Spacer(),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: purchases.restore,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Text(tr('구매 복원', 'Restore purchases', ja: '購入を復元', zh: '恢复购买', tw: '恢復購買'),
+                            style: AppType.micro.copyWith(decoration: TextDecoration.underline, color: AppColors.inkSoft)),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

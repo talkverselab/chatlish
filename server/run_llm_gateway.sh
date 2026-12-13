@@ -16,4 +16,4 @@ export REPORT_TEACHER=1   # 2026-12-04 사용자: 만 장이 쌓일 때까지 �
 #   export BACKEND_NAMES="<M5 주소>:11434=m5"
 # 상태 보기: curl -s -H "Authorization: Bearer $CHATLISH_LLM_KEY" localhost:8791/v1/backends
 cd "$(dirname "$0")"
-exec doppler run -p keys -c prd --no-check-version --only-secrets CHATLISH_LLM_KEY,ANTHROPIC_API_KEY,ANTHROPIC_API_KEY_JHAHA -- /usr/bin/python3 llm_gateway.py
+exec doppler run -p keys -c prd --no-check-version --only-secrets CHATLISH_LLM_KEY,ANTHROPIC_API_KEY,ANTHROPIC_API_KEY_JHAHA,CHATLISH_ADMIN_KEY -- /usr/bin/python3 llm_gateway.py

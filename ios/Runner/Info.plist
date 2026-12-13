@@ -8,9 +8,26 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleLocalizations</key>
 	<array>
+		<string>ar</string>
+		<string>de</string>
+		<string>el</string>
 		<string>en</string>
-		<string>ko</string>
+		<string>es</string>
+		<string>fa</string>
+		<string>fil</string>
+		<string>fr</string>
+		<string>hi</string>
+		<string>hu</string>
+		<string>id</string>
+		<string>it</string>
 		<string>ja</string>
+		<string>ko</string>
+		<string>pl</string>
+		<string>pt-BR</string>
+		<string>ru</string>
+		<string>th</string>
+		<string>tr</string>
+		<string>vi</string>
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
 	</array>
@@ -42,15 +59,15 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>사진인증에서 셀카를 찍을 때 카메라를 사용합니다.</string>
+	<string>The camera is used to take selfies for photo verification.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>언어 교환 지도에서 지역별 언어 친구 수를 보여 줄 때 대략적인 위치(약 1km 구역)를 사용합니다.</string>
+	<string>Your approximate location (about a 1 km area) is used to show how many language partners are in each area on the language exchange map.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>말하기 연습에서 음성을 입력할 때 마이크를 사용합니다.</string>
+	<string>The microphone is used to record your voice for speaking practice.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>프로필 사진을 고를 때 사진 보관함을 사용합니다.</string>
+	<string>The photo library is used to choose your profile photo.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>말한 내용을 글로 바꿔 대화에 넣기 위해 음성 인식을 사용합니다.</string>
+	<string>Speech recognition is used to turn what you say into text for the chat.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

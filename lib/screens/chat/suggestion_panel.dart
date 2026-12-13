@@ -242,7 +242,7 @@ class _SuggestionPanelState extends State<SuggestionPanel> with TickerProviderSt
                           color: AppColors.purpleSoft,
                           borderRadius: BorderRadius.circular(5),
                         ),
-                        child: const Text('Pro',
+                        child: const Text('chatlish+',
                             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.purple)),
                       ),
                       const SizedBox(width: 5),

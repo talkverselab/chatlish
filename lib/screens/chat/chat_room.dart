@@ -1,3 +1,4 @@
+import '../../widgets/two_pane.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -111,6 +112,11 @@ class _ChatRoomState extends State<ChatRoom> {
   Timer? _hintHide;
   int _hintCount = 0;
 
+  void _onRootPush() {
+    _idleTimer?.cancel();
+    _hideHint();
+  }
+
   void _hideHint() {
     _hintHide?.cancel();
     if (_hintCtl.isShowing) _hintCtl.hide();
@@ -176,12 +182,8 @@ class _ChatRoomState extends State<ChatRoom> {
                       const Icon(Icons.auto_awesome_rounded, size: 14, color: Colors.amber),
                       const SizedBox(width: 6),
                       Text(
-                        tr('AI 추천 글', 'AI suggestions', ja: 'AIのおすすめ文', zh: 'AI 推荐句子', tw: 'AI 推薦句子', /*L10N*/ x: {
-                          'ar': 'اقتراحات AI', 'de': 'AI-Vorschläge', 'el': 'Προτάσεις AI', 'es': 'Sugerencias de AI',
-                          'fa': 'پیشنهادهای AI', 'fil': 'Mga mungkahi ng AI', 'fr': 'Suggestions AI', 'hi': 'AI सुझाव',
-                          'hu': 'AI-javaslatok', 'id': 'Saran AI', 'it': 'Suggerimenti AI', 'pl': 'Podpowiedzi AI',
-                          'pt': 'Sugestões de AI', 'ru': 'Подсказки AI', 'th': 'ประโยคแนะนำจาก AI', 'tr': 'AI önerileri', 'vi': 'Gợi ý từ AI',
-                        } /*END*/),
+                        tr('추천 문장', 'Suggested replies', ja: 'おすすめの文', zh: '推荐句子', tw: '推薦句子',
+                      /*L10N*/ x: {'ar': 'جمل مقترحة', 'de': 'Satzvorschläge', 'el': 'Προτεινόμενες προτάσεις', 'es': 'Frases sugeridas', 'fa': 'جمله‌های پیشنهادی', 'fil': 'Mga mungkahing pangungusap', 'fr': 'Phrases suggérées', 'hi': 'सुझाए गए वाक्य', 'hu': 'Javasolt mondatok', 'id': 'Kalimat saran', 'it': 'Frasi suggerite', 'pl': 'Proponowane zdania', 'pt': 'Frases sugeridas', 'ru': 'Предлагаемые фразы', 'th': 'ประโยคแนะนำ', 'tr': 'Önerilen cümleler', 'vi': 'Câu gợi ý'} /*END*/),
                         style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Colors.white),
                       ),
                     ],
@@ -218,6 +220,7 @@ class _ChatRoomState extends State<ChatRoom> {
   @override
   void initState() {
     super.initState();
+    rootPushed.addListener(_onRootPush);
     _seed();
     _extractedUpTo = _messages.length;
     // 지난 대화가 저장돼 있으면 첫 인사 대신 그 이력으로 이어 간다.
@@ -549,7 +552,7 @@ class _ChatRoomState extends State<ChatRoom> {
   void _useRung(LadderRung rung) {
     if (progress.rungLocked(rung.level)) {
       showUpgradeSheet(context,
-          trigger: tr('${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제',
+          trigger: tr('${rung.level} 표현은 chatlish+부터 열려요 — 사다리 전 레벨 잠금 해제',
               '${rung.level} expressions open with chatlish+ — unlock every ladder level',
               ja: '${rung.level} の表現は chatlish+ で使えます — 表現ラダーの全レベルを解放',
               zh: '${rung.level} 表达需要 chatlish+ — 解锁表达阶梯全部级别',
@@ -1774,6 +1777,7 @@ class _ChatRoomState extends State<ChatRoom> {
 
   @override
   void dispose() {
+    rootPushed.removeListener(_onRootPush);
     _persist();
     _wrapUp();
     _stt.stop();

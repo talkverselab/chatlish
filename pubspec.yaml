@@ -45,6 +45,7 @@ dependencies:
   path_provider: ^2.1.6
   in_app_purchase: ^3.3.1
   in_app_purchase_android: ^0.5.5
+  in_app_purchase_storekit: ^0.4.17   # 아이폰: 앱을 열 때 지금 유효한 구독을 서버에 다시 알린다(갱신 반영)
   image_picker: ^1.2.4
   geolocator: ^14.1.2
   maplibre_gl: ^0.28.1

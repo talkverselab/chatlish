@@ -40,7 +40,7 @@ class _MainShellState extends State<MainShell> {
     if (widget.openPersonaChat) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         // 처음이면 사용 방법(튜토리얼)부터 보여 주고 대화방을 연다.
-        if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context);
+        if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context, firstOnly: true);
         if (mounted) _openPersonaChat();
       });
     }

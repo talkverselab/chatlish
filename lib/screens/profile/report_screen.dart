@@ -996,7 +996,7 @@ class ReportScreen extends StatelessWidget {
           ? () => showUpgradeSheet(
               context,
               trigger: tr(
-                '약점 3가지가 더 발견됐어요 — Pro에서 전체 분석과 보강 경로를 확인하세요',
+                '약점 3가지가 더 발견됐어요 — chatlish+에서 전체 분석과 보강 경로를 확인하세요',
                 'We found 3 more weak points — see the full analysis and how to fix them with chatlish+',
                 ja: '弱点があと3つ見つかりました — chatlish+ で詳しい分析と克服方法を確認しましょう',
                 zh: '又发现了 3 个弱点 — 用 chatlish+ 查看完整分析和改进方法',
@@ -1065,7 +1065,7 @@ class ReportScreen extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           tr(
-                            'Pro에서 확인',
+                            'chatlish+에서 확인',
                             'See with chatlish+',
                             ja: 'chatlish+ で確認',
                             zh: '用 chatlish+ 查看',
@@ -1305,7 +1305,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
     if (reportService.running) return;
     if (reportService.needsUpgrade(widget.lang)) {
       showUpgradeSheet(context,
-          trigger: tr('대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro', 'One conversation report a day is free — get chatlish+ for more',
+          trigger: tr('대화 리포트는 하루 1개가 무료예요 — 더 만들려면 chatlish+', 'One conversation report a day is free — get chatlish+ for more',
               ja: '会話レポートは1日1枚まで無料です — さらに作るには chatlish+', zh: '对话报告每天可免费生成 1 份 — 想要更多请用 chatlish+', tw: '對話報告每天可免費產生 1 份 — 想要更多請用 chatlish+'));
       return;
     }
@@ -1741,7 +1741,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
             );
       if (r != null && s.needsUpgrade(widget.lang)) {
         sub = tr(
-          '오늘 무료 1개를 만들었어요 — 더 만들려면 Pro\n$wait',
+          '오늘 무료 1개를 만들었어요 — 더 만들려면 chatlish+\n$wait',
           "You've made today's free report — get chatlish+ for more\n$wait",
           ja: '今日の無料レポートを作成しました — さらに作るには chatlish+\n$wait',
           zh: '今天的免费报告已生成 — 想要更多请用 chatlish+\n$wait',
@@ -1932,7 +1932,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                       showUpgradeSheet(
                         context,
                         trigger: tr(
-                          '대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro',
+                          '대화 리포트는 하루 1개가 무료예요 — 더 만들려면 chatlish+',
                           'One conversation report a day is free — get chatlish+ for more',
                           ja: '会話レポートは1日1枚まで無料です — さらに作るには chatlish+',
                           zh: '对话报告每天可免费生成 1 份 — 想要更多请用 chatlish+',
@@ -2280,7 +2280,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
           ? () => showUpgradeSheet(
               context,
               trigger: tr(
-                '약점이 더 발견됐어요 — Pro에서 전체 분석을 확인하세요',
+                '약점이 더 발견됐어요 — chatlish+에서 전체 분석을 확인하세요',
                 'We found more weak points — see the full analysis with chatlish+',
                 ja: 'さらに弱点が見つかりました — chatlish+ で詳しい分析を確認しましょう',
                 zh: '发现了更多弱点 — 用 chatlish+ 查看完整分析',
@@ -2304,7 +2304,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                   Expanded(
                     child: Text(
                       tr(
-                        'Pro에서 확인',
+                        'chatlish+에서 확인',
                         'See with chatlish+',
                         ja: 'chatlish+ で確認',
                         zh: '用 chatlish+ 查看',

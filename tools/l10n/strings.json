@@ -242,7 +242,7 @@
 ]
 },
 {
-"ko": "${rung.level} 표현은 Pro부터 열려요 — 사다리 전 레벨 잠금 해제",
+"ko": "${rung.level} 표현은 chatlish+부터 열려요 — 사다리 전 레벨 잠금 해제",
 "en": "${rung.level} expressions open with chatlish+ — unlock every ladder level",
 "interp": true,
 "files": [
@@ -2089,24 +2089,24 @@
 ]
 },
 {
-"ko": "다른 지역의 사람은 Pro 에서 볼 수 있어요",
-"en": "People in other areas are available with Pro",
+"ko": "다른 지역의 사람은 chatlish+ 에서 볼 수 있어요",
+"en": "People in other areas are available with chatlish+",
 "interp": false,
 "files": [
 "people_map_view.dart"
 ]
 },
 {
-"ko": "지도를 옮겨 다른 지역을 보는 것은 Pro 기능이에요",
-"en": "Moving the map to see other areas is a Pro feature",
+"ko": "지도를 옮겨 다른 지역을 보는 것은 chatlish+ 기능이에요",
+"en": "Moving the map to see other areas is a chatlish+ feature",
 "interp": false,
 "files": [
 "people_map_view.dart"
 ]
 },
 {
-"ko": "무료는 내 주변만 볼 수 있어요 — Pro 는 어느 지역이든",
-"en": "Free shows only your area — Pro shows anywhere",
+"ko": "무료는 내 주변만 볼 수 있어요 — chatlish+ 는 어느 지역이든",
+"en": "Free shows only your area — chatlish+ shows anywhere",
 "interp": false,
 "files": [
 "people_map_view.dart"
@@ -2389,8 +2389,8 @@
 ]
 },
 {
-"ko": "도시·나이·원어민만·인증된 사람만 필터는 Pro 기능이에요",
-"en": "City, age, native-speakers-only and verified-only filters are Pro features",
+"ko": "도시·나이·원어민만·인증된 사람만 필터는 chatlish+ 기능이에요",
+"en": "City, age, native-speakers-only and verified-only filters are chatlish+ features",
 "interp": false,
 "files": [
 "people_screen.dart"
@@ -2429,8 +2429,8 @@
 ]
 },
 {
-"ko": "Pro 필터",
-"en": "Pro filters",
+"ko": "chatlish+ 필터",
+"en": "chatlish+ filters",
 "interp": false,
 "files": [
 "people_screen.dart"
@@ -2543,24 +2543,24 @@
 ]
 },
 {
-"ko": "누가 인사했는지 보는 것은 Pro 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.",
-"en": "Seeing who said hi is a Pro feature.\nWhen you meet in Find and both say hi, a chat opens.",
+"ko": "누가 인사했는지 보는 것은 chatlish+ 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.",
+"en": "Seeing who said hi is a chatlish+ feature.\nWhen you meet in Find and both say hi, a chat opens.",
 "interp": false,
 "files": [
 "people_screen.dart"
 ]
 },
 {
-"ko": "Pro 로 모두 보기",
-"en": "See all with Pro",
+"ko": "chatlish+ 로 모두 보기",
+"en": "See all with chatlish+",
 "interp": false,
 "files": [
 "people_screen.dart"
 ]
 },
 {
-"ko": "나에게 인사한 사람 보기는 Pro 기능이에요",
-"en": "Seeing who said hi to you is a Pro feature",
+"ko": "나에게 인사한 사람 보기는 chatlish+ 기능이에요",
+"en": "Seeing who said hi to you is a chatlish+ feature",
 "interp": false,
 "files": [
 "people_screen.dart"
@@ -2615,8 +2615,8 @@
 ]
 },
 {
-"ko": "무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — Pro 는 무제한이에요",
-"en": "Free accounts can say hello to ${people.hellosPerDay} people a day — Pro is unlimited",
+"ko": "무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — chatlish+ 는 무제한이에요",
+"en": "Free accounts can say hello to ${people.hellosPerDay} people a day — chatlish+ is unlimited",
 "interp": true,
 "files": [
 "person_widgets.dart"
@@ -4557,7 +4557,7 @@
 ]
 },
 {
-"ko": "약점 3가지가 더 발견됐어요 — Pro에서 전체 분석과 보강 경로를 확인하세요",
+"ko": "약점 3가지가 더 발견됐어요 — chatlish+에서 전체 분석과 보강 경로를 확인하세요",
 "en": "We found 3 more weak points — see the full analysis and how to fix them with chatlish+",
 "interp": false,
 "files": [
@@ -4565,7 +4565,7 @@
 ]
 },
 {
-"ko": "Pro에서 확인",
+"ko": "chatlish+에서 확인",
 "en": "See with chatlish+",
 "interp": false,
 "files": [
@@ -4654,7 +4654,7 @@
 ]
 },
 {
-"ko": "오늘 무료 1개를 만들었어요 — 더 만들려면 Pro\n$wait",
+"ko": "오늘 무료 1개를 만들었어요 — 더 만들려면 chatlish+\n$wait",
 "en": "You've made today's free report — get chatlish+ for more\n$wait",
 "interp": true,
 "files": [
@@ -4694,7 +4694,7 @@
 ]
 },
 {
-"ko": "대화 리포트는 하루 1개가 무료예요 — 더 만들려면 Pro",
+"ko": "대화 리포트는 하루 1개가 무료예요 — 더 만들려면 chatlish+",
 "en": "One conversation report a day is free — get chatlish+ for more",
 "interp": false,
 "files": [
@@ -4758,7 +4758,7 @@
 ]
 },
 {
-"ko": "약점이 더 발견됐어요 — Pro에서 전체 분석을 확인하세요",
+"ko": "약점이 더 발견됐어요 — chatlish+에서 전체 분석을 확인하세요",
 "en": "We found more weak points — see the full analysis with chatlish+",
 "interp": false,
 "files": [
@@ -4992,8 +4992,8 @@
 ]
 },
 {
-"ko": "Pro 에서 쓸 수 있어요",
-"en": "Available with Pro",
+"ko": "chatlish+ 에서 쓸 수 있어요",
+"en": "Available with chatlish+",
 "interp": false,
 "files": [
 "people_service.dart"
@@ -5264,7 +5264,7 @@
 ]
 },
 {
-"ko": "오늘 무료 리포트는 이미 만들었어요 — Pro 는 더 만들 수 있어요",
+"ko": "오늘 무료 리포트는 이미 만들었어요 — chatlish+ 는 더 만들 수 있어요",
 "en": "You’ve used today’s free report. Get more with chatlish+.",
 "interp": false,
 "files": [

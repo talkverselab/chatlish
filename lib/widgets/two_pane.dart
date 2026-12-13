@@ -11,6 +11,17 @@ const double twoPaneMinWidth = 640;
 /// 오른쪽 화면의 내비게이터 — 두 화면일 때만 살아 있다.
 final GlobalKey<NavigatorState> detailNavKey = GlobalKey<NavigatorState>();
 
+/// 맨 위 내비게이터에 무엇이든(시트·대화 상자·화면) 올라오면 값이 바뀐다 — 대화방의 안내 말풍선처럼
+/// 따로 떠 있는 것이 시트의 어두운 막 위에 남지 않게 숨기는 데 쓴다(2026-12-13).
+final ValueNotifier<int> rootPushed = ValueNotifier<int>(0);
+
+class RootPushObserver extends NavigatorObserver {
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (previousRoute != null) rootPushed.value++;
+  }
+}
+
 /// 화면 열기. 두 화면이면 오른쪽에(앞서 열려 있던 것은 닫고), 아니면 지금 화면 위에.
 /// 오른쪽 화면 안에서 부르면 그 위에 쌓는다.
 Future<T?> openScreen<T>(BuildContext context, WidgetBuilder builder) {

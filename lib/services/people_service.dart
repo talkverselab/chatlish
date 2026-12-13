@@ -188,7 +188,7 @@ class PeopleService extends ChangeNotifier {
   String _say(String limit, String err) => switch (limit) {
         'age' => tr('언어 교환은 만 18세부터 쓸 수 있어요', 'Language exchange is for ages 18 and up', ja: '言語交換は18歳以上の方のみご利用いただけます', zh: '语言交换仅限年满18岁的用户使用', tw: '語言交換僅限年滿18歲的使用者使用'),
         'hello' => tr('오늘 인사할 수 있는 사람을 모두 만났어요', 'You’ve used all of today’s hellos', ja: '今日あいさつできる人数に達しました', zh: '今天可以打招呼的人数已用完', tw: '今天可以打招呼的人數已用完'),
-        'pro' => tr('Pro 에서 쓸 수 있어요', 'Available with Pro', ja: 'Pro で使えます', zh: 'Pro 可用', tw: 'Pro 可用'),
+        'pro' => tr('chatlish+ 에서 쓸 수 있어요', 'Available with chatlish+', ja: 'chatlish+ で使えます', zh: 'chatlish+ 可用', tw: 'chatlish+ 可用'),
         'location' => tr('위치를 켜야 볼 수 있어요', 'Turn on location to see this', ja: '位置情報をオンにすると見られます', zh: '开启位置后才能查看', tw: '開啟位置後才能查看'),
         'zone' => tr('이 구역에서는 쓸 수 없는 기능이에요', 'This feature isn’t available for your account', ja: 'このアカウントでは使えない機能です', zh: '你的账号无法使用此功能', tw: '你的帳號無法使用此功能'),
         'suspended' => tr('이용이 잠시 멈춰 있어요', 'Your account is temporarily suspended', ja: 'ご利用が一時停止されています', zh: '你的账号已被暂时停用', tw: '你的帳號已被暫時停用'),

@@ -102,12 +102,6 @@ void main() {
     await tap(find.text(tr('회화실력늘리기', 'Improve my speaking', ja: '会話力を伸ばす', zh: '提高口语', tw: '提升口說')));
     await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續')));
     await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 수준
-    await shot('x2_onboarding_mbti');
-    final skip = find.text(tr('잘 모르겠어요 · 건너뛰기', 'Not sure · Skip', ja: 'わからない · スキップ', zh: '不清楚 · 跳过', tw: '不清楚 · 跳過'));
-    expect(await waitFor(skip), true);
-    await tester.ensureVisible(skip);
-    await idle(300);
-    await tap(skip);
     await shot('x3_onboarding_partner');
     await tap(find.text(tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')), last: true);
     await idle(2000);
@@ -344,7 +338,14 @@ void main() {
     await idle(1200);
     await shot('09_profile');
     final up = find.text(tr('구독하기', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級'));
+    // 짧은 화면(접는 폰 바깥 화면)에서는 구독 카드가 아래에 있어 아직 그려지지 않았을 수 있다 — 내려 가며 찾는다.
+    for (var i = 0; i < 6 && up.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -300), warnIfMissed: false);
+      await idle(400);
+    }
     if (await waitFor(up, seconds: 5)) {
+      await tester.ensureVisible(up.first);
+      await idle(300);
       await tester.tap(up.first, warnIfMissed: false);
       await idle(3500);
       await shot('08_subscription');
