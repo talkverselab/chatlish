@@ -49,7 +49,7 @@ class AccountService extends ChangeNotifier {
 
   Future<void> _ensure() async {
     if (ready || deleted) return;
-    final r = await ChatlishApi.post('/account', {'platform': defaultTargetPlatform.name},
+    final r = await ChatlishApi.post('/account', {'platform': const String.fromEnvironment('SHOT_REQ').isNotEmpty ? 'test' : defaultTargetPlatform.name}  /* 화면 찍기(시뮬레이터)로 생긴 계정은 'test' — 집계에서 빼려고(2026-12-13) */,
         timeout: const Duration(seconds: 15));
     final newId = '${r['id'] ?? ''}', token = '${r['token'] ?? ''}';
     if (newId.isEmpty || token.isEmpty) return;
