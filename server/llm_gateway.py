@@ -124,7 +124,10 @@ def _akey(slot):
     return os.environ.get("ANTHROPIC_API_KEY_JHAHA" if slot == "b" else "ANTHROPIC_API_KEY", "")
 
 
-def anthropic_call(payload, timeout=30):
+_CTX = threading.local()   # 요청마다: who = 호출 주체(app·test·anon, Worker 가 x-who 헤더로 알린다)
+
+
+def anthropic_call(payload, timeout=30, kind="other"):
     """Claude 를 부른다. 고른 키가 인증·잔액·한도 오류를 내면 다른 키로 한 번 더. 쓴 토큰은 뒤에서 Worker 에 알린다."""
     slot = _slot()
     if _SLOT.get("stop"):
@@ -149,7 +152,7 @@ def anthropic_call(payload, timeout=30):
                 continue
             raise
         u = d.get("usage") or {}
-        rec = {"slot": s, "model": payload.get("model"), "tout": u.get("output_tokens", 0),
+        rec = {"slot": s, "model": payload.get("model"), "tout": u.get("output_tokens", 0), "kind": kind, "who": getattr(_CTX, "who", "anon"),
                "tin": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)}
         threading.Thread(target=lambda: _try(_spend_post, "apispend-add", rec), daemon=True).start()
         return d
@@ -164,27 +167,27 @@ def _try(fn, *a):
 
 
 
-def haiku(system, user, max_tokens=1200, timeout=30):
+def haiku(system, user, max_tokens=1200, timeout=30, kind="other"):
     """Claude Haiku 5.5 (2026-12-04 사용자 "처음부터 Haiku로 맡기고 돌리고 GB10에 번역모델은 지우자" — 번역·카드 추출은 Haiku).
     표준 라이브러리만 쓰는 게이트웨이라 SDK 대신 HTTP 로 부른다. Haiku 5.5 는 temperature 를 받지 않는다."""
     d = anthropic_call({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
-                        "system": system, "messages": [{"role": "user", "content": user}]}, timeout)
+                        "system": system, "messages": [{"role": "user", "content": user}]}, timeout, kind)
     return "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").strip()
 
 
-def haiku_chat(system, messages, max_tokens=120, timeout=20):
+def haiku_chat(system, messages, max_tokens=120, timeout=20, kind="chat"):
     """로컬 대화 모델이 없거나 꽉 찼을 때의 대화 예비(2026-12-08). 게이트웨이가 붙인 코치 단원·연습 초점이 그대로 들어간다."""
     msgs = [{"role": m["role"], "content": m["content"] or "."} for m in messages]
     if msgs and msgs[0]["role"] != "user":   # 봇 첫인사로 시작하는 방 — 첫 메시지는 user 여야 한다
         msgs.insert(0, {"role": "user", "content": "(The chat begins.)"})
     d = anthropic_call({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
-                        "system": system, "messages": msgs}, timeout)
+                        "system": system, "messages": msgs}, timeout, kind)
     return " ".join("".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").split())
 
 
-def haiku_json(prompt, max_tokens=600, timeout=30):
+def haiku_json(prompt, max_tokens=600, timeout=30, kind="other"):
     """JSON 을 내는 작업(추천·기억 추출)의 예비 — 로컬 모델이 없을 때."""
-    text = haiku("Return one JSON object only. No prose, no code fences.", prompt, max_tokens, timeout)
+    text = haiku("Return one JSON object only. No prose, no code fences.", prompt, max_tokens, timeout, kind)
     a, b = text.find("{"), text.rfind("}")
     return json.loads(text[a:b + 1])
 
@@ -204,7 +207,7 @@ def card_extract(body):
     n = max(1, min(int(body.get("max") or 6), 10))
     turns = [t for t in (body.get("history") or [])[-60:] if isinstance(t, dict) and str(t.get("text") or "").strip()]
     chat = "\n".join(("LEARNER: " if t.get("mine") else "PARTNER: ") + str(t["text"]).strip()[:600] for t in turns)
-    text = haiku("Return JSON only.", CARD_PROMPT.format(target=target, native=native, lv=lv, n=n, chat=chat), 2000, 60)
+    text = haiku("Return JSON only.", CARD_PROMPT.format(target=target, native=native, lv=lv, n=n, chat=chat), 2000, 60, "cards")
     CARD_USED[0] = "claude-haiku-5-5"
     a, b = text.find("{"), text.rfind("}")
     a2, b2 = text.find("["), text.rfind("]")
@@ -270,7 +273,7 @@ def memory_extract(body):
     model = pick(body.get("lang"))
     prompt = MEMORY_PROMPT.format(today=time.strftime("%B %Y"), old=old, chat=chat)
     if model is None:   # 로컬 모델이 없으면 Haiku(2026-12-08)
-        raw, model = haiku_json(prompt, 700), ("cloud", "claude-haiku-5-5")
+        raw, model = haiku_json(prompt, 700, kind="memory"), ("cloud", "claude-haiku-5-5")
     else:
         req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
                           "options": {"temperature": 0.2, "num_predict": 380, "num_ctx": ctx(model[0])},
@@ -520,7 +523,7 @@ def sonnet_report(prompt, images=None):
     if images:      # 대화 캡처(유료): 그림을 그대로 보여 준다
         content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b}} for b in images] + [{"type": "text", "text": content}]
     d = anthropic_call({"model": REPORT_TEACHER_MODEL, "max_tokens": 4000, "output_config": {"effort": "medium"},
-                        "messages": [{"role": "user", "content": content}]}, 180)
+                        "messages": [{"role": "user", "content": content}]}, 180, "report")
     if d.get("stop_reason") == "max_tokens":
         raise RuntimeError("report cut off")
     text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
@@ -614,6 +617,7 @@ def _free_worker():
 
 
 def _report_run(rid, body):
+    _CTX.who = body.get("_who") or "anon"
     spot = None
     pro = bool(body.get("pro"))
     t_run = time.time()
@@ -744,6 +748,7 @@ def report_start(body):
     for k in [k for k, v in REPORTS.items() if v["status"] in ("done", "error") and now - v["t"] > 86400]:
         REPORTS.pop(k, None)
     rid = os.urandom(8).hex()
+    body["_who"] = getattr(_CTX, "who", "anon")   # 리포트는 다른 스레드에서 돈다 — 호출 주체를 같이 넘긴다
     if body.get("pro"):
         REPORTS[rid] = {"t": now, "t0": now, "status": "running", "pro": True}
         threading.Thread(target=_report_run, args=(rid, body), daemon=True).start()
@@ -785,7 +790,7 @@ def translate_text(body):
             return {"text": TEXT_CACHE[key], "model": "cache", "cached": True}
         if fast and key + ("fast",) in TEXT_CACHE:
             return {"text": TEXT_CACHE[key + ("fast",)], "model": "cache", "cached": True}
-    out = haiku(HAIKU_TR_SYSTEM.format(src="" if src == "the source language" else f"from {src} ", to=to), text, 1200, 25)   # 2026-12-04 부터 Haiku
+    out = haiku(HAIKU_TR_SYSTEM.format(src="" if src == "the source language" else f"from {src} ", to=to), text, 1200, 25, "translate")   # 2026-12-04 부터 Haiku
     if out:
         return {"text": out, "model": "claude-haiku-5-5"}
     raise RuntimeError("no translation")
@@ -858,7 +863,7 @@ SUGGEST_TEACHER_MODEL = os.environ.get("SUGGEST_TEACHER_MODEL", "claude-sonnet-5
 def sonnet_suggest(prompt, body, lv):
     d = anthropic_call({"model": SUGGEST_TEACHER_MODEL, "max_tokens": 500, "output_config": {"effort": "low"},
                         "system": "Return one JSON object only. No prose, no code fences.",
-                        "messages": [{"role": "user", "content": prompt}]}, 30)
+                        "messages": [{"role": "user", "content": prompt}]}, 30, "suggest")
     text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
     a, b = text.find("{"), text.rfind("}")
     if a < 0 or b <= a:
@@ -891,7 +896,7 @@ def _suggest_make(body, target, native, lv, turns, ckey, last_bot):
                 raw = None
                 sys.stderr.write("%s suggest: Sonnet 실패(%s) -> Haiku\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), e))
         if raw is None:
-            raw, model = haiku_json(prompt, 400), ("cloud", "claude-haiku-5-5")
+            raw, model = haiku_json(prompt, 400, kind="suggest"), ("cloud", "claude-haiku-5-5")
     else:
         req = json.dumps(no_think(model[1], {"model": model[1], "stream": False, "format": "json", "keep_alive": -1,
                           "options": {"temperature": 0.7, "num_predict": 220, "num_ctx": ctx(model[0])},
@@ -1005,7 +1010,7 @@ def translate_to_target(text, native, target, limits=(3, 2)):
               f"without any additional explanations or commentary. Please translate the following text from {src} into {target}:\n\n\n{text}")
     out = ""
     try:   # 2026-12-04 부터 Haiku(로컬 번역 모델은 지웠다). 대화 전체가 8초 한도 — 오래 기다리지 않는다
-        out = " ".join(haiku(HAIKU_TR_SYSTEM.format(src=f"from {src} " if src != "the source language" else "", to=target), text, 600, limits[0]).split())
+        out = " ".join(haiku(HAIKU_TR_SYSTEM.format(src=f"from {src} " if src != "the source language" else "", to=target), text, 600, limits[0], "voice_tr").split())
     except Exception:
         pass
     if not out:
@@ -1250,6 +1255,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._authed():
             return self._send(401, {"error": "unauthorized"})
+        w = self.headers.get("x-who") or ""
+        _CTX.who = w if w in ("app", "test") else "anon"
         if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach"):
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length") or 0)
@@ -1386,7 +1393,7 @@ class Handler(BaseHTTPRequestHandler):
             # (전에는 503 을 돌려 Worker 가 Haiku 를 불렀는데, 그 길에는 단원이 없어 코치가 즉석 문제를 냈다.) 실패하면 예전처럼 503.
             t0 = time.time()
             try:
-                reply = haiku_chat(system + ("" if coach and teach.has(coach) else FRIEND_CLOUD_RULE), messages, max(max_tokens, 120) if not coach else 400)
+                reply = haiku_chat(system + ("" if coach and teach.has(coach) else FRIEND_CLOUD_RULE), messages, max(max_tokens, 120) if not coach else 400, kind="coach" if coach else "chat")
                 if not reply:
                     raise RuntimeError("empty")
             except Exception as e:
