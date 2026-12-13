@@ -5,7 +5,7 @@ fa·fil 은 App Store 에 로케일이 없어 건너뛴다."""
 import asc, json, os, sys, glob, hashlib, subprocess
 APP='6840123062'; V=os.environ.get('ASC_V','6579d9f4-5d88-4554-a850-21672066f5ab'); GROUP='22677311'
 SUBS={'6844383290':'sub_yearly_name','6844383334':'sub_monthly_name'}
-LOC={'ar':'ar-SA','de':'de-DE','el':'el','es':'es-MX','fr':'fr-FR','hi':'hi','hu':'hu','id':'id','it':'it','pl':'pl','pt':'pt-BR','ru':'ru','th':'th','tr':'tr','vi':'vi'}
+LOC={'ar':'ar-SA','de':'de-DE','el':'el','es':'es-MX','fr':'fr-FR','hi':'hi','hu':'hu','id':'id','it':'it','pl':'pl','pt':'pt-BR','ru':'ru','th':'th','tr':'tr','vi':'vi','ms':'ms'}
 OLD={'ko':'ko','en':'en-US','ja':'ja','zh':'zh-Hans','tw':'zh-Hant'}
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def ok(s,d,what):
