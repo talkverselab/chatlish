@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../data/mock_data.dart';
 import '../../l10n/multi_lang_strings.dart';
+import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
+import '../search/seg_sheet.dart';
 import '../../models/models.dart';
 import '../../services/account_service.dart';
 import '../../state/app_state.dart';
@@ -317,7 +319,8 @@ class _GoalsStep extends StatelessWidget {
           ja: '${lang.native}の学習に合った試験・目的です。1〜3個選ぶと、コーチとおすすめがあなたに合わせて変わります。',
           zh: '适合学习${lang.native}的考试和目标。选择 1~3 个，教练和推荐会随之调整。',
           tw: '適合學習${lang.native}的考試和目標。選擇 1~3 個，教練和推薦會隨之調整。', /*L10N*/ x: {'ar': 'اختبارات وأهداف ${lang.native}. اختر من 1 إلى 3 وسنختار لك المدرّبين والاقتراحات المناسبة.', 'de': 'Prüfungen und Ziele für ${lang.native}. Wähle 1 bis 3 aus, dann stimmen wir Coaches und Vorschläge darauf ab.', 'el': 'Εξετάσεις και στόχοι για: ${lang.native}. Διάλεξε 1 έως 3 και θα σου ταιριάξουμε coaches και υποδείξεις.', 'es': 'Exámenes y metas para ${lang.native}. Elige de 1 a 3 y ajustaremos tus coaches y sugerencias.', 'fa': 'آزمون‌ها و هدف‌های ${lang.native}. ۱ تا ۳ مورد انتخاب کنید تا مربی‌ها و پیشنهادها را با شما هماهنگ کنیم.', 'fil': 'Mga exam at goal para sa ${lang.native}. Pumili ng 1 hanggang 3 at itutugma namin ang mga coach at suggestion mo.', 'fr': 'Examens et objectifs pour ${lang.native}. Choisis-en 1 à 3 et on adapte tes coachs et tes suggestions.', 'hi': '${lang.native} के एग्ज़ाम और लक्ष्य। 1 से 3 चुनें, हम उसी हिसाब से कोच और सुझाव देंगे।', 'hu': 'Vizsgák és célok ehhez: ${lang.native}. Válassz 1–3-at, és ezekhez igazítjuk a tanáraidat és a javaslatokat.', 'id': 'Ujian dan tujuan untuk ${lang.native}. Pilih 1 sampai 3, lalu kami sesuaikan pelatih dan saranmu.', 'it': 'Esami e obiettivi per ${lang.native}. Scegline da 1 a 3 e adatteremo coach e suggerimenti.', 'pl': 'Egzaminy i cele: ${lang.native}. Wybierz od 1 do 3, a dopasujemy trenerów i podpowiedzi.', 'pt': 'Provas e objetivos para ${lang.native}. Escolha de 1 a 3 e ajustamos seus coaches e sugestões.', 'ru': 'Экзамены и цели: ${lang.native}. Выбери от 1 до 3 — подберём коучей и подсказки.', 'th': 'การสอบและเป้าหมายสำหรับ${lang.native} เลือก 1–3 ข้อ แล้วเราจะจัดโค้ชและประโยคแนะนำให้เหมาะกับคุณ', 'tr': '${lang.native} için sınavlar ve hedefler. 1 ile 3 arasında seç; koçlarını ve önerilerini buna göre ayarlayalım.', 'vi': 'Các kỳ thi và mục tiêu cho ${lang.native}. Chọn 1 đến 3 mục, chúng tôi sẽ chọn huấn luyện viên và gợi ý phù hợp với bạn.', 'kk': '${lang.native} бойынша емтихандар мен мақсаттар. 1–3 таңдаңыз — коучтар мен ұсыныстарды соған сай іріктейміз.', 'km': 'ការប្រឡង និងគោលដៅសម្រាប់ ${lang.native}។ ជ្រើស 1 ដល់ 3 យើងនឹងផ្គូផ្គងគ្រូបង្វឹក និងការណែនាំឱ្យអ្នក។', 'lo': 'ການສອບເສັງ ແລະ ເປົ້າໝາຍສຳລັບ ${lang.native} ເລືອກ 1–3 ຂໍ້ ແລ້ວເຮົາຈະຈັດໂຄ້ຊ ແລະ ປະໂຫຍກແນະນຳໃຫ້ເໝາະກັບເຈົ້າ', 'mn': '${lang.native} хэлний шалгалт, зорилгууд. 1–3-ыг сонговол дасгалжуулагч, саналыг танд тааруулна.', 'ms': 'Ujian dan matlamat untuk ${lang.native}. Pilih 1 hingga 3 dan kami akan sesuaikan jurulatih serta cadangan anda.', 'my': '${lang.native} အတွက် စာမေးပွဲနဲ့ ရည်မှန်းချက်များ။ 1 ခုမှ 3 ခုအထိ ရွေးပါ၊ နည်းပြနဲ့ အကြံပြုချက်တွေကို သင်နဲ့ကိုက်အောင် စီစဉ်ပေးပါမယ်။', 'nl': 'Examens en doelen voor ${lang.native}. Kies er 1 tot 3 en we stemmen je coaches en suggesties erop af.', 'uz': '${lang.native} uchun imtihonlar va maqsadlar. 1–3 tasini tanlang — murabbiylar va tavsiyalarni shunga moslaymiz.'} /*END*/),
-      child: Wrap(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+       Wrap(
         spacing: 10,
         runSpacing: 10,
         children: [
@@ -333,7 +336,15 @@ class _GoalsStep extends StatelessWidget {
               onTap: () => appState.toggleGoal(g.$1),
             ),
         ],
-      ),
+       ),
+       // 나이대·성별(선택, 2026-12-13): 또래 AI 친구 찾기용. 폰에만 저장한다.
+       const SizedBox(height: 30),
+       Text(fs('age_q_title'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.ink)),
+       const SizedBox(height: 4),
+       Text(fs('age_q_sub'), style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.inkSoft)),
+       const SizedBox(height: 12),
+       const SegPicker(),
+      ]),
     );
   }
 }

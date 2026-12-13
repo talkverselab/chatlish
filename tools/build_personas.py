@@ -177,6 +177,14 @@ for cc, (lang, flag, len_, cen, cko, lko) in LOCALES.items():
         bots.append({"id": f"{cc}-{mbti.lower()}-{g.lower()}", "lang": lang, "country": cc, "flag": flag, "countryKo": cko, "countryEn": cen,
                      "mbti": mbti, "name": name, "gender": g, "age": int(age), "city": city, "job": job, "hobbies": [h1, h2],
                      "opener": opener.format(name=name, city=city, h1=h1)})
+# ---- 한국어 추가분(2026-12-13): tools/personas/kr_drama.txt — 드라마 인물 유형을 참고해 새로 지은 친구. style 은 서버 지시문에만(Worker 가 성격 설명 뒤에 붙인다).
+for line in (PDIR / "kr_drama.txt").read_text(encoding="utf-8").split("\n"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    bid, mbti, g, name, age, city, job, h1, h2, style, opener = [x.strip() for x in line.split("|")]
+    assert mbti in MBTI and g in "MF" and int(age) >= 22, line
+    bots.append({"id": bid, "lang": "ko", "country": "kr", "flag": "ko", "countryKo": "한국", "countryEn": "South Korea",
+                 "mbti": mbti, "name": name, "gender": g, "age": int(age), "city": city, "job": job, "hobbies": [h1, h2], "style": style, "opener": opener})
 assert len({b["id"] for b in bots}) == len(bots)
 # ---- 적극성(drive) 1~3: 1 차분(상대가 이끌게 둠) · 2 보통 · 3 적극(먼저 화제를 꺼내고 이끎). MBTI 와 독립된 축 —
 # 같은 언어·같은 MBTI 의 남녀는 서로 다른 단계가 되고, 언어가 바뀌면 조합이 돌아가서 전체로는 MBTI×성별×3단계가 고르게 나온다.
@@ -219,8 +227,8 @@ for line in (PDIR / "coaches_lang.txt").read_text(encoding="utf-8").split("\n"):
                  "intro": intro, "brief": _KIND[k].format(L=len_, X=exam), "opener": opener})
 assert len({b["id"] for b in bots}) == len(bots)
 app = pathlib.Path(__file__).resolve().parent.parent
-(app / "assets/data/personas.json").write_text(json.dumps([{k: v for k, v in b.items() if k != "brief"} for b in bots], ensure_ascii=False, indent=0), encoding="utf-8")  # 지시문(brief)은 서버에만
-slim = {b["id"]: {k: b[k] for k in ("name", "mbti", "lang", "countryEn", "gender", "age", "city", "job", "hobbies", "drive", "kind", "brief") if k in b} for b in bots}
+(app / "assets/data/personas.json").write_text(json.dumps([{k: v for k, v in b.items() if k not in ("brief", "style")} for b in bots], ensure_ascii=False, indent=0), encoding="utf-8")  # 지시문(brief)은 서버에만
+slim = {b["id"]: {k: b[k] for k in ("name", "mbti", "lang", "countryEn", "gender", "age", "city", "job", "hobbies", "drive", "kind", "brief", "style") if k in b} for b in bots}
 uk = pathlib.Path.home() / "talkverse-uk/src/personas.js"
 langs = {v[0]: v[2] for v in LOCALES.values()}  # 앱 언어코드 → 영어 언어 이름(Worker 가 "Speak ONLY in …" 에 쓴다)
 uk.write_text("// 생성 파일 — talkverse-m/app/tools/build_personas.py 가 만든다. 직접 고치지 말 것.\nexport const PERSONA_LANGS = "

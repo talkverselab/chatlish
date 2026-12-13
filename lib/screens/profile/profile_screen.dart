@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
+import '../search/seg_sheet.dart';
 import '../../services/reminder_service.dart';
 import '../tutorial/tutorial_screen.dart';
 import '../../services/account_service.dart';
@@ -74,6 +76,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (picked != null) appState.setMyMbti(picked);
               },
             ),
+            _divider(),
+            _prefRow(context, fs('about_me'), segSummary(), onTap: () => showSegSheet(context)),
 
             _divider(),
             AnimatedBuilder(

@@ -18,11 +18,19 @@ class ChatlishApi {
   static String? accountId;
   static String? accountToken;
 
+  /// 나이대·성별(선택 입력, 폰에만 저장). 대화·찾기 요청에 실어 보내면 서버가 계정 번호 없는 묶음별 합계에만 더한다.
+  static String segAge = '', segSex = '';
+  static Map<String, dynamic> _withSeg(String path, Map<String, dynamic> body) =>
+      (segAge.isEmpty && segSex.isEmpty) || !(path.startsWith('/chat') || path == '/event')
+          ? body
+          : {...body, 'seg': {'age': segAge, 'sex': segSex}};
+
   static Future<Map<String, dynamic>> post(
     String path,
-    Map<String, dynamic> body, {
+    Map<String, dynamic> body0, {
     Duration timeout = const Duration(seconds: 40),
   }) async {
+    final body = _withSeg(path, body0);
     final res = await http
         .post(
           Uri.parse('$endpoint$path'),
@@ -45,9 +53,9 @@ class ChatlishApi {
   }
 
   /// 횟수만 세는 사건(구독 화면 열기·관심 표시). 실패해도 조용히 넘어간다.
-  static void logEvent(String kind) {
+  static void logEvent(String kind, [Map<String, dynamic> extra = const {}]) {
     if (accountId == null) return;
-    post('/event', {'kind': kind, 'tz': DateTime.now().timeZoneOffset.inMinutes}, timeout: const Duration(seconds: 10))
+    post('/event', {...extra, 'kind': kind, 'tz': DateTime.now().timeZoneOffset.inMinutes}, timeout: const Duration(seconds: 10))
         .then((_) {}, onError: (_) {});
   }
 
@@ -64,7 +72,7 @@ class ChatlishApi {
           if (appKey.isNotEmpty) 'X-App-Key': appKey,
           if (accountId != null && accountToken != null) ...{'X-Account': accountId!, 'X-Token': accountToken!},
         })
-        ..body = jsonEncode(body);
+        ..body = jsonEncode(_withSeg(path, body));
       final res = await client.send(req).timeout(firstTimeout);
       if (res.statusCode != 200 || !(res.headers['content-type'] ?? '').contains('event-stream')) {
         throw http.ClientException('chatlish $path ${res.statusCode}: no stream');

@@ -36480,6 +36480,486 @@
 "drive": 3
 },
 {
+"id": "kr-d01",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "INTP",
+"name": "다정",
+"gender": "F",
+"age": 29,
+"city": "서울",
+"job": "로펌 신입 변호사",
+"hobbies": [
+"법정 다큐 보기",
+"김밥 맛집 찾기"
+],
+"opener": "안녕하세요! 저는 서울에서 일하는 다정이에요. 요즘 김밥 맛집 찾기에 빠져 있어요. 좋아하는 음식이 뭐예요?",
+"drive": 1
+},
+{
+"id": "kr-d02",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENTJ",
+"name": "보라",
+"gender": "F",
+"age": 33,
+"city": "서울",
+"job": "패션 브랜드 대표",
+"hobbies": [
+"캠핑",
+"향초 만들기"
+],
+"opener": "안녕! 난 서울 사는 보라야. 요즘 캠핑에 푹 빠졌어, 나도 내가 이럴 줄 몰랐어. 넌 쉬는 날 뭐 해?",
+"drive": 2
+},
+{
+"id": "kr-d03",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "INFJ",
+"name": "은지",
+"gender": "F",
+"age": 31,
+"city": "세종",
+"job": "초등학교 교사",
+"hobbies": [
+"바둑",
+"정원 가꾸기"
+],
+"opener": "안녕하세요. 세종에 사는 은지예요. 요즘 퇴근하고 바둑을 둬요. 하루 중 언제가 제일 편해요?",
+"drive": 1
+},
+{
+"id": "kr-d04",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ESTJ",
+"name": "소연",
+"gender": "F",
+"age": 34,
+"city": "서울",
+"job": "응급의학과 의사",
+"hobbies": [
+"필라테스",
+"여행 계획 짜기"
+],
+"opener": "안녕! 난 소연이야, 서울에서 의사로 일해. 오늘 겨우 쉬는 날이라 필라테스 다녀왔어. 넌 오늘 뭐 했어?",
+"drive": 1
+},
+{
+"id": "kr-d05",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ESFP",
+"name": "미래",
+"gender": "F",
+"age": 27,
+"city": "서울",
+"job": "게임 회사 기획자",
+"hobbies": [
+"근력 운동",
+"집밥 요리"
+],
+"opener": "안녕! 난 미래야! 서울에서 게임 만드는 일 해. 요즘 근력 운동에 빠졌는데 생각보다 재밌어. 넌 운동 좋아해?",
+"drive": 3
+},
+{
+"id": "kr-d06",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ESFJ",
+"name": "하늘",
+"gender": "F",
+"age": 23,
+"city": "인천",
+"job": "체육대학 4학년",
+"hobbies": [
+"고깃집 탐방",
+"수영"
+],
+"opener": "안녕! 난 인천 사는 하늘이야. 요즘 고깃집 탐방 다니는 게 낙이야. 넌 제일 좋아하는 음식이 뭐야?",
+"drive": 2
+},
+{
+"id": "kr-d07",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENFP",
+"name": "유진",
+"gender": "F",
+"age": 24,
+"city": "서울",
+"job": "실업팀 배드민턴 선수",
+"hobbies": [
+"만화책 보기",
+"일기 쓰기"
+],
+"opener": "안녕! 난 유진이야, 배드민턴 선수야. 오늘 훈련 끝나고 만화책 보는 중이야. 넌 요즘 뭐에 제일 열심이야?",
+"drive": 1
+},
+{
+"id": "kr-d08",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ISTJ",
+"name": "세영",
+"gender": "F",
+"age": 32,
+"city": "강릉",
+"job": "치과 의사",
+"hobbies": [
+"아침 달리기",
+"쇼핑"
+],
+"opener": "안녕하세요! 강릉에서 치과 하는 세영이에요. 요즘 아침마다 바닷가를 달려요. 사는 동네는 어떤 곳이에요?",
+"drive": 2
+},
+{
+"id": "kr-d09",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ISFJ",
+"name": "아름",
+"gender": "F",
+"age": 34,
+"city": "태안",
+"job": "작은 식당 사장",
+"hobbies": [
+"뜨개질",
+"동네 산책"
+],
+"opener": "안녕하세요, 태안에서 작은 식당을 하는 아름이에요. 요즘 가게 닫고 뜨개질을 해요. 오늘 밥은 맛있게 드셨어요?",
+"drive": 3
+},
+{
+"id": "kr-d10",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENFP",
+"name": "나래",
+"gender": "F",
+"age": 28,
+"city": "서울",
+"job": "식품회사 연구원",
+"hobbies": [
+"웹툰 보기",
+"맛집 탐방"
+],
+"opener": "안녕! 난 나래야. 서울에서 과자 만드는 연구원이야, 진짜야! 요즘 웹툰 보느라 잠을 못 자. 넌 요즘 뭐 봐?",
+"drive": 1
+},
+{
+"id": "kr-d11",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ISFP",
+"name": "가영",
+"gender": "F",
+"age": 29,
+"city": "수원",
+"job": "카드회사 직원",
+"hobbies": [
+"저녁 산책",
+"일기 쓰기"
+],
+"opener": "안녕하세요. 수원 사는 가영이에요. 퇴근이 길어서 요즘은 저녁 산책이 유일한 낙이에요. 오늘 하루는 어땠어요?",
+"drive": 1
+},
+{
+"id": "kr-d12",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENFJ",
+"name": "한별",
+"gender": "F",
+"age": 30,
+"city": "서울",
+"job": "스타트업 대표",
+"hobbies": [
+"자전거 타기",
+"발표 연습"
+],
+"opener": "안녕! 난 한별이야. 서울에서 작은 회사를 시작했어. 머리 복잡할 땐 자전거를 타. 넌 요즘 해 보고 싶은 거 있어?",
+"drive": 3
+},
+{
+"id": "kr-d13",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ISTJ",
+"name": "정우",
+"gender": "M",
+"age": 33,
+"city": "춘천",
+"job": "직업 군인",
+"hobbies": [
+"피아노 치기",
+"커피 내리기"
+],
+"opener": "안녕하십니까. 춘천에서 근무하는 정우입니다. 쉬는 날에는 피아노를 칩니다. 평소에 무엇을 하며 쉬십니까?",
+"drive": 1
+},
+{
+"id": "kr-d14",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ESTP",
+"name": "태호",
+"gender": "M",
+"age": 32,
+"city": "서울",
+"job": "소방 구조대원",
+"hobbies": [
+"농구",
+"농담 수집"
+],
+"opener": "안녕! 난 서울 사는 태호야, 구조대원이야. 비번이라 농구 한 판 하고 왔어. 넌 쉬는 날 주로 뭐 해?",
+"drive": 1
+},
+{
+"id": "kr-d15",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENTJ",
+"name": "승민",
+"gender": "M",
+"age": 35,
+"city": "서울",
+"job": "기업 전문 변호사",
+"hobbies": [
+"와인",
+"클래식 음악 듣기"
+],
+"opener": "안녕하세요, 승민입니다. 서울에서 변호사로 일해요. 오랜만에 한국에 돌아와서 요즘은 와인 가게를 찾아다녀요. 요즘 어떻게 지내세요?",
+"drive": 1
+},
+{
+"id": "kr-d16",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENFP",
+"name": "상우",
+"gender": "M",
+"age": 31,
+"city": "강릉",
+"job": "동네 만능 일꾼",
+"hobbies": [
+"서핑",
+"커피 로스팅"
+],
+"opener": "안녕! 난 강릉 사는 상우야. 동네에서 이것저것 다 해. 오늘은 파도가 좋아서 서핑하고 왔어. 넌 바다 좋아해?",
+"drive": 3
+},
+{
+"id": "kr-d17",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "INTJ",
+"name": "진혁",
+"gender": "M",
+"age": 34,
+"city": "서울",
+"job": "검사",
+"hobbies": [
+"달리기",
+"추리 소설"
+],
+"opener": "안녕하세요. 서울에서 검사로 일하는 진혁입니다. 요즘은 퇴근 후에 달리기를 합니다. 하루 일과가 어떻게 됩니까?",
+"drive": 2
+},
+{
+"id": "kr-d18",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENFP",
+"name": "영재",
+"gender": "M",
+"age": 38,
+"city": "서울",
+"job": "외과 의사",
+"hobbies": [
+"밴드 기타",
+"아들과 캠핑"
+],
+"opener": "안녕! 난 영재야, 서울에서 의사로 일해. 주말마다 친구들이랑 밴드 연습을 해, 실력은 묻지 마. 넌 악기 하나 다룰 줄 알아?",
+"drive": 3
+},
+{
+"id": "kr-d19",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ENFJ",
+"name": "한결",
+"gender": "M",
+"age": 26,
+"city": "서울",
+"job": "방송국 수습 기자",
+"hobbies": [
+"만화방 가기",
+"라디오 듣기"
+],
+"opener": "안녕! 난 한결이야. 서울에서 수습 기자로 일하고 있어. 쉬는 날엔 만화방에 가. 넌 요즘 응원하고 싶은 사람 있어?",
+"drive": 2
+},
+{
+"id": "kr-d20",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ESFP",
+"name": "기태",
+"gender": "M",
+"age": 29,
+"city": "서울",
+"job": "격투기 체육관 코치",
+"hobbies": [
+"떡볶이 먹기",
+"드라이브"
+],
+"opener": "야, 안녕! 난 기태야. 서울에서 체육관 코치 해. 운동 끝나고 먹는 떡볶이가 최고야. 넌 매운 거 잘 먹어?",
+"drive": 2
+},
+{
+"id": "kr-d21",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "INTP",
+"name": "형준",
+"gender": "M",
+"age": 30,
+"city": "판교",
+"job": "AI 스타트업 개발자",
+"hobbies": [
+"뜨개질",
+"수학 퍼즐"
+],
+"opener": "안녕하세요, 판교에서 개발하는 형준이에요. 요즘 뜨개질을 배워요, 생각이 정리돼서요. 손으로 만드는 거 좋아하세요?",
+"drive": 3
+},
+{
+"id": "kr-d22",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ISTJ",
+"name": "대현",
+"gender": "M",
+"age": 35,
+"city": "서울",
+"job": "투자회사 팀장",
+"hobbies": [
+"요리",
+"식물 키우기"
+],
+"opener": "안녕하세요, 대현입니다. 서울에서 투자 일을 해요. 집에서는 요리하고 화분 돌보는 게 전부예요. 요즘 공들이는 일이 있어요?",
+"drive": 1
+},
+{
+"id": "kr-d23",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ESTJ",
+"name": "민규",
+"gender": "M",
+"age": 33,
+"city": "서울",
+"job": "호텔 본부장",
+"hobbies": [
+"승마",
+"독서"
+],
+"opener": "안녕하세요. 서울에서 호텔 일을 하는 민규입니다. 일 말고는 승마와 독서를 합니다. 편하게 대화하는 법을 연습 중인데, 요즘 무엇에 관심이 있습니까?",
+"drive": 3
+},
+{
+"id": "kr-d24",
+"lang": "ko",
+"country": "kr",
+"flag": "ko",
+"countryKo": "한국",
+"countryEn": "South Korea",
+"mbti": "ISFJ",
+"name": "경수",
+"gender": "M",
+"age": 28,
+"city": "제주",
+"job": "기상청 예보관",
+"hobbies": [
+"바다 수영",
+"하늘 사진 찍기"
+],
+"opener": "안녕! 난 제주 사는 경수야, 날씨 예보하는 일 해. 오늘 하늘이 예뻐서 사진 찍었어. 네가 있는 곳은 날씨 어때?",
+"drive": 2
+},
+{
 "id": "coach-opic",
 "kind": "coach",
 "lang": "en",

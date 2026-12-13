@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/mock_data.dart';
 import '../l10n/tr.dart';
 import '../models/models.dart';
+import '../services/chatlish_api.dart';
 
 /// Lightweight global store for prototype state (onboarding choices, etc.).
 ///
@@ -26,6 +27,9 @@ class AppState extends ChangeNotifier {
   Persona persona = Mock.personaForLang('en');
   String mbti = 'ENFP'; // AI 친구 성격(콜드스타트 한시 기능)
   String myMbti = ''; // 학습자 본인의 MBTI(온보딩에서 묻고 건너뛸 수 있다, '' = 모름)
+  String myAge = ''; // 나이대 '10'~'50'(선택, 폰에만 저장 — 또래 찾기와 묶음 통계용)
+  String mySex = ''; // 'F'·'M'·''(선택)
+  bool segAsked = false; // 나이대 묻기 시트를 한 번 보여 줬는지
   final List<String> matchedBots = []; // 매칭된 AI 봇 id — 최근 매칭이 앞
   String _displayName = '나'; // 저장값(기본 '나')은 그대로 두고, 읽을 때만 화면 언어에 맞춘다.
   String get displayName => _displayName == '나' ? tr('나', 'Me', ja: 'わたし', zh: '我', tw: '我') : _displayName;
@@ -75,6 +79,11 @@ class AppState extends ChangeNotifier {
       _displayName = (m['name'] as String?) ?? _displayName;
       mbti = (m['mbti'] as String?) ?? mbti;
       myMbti = (m['myMbti'] as String?) ?? '';
+      myAge = (m['myAge'] as String?) ?? '';
+      mySex = (m['mySex'] as String?) ?? '';
+      segAsked = m['segAsked'] == true;
+      ChatlishApi.segAge = myAge;
+      ChatlishApi.segSex = mySex;
       matchedBots
         ..clear()
         ..addAll(((m['matchedBots'] as List?) ?? const []).cast<String>());
@@ -107,6 +116,9 @@ class AppState extends ChangeNotifier {
           'personaId': persona.id,
           'mbti': mbti,
           'myMbti': myMbti,
+          'myAge': myAge,
+          'mySex': mySex,
+          'segAsked': segAsked,
           'matchedBots': matchedBots,
           'trFast2': translateFast,
         }));
@@ -212,6 +224,15 @@ class AppState extends ChangeNotifier {
     persona = p;
     _save();
     notifyListeners();
+  }
+
+  void setSeg(String age, String sex) {
+    myAge = age;
+    mySex = sex;
+    segAsked = true;
+    ChatlishApi.segAge = age;
+    ChatlishApi.segSex = sex;
+    _save();
   }
 
   /// 온보딩 마지막 단계에서 호출 — 다음 실행부터 메인 셸로 직행.

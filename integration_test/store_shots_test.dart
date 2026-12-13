@@ -191,6 +191,28 @@ void main() {
       await tester.enterText(find.byKey(const ValueKey('bot_search_field')), 'ENFP');
       await idle(1500);
       await shot('x3_search_enfp');
+      // 추천 검색어 겹쳐 고르기(2026-12-13): 여자 → 내 또래(나이대 시트에서 20대) → 맨 앞 관심사 태그.
+      await tester.enterText(find.byKey(const ValueKey('bot_search_field')), '');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await idle(800);
+      await shot('x4_chips');
+      await tap(find.byKey(const ValueKey('chip_g:F')));
+      await idle(600);
+      await tap(find.byKey(const ValueKey('chip_a:me')));
+      await idle(900);
+      await shot('x5_seg_sheet');
+      await tap(find.byKey(const ValueKey('seg_age_20')));
+      await tap(find.byKey(const ValueKey('seg_sex_F')));
+      await idle(400);
+      await tap(find.byKey(const ValueKey('seg_save')));
+      await idle(900);
+      await shot('x6_chips_women_my_age');
+      final tagChip = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key as ValueKey<String>).value.startsWith('chip_t:'));
+      if (tagChip.evaluate().isNotEmpty) {
+        await tap(tagChip.first);
+        await idle(900);
+        await shot('x7_chips_plus_tag');
+      }
       await tester.pageBack();
       await idle(1000);
     }
