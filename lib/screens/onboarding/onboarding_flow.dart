@@ -4,6 +4,7 @@ import '../../data/mock_data.dart';
 import '../../l10n/multi_lang_strings.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
+import '../../services/account_service.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -26,6 +27,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   void _next() {
     if (_step == _steps - 1) {
       appState.completeOnboarding(); // 다음 실행부터 메인 셸 직행
+      account.refresh(); // 고른 언어를 계정에 알린다(언어 통계)
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 480),

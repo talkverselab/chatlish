@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../state/app_state.dart';
 import '../state/progress_state.dart';
 import 'chatlish_api.dart';
 
@@ -90,7 +91,16 @@ class AccountService extends ChangeNotifier {
     try {
       await _ensure();
       if (!ready) return;
-      final m = await ChatlishApi.post('/me', {'tz': DateTime.now().timeZoneOffset.inMinutes},
+      // 언어 설정(2026-12-13): 모국어·배우는 언어·수준을 계정에 알린다 — 어떤 언어 쌍이 많은지 통계를 내려고. 글·이름은 보내지 않는다.
+      final m = await ChatlishApi.post('/me', {
+        'tz': DateTime.now().timeZoneOffset.inMinutes,
+        'native': appState.nativeLang,
+        'target': appState.targetLang,
+        'targets': appState.targetLangs,
+        'levels': {...appState.levels, appState.targetLang: appState.level},
+        'dev': PlatformDispatcher.instance.locale.languageCode,
+        'ob': appState.onboarded,
+      },
           timeout: const Duration(seconds: 15));
       enforced = m['enforced'] == true;
       reportsToday = (m['reportsToday'] as num?)?.toInt() ?? 0;
