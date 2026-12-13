@@ -82,10 +82,52 @@
             "value": "写真認証でセルフィーを撮影する際にカメラを使用します。"
           }
         },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камера фотосуретті растау үшін селфи түсіруге пайдаланылады."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កាមេរ៉ាត្រូវបានប្រើដើម្បីថតរូបសែលហ្វីសម្រាប់ការផ្ទៀងផ្ទាត់រូបថត។"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "사진인증에서 셀카를 찍을 때 카메라를 사용합니다."
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກ້ອງຖ່າຍຮູບຖືກໃຊ້ເພື່ອຖ່າຍເຊວຟີສຳລັບການຢືນຢັນຮູບພາບ."
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камерыг зургаар баталгаажуулахад зориулж селфи авахад ашиглана."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera digunakan untuk mengambil swafoto bagi pengesahan foto."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဓာတ်ပုံ အတည်ပြုခြင်းအတွက် ဆယ်လ်ဖီ ရိုက်ရန် ကင်မရာကို အသုံးပြုပါသည်။"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De camera wordt gebruikt om selfies te maken voor fotoverificatie."
           }
         },
         "pl": {
@@ -116,6 +158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kamera, fotoğraf doğrulaması için selfie çekmek amacıyla kullanılır."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera foto tasdiqlash uchun selfi olishda ishlatiladi."
           }
         },
         "vi": {
@@ -219,10 +267,52 @@
             "value": "言語交換マップで地域ごとの言語パートナー数を表示するために、おおよその位置情報（約1 km の範囲）を使用します。"
           }
         },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тіл алмасу картасында әр аймақта қанша тіл серіктесі бар екенін көрсету үшін шамамен орналасқан жеріңіз (шамамен 1 км аумақ) пайдаланылады."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ទីតាំងប្រហាក់ប្រហែលរបស់អ្នក (តំបន់ប្រហែល 1 គ.ម.) ត្រូវបានប្រើដើម្បីបង្ហាញចំនួនដៃគូភាសានៅក្នុងតំបន់នីមួយៗលើផែនទីផ្លាស់ប្ដូរភាសា។"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "언어 교환 지도에서 지역별 언어 친구 수를 보여 줄 때 대략적인 위치(약 1km 구역)를 사용합니다."
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ສະຖານທີ່ໂດຍປະມານຂອງທ່ານ (ພື້ນທີ່ປະມານ 1 ກມ) ຖືກໃຊ້ເພື່ອສະແດງຈຳນວນຄູ່ຮ່ວມພາສາໃນແຕ່ລະພື້ນທີ່ເທິງແຜນທີ່ແລກປ່ຽນພາສາ."
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хэл солилцооны газрын зураг дээр бүс тус бүрд хэдэн хэлний хамтрагч байгааг харуулахын тулд таны ойролцоо байршлыг (ойролцоогоор 1 км бүс) ашиглана."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi anggaran anda (kawasan kira-kira 1 km) digunakan untuk menunjukkan bilangan rakan bahasa di setiap kawasan pada peta pertukaran bahasa."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဘာသာစကား ဖလှယ်ရေး မြေပုံပေါ်တွင် နေရာဒေသတစ်ခုစီ၌ ဘာသာစကား လက်တွဲဖော် မည်မျှရှိသည်ကို ပြသရန် သင်၏ ခန့်မှန်းတည်နေရာ (အကျယ် 1 ကီလိုမီတာခန့်) ကို အသုံးပြုပါသည်။"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je geschatte locatie (een gebied van ongeveer 1 km) wordt gebruikt om op de taaluitwisselingskaart te tonen hoeveel taalpartners er in elk gebied zijn."
           }
         },
         "pl": {
@@ -253,6 +343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yaklaşık konumunuz (yaklaşık 1 km'lik bir alan), dil değişimi haritasında her bölgede kaç dil partneri olduğunu göstermek için kullanılır."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til almashinuvi xaritasida har bir hududda nechta til hamkori borligini koʻrsatish uchun taxminiy joylashuvingiz (taxminan 1 km hudud) ishlatiladi."
           }
         },
         "vi": {
@@ -356,10 +452,52 @@
             "value": "スピーキング練習で音声を録音するためにマイクを使用します。"
           }
         },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Микрофон сөйлеу жаттығуы үшін дауысыңызды жазуға пайдаланылады."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "មីក្រូហ្វូនត្រូវបានប្រើដើម្បីថតសំឡេងរបស់អ្នកសម្រាប់ការហាត់និយាយ។"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "말하기 연습에서 음성을 입력할 때 마이크를 사용합니다."
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ໄມໂຄຣໂຟນຖືກໃຊ້ເພື່ອບັນທຶກສຽງຂອງທ່ານສຳລັບການຝຶກເວົ້າ."
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Микрофоныг ярианы дасгалд зориулж таны дуу хоолойг бичихэд ашиглана."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon digunakan untuk merakam suara anda bagi latihan bertutur."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားပြော လေ့ကျင့်ရန်အတွက် သင့်အသံကို အသံဖမ်းရန် မိုက်ခရိုဖုန်းကို အသုံးပြုပါသည်။"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De microfoon wordt gebruikt om je stem op te nemen voor spreekoefeningen."
           }
         },
         "pl": {
@@ -390,6 +528,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mikrofon, konuşma pratiği için sesinizi kaydetmek amacıyla kullanılır."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon nutq mashqlari uchun ovozingizni yozib olishda ishlatiladi."
           }
         },
         "vi": {
@@ -493,10 +637,52 @@
             "value": "プロフィール写真を選ぶ際に写真ライブラリを使用します。"
           }
         },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото кітапхана профиль суретін таңдауға пайдаланылады."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "បណ្ណាល័យរូបថតត្រូវបានប្រើដើម្បីជ្រើសរើសរូបថតប្រវត្តិរូបរបស់អ្នក។"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "프로필 사진을 고를 때 사진 보관함을 사용합니다."
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຄັງຮູບພາບຖືກໃຊ້ເພື່ອເລືອກຮູບໂປຣໄຟລ໌ຂອງທ່ານ."
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зургийн санг профайлын зургаа сонгоход ашиглана."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pustaka foto digunakan untuk memilih foto profil anda."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ပရိုဖိုင် ဓာတ်ပုံကို ရွေးရန် ဓာတ်ပုံပြခန်းကို အသုံးပြုပါသည်။"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De fotobibliotheek wordt gebruikt om je profielfoto te kiezen."
           }
         },
         "pl": {
@@ -527,6 +713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğraf arşivi, profil fotoğrafınızı seçmek için kullanılır."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto kutubxona profil rasmingizni tanlash uchun ishlatiladi."
           }
         },
         "vi": {
@@ -630,10 +822,52 @@
             "value": "話した内容をテキストに変換してチャットに入力するために音声認識を使用します。"
           }
         },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сөйлеуді тану сіз айтқан сөзді чат үшін мәтінге айналдыруға пайдаланылады."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ការសម្គាល់សំឡេងត្រូវបានប្រើដើម្បីបំប្លែងអ្វីដែលអ្នកនិយាយទៅជាអក្សរសម្រាប់ការជជែក។"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "말한 내용을 글로 바꿔 대화에 넣기 위해 음성 인식을 사용합니다."
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ການຮັບຮູ້ສຽງເວົ້າຖືກໃຊ້ເພື່ອປ່ຽນສິ່ງທີ່ທ່ານເວົ້າໃຫ້ເປັນຂໍ້ຄວາມສຳລັບການແຊັດ."
+          }
+        },
+        "mn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яриа танилтыг таны хэлсэн үгийг чатад зориулж бичвэр болгоход ашиглана."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengecaman pertuturan digunakan untuk menukar apa yang anda katakan kepada teks untuk sembang."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်ပြောသည့်စကားကို ချတ်အတွက် စာသားအဖြစ် ပြောင်းရန် အသံမှတ်သားခြင်းကို အသုံးပြုပါသည်။"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spraakherkenning wordt gebruikt om wat je zegt om te zetten in tekst voor de chat."
           }
         },
         "pl": {
@@ -664,6 +898,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Konuşma tanıma, söylediklerinizi sohbet için metne dönüştürmek amacıyla kullanılır."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutqni aniqlash aytganlaringizni chat uchun matnga aylantirishda ishlatiladi."
           }
         },
         "vi": {

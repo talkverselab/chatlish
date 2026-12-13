@@ -166,6 +166,14 @@ class _BotSearchScreenState extends State<BotSearchScreen> {
                       'th': 'ไม่พบเพื่อน AI',
                       'tr': 'AI arkadaş bulunamadı',
                       'vi': 'Không tìm thấy bạn AI',
+                      'kk': 'AI достар табылмады',
+                      'km': 'រកមិនឃើញមិត្ត AI ទេ',
+                      'lo': 'ບໍ່ພົບໝູ່ AI',
+                      'mn': 'AI найз олдсонгүй',
+                      'ms': 'Tiada kawan AI ditemui',
+                      'my': 'AI သူငယ်ချင်း ရှာမတွေ့ပါ',
+                      'nl': 'Geen AI-vrienden gevonden',
+                      'uz': 'AI doʻst topilmadi',
                     } /*END*/,
                   )
                 : tr(
@@ -327,6 +335,14 @@ String botSearchHint() => tr(
                 'th': 'ชื่อ · ประเทศ · ความสนใจ · MBTI',
                 'tr': 'Ad · ülke · ilgi alanı · MBTI',
                 'vi': 'Tên · quốc gia · sở thích · MBTI',
+                'kk': 'Есім · ел · қызығушылық · MBTI',
+                'km': 'ឈ្មោះ · ប្រទេស · ចំណាប់អារម្មណ៍ · MBTI',
+                'lo': 'ຊື່ · ປະເທດ · ຄວາມສົນໃຈ · MBTI',
+                'mn': 'Нэр · улс · сонирхол · MBTI',
+                'ms': 'Nama · negara · minat · MBTI',
+                'my': 'အမည် · နိုင်ငံ · စိတ်ဝင်စားမှု · MBTI',
+                'nl': 'Naam · land · interesse · MBTI',
+                'uz': 'Ism · davlat · qiziqish · MBTI',
               } /*END*/,
             );
 
@@ -335,6 +351,14 @@ String botSearchTitle() => tr('AI 친구 찾기', 'Find an AI friend', ja: 'AI�
       'fa': 'پیدا کردن دوست AI', 'fil': 'Maghanap ng AI friend', 'fr': 'Trouver un ami AI', 'hi': 'AI दोस्त खोजें',
       'hu': 'AI-barát keresése', 'id': 'Cari teman AI', 'it': 'Trova un amico AI', 'pl': 'Znajdź znajomego AI',
       'pt': 'Encontre um amigo AI', 'ru': 'Найти AI-друга', 'th': 'ค้นหาเพื่อน AI', 'tr': 'AI arkadaş bul', 'vi': 'Tìm bạn AI',
+  'kk': 'AI дос табу',
+  'km': 'រកមិត្ត AI',
+  'lo': 'ຊອກຫາໝູ່ AI',
+  'mn': 'AI найз хайх',
+  'ms': 'Cari kawan AI',
+  'my': 'AI သူငယ်ချင်း ရှာရန်',
+  'nl': 'Zoek een AI-vriend',
+  'uz': 'AI doʻst topish',
     } /*END*/);
 
 /// 탭 화면에 두는 큰 찾기 칸(2026-12-12 "AI 챗봇 찾기 기능을 좀 더 크게"). 누르면 찾기 화면이 열리고,

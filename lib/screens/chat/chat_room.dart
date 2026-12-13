@@ -183,7 +183,7 @@ class _ChatRoomState extends State<ChatRoom> {
                       const SizedBox(width: 6),
                       Text(
                         tr('추천 문장', 'Suggested replies', ja: 'おすすめの文', zh: '推荐句子', tw: '推薦句子',
-                      /*L10N*/ x: {'ar': 'جمل مقترحة', 'de': 'Satzvorschläge', 'el': 'Προτεινόμενες προτάσεις', 'es': 'Frases sugeridas', 'fa': 'جمله‌های پیشنهادی', 'fil': 'Mga mungkahing pangungusap', 'fr': 'Phrases suggérées', 'hi': 'सुझाए गए वाक्य', 'hu': 'Javasolt mondatok', 'id': 'Kalimat saran', 'it': 'Frasi suggerite', 'pl': 'Proponowane zdania', 'pt': 'Frases sugeridas', 'ru': 'Предлагаемые фразы', 'th': 'ประโยคแนะนำ', 'tr': 'Önerilen cümleler', 'vi': 'Câu gợi ý'} /*END*/),
+                      /*L10N*/ x: {'ar': 'جمل مقترحة', 'de': 'Satzvorschläge', 'el': 'Προτεινόμενες προτάσεις', 'es': 'Frases sugeridas', 'fa': 'جمله‌های پیشنهادی', 'fil': 'Mga mungkahing pangungusap', 'fr': 'Phrases suggérées', 'hi': 'सुझाए गए वाक्य', 'hu': 'Javasolt mondatok', 'id': 'Kalimat saran', 'it': 'Frasi suggerite', 'pl': 'Proponowane zdania', 'pt': 'Frases sugeridas', 'ru': 'Предлагаемые фразы', 'th': 'ประโยคแนะนำ', 'tr': 'Önerilen cümleler', 'vi': 'Câu gợi ý', 'kk': 'Ұсынылған сөйлемдер', 'km': 'ប្រយោគណែនាំ', 'lo': 'ປະໂຫຍກແນະນຳ', 'mn': 'Санал болгосон хариулт', 'ms': 'Ayat cadangan', 'my': 'အကြံပြု ဝါကျများ', 'nl': 'Zinsuggesties', 'uz': 'Tavsiya etilgan javoblar'} /*END*/),
                         style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Colors.white),
                       ),
                     ],
