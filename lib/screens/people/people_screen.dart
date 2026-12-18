@@ -198,12 +198,11 @@ class _PeopleScreenState extends State<PeopleScreen> {
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 10, 8, 2),
         child: Row(children: [
-          Text(tr('언어 친구', 'Language partners', ja: '言語パートナー', zh: '语伴', tw: '語伴'), style: Theme.of(context).textTheme.headlineSmall),
+          Expanded(child: Text(tr('언어 친구', 'Language partners', ja: '言語パートナー', zh: '语伴', tw: '語伴'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.headlineSmall)),
           if (me.minor)
             Padding(
                 padding: const EdgeInsets.only(left: 8),
                 child: Tag(text: tr('청소년 구역', 'Teen zone', ja: 'ティーンゾーン', zh: '青少年专区', tw: '青少年專區'), color: AppColors.indigo)),
-          const Spacer(),
           if (people.hellosLeft >= 0)
             Padding(
               padding: const EdgeInsets.only(right: 2),
