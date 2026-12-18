@@ -15,7 +15,7 @@ import '../../theme/app_colors.dart';
 import '../../widgets/ui_kit.dart';
 import 'person_widgets.dart';
 
-/// 사람끼리의 대화방. AI 가 답하지 않는다. 대화는 서버에 저장된다(신고 확인용, 마지막 메시지 후 90일).
+/// 사람끼리의 대화방. AI 가 답하지 않는다. 대화는 서버에 저장된다(신고 확인용, 마지막 메시지 후 30일).
 /// 실시간 연결이 아니라 3초마다 새 메시지를 묻는다.
 class PeopleChatScreen extends StatefulWidget {
   const PeopleChatScreen({super.key, required this.match});
@@ -337,11 +337,11 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
         padding: const EdgeInsets.fromLTRB(18, 4, 18, 14),
         child: Text(
           tr(
-              '사람과의 대화예요 — AI 가 아닙니다.\n말풍선을 누르면 번역돼요. 대화는 신고 확인을 위해 서버에 90일 동안 보관됩니다.\n돈·개인정보를 요구하면 바로 신고해 주세요.',
-              'This is a chat with a real person — not an AI.\nTap a bubble to translate it. Chats are kept on our server for 90 days so reports can be reviewed.\nIf someone asks for money or personal information, report them right away.',
-              ja: '人との会話です — AIではありません。\n吹き出しをタップすると翻訳されます。会話は通報内容の確認のため、サーバーに90日間保管されます。\nお金や個人情報を求められたら、すぐに通報してください。',
-              zh: '这是与真人的聊天 — 不是 AI。\n点按气泡即可翻译。为核实举报，聊天记录会在服务器上保存 90 天。\n如果对方索要钱财或个人信息，请立即举报。',
-              tw: '這是與真人的聊天 — 不是 AI。\n點一下對話泡泡即可翻譯。為查證檢舉，聊天紀錄會在伺服器上保存 90 天。\n如果對方索要金錢或個人資訊，請立即檢舉。'),
+              '사람과의 대화예요 — AI 가 아닙니다.\n말풍선을 누르면 번역돼요. 대화는 신고 확인을 위해 서버에 30일 동안 보관됩니다.\n돈·개인정보를 요구하면 바로 신고해 주세요.',
+              'This is a chat with a real person — not an AI.\nTap a bubble to translate it. Chats are kept on our server for 30 days so reports can be reviewed.\nIf someone asks for money or personal information, report them right away.',
+              ja: '人との会話です — AIではありません。\n吹き出しをタップすると翻訳されます。会話は通報内容の確認のため、サーバーに30日間保管されます。\nお金や個人情報を求められたら、すぐに通報してください。',
+              zh: '这是与真人的聊天 — 不是 AI。\n点按气泡即可翻译。为核实举报，聊天记录会在服务器上保存 30 天。\n如果对方索要钱财或个人信息，请立即举报。',
+              tw: '這是與真人的聊天 — 不是 AI。\n點一下對話泡泡即可翻譯。為查證檢舉，聊天紀錄會在伺服器上保存 30 天。\n如果對方索要金錢或個人資訊，請立即檢舉。'),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 11.5, height: 1.5, color: AppColors.inkFaint),
         ),

@@ -137,8 +137,8 @@ class _PeopleScreenState extends State<PeopleScreen> {
             Icons.flag_outlined,
             tr('신고·차단은 어디서나 두 번이면 돼요', 'Report or block from anywhere in two taps',
                 ja: '通報・ブロックはどこからでも2タップ', zh: '随时随地点两下即可举报或拉黑', tw: '隨時隨地點兩下即可檢舉或封鎖'),
-            tr('대화는 신고 확인을 위해 90일 동안 보관돼요', 'Chats are kept for 90 days so reports can be checked',
-                ja: '会話は通報の確認のため90日間保管されます', zh: '为核实举报，聊天记录会保存90天', tw: '為查證檢舉，聊天記錄會保存90天'),
+            tr('대화는 신고 확인을 위해 30일 동안 보관돼요', 'Chats are kept for 30 days so reports can be checked',
+                ja: '会話は通報の確認のため30日間保管されます', zh: '为核实举报，聊天记录会保存30天', tw: '為查證檢舉，聊天記錄會保存30天'),
           ),
         ])
           Padding(

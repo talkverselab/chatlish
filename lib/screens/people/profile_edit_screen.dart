@@ -390,19 +390,19 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 child: Text(
                   tr(
                     '이용 규칙\n· 언어 교환을 위한 곳입니다. 데이트·만남 요구, 성적인 내용, 돈 요구, 광고는 금지입니다.\n'
-                        '· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 90일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n'
+                        '· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 30일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n'
                         '· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 규칙을 어기면 경고·기간 정지·영구 정지됩니다.',
                     'Rules\n· This is a place for language exchange. Asking for dates or meetups, sexual content, asking for money, and ads are not allowed.\n'
-                        '· Chats with people are kept on our server for 90 days after the last message so reports can be reviewed (AI chats stay only on your phone).\n'
+                        '· Chats with people are kept on our server for 30 days after the last message so reports can be reviewed (AI chats stay only on your phone).\n'
                         '· For the first 3 days, phone numbers, links, and messenger IDs are hidden.\n· Breaking the rules leads to a warning, a temporary suspension, or a permanent ban.',
                     ja: '利用ルール\n· ここは言語交換のための場所です。デートや会うことの要求、性的な内容、金銭の要求、広告は禁止です。\n'
-                        '· 人との会話は、通報内容の確認のため、最後のメッセージから90日間サーバーに保管されます（AIとの会話は端末にのみ保存されます）。\n'
+                        '· 人との会話は、通報内容の確認のため、最後のメッセージから30日間サーバーに保管されます（AIとの会話は端末にのみ保存されます）。\n'
                         '· 最初の3日間は、電話番号・リンク・メッセンジャーIDが伏せられます。\n· ルールに違反すると、警告・一時停止・永久停止となります。',
                     zh: '使用规则\n· 这里是进行语言交换的地方。禁止要求约会或见面、色情内容、索要钱财和广告。\n'
-                        '· 为核实举报，与真人的聊天记录会在最后一条消息后在服务器上保存 90 天（AI 聊天只保存在手机上）。\n'
+                        '· 为核实举报，与真人的聊天记录会在最后一条消息后在服务器上保存 30 天（AI 聊天只保存在手机上）。\n'
                         '· 最初 3 天内，电话号码、链接和聊天软件账号会被隐藏。\n· 违反规则将受到警告、限期封禁或永久封禁。',
                     tw: '使用規則\n· 這裡是進行語言交換的地方。禁止要求約會或見面、色情內容、索要金錢和廣告。\n'
-                        '· 為查證檢舉，與真人的聊天紀錄會在最後一則訊息後於伺服器上保存 90 天（AI 聊天只保存在手機上）。\n'
+                        '· 為查證檢舉，與真人的聊天紀錄會在最後一則訊息後於伺服器上保存 30 天（AI 聊天只保存在手機上）。\n'
                         '· 最初 3 天內，電話號碼、連結和通訊軟體帳號會被隱藏。\n· 違反規則將受到警告、限期停權或永久停權。',
                   ),
                   style: const TextStyle(fontSize: 12.5, height: 1.55, color: AppColors.inkSoft),

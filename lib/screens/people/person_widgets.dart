@@ -156,10 +156,14 @@ void toast(BuildContext context, String text) {
 }
 
 /// 인사하기 — 한도·매칭 처리까지. 매칭되면 방으로 갈지 묻는다. 반환 = 인사가 접수됐는지.
-Future<bool> sayHello(BuildContext context, Person p) async {
+Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) async {
+  // 시트 안쪽 context 는 기다리는 동안 떨어질 수 있어(대화방이 안 열리던 원인) 내비게이터를 먼저 잡아 둔다.
+  final nav = Navigator.of(from);
+  final context = nav.context;
   try {
     final matchId = await people.hello(p);
-    if (!context.mounted) return true;
+    if (!nav.mounted) return true;
+    if (popFirst) nav.pop('hello'); // 프로필 시트를 먼저 닫는다 — 뒤에 닫으면 방금 연 대화방이 닫힌다
     if (matchId == null) {
       toast(
           context,
@@ -193,9 +197,9 @@ Future<bool> sayHello(BuildContext context, Person p) async {
         ],
       ),
     );
-    if (go == true && context.mounted) {
+    if (go == true && nav.mounted) {
       final m = people.matchById(matchId);
-      if (m != null) Navigator.push(context, MaterialPageRoute(builder: (_) => PeopleChatScreen(match: m)));
+      if (m != null) nav.push(MaterialPageRoute(builder: (_) => PeopleChatScreen(match: m)));
     }
     return true;
   } on PeopleError catch (e) {
@@ -356,12 +360,14 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
             Center(child: AvatarBadge(index: p.avatar, size: 120)),
           const SizedBox(height: 14),
           Row(children: [
-            Flexible(
-              child: Text(p.age == null ? p.name : '${p.name}, ${p.age}',
+            Expanded(
+              child: Text.rich(
+                  TextSpan(text: p.age == null ? p.name : '${p.name}, ${p.age}', children: [
+                    if (p.verified)
+                      const WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: EdgeInsets.only(left: 6), child: VerifiedMark(size: 20))),
+                  ]),
                   style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.ink)),
             ),
-            if (p.verified) const Padding(padding: EdgeInsets.only(left: 6), child: VerifiedMark(size: 20)),
-            const Spacer(),
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_horiz_rounded, color: AppColors.inkSoft),
               onSelected: (v) async {
@@ -402,8 +408,7 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
               label: tr('인사하기', 'Say hello', ja: 'あいさつする', zh: '打招呼', tw: '打招呼'),
               icon: Icons.waving_hand_rounded,
               onTap: () async {
-                final ok = await sayHello(ctx, p);
-                if (ok && ctx.mounted) Navigator.pop(ctx, 'hello');
+                await sayHello(ctx, p, popFirst: true);
               },
             )
           else if (p.greeted)

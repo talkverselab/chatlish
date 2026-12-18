@@ -14,6 +14,8 @@ import 'package:talkverse/data/bot_repository.dart';
 import 'package:talkverse/l10n/tr.dart';
 import 'package:talkverse/main.dart' as app;
 import 'package:talkverse/screens/learn/learn_screen.dart';
+import 'package:talkverse/services/account_service.dart';
+import 'package:talkverse/services/people_service.dart';
 import 'package:talkverse/state/app_state.dart';
 
 const reqDir = String.fromEnvironment('SHOT_REQ');
@@ -266,6 +268,7 @@ void main() {
 
     // 3 친구 소개 시트
     final friendRow = find.text('${friend.name} · ${friend.place}');
+    if (!const bool.fromEnvironment('SHOT_FAST')) { // SHOT_FAST=true 면 친구·코치·리포트 구간을 건너뛴다(언어 교환만 빨리 볼 때)
     if (await bringUp(friendRow)) {
       await tester.tap(friendRow.first, warnIfMissed: false);
       await idle(1500);
@@ -362,8 +365,102 @@ void main() {
       note('chats tab icon not found');
     }
 
+    } // SHOT_FAST
+
+    // 언어 교환(SHOT_PEOPLE=1 일 때만): 안내 → 프로필 만들기 화면 → (프로필은 서비스로 만든다) → 목록 → 운영팀 프로필 → 인사 → 대화방 → 신고 창
+    if (const bool.fromEnvironment('SHOT_PEOPLE')) {
+      note('people enabled=${account.peopleEnabled}');
+      final pTab = find.byIcon(Icons.people_alt_rounded);
+      final pTab2 = find.byIcon(Icons.people_alt_outlined);
+      final tabF = pTab.evaluate().isNotEmpty ? pTab : pTab2;
+      if (tabF.evaluate().isEmpty) {
+        note('people tab not found');
+      } else {
+        await tester.tap(tabF.first, warnIfMissed: false);
+        await idle(2500);
+        await shot('p1_people_gate');
+        final create = find.text(tr('프로필 만들기', 'Create profile', ja: 'プロフィールを作成', zh: '创建个人资料', tw: '建立個人檔案'));
+        if (await waitFor(create, seconds: 8)) {
+          await tester.ensureVisible(create.first);
+          await tester.tap(create.first, warnIfMissed: false);
+          await idle(1800);
+          await shot('p2_profile_new');
+          tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          await idle(800);
+        } else {
+          note('create profile button not found');
+        }
+        try {
+          await people.saveProfile(
+              name: 'Minsu', birthYm: 199505, native: appState.nativeLang, learning: appState.targetLang, level: appState.level,
+              bio: 'Hello! I want to practice every day.', interests: const ['movies', 'hiking'], fluent: const [],
+              country: 'KR', city: 'Seoul', avatar: 1, showMap: false, agreed: true);
+          note('profile saved has=${people.hasProfile}');
+        } catch (e) {
+          note('profile save failed: $e');
+        }
+        await idle(3500);
+        await shot('p3_people_find');
+        final staff = find.textContaining('Chatlish Team');
+        if (await waitFor(staff, seconds: 12)) {
+          await tester.tap(staff.first, warnIfMissed: false);
+          await idle(1500);
+          await shot('p4_person_sheet');
+          final hello = find.text(tr('인사하기', 'Say hello', ja: 'あいさつする', zh: '打招呼', tw: '打招呼'));
+          if (await waitFor(hello, seconds: 6)) {
+            await tester.tap(hello.first, warnIfMissed: false);
+            await idle(3000);
+            await shot('p5_matched');
+            final start = find.text(tr('대화 시작', 'Start chatting', ja: 'チャットを始める', zh: '开始聊天', tw: '開始聊天'));
+            if (await waitFor(start, seconds: 8)) {
+              await tester.tap(start.last, warnIfMissed: false);
+              await idle(4000);
+              note('after start: matches=${people.matches.length} fields=${find.byType(TextField).evaluate().length}');
+              await shot('p6_people_chat');
+              final field = find.byType(TextField);
+              if (field.evaluate().isNotEmpty) {
+                await tester.enterText(field.last, 'Hello! Nice to meet you.');
+                await idle(600);
+                final send = find.byIcon(Icons.send_rounded);
+                if (send.evaluate().isNotEmpty) await tester.tap(send.last, warnIfMissed: false);
+                await idle(3500);
+                await shot('p7_people_chat_sent');
+              }
+              final more = find.byIcon(Icons.more_vert_rounded);
+              if (more.evaluate().isNotEmpty) {
+                await tester.tap(more.last, warnIfMissed: false);
+                await idle(900);
+                await shot('p8_chat_menu');
+                final rep = find.text(tr('신고', 'Report', ja: '通報', zh: '举报', tw: '檢舉'));
+                if (rep.evaluate().isNotEmpty) {
+                  await tester.tap(rep.last, warnIfMissed: false);
+                  await idle(1200);
+                  await shot('p9_report_sheet');
+                  tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+                  await idle(700);
+                } else {
+                  tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+                  await idle(500);
+                }
+              }
+              if (!wide) {
+                tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+                await idle(900);
+              }
+            } else {
+              note('start chatting not found');
+            }
+          } else {
+            note('say hello not found');
+          }
+        } else {
+          note('staff profile not in list');
+        }
+      }
+    }
+
     // 9 프로필 탭 → 8 구독 시트
-    await tap(find.byIcon(Icons.person_outline_rounded));
+    await tap(find.byIcon(Icons.person_outline_rounded), last: true);
     await idle(1200);
     await shot('09_profile');
     final up = find.text(tr('구독하기', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級'));
