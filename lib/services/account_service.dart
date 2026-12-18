@@ -14,6 +14,9 @@ import 'chatlish_api.dart';
 /// 앱이 처음 켜질 때 서버(Worker `/api/account`)에서 번호와 토큰을 한 번 받아 폰에 둔다.
 /// 구독과 사용 한도는 이 계정에 붙는다. 새 폰에서는 '구매 복원'이 같은 스토어 영수증을 새 계정으로 옮긴다.
 /// 휴대전화 본인확인이 붙으면(2단계) 이 계정에 사람을 묶는다 — docs/HUMAN_MATCHING_DESIGN.md.
+/// 앱 빌드 번호 — pubspec.yaml 의 + 뒤 숫자와 같게 올린다(빌드 도구가 FLUTTER_BUILD_NUMBER 를 주면 그 값).
+const int appBuild = int.fromEnvironment('FLUTTER_BUILD_NUMBER', defaultValue: 74);
+
 class AccountService extends ChangeNotifier {
   static const _idKey = 'account_id_v1';
   static const _tokenKey = 'account_token_v1';
@@ -100,6 +103,7 @@ class AccountService extends ChangeNotifier {
         'levels': {...appState.levels, appState.targetLang: appState.level},
         'dev': PlatformDispatcher.instance.locale.languageCode,
         'ob': appState.onboarded,
+        'build': appBuild, // 2026-12-18 서버가 언어 교환을 새 빌드에만 열 때 본다
       },
           timeout: const Duration(seconds: 15));
       enforced = m['enforced'] == true;

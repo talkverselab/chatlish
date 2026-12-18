@@ -333,7 +333,10 @@ def face_detect(body):
     req = json.dumps({"image": body.get("image")}).encode()
     with urllib.request.urlopen(urllib.request.Request(FACE_URL + "/detect", req, {"Content-Type": "application/json"}), timeout=15) as r:
         d = json.loads(r.read())
-    return {"faces": int(d.get("faces") or 0), "ratio": float(d.get("ratio") or 0)}
+    out = {"faces": int(d.get("faces") or 0), "ratio": float(d.get("ratio") or 0)}
+    if d.get("safety") in ("ok", "unsure", "block"):   # 노출 검사(2026-12-18): Worker 가 block = 거절, unsure = 운영자 검토로 돌린다
+        out["safety"] = d["safety"]
+    return out
 
 
 def transcribe(body):

@@ -1206,24 +1206,24 @@ class _ChatRoomState extends State<ChatRoom> {
                           onSubmitted: (_) => _send(),
                         ),
                       ),
-                      // The "✦" suggestion trigger — pulses to invite the ladder.
-                      CompositedTransformTarget(
-                        link: _sparkLink,
-                        child: OverlayPortal(
-                          key: _hintKey,
-                          controller: _hintCtl,
-                          overlayChildBuilder: (_) => _sparkHint(),
-                          child: _SparkleButton(
-                            active: _suggestionOpen,
-                            onTap: () => _suggestionOpen ? _closeSuggestion() : _openSuggestion(),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              // "✦ AI" 추천 문장 단추 — 2026-12-18 사용자 "AI버튼 AI라고 글자 넣고 음성녹음도 바로 옆에": 입력 칸 밖으로 빼서 마이크 바로 왼쪽에 둔다.
+              CompositedTransformTarget(
+                link: _sparkLink,
+                child: OverlayPortal(
+                  key: _hintKey,
+                  controller: _hintCtl,
+                  overlayChildBuilder: (_) => _sparkHint(),
+                  child: _SparkleButton(
+                    active: _suggestionOpen,
+                    onTap: () => _suggestionOpen ? _closeSuggestion() : _openSuggestion(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
               _sendOrMic(hasText),
             ],
           ),
@@ -1817,15 +1817,15 @@ class _SparkleButtonState extends State<_SparkleButton> with SingleTickerProvide
           builder: (context, _) {
             final glow = 0.5 + 0.5 * _c.value;
             return Container(
-              width: 38,
-              height: 38,
+              height: 44,
+              padding: const EdgeInsets.symmetric(horizontal: 11),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: widget.active
                       ? AppColors.brandSunset
                       : [AppColors.teal, AppColors.coral],
                 ),
-                shape: BoxShape.circle,
+                borderRadius: BorderRadius.circular(22),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.coral.withValues(alpha: 0.35 * glow),
@@ -1833,10 +1833,18 @@ class _SparkleButtonState extends State<_SparkleButton> with SingleTickerProvide
                   ),
                 ],
               ),
-              child: Icon(
-                widget.active ? Icons.keyboard_arrow_down_rounded : Icons.auto_awesome_rounded,
-                color: Colors.white,
-                size: 22,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    widget.active ? Icons.keyboard_arrow_down_rounded : Icons.auto_awesome_rounded,
+                    color: Colors.white,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 4),
+                  const Text('AI',
+                      style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800, letterSpacing: 0.2)),
+                ],
               ),
             );
           },

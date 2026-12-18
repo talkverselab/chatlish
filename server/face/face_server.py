@@ -5,11 +5,16 @@
 
   POST /verify {"profile": b64, "front": b64, "pose": b64, "challenge": "turn"|"tilt"}
        → {"result": "pass"|"review"|"fail", "reason": "...", "score": 0.61, "ms": 80, ...}
+  POST /detect {"image": b64} → {"faces": 1, "ratio": 0.12, "safety": "ok"|"unsure"|"block", "nsfw": [0.01, 0.02]}
   GET  /health
 
 - profile = 프로필 대표 사진, front = 정면 셀카, pose = 지시한 자세의 셀카(turn = 고개를 옆으로 돌리기, tilt = 고개를 어깨 쪽으로 기울이기).
   자세 셀카는 "그 자리에서 찍었다"는 확인이다(갤러리 사진 한 장으로는 두 자세가 안 나온다).
 - 모델(둘 다 상업 이용 가능): 얼굴 찾기 YuNet(MIT) · 얼굴 대조 SFace(Apache-2.0), OpenCV Zoo. InsightFace 기본 모델은 비상업 조건이라 쓰지 않는다.
+- 노출 검사(2026-12-18 사용자 "사진 노출 검사를 빌드하자"): 분류 모델 두 개(둘 다 Apache-2.0, ViT) —
+  nsfw_adamcodd_384.onnx(AdamCodd/vit-base-nsfw-detector 의 onnx/model.onnx) · nsfw_falconsai_224.onnx(Falconsai/nsfw_image_detection 을 ONNX 로 내보낸 것).
+  둘 다 높으면 block, 둘 다 낮으면 ok, 그 사이·엇갈림·검사 실패는 unsure(운영자가 본다 — 사용자 "판단안되면 운영자에게").
+  모델 파일(각 약 340MB)은 저장소에 없다 — GB10 `~/chatlish-face/` 에만. 파일이 없으면 safety 를 주지 않는다(예전 동작).
 - 사진은 메모리에서만 다루고 저장하지 않는다. 로그에는 결과·점수·걸린 시간만.
 - Tailscale 주소에만 바인딩한다(GB10 은 공인 IP 가 있다 — 0.0.0.0 금지). 인증은 M6 게이트웨이가 맡는다.
 """
@@ -37,6 +42,60 @@ TURN_YAW, TILT_ROLL = 0.24, 15.0     # 자세로 인정하는 최소
 lock = threading.Lock()
 det = cv2.FaceDetectorYN.create(os.path.join(DIR, "face_detection_yunet_2023mar.onnx"), "", (320, 320), 0.7, 0.3, 50)
 rec = cv2.FaceRecognizerSF.create(os.path.join(DIR, "face_recognition_sface_2021dec.onnx"), "")
+
+
+# 노출 검사 기준(두 모델의 nsfw 확률). 값은 어림 — 운영하면서 맞춘다.
+NSFW_BLOCK = float(os.environ.get("NSFW_BLOCK", "0.85"))   # 둘 다 이 이상이면 거절
+NSFW_OK = float(os.environ.get("NSFW_OK", "0.15"))         # 둘 다 이 아래면 통과
+NSFW = []   # (이름, 세션, 한 변 크기)
+try:
+    import onnxruntime as ort
+    for name, side in (("nsfw_adamcodd_384.onnx", 384), ("nsfw_falconsai_224.onnx", 224)):
+        f = os.path.join(DIR, name)
+        if os.path.exists(f):
+            o = ort.SessionOptions(); o.intra_op_num_threads = 4
+            NSFW.append((name, ort.InferenceSession(f, o, providers=["CPUExecutionProvider"]), side))
+except Exception as e:   # 모델이 없거나 못 올리면 검사 없이 돈다
+    print("nsfw models not loaded:", type(e).__name__, flush=True)
+
+
+def body_crops(img, fs):
+    """큰 얼굴 둘까지, 얼굴 아래 몸 쪽을 잘라 낸다(사람이 사진에서 작으면 전체 사진만으로는 놓친다 — 12-18 시험)."""
+    H, W = img.shape[:2]
+    out = []
+    for f in fs[:2]:
+        x, y, w, h = [float(v) for v in f[:4]]
+        x0, x1 = int(max(0, x - 1.8 * w)), int(min(W, x + 2.8 * w))
+        y0, y1 = int(max(0, y - 0.3 * h)), int(min(H, y + 8.0 * h))
+        if x1 - x0 >= 48 and y1 - y0 >= 48 and (x1 - x0) * (y1 - y0) < 0.85 * W * H:
+            out.append(img[y0:y1, x0:x1])
+    return out
+
+
+def safety(img, fs=()):
+    """→ ("ok"|"unsure"|"block", [확률…]). 모델이 하나도 없으면 (None, []). 확률 = 전체 사진과 몸 조각 중 가장 높은 값."""
+    if not NSFW:
+        return None, []
+    ps = []
+    try:
+        parts = [cv2.cvtColor(p, cv2.COLOR_BGR2RGB) for p in [img] + body_crops(img, fs)]
+        for _, sess, side in NSFW:
+            x = np.stack([((cv2.resize(p, (side, side), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0 - 0.5) / 0.5).transpose(2, 0, 1) for p in parts])
+            best = 0.0
+            for z in [sess.run(None, {sess.get_inputs()[0].name: x[i:i + 1]})[0][0].astype(np.float64) for i in range(len(parts))]:
+                e = np.exp(z - z.max())
+                best = max(best, float(e[1] / e.sum()))   # 두 모델 모두 1 = nsfw
+            ps.append(round(best, 3))
+    except Exception as e:
+        print("nsfw error", type(e).__name__, flush=True)
+        return "unsure", ps
+    if len(ps) < 2:   # 모델이 하나뿐이면 혼자서는 거절하지 않는다
+        return ("ok" if ps[0] < NSFW_OK else "unsure"), ps
+    if min(ps) >= NSFW_BLOCK:
+        return "block", ps
+    if max(ps) < NSFW_OK:
+        return "ok", ps
+    return "unsure", ps
 
 
 def decode(b64):
@@ -136,7 +195,7 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        self._send(200, {"ok": True, "models": ["yunet_2023mar", "sface_2021dec"]}) if self.path == "/health" else self._send(404, {})
+        self._send(200, {"ok": True, "models": ["yunet_2023mar", "sface_2021dec"] + [n for n, _, _ in NSFW]}) if self.path == "/health" else self._send(404, {})
 
     def do_POST(self):
         if self.path == "/detect":
@@ -151,8 +210,13 @@ class H(BaseHTTPRequestHandler):
                 fs = faces(img)
                 h, w = img.shape[:2]
                 ratio = float(fs[0][2] * fs[0][3]) / float(h * w) if len(fs) else 0.0
-                print(time.strftime("%m-%d %H:%M:%S"), "detect", len(fs), round(ratio, 3), flush=True)
-                return self._send(200, {"faces": len(fs), "ratio": round(ratio, 4)})
+                with lock:
+                    sf, ps = safety(img, fs)
+                print(time.strftime("%m-%d %H:%M:%S"), "detect", len(fs), round(ratio, 3), sf, ps, flush=True)
+                out = {"faces": len(fs), "ratio": round(ratio, 4)}
+                if sf:
+                    out.update(safety=sf, nsfw=ps)
+                return self._send(200, out)
             except Exception as e:
                 print("error", type(e).__name__, flush=True)
                 return self._send(500, {"error": "detect failed"})

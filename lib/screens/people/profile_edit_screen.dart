@@ -177,6 +177,11 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     }
   }
 
+  /// 자동 검사가 판단하지 못한 사진은 운영자가 볼 때까지 남에게 안 보인다(2026-12-18 노출 검사).
+  String get _pendingNote => tr('사진을 확인하고 있어요 — 확인이 끝나면 다른 사람에게 보여요', 'We’re reviewing your photo — others will see it once it’s approved',
+      ja: '写真を確認しています — 確認が終わると他の人に表示されます', zh: '正在审核你的照片，通过后其他人才能看到', tw: '正在審核你的照片，通過後其他人才能看到',
+      /*L10N*/ x: {'ar': 'نراجع صورتك — ستظهر للآخرين بعد الموافقة', 'de': 'Dein Foto wird geprüft – danach ist es für andere sichtbar', 'el': 'Ελέγχουμε τη φωτογραφία σου — θα εμφανιστεί στους άλλους μετά την έγκριση', 'es': 'Estamos revisando tu foto; los demás la verán cuando se apruebe', 'fa': 'عکس شما در حال بررسی است — پس از تأیید به دیگران نشان داده می‌شود', 'fil': 'Sinusuri namin ang larawan mo — makikita ito ng iba kapag naaprubahan', 'fr': 'Nous vérifions ta photo — elle sera visible une fois approuvée', 'hi': 'हम आपकी फ़ोटो की जाँच कर रहे हैं — मंज़ूरी के बाद यह दूसरों को दिखेगी', 'hu': 'Ellenőrizzük a fotódat — jóváhagyás után látják mások', 'id': 'Fotomu sedang kami periksa — akan terlihat orang lain setelah disetujui', 'it': 'Stiamo controllando la tua foto: sarà visibile agli altri dopo l’approvazione', 'kk': 'Суретіңізді тексеріп жатырмыз — мақұлданған соң басқаларға көрінеді', 'km': 'យើងកំពុងពិនិត្យរូបថតរបស់អ្នក — អ្នកដទៃនឹងឃើញបន្ទាប់ពីអនុម័ត', 'lo': 'ພວກເຮົາກຳລັງກວດຮູບຂອງທ່ານ — ຄົນອື່ນຈະເຫັນຫຼັງຈາກອະນຸມັດ', 'mn': 'Таны зургийг шалгаж байна — зөвшөөрсний дараа бусдад харагдана', 'ms': 'Kami sedang menyemak foto anda — ia akan kelihatan kepada orang lain selepas diluluskan', 'my': 'သင့်ဓာတ်ပုံကို စစ်ဆေးနေပါသည် — အတည်ပြုပြီးမှ အခြားသူများ မြင်ရပါမည်', 'nl': 'We controleren je foto — daarna is hij zichtbaar voor anderen', 'pl': 'Sprawdzamy Twoje zdjęcie — inni zobaczą je po zatwierdzeniu', 'pt': 'Estamos analisando sua foto — ela aparecerá para os outros após a aprovação', 'ru': 'Мы проверяем ваше фото — другие увидят его после одобрения', 'th': 'เรากำลังตรวจรูปของคุณ — คนอื่นจะเห็นหลังได้รับอนุมัติ', 'tr': 'Fotoğrafın inceleniyor — onaylandıktan sonra başkaları görebilir', 'uz': 'Rasmingiz tekshirilmoqda — tasdiqlangach boshqalarga ko‘rinadi', 'vi': 'Chúng tôi đang kiểm tra ảnh của bạn — người khác sẽ thấy sau khi được duyệt'});
+
   Future<void> _addPhoto(int ord) async {
     try {
       final x = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 1024, maxHeight: 1024, imageQuality: 85);
@@ -187,6 +192,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       } else {
         await people.putPhoto(ord, x.path);
       }
+      if (mounted && people.pendingPhotos > 0) toast(context, _pendingNote);
     } on PeopleError catch (e) {
       if (mounted) toast(context, e.message);
     } catch (_) {

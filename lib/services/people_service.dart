@@ -207,6 +207,7 @@ class PeopleService extends ChangeNotifier {
     final p = r['profile'];
     me = p is Map<String, dynamic> ? MyProfile.fromJson(p) : null;
     verifyRequired = r['verifyRequired'] == true;
+    pendingPhotos = (r['pendingPhotos'] as num?)?.toInt() ?? 0;
     final l = (r['limits'] as Map?) ?? const {};
     hellosToday = (l['hellosToday'] as num?)?.toInt() ?? 0;
     hellosPerDay = (l['hellosPerDay'] as num?)?.toInt() ?? 3;
@@ -246,6 +247,12 @@ class PeopleService extends ChangeNotifier {
   static const _mainKey = 'people_main_photo_v1';
   String? _lastState;
   bool _syncing = false;
+
+  /// 자동 검사가 판단하지 못해 운영자가 보고 있는 내 사진 수(그동안 남에게 안 보인다).
+  int pendingPhotos = 0;
+
+  /// 대표 사진을 올리다 난 마지막 오류 — 화면이 한 번 보여 주고 비운다.
+  PeopleError? lastPhotoError;
   Future<void> _onPhotoVerify() async {
     if (me == null || me!.minor || _syncing || photoVerify.busy) return;
     _syncing = true;
@@ -259,8 +266,11 @@ class PeopleService extends ChangeNotifier {
         await syncVerified();
       }
       _lastState = photoVerify.state;
-    } on PeopleError {
-      // 다음에 다시.
+    } on PeopleError catch (e) {
+      lastPhotoError = e;
+      // 받지 않는 사진(얼굴 없음·규칙 위반)은 같은 파일로 다시 올리지 않는다. 그 밖(서버 바쁨 등)은 다음에 다시.
+      final path = photoVerify.photoPath;
+      if (e.status == 400 && path != null) (await SharedPreferences.getInstance()).setString(_mainKey, path);
     } finally {
       _syncing = false;
     }
@@ -328,7 +338,11 @@ class PeopleService extends ChangeNotifier {
   /// 대표 사진을 바꿀 때: 폰의 사진인증 사진을 바꾸면(인증이 풀린다) 위의 듣는 쪽이 서버에 올린다.
   Future<void> setMainPhoto(String pickedPath) async {
     await photoVerify.setPhoto(pickedPath);
+    lastPhotoError = null;
     await _onPhotoVerify();
+    final e = lastPhotoError;
+    lastPhotoError = null;
+    if (e != null) throw e;
   }
 
   Map<String, String> get photoHeaders => {
