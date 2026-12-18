@@ -1,8 +1,12 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:image_picker/image_picker.dart';
 
+import '../../data/persona_tags.dart';
+import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/account_service.dart';
@@ -99,7 +103,10 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   late final _name = TextEditingController(text: people.me?.name ?? (appState.displayName == 'John' ? '' : appState.displayName));
   late final _bio = TextEditingController(text: people.me?.bio ?? '');
   late final _city = TextEditingController(text: people.me?.city ?? '');
-  late final _interests = TextEditingController(text: (people.me?.interests ?? const []).join(', '));
+  // 관심사: 태그 키(버튼으로 고름) + 예전에 글로 적은 것(그대로 둠). 합쳐 8개까지.
+  late final List<String> _tags = [...(people.me?.interests ?? const <String>[])];
+  // 배우는 언어: 첫 번째가 주 언어, 5개까지(2026-12-19).
+  late final List<String> _learnMore = [...(people.me?.learningMore ?? (people.me == null ? appState.targetLangs.where((c) => c != appState.targetLang && c != appState.nativeLang).take(4) : const <String>[]))];
   late String _native = people.me?.native ?? appState.nativeLang;
   late String _learning = people.me?.learning ?? appState.targetLang;
   late String _level = people.me?.level.isNotEmpty == true ? people.me!.level : appState.level;
@@ -108,6 +115,10 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   late bool _showMap = people.me?.showMap ?? true;
   int? _year, _month;
   bool _agreed = false, _busy = false;
+  late String _sex = people.me?.sex ?? (people.me == null ? appState.mySex : '');
+  String? _newPhoto; // 프로필을 만들기 전에 고른 대표 사진(만든 직후 올린다)
+  Map<String, List<String>> _cities = const {};
+  final _cityFocus = FocusNode();
   final _picker = ImagePicker();
 
   bool get _isNew => people.me == null;
@@ -123,6 +134,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   @override
   void initState() {
     super.initState();
+    _loadCities();
     people.addListener(_changed);
   }
 
@@ -136,8 +148,16 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     _name.dispose();
     _bio.dispose();
     _city.dispose();
-    _interests.dispose();
+    _cityFocus.dispose();
     super.dispose();
+  }
+
+  /// 도시 이름 목록(나라 코드 → "English|현지 이름", 인구순). 출처 GeoNames(CC BY 4.0), 인구 10만 이상.
+  Future<void> _loadCities() async {
+    try {
+      final m = jsonDecode(await rootBundle.loadString('assets/data/cities.json')) as Map<String, dynamic>;
+      if (mounted) setState(() => _cities = {for (final e in m.entries) e.key: (e.value as List).cast<String>()});
+    } catch (_) {}
   }
 
   Future<void> _save() async {
@@ -156,7 +176,9 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         learning: _learning,
         level: _level,
         bio: _bio.text.trim(),
-        interests: _interests.text.split(RegExp(r'[,，、]')).map((e) => e.trim()).where((e) => e.isNotEmpty).toList(),
+        interests: _tags.take(8).toList(),
+        learningMore: _learnMore.where((c) => c != _learning && c != _native).toList(),
+        sex: _sex,
         fluent: people.me?.fluent ?? const [],
         country: _country,
         city: _city.text.trim(),
@@ -164,7 +186,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         showMap: _showMap,
         agreed: _agreed,
       );
+      if (wasNew && _newPhoto != null) {
+        try {
+          await people.setMainPhoto(_newPhoto!);
+        } on PeopleError catch (e) {
+          if (mounted) toast(context, e.message);
+        } catch (_) {}
+      }
       if (!mounted) return;
+      if (wasNew && people.pendingPhotos > 0) toast(context, _pendingNote);
       toast(context, wasNew
               ? tr('프로필을 만들었어요', 'Profile created', ja: 'プロフィールを作成しました', zh: '已创建个人资料', tw: '已建立個人檔案')
               : tr('저장했어요', 'Saved', ja: '保存しました', zh: '已保存', tw: '已儲存'));
@@ -186,6 +216,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     try {
       final x = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 1024, maxHeight: 1024, imageQuality: 85);
       if (x == null) return;
+      if (_isNew) return setState(() => _newPhoto = x.path);
       setState(() => _busy = true);
       if (ord == 0) {
         await people.setMainPhoto(x.path); // 대표 사진을 바꾸면 사진인증이 풀린다
@@ -244,7 +275,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       body: AbsorbPointer(
         absorbing: _busy,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+          padding: EdgeInsets.fromLTRB(20, 4, 20, 32 + MediaQuery.of(context).viewPadding.bottom),
           children: [
             if (_isNew) ...[
               Text(
@@ -257,6 +288,25 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               const SizedBox(height: 16),
             ],
             if (me != null && !me.minor) ..._photos(me),
+            if (_isNew) ...[
+              _label(tr('프로필 사진(선택)', 'Profile photo (optional)', ja: 'プロフィール写真（任意）', zh: '头像照片（可选）', tw: '大頭照（選填）')),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Tappable(
+                  onTap: () => _addPhoto(0),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: SizedBox(
+                      width: 104,
+                      height: 104,
+                      child: _newPhoto != null
+                          ? Image.file(File(_newPhoto!), fit: BoxFit.cover)
+                          : Container(color: AppColors.surfaceAlt, child: const Icon(Icons.add_a_photo_outlined, color: AppColors.inkSoft)),
+                    ),
+                  ),
+                ),
+              ),
+            ],
             _label(tr('이름(남에게 보이는 이름)', 'Name (shown to others)', ja: '名前（他の人に表示されます）', zh: '名字（对他人显示）', tw: '名字（對他人顯示）')),
             _field(_name, tr('예: 민수', 'e.g. Alex', ja: '例: ゆうき', zh: '例如：小明', tw: '例如：小明'), max: 24),
             if (_isNew) ...[
@@ -312,17 +362,87 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 if (c != null) setState(() => _learning = c);
               })),
             ]),
+            _label(tr('더 배우는 언어(선택, 모두 5개까지)', 'More languages you are learning (optional, up to 5 in all)',
+                ja: 'ほかに学んでいる言語（任意・合計5つまで）', zh: '还在学的语言（可选，合计最多 5 种）', tw: '還在學的語言（選填，合計最多 5 種）')),
+            Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              for (final c in _learnMore)
+                InputChip(
+                  avatar: LangFlag(lang: c, size: 18, ring: false),
+                  label: Text(Language.byCode(c).native),
+                  onDeleted: () => setState(() => _learnMore.remove(c)),
+                ),
+              if (_learnMore.length < 4)
+                ActionChip(
+                  avatar: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(tr('언어 추가', 'Add a language', ja: '言語を追加', zh: '添加语言', tw: '新增語言')),
+                  onPressed: () async {
+                    final c = await pickLanguage(context, title: tr('배우는 언어', 'Language you are learning', ja: '学習中の言語', zh: '学习的语言', tw: '學習的語言'));
+                    if (c != null && c != _learning && c != _native && !_learnMore.contains(c)) setState(() => _learnMore.add(c));
+                  },
+                ),
+            ]),
             _label(tr('배우는 언어 수준', 'Level in the language you are learning', ja: '学習中の言語のレベル', zh: '学习语言的水平', tw: '學習語言的程度')),
             Wrap(spacing: 8, children: [
               for (final lv in const ['A1', 'A2', 'B1', 'B2', 'C1'])
                 PillChip(label: lv, selected: _level == lv, dense: true, accent: AppColors.teal, onTap: () => setState(() => _level = lv)),
+            ]),
+            _label(fs('sex_q')),
+            Wrap(spacing: 8, children: [
+              for (final (k, l) in [('F', fs('female')), ('M', fs('male')), ('', fs('no_say'))])
+                PillChip(label: l, selected: _sex == k, dense: true, accent: AppColors.teal, onTap: () => setState(() => _sex = k)),
             ]),
             _label(tr('나라', 'Country', ja: '国・地域', zh: '国家/地区', tw: '國家/地區')),
             _drop<String>(_country.isEmpty ? null : _country, tr('나라 고르기', 'Choose a country', ja: '国・地域を選ぶ', zh: '选择国家/地区', tw: '選擇國家/地區'), [for (final c in countries) (c.$1, c.$2)],
                 (v) => setState(() => _country = v ?? '')),
             if (!_minor) ...[
               _label(tr('도시(선택)', 'City (optional)', ja: '都市（任意）', zh: '城市（选填）', tw: '城市（選填）')),
-              _field(_city, tr('예: Seoul', 'e.g. Seoul', ja: '例: Seoul', zh: '例如：Seoul', tw: '例如：Seoul'), max: 40),
+              RawAutocomplete<String>(
+                textEditingController: _city,
+                focusNode: _cityFocus,
+                optionsBuilder: (v) {
+                  final q = v.text.trim().toLowerCase();
+                  if (q.isEmpty) return const Iterable<String>.empty();
+                  bool hit(String c) => c.toLowerCase().split('|').any((n) => n.startsWith(q)) || (q.length >= 3 && c.toLowerCase().contains(q));
+                  final out = <String>[...(_cities[_country] ?? const <String>[]).where(hit).take(8)];
+                  if (out.length < 8 && q.length >= 2) {
+                    for (final e in _cities.entries) {
+                      if (e.key == _country) continue;
+                      out.addAll(e.value.where(hit).take(2));
+                      if (out.length >= 8) break;
+                    }
+                  }
+                  return out.take(8);
+                },
+                displayStringForOption: (o) => o.split('|').first,
+                fieldViewBuilder: (ctx, c, f, _) => TextField(
+                  controller: c,
+                  focusNode: f,
+                  maxLength: 40,
+                  decoration: InputDecoration(
+                    hintText: tr('도시 이름을 적으세요 (예: Seoul)', 'Type your city (e.g. Seoul)', ja: '都市名を入力（例: Seoul）', zh: '输入城市名（例如：Seoul）', tw: '輸入城市名（例如：Seoul）'),
+                    counterText: '',
+                    isDense: true,
+                    filled: true,
+                    fillColor: AppColors.surface,
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.line)),
+                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.line)),
+                  ),
+                ),
+                optionsViewBuilder: (ctx, onPick, opts) => Align(
+                  alignment: Alignment.topLeft,
+                  child: Material(
+                    elevation: 4,
+                    borderRadius: BorderRadius.circular(12),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: 240, maxWidth: MediaQuery.of(ctx).size.width - 40),
+                      child: ListView(padding: EdgeInsets.zero, shrinkWrap: true, children: [
+                        for (final o in opts) ListTile(dense: true, title: Text(o.replaceFirst('|', ' · ')), onTap: () => onPick(o)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
             ],
             _label(tr('소개', 'About me', ja: '自己紹介', zh: '自我介绍', tw: '自我介紹')),
             _field(
@@ -331,8 +451,24 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                     ja: 'どんな言語パートナーを探しているか、何を話したいか', zh: '想找什么样的语伴，想聊些什么', tw: '想找什麼樣的語言夥伴，想聊些什麼'),
                 max: 300,
                 lines: 3),
-            _label(tr('관심사(쉼표로 나눠서, 8개까지)', 'Interests (comma-separated, up to 8)', ja: '興味・関心（カンマ区切り、8個まで）', zh: '兴趣（用逗号分隔，最多 8 个）', tw: '興趣（用逗號分隔，最多 8 個）')),
-            _field(_interests, tr('예: 영화, 등산, 요리', 'e.g. movies, hiking, cooking', ja: '例: 映画, 登山, 料理', zh: '例如：电影, 爬山, 做饭', tw: '例如：電影, 爬山, 做菜'), max: 120),
+            _label(tr('관심사(8개까지 고르기)', 'Interests (choose up to 8)', ja: '興味・関心（8個まで選択）', zh: '兴趣（最多选 8 个）', tw: '興趣（最多選 8 個）')),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final k in [...PersonaTags.labels.keys, ..._tags.where((t) => !PersonaTags.labels.containsKey(t))])
+                PillChip(
+                    label: PersonaTags.label(k),
+                    selected: _tags.contains(k),
+                    dense: true,
+                    accent: AppColors.teal,
+                    onTap: () => setState(() {
+                          if (_tags.contains(k)) {
+                            _tags.remove(k);
+                          } else if (_tags.length < 8) {
+                            _tags.add(k);
+                          } else {
+                            toast(context, tr('8개까지 고를 수 있어요', 'You can choose up to 8', ja: '8個まで選べます', zh: '最多可选 8 个', tw: '最多可選 8 個'));
+                          }
+                        })),
+            ]),
             _label(_minor
                 ? tr('아바타', 'Avatar', ja: 'アバター', zh: '头像', tw: '頭像')
                 : tr('아바타(사진이 없을 때)', 'Avatar (used when you have no photo)', ja: 'アバター（写真がないとき）', zh: '头像（没有照片时使用）', tw: '頭像（沒有照片時使用）')),

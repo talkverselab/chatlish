@@ -233,6 +233,7 @@ class AppState extends ChangeNotifier {
     ChatlishApi.segAge = age;
     ChatlishApi.segSex = sex;
     _save();
+    notifyListeners(); // 빠져 있어 고른 칸이 표시되지 않았다(눌러도 안 눌린 것처럼 보임, 2026-12-19)
   }
 
   /// 온보딩 마지막 단계에서 호출 — 다음 실행부터 메인 셸로 직행.

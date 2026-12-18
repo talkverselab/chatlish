@@ -30,7 +30,9 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
-  late int _index = widget.initialIndex;
+  // 탭 번호는 뜻으로 둔다(0 학습 · 1 대화 · 2 언어 친구 · 3 프로필) — 화면 순서는 build 에서 정한다.
+  // null = 아직 고르지 않음 → 맨 앞 탭(언어 친구가 열려 있으면 그것, 2026-12-19 사용자 "언어친구가 홈으로").
+  late int? _tab = widget.initialIndex == 0 ? null : (widget.initialIndex >= 2 ? 3 : widget.initialIndex);
 
   @override
   void initState() {
@@ -81,14 +83,12 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     // 언어 교환(사람)은 서버 스위치가 켜져 있을 때만 탭으로 보인다.
     final withPeople = account.peopleEnabled;
-    final pages = <Widget>[
-      const LearnScreen(),
-      const ChatsScreen(),
-      if (withPeople) const PeopleScreen(),
-      const ProfileScreen(),
-    ];
-    final tabs = [_tabs[0], _tabs[1], if (withPeople) _tabs[2], _tabs[3]];
-    final index = _index.clamp(0, pages.length - 1);
+    final order = [if (withPeople) 2, 0, 1, 3]; // 언어 친구가 열려 있으면 그 탭이 홈
+    const screens = <Widget>[LearnScreen(), ChatsScreen(), PeopleScreen(), ProfileScreen()];
+    final pages = [for (final t in order) screens[t]];
+    final tabs = [for (final t in order) _tabs[t]];
+    final at = order.indexOf(_tab ?? order.first);
+    final index = at < 0 ? 0 : at;
     return TwoPane(master: Scaffold(
       backgroundColor: AppColors.bg,
       // 화면 언어(한국어 ↔ 영어)가 바뀌면 탭 화면을 새로 만든다 — 탭들이 const 라 그대로 두면 글자가 안 바뀐다.
@@ -104,8 +104,9 @@ class _MainShellState extends State<MainShell> {
         tabs: tabs,
         unread: withPeople ? people.unread : 0,
         likes: withPeople ? people.likesMe : 0,
-        likesAt: withPeople ? 2 : -1,
-        onTap: (i) => setState(() => _index = i),
+        likesAt: withPeople ? 0 : -1,
+        unreadAt: order.indexOf(1),
+        onTap: (i) => setState(() => _tab = order[i]),
       ),
     ));
   }
@@ -118,7 +119,8 @@ class _TabDef {
 }
 
 class _BottomNav extends StatelessWidget {
-  const _BottomNav({required this.index, required this.tabs, required this.onTap, this.unread = 0, this.likes = 0, this.likesAt = 2});
+  const _BottomNav({required this.index, required this.tabs, required this.onTap, this.unread = 0, this.likes = 0, this.likesAt = 2, this.unreadAt = 1});
+  final int unreadAt; // 안 읽은 메시지 배지를 붙일 탭(대화)
   final int likesAt; // 받은 인사 배지를 붙일 탭(언어 교환) — 없으면 -1
   final int unread; // 사람 방의 안 읽은 메시지
   final int likes; // 받은 인사
@@ -151,7 +153,7 @@ class _BottomNav extends StatelessWidget {
                   child: _NavItem(
                     def: tabs[i],
                     selected: i == index,
-                    badge: i == 1 ? unread : (i == likesAt ? likes : 0),
+                    badge: i == unreadAt ? unread : (i == likesAt ? likes : 0),
                     onTap: () => onTap(i),
                   ),
                 ),

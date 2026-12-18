@@ -18,9 +18,9 @@ import 'photo_verify_service.dart';
 /// 설계 = docs/HUMAN_MATCHING_DESIGN.md. 사람끼리의 대화는 서버에 저장된다(AI 대화는 폰에만).
 /// 본인확인(휴대전화)은 아직 없어 생년월은 자기 신고다.
 class Person {
-  final String id, name, zone, native, learning, level, bio, country, city, active;
+  final String id, name, zone, native, learning, level, bio, country, city, active, sex;
   final int? age;
-  final List<String> fluent, interests, photos;
+  final List<String> fluent, interests, photos, learningMore;
   final int avatar;
   final bool verified, boosted, greeted, greetedMe;
   final int? km; // 거리 구간(1·3·5·10·30·100, 0 = 그 이상). 가까운 사람에서만.
@@ -37,7 +37,9 @@ class Person {
         country = '${m['country'] ?? ''}',
         city = '${m['city'] ?? ''}',
         active = '${m['active'] ?? ''}',
+        sex = '${m['sex'] ?? ''}',
         age = (m['age'] as num?)?.toInt(),
+        learningMore = ((m['learningMore'] as List?) ?? const []).map((e) => '$e').toList(),
         fluent = ((m['fluent'] as List?) ?? const []).map((e) => '$e').toList(),
         interests = ((m['interests'] as List?) ?? const []).map((e) => '$e').toList(),
         photos = ((m['photos'] as List?) ?? const []).map((e) => '$e').toList(),
@@ -285,6 +287,8 @@ class PeopleService extends ChangeNotifier {
     required String bio,
     required List<String> interests,
     required List<String> fluent,
+    List<String> learningMore = const [],
+    String sex = '',
     required String country,
     required String city,
     required int avatar,
@@ -297,6 +301,8 @@ class PeopleService extends ChangeNotifier {
       if (birthYm != null) 'birthYm': birthYm,
       'native': native,
       'learning': learning,
+      'learningMore': learningMore,
+      'sex': sex,
       'level': level,
       'bio': bio,
       'interests': interests,
@@ -505,8 +511,24 @@ class PeopleService extends ChangeNotifier {
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied && ask) perm = await Geolocator.requestPermission();
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return 'denied';
-      final pos = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)));
+      // 2026-12-19: 안드로이드(대략적 위치 권한만)에서 저전력 위치가 실내에서 끝내 안 와 화면이 "처리 중"에 멈췄다
+      // → 마지막으로 알려진 위치를 먼저 쓰고, 새로 읽기는 12초에서 끊는다.
+      Position? pos;
+      try {
+        pos = await Geolocator.getLastKnownPosition().timeout(const Duration(seconds: 4));
+      } catch (_) {}
+      if (pos == null) {
+        try {
+          pos = await Geolocator.getCurrentPosition(
+                  locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 12)))
+              .timeout(const Duration(seconds: 14));
+        } catch (_) {
+          try {
+            pos = await Geolocator.getLastKnownPosition().timeout(const Duration(seconds: 4));
+          } catch (_) {}
+        }
+      }
+      if (pos == null) return 'error';
       lastFix = (lat: pos.latitude, lng: pos.longitude);
       await _post('loc', {'cell': geohash(pos.latitude, pos.longitude, 6)});
       _apply(await _post('profile/get'));

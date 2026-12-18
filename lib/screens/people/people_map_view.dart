@@ -4,16 +4,22 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
+import '../../data/bot_repository.dart';
 import '../../l10n/tr.dart';
 import '../../services/people_service.dart';
+import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/bot_avatar.dart';
+import '../../widgets/two_pane.dart';
+import '../discover/discover_screen.dart' show botChatRoom;
 import '../paywall/upgrade_sheet.dart';
 import 'person_widgets.dart';
 
 /// 지도에서 위치별 사람 보기(성인 구역). 사람마다 핀을 찍지 않고 칸마다 사람 수를 원으로 보여 준다.
 /// 지도 그림 = 우리 서버의 오픈스트리트맵 타일(회색 톤 고정 스타일). "© OpenStreetMap" 표시는 의무.
 class PeopleMapView extends StatefulWidget {
-  const PeopleMapView({super.key});
+  const PeopleMapView({super.key, this.onNeedsLocation});
+  final VoidCallback? onNeedsLocation;
 
   @override
   State<PeopleMapView> createState() => _PeopleMapViewState();
@@ -24,6 +30,10 @@ class _PeopleMapViewState extends State<PeopleMapView> {
   MapLibreMapController? _c;
   bool _styleReady = false, _proWall = false;
   List<MapCell> _cells = [];
+  late final List<Bot> _bots = [
+    ...BotRepository.all.where((b) => b.isCoach && b.lang == appState.targetLang),
+    ...BotRepository.all.where((b) => !b.isCoach && b.lang == appState.targetLang).take(6),
+  ].take(10).toList();
   Timer? _debounce;
   late final LatLng _home = people.lastFix == null ? const LatLng(37.5665, 126.9780) : LatLng(people.lastFix!.lat, people.lastFix!.lng);
 
@@ -114,6 +124,7 @@ class _PeopleMapViewState extends State<PeopleMapView> {
       });
     } on PeopleError catch (e) {
       if (!mounted) return;
+      if (e.limit == 'location') return widget.onNeedsLocation?.call();
       setState(() {
         _cells = [];
         _proWall = e.limit == 'pro'; // 무료는 내 주변만
@@ -216,15 +227,63 @@ class _PeopleMapViewState extends State<PeopleMapView> {
                 )
               : Text(
                   _cells.isEmpty
-                      ? tr('이 지역에는 아직 표시할 사람이 없어요(한 구역에 3명부터 보여요)', 'No one to show in this area yet (shown from 3 people per zone)',
-                          ja: 'この地域にはまだ表示できる人がいません（1区画に3人から表示）',
-                          zh: '该地区暂时没有可显示的人（每个区域满3人才显示）',
-                          tw: '此地區暫時沒有可顯示的人（每個區域滿3人才顯示）')
+                      ? tr('이 지역에는 아직 표시할 사람이 없어요', 'No one to show in this area yet',
+                          ja: 'この地域にはまだ表示できる人がいません',
+                          zh: '该地区暂时没有可显示的人',
+                          tw: '此地區暫時沒有可顯示的人')
                       : tr('원 = 그 구역의 사람 수 · 정확한 위치는 표시하지 않아요', 'Circle = number of people in that zone · Exact locations are never shown',
                           ja: '円 = その区画の人数 · 正確な位置は表示しません', zh: '圆圈 = 该区域的人数 · 不显示精确位置', tw: '圓圈 = 該區域的人數 · 不顯示精確位置'),
                   style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
         ),
       ),
+      // 사람이 아직 없는 지역: AI 코치·친구를 아래에 띄운다(2026-12-19 사용자 "ai 코치좀 임시로 띄어보자"). 어디서나 AI 표시.
+      if (_cells.isEmpty && !_proWall && _bots.isNotEmpty)
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 28,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              margin: const EdgeInsets.only(left: 12, bottom: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.94), borderRadius: BorderRadius.circular(10)),
+              child: Text(tr('사람이 모일 때까지 AI 코치와 연습해 보세요', 'Practice with an AI coach until more people join',
+                      ja: '人が集まるまでAIコーチと練習しましょう', zh: '在更多人加入之前，先和 AI 教练练习吧', tw: '在更多人加入之前，先和 AI 教練練習吧'),
+                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            ),
+            SizedBox(
+              height: 74,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.only(left: 12, right: 64),
+                itemCount: _bots.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (ctx, i) {
+                  final b = _bots[i];
+                  return GestureDetector(
+                    onTap: () => openScreen(context, (_) => botChatRoom(b)),
+                    child: Container(
+                      width: 210,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 2))]),
+                      child: Row(children: [
+                        BotAvatar(botId: b.id, size: 50),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(b.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+                            Text(b.isCoach ? '${tr('AI 코치', 'AI coach', ja: 'AIコーチ', zh: 'AI教练', tw: 'AI教練')} · ${b.job}' : '${tr('AI 친구', 'AI friend', ja: 'AIフレンド', zh: 'AI朋友', tw: 'AI朋友')} · ${b.city}',
+                                maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5, height: 1.25, color: AppColors.inkSoft)),
+                          ]),
+                        ),
+                      ]),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ]),
+        ),
       Positioned(
         right: 12,
         bottom: 34,

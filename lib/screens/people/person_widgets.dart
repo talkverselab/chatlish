@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../data/persona_tags.dart';
+import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/people_service.dart';
@@ -86,6 +88,7 @@ class LangPair extends StatelessWidget {
       LangFlag(lang: person.learning, size: size, ring: false),
       const SizedBox(width: 4),
       Text('${Language.byCode(person.learning).native}${person.level.isEmpty ? '' : ' ${person.level}'}', style: style),
+      if (person.learningMore.isNotEmpty) Text(' +${person.learningMore.length}', style: style),
     ]);
   }
 }
@@ -127,7 +130,7 @@ class PersonRow extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Flexible(
-                  child: Text(person.age == null ? person.name : '${person.name}, ${person.age}',
+                  child: Text(personTitle(person),
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 ),
@@ -156,14 +159,30 @@ void toast(BuildContext context, String text) {
 }
 
 /// 인사하기 — 한도·매칭 처리까지. 매칭되면 방으로 갈지 묻는다. 반환 = 인사가 접수됐는지.
+/// 이름 · 나이대 · 성별(2026-12-19 사용자 "나이대와 성별은 떠야" — 정확한 나이 대신 나이대).
+String personTitle(Person p) {
+  final band = p.age == null ? '' : () {
+      final d = (p.age! ~/ 10) * 10;
+      return tr('$d대', '${d}s', ja: '$d代', zh: '$d多岁', tw: '$d多歲');
+    }();
+  final sex = p.sex == 'F' ? fs('female') : p.sex == 'M' ? fs('male') : '';
+  return [p.name, if (band.isNotEmpty) band, if (sex.isNotEmpty) sex].join(' · ');
+}
+
+final _helloBusy = <String>{};
+
 Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) async {
   // 시트 안쪽 context 는 기다리는 동안 떨어질 수 있어(대화방이 안 열리던 원인) 내비게이터를 먼저 잡아 둔다.
   final nav = Navigator.of(from);
   final context = nav.context;
+  // 2026-12-19: 단추를 두 번 누르면 인사가 두 번 돌아 시트 대신 아래 화면까지 닫혀 검은 화면에 창만 남았다
+  // → 같은 사람에게 가는 인사는 하나만, 닫는 것은 pop 이 아니라 그 시트 route 만.
+  if (!_helloBusy.add(p.id)) return false;
+  final sheet = popFirst ? ModalRoute.of(from) : null;
   try {
     final matchId = await people.hello(p);
     if (!nav.mounted) return true;
-    if (popFirst) nav.pop('hello'); // 프로필 시트를 먼저 닫는다 — 뒤에 닫으면 방금 연 대화방이 닫힌다
+    if (sheet != null && sheet.isActive) nav.removeRoute(sheet); // 프로필 시트를 먼저 닫는다 — 뒤에 닫으면 방금 연 대화방이 닫힌다
     if (matchId == null) {
       toast(
           context,
@@ -214,6 +233,8 @@ Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) asyn
       toast(context, e.message);
     }
     return false;
+  } finally {
+    _helloBusy.remove(p.id);
   }
 }
 
@@ -362,7 +383,7 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
           Row(children: [
             Expanded(
               child: Text.rich(
-                  TextSpan(text: p.age == null ? p.name : '${p.name}, ${p.age}', children: [
+                  TextSpan(text: personTitle(p), children: [
                     if (p.verified)
                       const WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: EdgeInsets.only(left: 6), child: VerifiedMark(size: 20))),
                   ]),
@@ -400,7 +421,7 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
           ],
           if (p.interests.isNotEmpty) ...[
             const SizedBox(height: 14),
-            Wrap(spacing: 6, runSpacing: 6, children: [for (final i in p.interests) Tag(text: i, color: AppColors.coral)]),
+            Wrap(spacing: 6, runSpacing: 6, children: [for (final i in p.interests) Tag(text: PersonaTags.label(i), color: AppColors.coral)]),
           ],
           const SizedBox(height: 20),
           if (canHello && !p.greeted)
