@@ -462,6 +462,25 @@ void main() {
     await tap(find.byIcon(Icons.person_outline_rounded), last: true);
     await idle(1200);
     await shot('09_profile');
+    // 알림 설정 화면(2026-12-19)
+    if (const bool.fromEnvironment('SHOT_NOTI')) {
+      final noti = find.text(tr('알림', 'Notifications', ja: '通知', zh: '通知', tw: '通知'));
+      for (var i = 0; i < 6 && noti.evaluate().isEmpty; i++) {
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300), warnIfMissed: false);
+        await idle(400);
+      }
+      if (noti.evaluate().isNotEmpty) {
+        await tester.ensureVisible(noti.first);
+        await idle(300);
+        await tap(noti);
+        await idle(900);
+        await shot('n1_notifications');
+        final nb = find.byIcon(Icons.arrow_back);
+        if (!wide) await tester.pageBack();
+        await idle(700);
+        if (nb.evaluate().isNotEmpty) note('noti back left');
+      }
+    }
     final up = find.text(tr('구독하기', 'Upgrade', ja: 'アップグレード', zh: '升级', tw: '升級'));
     // 짧은 화면(접는 폰 바깥 화면)에서는 구독 카드가 아래에 있어 아직 그려지지 않았을 수 있다 — 내려 가며 찾는다.
     for (var i = 0; i < 6 && up.evaluate().isEmpty; i++) {

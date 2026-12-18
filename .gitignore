@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase 설정 파일(공개 저장소에 올리지 않는다 — Doppler CHATLISH_GOOGLE_SERVICES_JSON_B64)
+/android/app/google-services.json

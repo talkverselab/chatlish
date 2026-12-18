@@ -8,6 +8,7 @@ import '../../widgets/two_pane.dart';
 import '../../theme/app_colors.dart';
 import '../people/people_screen.dart';
 import '../../services/people_service.dart';
+import '../../services/push_service.dart';
 import '../learn/learn_screen.dart';
 import '../chat/chats_screen.dart';
 import '../profile/profile_screen.dart';
@@ -44,6 +45,8 @@ class _MainShellState extends State<MainShell> {
       // 이미 쓰던 사람은 업데이트 뒤 처음 열 때 한 번(2026-12-13). 그 뒤 새 가입자는 대화방을 연다.
       if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context);
       if (widget.openPersonaChat && mounted) _openPersonaChat();
+      // 알림 권한은 처음 한 번만 묻는다(화면 찍기 시험에서는 시스템 창이 뜨지 않게 건너뜀).
+      if (!push.asked && const String.fromEnvironment('SHOT_REQ').isEmpty) push.enable();
     });
   }
 

@@ -1,5 +1,6 @@
 import 'widgets/two_pane.dart';
 import 'services/reminder_service.dart';
+import 'services/push_service.dart';
 import 'package:flutter/material.dart';
 import 'l10n/tr.dart';
 import 'package:flutter/services.dart';
@@ -41,6 +42,7 @@ Future<void> main() async {
     photoVerify.init(),
     pron.load(),
     reminder.load(),
+    push.load(),
   ]);
   // 30일 지난 대화 지우기 · 비고 7일 지난 방은 목록에서 빼기(2026-12-11)
   final goneRooms = await chatMemory.purgeOld();
@@ -48,6 +50,7 @@ Future<void> main() async {
   // 계정 만들기·등급 맞추기·지난 구매 확인은 화면을 막지 않고 뒤에서.
   account.refresh().then((_) {
     purchases.init();
+    push.refresh(); // 알림을 허용한 폰이면 푸시 토큰을 다시 올린다
     if (account.peopleEnabled) people.init(); // 언어 친구(사람) 프로필·방 목록 — 서버에서 열려 있을 때만
   });
   presence.start(); // 머문 시간(초)·연 횟수를 서버의 날짜별 합계로

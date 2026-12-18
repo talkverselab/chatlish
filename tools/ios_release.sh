@@ -19,6 +19,10 @@ if [[ " $* " != *" --no-build "* ]]; then
     --dart-define=CHAT_BACKEND=claude --dart-define=CHAT_ENDPOINT=https://talkverse.uk/api
 fi
 [ -d "$ARCHIVE" ] || { echo "아카이브 없음: $ARCHIVE" >&2; exit 1; }
+# 푸시 알림 권한(2026-12-19): --no-codesign 으로 만든 보관본에는 권한(entitlements)이 없어 내보낸 앱에서 aps-environment 가 빠진다.
+# 보관본의 앱에 임시 서명으로 권한을 심어 두면 내보낼 때 Xcode 가 배포용 값(production)으로 바꿔 서명한다.
+codesign -f -s - --entitlements "$(dirname "$0")/ios_archive.entitlements" "$ARCHIVE/Products/Applications/Runner.app" >/dev/null 2>&1 \
+  || { echo "보관본에 권한 심기 실패" >&2; exit 1; }
 
 plist() {  # $1 = export|upload
   cat <<P

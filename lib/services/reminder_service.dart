@@ -49,6 +49,12 @@ class ReminderService extends ChangeNotifier {
     return true;
   }
 
+  /// 알림 권한만 묻는다(푸시 알림이 같이 쓴다).
+  Future<bool> permit() async {
+    await _init();
+    return _permit();
+  }
+
   /// 켜기·시각 바꾸기. title·body 는 지금 화면 언어의 글(언어를 바꾸면 다시 불러 준다). 권한이 없으면 false.
   Future<bool> enable(int min, {required String title, required String body}) async {
     await _init();

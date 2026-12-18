@@ -11,6 +11,8 @@ import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
 import '../search/seg_sheet.dart';
 import '../../services/reminder_service.dart';
+import '../../services/push_service.dart';
+import 'notification_settings_screen.dart';
 import '../tutorial/tutorial_screen.dart';
 import '../../services/account_service.dart';
 
@@ -80,13 +82,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _prefRow(context, fs('about_me'), segSummary(), onTap: () => showSegSheet(context)),
 
             _divider(),
+            // 알림(2026-12-19): 새 메시지·인사·리포트 도착 푸시 + 매일 대화 알림을 한 화면에서.
             AnimatedBuilder(
-              animation: reminder,
+              animation: Listenable.merge([reminder, push]),
               builder: (context, _) => _prefRow(
                 context,
-                tr('매일 대화 알림', 'Daily chat reminder', ja: '毎日の会話リマインダー', zh: '每日聊天提醒', tw: '每日聊天提醒', x: {'ar': 'تذكير يومي بالمحادثة', 'de': 'Tägliche Chat-Erinnerung', 'el': 'Καθημερινή υπενθύμιση συνομιλίας', 'es': 'Recordatorio diario de chat', 'fa': 'یادآور روزانهٔ گفتگو', 'fil': 'Araw-araw na paalala sa chat', 'fr': 'Rappel quotidien de discussion', 'hi': 'रोज़ाना चैट रिमाइंडर', 'hu': 'Napi csevegési emlékeztető', 'id': 'Pengingat obrolan harian', 'it': 'Promemoria chat giornaliero', 'pl': 'Codzienne przypomnienie o czacie', 'pt': 'Lembrete diário de conversa', 'ru': 'Ежедневное напоминание о чате', 'th': 'เตือนแชททุกวัน', 'tr': 'Günlük sohbet hatırlatıcısı', 'vi': 'Nhắc trò chuyện hằng ngày', 'kk': 'Күнделікті чат туралы еске салу', 'km': 'ការរំលឹកជជែកប្រចាំថ្ងៃ', 'lo': 'ແຈ້ງເຕືອນແຊັດປະຈຳວັນ', 'mn': 'Өдөр бүрийн чатын сануулга', 'ms': 'Peringatan sembang harian', 'my': 'နေ့စဉ် ချတ်သတိပေးချက်', 'nl': 'Dagelijkse chatherinnering', 'uz': 'Kundalik suhbat eslatmasi'}),
-                reminder.on ? reminder.label : tr('꺼짐', 'Off', ja: 'オフ', zh: '关闭', tw: '關閉', x: {'ar': 'متوقف', 'de': 'Aus', 'el': 'Ανενεργό', 'es': 'Desactivado', 'fa': 'خاموش', 'fil': 'Naka-off', 'fr': 'Désactivé', 'hi': 'बंद', 'hu': 'Ki', 'id': 'Mati', 'it': 'Disattivato', 'pl': 'Wyłączone', 'pt': 'Desativado', 'ru': 'Выкл.', 'th': 'ปิด', 'tr': 'Kapalı', 'vi': 'Tắt', 'kk': 'Өшірулі', 'km': 'បិទ', 'lo': 'ປິດ', 'mn': 'Унтраалттай', 'ms': 'Padam', 'my': 'ပိတ်', 'nl': 'Uit', 'uz': 'Oʻchiq'}),
-                onTap: () => _pickReminder(context),
+                NotificationSettingsScreen.title(),
+                NotificationSettingsScreen.summary(),
+                onTap: () => openScreen(context, (_) => const NotificationSettingsScreen()),
               ),
             ),
             _divider(),
