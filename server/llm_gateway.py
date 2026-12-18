@@ -181,10 +181,15 @@ def haiku_chat(system, messages, max_tokens=120, timeout=20, kind="chat"):
     if msgs and msgs[0]["role"] != "user":   # 봇 첫인사로 시작하는 방 — 첫 메시지는 user 여야 한다
         msgs.insert(0, {"role": "user", "content": "(The chat begins.)"})
     def once(sys_text):
-        d = anthropic_call({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max_tokens, "output_config": {"effort": "low"},
+        # max_tokens 에는 생각(thinking) 토큰이 같이 들어간다 — 120 으로 두면 어려운 입력(다른 언어로 쓴 글)에서 생각만 하다 끊겨 빈 답이 됐다(2026-12-18). 답 길이는 지시문이 정한다.
+        d = anthropic_call({"model": os.environ.get("HAIKU_MODEL", "claude-haiku-5-5"), "max_tokens": max(max_tokens, 1000), "output_config": {"effort": "low"},
                             "system": sys_text, "messages": msgs}, timeout, kind)
-        return " ".join("".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").split())
-    out = once(system + ONLY_MESSAGE_RULE)
+        text = " ".join("".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text").split())
+        if not text:
+            print("%s haiku_chat: empty (stop=%s, blocks=%s, out=%s)" % (time.strftime("%Y-%m-%d %H:%M:%S"), d.get("stop_reason"),
+                  [b.get("type") for b in d.get("content") or []], (d.get("usage") or {}).get("output_tokens")), file=sys.stderr, flush=True)
+        return text
+    out = once(system + ONLY_MESSAGE_RULE) or once(system + ONLY_MESSAGE_RULE)   # 빈 답이면 한 번 더
     if looks_like_notes(out):   # 2026-12-18: 답을 구상하는 메모("...reply: ... Count: ...")가 그대로 나온 것을 화면에서 봄 → 한 번 더, 그래도면 따옴표 안 마지막 문장
         print("haiku_chat: notes leaked, retry", file=sys.stderr, flush=True)
         out2 = once(system + ONLY_MESSAGE_RULE + "\nYour last attempt printed planning notes. Print the message text only, nothing else.")
