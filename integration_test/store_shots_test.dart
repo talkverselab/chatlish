@@ -103,8 +103,7 @@ void main() {
     await tap(find.text(tr('일상대화하기', 'Everyday conversation', ja: '日常会話', zh: '日常对话', tw: '日常對話')));
     await tap(find.text(tr('회화실력늘리기', 'Improve my speaking', ja: '会話力を伸ばす', zh: '提高口语', tw: '提升口說')));
     await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續')));
-    await tap(find.text(tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'))); // 수준
-    await shot('x3_onboarding_partner');
+    await shot('x3_onboarding_level');
     await tap(find.text(tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')), last: true);
     await idle(2000);
     // 처음 사용 방법(튜토리얼): 첫 장(추천 문장)을 찍고 건너뛴다.
@@ -134,7 +133,7 @@ void main() {
     await leaveRoom();
 
     // 2 학습 탭
-    await tap(find.byIcon(Icons.school_outlined));
+    if (find.byIcon(Icons.school_outlined).evaluate().isNotEmpty) await tap(find.byIcon(Icons.school_outlined));
     await idle(2500); // 얼굴 사진 받기
     await shot('02_learn');
 

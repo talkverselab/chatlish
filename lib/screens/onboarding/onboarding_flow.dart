@@ -24,7 +24,8 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   final _controller = PageController();
   int _step = 0;
-  static const _steps = 5; // MBTI 단계는 뺐다(2026-12-13) — 프로필 > 학습 설정 > 내 MBTI 에서 정한다
+  // AI 친구 고르기 단계도 뺐다(2026-12-19 사용자 "ai 친구 첨부터 만드는거 없애고") — 끝나면 홈(언어 친구 또는 학습 탭)으로.
+  static const _steps = 4; // MBTI 단계는 뺐다(2026-12-13) — 프로필 > 학습 설정 > 내 MBTI 에서 정한다
 
   void _next() {
     if (_step == _steps - 1) {
@@ -33,7 +34,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 480),
-          pageBuilder: (_, __, ___) => const MainShell(initialIndex: 1, openPersonaChat: true),
+          pageBuilder: (_, __, ___) => const MainShell(),
           transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
         ),
       );
@@ -83,7 +84,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                     _LanguageStep(isNative: false),
                     _GoalsStep(),
                     _LevelStep(),
-                    _PersonaStep(),
                   ],
                 ),
               ),

@@ -293,6 +293,26 @@ class _PeopleScreenState extends State<PeopleScreen> {
             ),
           ),
         const SizedBox(height: 10),
+        // 프로필 없이도 지도는 본다(2026-12-19 사용자 "프로필안만들어도 지도는 보이게").
+        GhostButton(
+          label: tr('지도 먼저 보기', 'Look at the map first', ja: '先に地図を見る', zh: '先看看地图', tw: '先看看地圖'),
+          height: 48,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => Scaffold(
+                backgroundColor: AppColors.bg,
+                appBar: AppBar(
+                  backgroundColor: AppColors.bg,
+                  surfaceTintColor: Colors.transparent,
+                  title: Text(tr('지도', 'Map', ja: '地図', zh: '地图', tw: '地圖'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                ),
+                body: const PeopleMapView(),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
         Center(
           child: TextButton(
             onPressed: () => Navigator.push(

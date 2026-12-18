@@ -22,9 +22,10 @@ class WelcomeScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // City-at-dusk hero.
+          // 저녁 하늘 아래 서로 기울어 이야기하는 꽃들(2026-12-19 사용자 "원래톤에서 꽃들이 이야기하는것처럼" — Grok 생성 그림).
+          // 꽃이 글에 가리지 않게 위쪽에 맞춘다.
           // 앱에 넣어 둔 그림(전에는 외부 주소에서 받았다 — 2026-12-08 번들로).
-          Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.cover),
+          Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.cover, alignment: const Alignment(0, -0.6)),
           // Legibility gradient.
           Container(
             decoration: const BoxDecoration(
@@ -54,13 +55,13 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   const BrandMark(size: 30, onDark: true),
                   const Spacer(),
-                  const Eyebrow('TALK · LEARN · REVIEW'),
+                  const Eyebrow('MEET · TALK · LEARN'),
                   const SizedBox(height: 14),
                   Text(
-                    tr('그냥 대화하세요.\n말하면서 늡니다.', 'Just talk.\nLearn as you go.',
-                        ja: 'とにかく話そう。\n話すほど上達します。',
-                        zh: '尽管聊吧。\n边说边进步。',
-                        tw: '盡管聊吧。\n邊說邊進步。'),
+                    tr('외국인 친구와 대화하세요.\n막히면 AI가 도와줘요.', 'Talk with real people.\nAI helps when you get stuck.',
+                        ja: '世界の友達と話そう。\n詰まったらAIが助けます。',
+                        zh: '和外国朋友聊天。\n卡住时 AI 来帮你。',
+                        tw: '和外國朋友聊天。\n卡住時 AI 來幫你。'),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 30,
@@ -71,11 +72,11 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    tr('배우는 언어로만 말하는 AI 친구와 대화하며 배우는 외국어 회화 앱.',
-                        'Chat with AI friends who only speak the language you\'re learning.',
-                        ja: '学習中の言語だけで話すAIフレンドと会話して学ぶ、外国語会話アプリ。',
-                        zh: '和只说你所学语言的 AI 朋友聊天，边聊边学的外语口语应用。',
-                        tw: '和只說你所學語言的 AI 朋友聊天，邊聊邊學的外語會話 App。'),
+                    tr('언어 교환 친구, AI 친구, 코치와 함께 배우는 외국어 회화 앱.',
+                        'Language exchange partners, AI friends and coaches in one conversation app.',
+                        ja: '言語交換の友達、AIフレンド、コーチと学ぶ外国語会話アプリ。',
+                        zh: '语言交换伙伴、AI 朋友和教练，一起练外语口语。',
+                        tw: '語言交換夥伴、AI 朋友和教練，一起練外語會話。'),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 14.5,
