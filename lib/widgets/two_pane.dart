@@ -160,15 +160,12 @@ class HeroSplit extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.cover),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x33000000), Color(0x66101018), Color(0xF20E0F14)],
-                    stops: [0.0, 0.45, 0.9],
-                  ),
+              const ColoredBox(color: Color(0xFFFEFBF4)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Align(
+                  alignment: const Alignment(0, -0.25),
+                  child: Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.fitWidth),
                 ),
               ),
               Padding(
@@ -181,7 +178,7 @@ class HeroSplit extends StatelessWidget {
                       tr('그냥 대화하세요.\n말하면서 늡니다.', 'Just talk.\nLearn as you go.',
                           ja: 'とにかく話そう。\n話すほど上達します。', zh: '尽管聊吧。\n边说边进步。', tw: '盡管聊吧。\n邊說邊進步。'),
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 34, height: 1.18, fontWeight: FontWeight.w800, letterSpacing: -0.8),
+                          color: AppColors.ink, fontSize: 34, height: 1.18, fontWeight: FontWeight.w800, letterSpacing: -0.8),
                     ),
                   ],
                 ),

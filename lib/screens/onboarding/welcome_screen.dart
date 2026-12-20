@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/tr.dart';
 import '../../state/app_state.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/ui_kit.dart';
 import 'onboarding_flow.dart';
 
@@ -16,28 +17,22 @@ class WelcomeScreen extends StatelessWidget {
     return ListenableBuilder(listenable: appState, builder: (context, _) => _body(context));
   }
 
+  static const _paper = Color(0xFFFEFBF4);
+
   Widget _body(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF14161B),
+      backgroundColor: _paper,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // 저녁 하늘 아래 서로 기울어 이야기하는 꽃들(2026-12-19 사용자 "원래톤에서 꽃들이 이야기하는것처럼" — Grok 생성 그림).
-          // 꽃이 글에 가리지 않게 위쪽에 맞춘다.
-          // 앱에 넣어 둔 그림(전에는 외부 주소에서 받았다 — 2026-12-08 번들로).
-          Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.cover, alignment: const Alignment(0, -0.6)),
-          // Legibility gradient.
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x33000000),
-                  Color(0x66101018),
-                  Color(0xF20E0F14),
-                ],
-                stops: [0.0, 0.45, 0.9],
+          // 인사말로 만든 세계 지도(2026-12-20 사용자 "사람이 없는 방향인데 밝게... 여러나라 언어가 보이게" · "hinge의 톤" —
+          // 종이색 바탕·먹색 세리프·틸과 코랄은 포인트만. Grok 생성 그림, 바탕색은 그림과 같은 _paper).
+          SafeArea(
+            child: Align(
+              alignment: const Alignment(0, -0.42),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 620),
+                child: Image.asset('assets/images/welcome_hero.jpg', fit: BoxFit.fitWidth),
               ),
             ),
           ),
@@ -53,7 +48,7 @@ class WelcomeScreen extends StatelessWidget {
                 child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const BrandMark(size: 30, onDark: true),
+                  const BrandMark(size: 30),
                   const Spacer(),
                   const Eyebrow('MEET · TALK · LEARN'),
                   const SizedBox(height: 14),
@@ -63,7 +58,7 @@ class WelcomeScreen extends StatelessWidget {
                         zh: '和外国朋友聊天。\n卡住时 AI 来帮你。',
                         tw: '和外國朋友聊天。\n卡住時 AI 來幫你。'),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.ink,
                       fontSize: 30,
                       height: 1.18,
                       fontWeight: FontWeight.w800,
@@ -78,7 +73,7 @@ class WelcomeScreen extends StatelessWidget {
                         zh: '语言交换伙伴、AI 朋友和教练，一起练外语口语。',
                         tw: '語言交換夥伴、AI 朋友和教練，一起練外語會話。'),
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.78),
+                      color: AppColors.inkSoft,
                       fontSize: 14.5,
                       height: 1.5,
                       fontWeight: FontWeight.w500,
@@ -105,7 +100,7 @@ class WelcomeScreen extends StatelessWidget {
                             tw: '開始即表示你同意服務條款和隱私權政策，\n並確認已年滿 14 歲。查看條款 ›'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.62), fontSize: 11.5, height: 1.5, fontWeight: FontWeight.w500),
+                            color: AppColors.inkFaint, fontSize: 11.5, height: 1.5, fontWeight: FontWeight.w500),
                       ),
                     ),
                   ),
