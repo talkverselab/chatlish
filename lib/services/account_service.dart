@@ -15,7 +15,7 @@ import 'chatlish_api.dart';
 /// 구독과 사용 한도는 이 계정에 붙는다. 새 폰에서는 '구매 복원'이 같은 스토어 영수증을 새 계정으로 옮긴다.
 /// 휴대전화 본인확인이 붙으면(2단계) 이 계정에 사람을 묶는다 — docs/HUMAN_MATCHING_DESIGN.md.
 /// 앱 빌드 번호 — pubspec.yaml 의 + 뒤 숫자와 같게 올린다(빌드 도구가 FLUTTER_BUILD_NUMBER 를 주면 그 값).
-const int appBuild = int.fromEnvironment('FLUTTER_BUILD_NUMBER', defaultValue: 78);
+const int appBuild = int.fromEnvironment('FLUTTER_BUILD_NUMBER', defaultValue: 79);
 
 class AccountService extends ChangeNotifier {
   static const _idKey = 'account_id_v1';
