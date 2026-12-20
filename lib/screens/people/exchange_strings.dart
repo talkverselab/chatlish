@@ -3,7 +3,7 @@ import '../../l10n/tr.dart';
 /// 언어 교환 화면 개편(2026-12-20, 빌드 80) 문구 — 5개 언어, 나머지는 영어.
 class EX {
   static String get tabPartners => tr('친구', 'Partners', ja: '友達', zh: '语伴', tw: '語伴');
-  static String get tabLearn => tr('학습', 'Learn', ja: '学習', zh: '学习', tw: '學習');
+  static String get tabLearn => tr('AI 연습', 'AI practice', ja: 'AI練習', zh: 'AI 练习', tw: 'AI 練習');
   static String get tabChats => tr('채팅', 'Chats', ja: 'チャット', zh: '聊天', tw: '聊天');
   static String get tabMe => tr('나', 'Me', ja: 'マイ', zh: '我', tw: '我');
 

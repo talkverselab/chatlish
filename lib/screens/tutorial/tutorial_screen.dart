@@ -4,6 +4,7 @@ import 'shot_focus.dart';
 
 import '../../l10n/tr.dart';
 import '../../theme/app_colors.dart';
+import '../../services/account_service.dart';
 
 /// 처음 사용 방법(2026-12-11 사용자 "처음 사용방법 튜터리얼을 하나 넣자" · "AI 사다리가 제일 중요").
 /// 온보딩 직후, 그리고 이미 쓰던 사람은 앱을 열 때 한 번 보이고(`tutorial_seen_v2`), 프로필 > 사용 방법에서 다시 볼 수 있다.
@@ -40,7 +41,8 @@ String tutorialRowLabel() => _t(const {'ko': '사용 방법', 'en': 'How to use'
 const _core = {'ko': '챗리쉬의 핵심', 'en': 'The heart of Chatlish', 'ja': 'Chatlish の核心', 'zh': 'Chatlish 的核心', 'tw': 'Chatlish 的核心', 'ar': 'قلب Chatlish', 'de': 'Das Herz von Chatlish', 'el': 'Η καρδιά του Chatlish', 'es': 'El corazón de Chatlish', 'fa': 'قلب Chatlish', 'fil': 'Ang puso ng Chatlish', 'fr': 'Le cœur de Chatlish', 'hi': 'Chatlish की जान', 'hu': 'A Chatlish lelke', 'id': 'Inti Chatlish', 'it': 'Il cuore di Chatlish', 'pl': 'Serce Chatlish', 'pt': 'O coração do Chatlish', 'ru': 'Главное в Chatlish', 'th': 'หัวใจของ Chatlish', 'tr': 'Chatlish’in kalbi', 'vi': 'Trái tim của Chatlish', 'kk': 'Chatlish-тің өзегі', 'km': 'បេះដូងរបស់ Chatlish', 'lo': 'ຫົວໃຈຂອງ Chatlish', 'mn': 'Chatlish-ийн гол цөм', 'ms': 'Nadi Chatlish', 'my': 'Chatlish ရဲ့ အနှစ်သာရ', 'nl': 'Het hart van Chatlish', 'uz': 'Chatlish yuragi'};
 
 class _Page {
-  const _Page(this.icon, this.title, this.body, {this.ladder = false, this.shot, this.fx = 0.5, this.fy = 0.5});
+  const _Page(this.icon, this.title, this.body, {this.ladder = false, this.core = false, this.shot, this.fx = 0.5, this.fy = 0.5});
+  final bool core; // "챗리쉬의 핵심" 배지
   /// 그 기능 단추를 돋보기로 보여 줄 화면 그림(assets/tutorial/<ko|en>/<shot>.jpg)과 단추 자리(0~1).
   final String? shot;
   final double fx, fy;
@@ -141,6 +143,36 @@ const _pages = [
   _Page(Icons.language_rounded, {'ko': '여러 언어를 함께', 'en': 'Learn more than one language', 'ja': '複数の言語をいっしょに', 'zh': '同时学习多种语言', 'tw': '同時學習多種語言', 'ar': 'تعلّم أكثر من لغة', 'de': 'Mehrere Sprachen lernen', 'el': 'Μάθε περισσότερες γλώσσες', 'es': 'Aprende varios idiomas', 'fa': 'یادگیری چند زبان', 'fil': 'Mag-aral ng higit sa isang wika', 'fr': 'Apprends plusieurs langues', 'hi': 'एक से ज़्यादा भाषाएँ सीखें', 'hu': 'Tanulj több nyelvet', 'id': 'Belajar lebih dari satu bahasa', 'it': 'Impara più lingue', 'pl': 'Ucz się kilku języków', 'pt': 'Aprenda mais de um idioma', 'ru': 'Учите несколько языков', 'th': 'เรียนหลายภาษาพร้อมกัน', 'tr': 'Birden fazla dil öğren', 'vi': 'Học nhiều ngôn ngữ cùng lúc', 'kk': 'Бірнеше тіл үйреніңіз', 'km': 'រៀនភាសាច្រើនជាងមួយ', 'lo': 'ຮຽນຫຼາຍພາສາພ້ອມກັນ', 'mn': 'Хэд хэдэн хэл сураарай', 'ms': 'Belajar lebih daripada satu bahasa', 'my': 'ဘာသာစကား တစ်ခုထက်ပို သင်ယူပါ', 'nl': 'Leer meer dan één taal', 'uz': 'Bir nechta til oʻrganing'}, {'ko': '학습 탭 오른쪽 위의 언어 단추에서 배우는 언어를 더하거나 바꿀 수 있어요. 언어마다 수준이 따로 저장돼요.', 'en': 'Use the language button at the top right of the Learn tab to add or switch the language you’re learning. Your level is kept separately for each one.', 'ja': '学習タブ右上の言語ボタンから、学ぶ言語を追加したり切り替えたりできます。レベルは言語ごとに別々に保存されます。', 'zh': '点击学习页右上角的语言按钮，可以添加或切换正在学习的语言。每种语言的水平会分别保存。', 'tw': '點學習分頁右上角的語言按鈕，就能新增或切換正在學的語言。每種語言的程度會分別儲存。', 'ar': 'استخدم زر اللغة أعلى يمين تبويب التعلّم لإضافة اللغة التي تتعلمها أو تغييرها. يُحفظ مستواك لكل لغة على حدة.', 'de': 'Mit der Sprachtaste oben rechts im Lernen-Tab fügst du eine Lernsprache hinzu oder wechselst sie. Dein Niveau wird für jede Sprache separat gespeichert.', 'el': 'Με το κουμπί γλώσσας πάνω δεξιά στην καρτέλα Μάθηση, πρόσθεσε ή άλλαξε τη γλώσσα που μαθαίνεις. Το επίπεδό σου αποθηκεύεται ξεχωριστά για κάθε γλώσσα.', 'es': 'Usa el botón de idioma arriba a la derecha de la pestaña Aprender para añadir o cambiar el idioma que estudias. Tu nivel se guarda por separado para cada uno.', 'fa': 'با دکمهٔ زبان در بالا سمت راست زبانهٔ یادگیری، زبانی را که یاد می‌گیری اضافه یا عوض کن. سطحت برای هر زبان جداگانه ذخیره می‌شود.', 'fil': 'Gamitin ang language button sa kanang itaas ng Learn tab para magdagdag o magpalit ng wikang pinag-aaralan. Hiwalay na nase-save ang level mo sa bawat wika.', 'fr': 'Avec le bouton de langue en haut à droite de l’onglet Apprendre, ajoute ou change la langue que tu apprends. Ton niveau est enregistré séparément pour chacune.', 'hi': 'सीखें टैब के ऊपर दाईं ओर भाषा बटन से सीखी जा रही भाषा जोड़ें या बदलें। हर भाषा के लिए आपका स्तर अलग से सहेजा जाता है।', 'hu': 'A Tanulás fül jobb felső sarkában lévő nyelvgombbal hozzáadhatod vagy válthatod a tanult nyelvet. A szinted minden nyelvnél külön mentődik.', 'id': 'Gunakan tombol bahasa di kanan atas tab Belajar untuk menambah atau mengganti bahasa yang kamu pelajari. Levelmu disimpan terpisah untuk tiap bahasa.', 'it': 'Usa il pulsante della lingua in alto a destra nella scheda Impara per aggiungere o cambiare la lingua che studi. Il tuo livello viene salvato separatamente per ciascuna.', 'pl': 'Przyciskiem języka w prawym górnym rogu zakładki Nauka dodasz lub zmienisz język, którego się uczysz. Twój poziom jest zapisywany osobno dla każdego języka.', 'pt': 'Use o botão de idioma no canto superior direito da aba Aprender para adicionar ou trocar o idioma que você estuda. Seu nível fica salvo separadamente para cada um.', 'ru': 'Кнопкой языка в правом верхнем углу вкладки «Учёба» можно добавить или сменить изучаемый язык. Уровень сохраняется отдельно для каждого языка.', 'th': 'ใช้ปุ่มภาษาที่มุมขวาบนของแท็บเรียนเพื่อเพิ่มหรือเปลี่ยนภาษาที่เรียน ระดับของคุณจะบันทึกแยกกันในแต่ละภาษา', 'tr': 'Öğrendiğin dili eklemek ya da değiştirmek için Öğren sekmesinin sağ üstündeki dil düğmesini kullan. Seviyen her dil için ayrı kaydedilir.', 'vi': 'Dùng nút ngôn ngữ ở góc trên bên phải thẻ Học để thêm hoặc đổi ngôn ngữ đang học. Trình độ của bạn được lưu riêng cho từng ngôn ngữ.', 'kk': '«Оқу» қойындысының оң жақ жоғарғы бұрышындағы тіл түймесі арқылы үйреніп жатқан тіліңізді қосыңыз немесе ауыстырыңыз. Деңгейіңіз әр тіл үшін бөлек сақталады.', 'km': 'ប្រើប៊ូតុងភាសានៅជ្រុងខាងស្ដាំខាងលើនៃផ្ទាំង "រៀន" ដើម្បីបន្ថែម ឬប្ដូរភាសាដែលអ្នកកំពុងរៀន។ កម្រិតរបស់អ្នកត្រូវបានរក្សាទុកដាច់ដោយឡែកសម្រាប់ភាសានីមួយៗ។', 'lo': 'ໃຊ້ປຸ່ມພາສາຢູ່ມຸມຂວາເທິງຂອງແຖບຮຽນ ເພື່ອເພີ່ມ ຫຼື ປ່ຽນພາສາທີ່ທ່ານກຳລັງຮຽນ ລະດັບຂອງທ່ານຈະຖືກເກັບແຍກໄວ້ສຳລັບແຕ່ລະພາສາ', 'mn': '«Сурах» табын баруун дээд буланд байгаа хэлний товчоор сурч буй хэлээ нэмэх эсвэл солиорой. Түвшин тань хэл бүрт тусдаа хадгалагдана.', 'ms': 'Gunakan butang bahasa di penjuru kanan atas tab Belajar untuk menambah atau menukar bahasa yang anda pelajari. Tahap anda disimpan berasingan bagi setiap bahasa.', 'my': '“သင်ယူရန်” တက်ဘ်ရဲ့ ညာဘက်အပေါ်ထောင့်က ဘာသာစကား ခလုတ်နဲ့ သင်ယူနေတဲ့ ဘာသာစကားကို ထည့်ပါ ဒါမှမဟုတ် ပြောင်းပါ။ ဘာသာစကား တစ်ခုချင်းစီအတွက် သင့်အဆင့်ကို သီးခြား သိမ်းထားပါတယ်။', 'nl': 'Gebruik de taalknop rechtsboven op het tabblad Leren om een taal die je leert toe te voegen of te wisselen. Je niveau wordt per taal apart bijgehouden.', 'uz': 'Oʻrganayotgan tilingizni qoʻshish yoki almashtirish uchun Oʻrganish boʻlimining yuqori oʻng burchagidagi til tugmasidan foydalaning. Darajangiz har bir til uchun alohida saqlanadi.'}, shot: 'learn', fx: 0.78, fy: 0.095),
 ];
 
+// 언어 교환 두 장 — 5개 언어, 나머지는 영어.
+const _exchangePages = <_Page>[
+  _Page(Icons.people_alt_rounded, {
+    'ko': '외국인 친구와 언어 교환',
+    'en': 'Language exchange with real people',
+    'ja': '世界の友達と言語交換',
+    'zh': '和外国朋友语言交换',
+    'tw': '和外國朋友語言交換',
+  }, {
+    'ko': '내가 배우는 언어를 쓰는 사람, 내 언어를 배우는 사람을 찾아 인사하세요. 서로 인사하면 대화방이 열려요.',
+    'en': 'Find people who speak the language you learn and are learning yours. Say hello — when they say hello back, a chat opens.',
+    'ja': 'あなたが学ぶ言語を話し、あなたの言語を学んでいる人を見つけてあいさつしましょう。お互いにあいさつするとチャットが開きます。',
+    'zh': '找到会说你在学的语言、又在学你的语言的人，打个招呼。双方都打招呼后就能开始聊天。',
+    'tw': '找到會說你在學的語言、又在學你的語言的人，打個招呼。雙方都打招呼後就能開始聊天。',
+  }, core: true, shot: 'exchange', fx: 0.86, fy: 0.36),
+  _Page(Icons.edit_note_rounded, {
+    'ko': '서로 고쳐 주고, 막히면 ✦ AI',
+    'en': 'Correct each other. Stuck? Tap ✦ AI',
+    'ja': 'お互いに添削。詰まったら ✦ AI',
+    'zh': '互相纠正，卡住就点 ✦ AI',
+    'tw': '互相糾正，卡住就點 ✦ AI',
+  }, {
+    'ko': '상대의 문장을 더 자연스럽게 고쳐 보내 주세요. 할 말이 막히면 ✦ AI 추천이 다음 문장을 써 주고, 말풍선을 누르면 번역돼요.',
+    'en': 'Rewrite your partner’s sentence more naturally and send it back. When you are stuck, ✦ AI suggests your next line, and tapping a bubble translates it.',
+    'ja': '相手の文をより自然に直して送りましょう。言葉に詰まったら ✦ AI が次の文を提案し、吹き出しをタップすると翻訳されます。',
+    'zh': '把对方的句子改得更自然再发回去。不知道说什么时，✦ AI 会推荐下一句；点击气泡即可翻译。',
+    'tw': '把對方的句子改得更自然再傳回去。不知道說什麼時，✦ AI 會推薦下一句；點擊對話框即可翻譯。',
+  }, shot: 'fix', fx: 0.30, fy: 0.543),
+];
+
 class _TutorialScreenState extends State<TutorialScreen> {
   final _pc = PageController();
   int _i = 0;
@@ -155,7 +187,9 @@ class _TutorialScreenState extends State<TutorialScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = widget.firstOnly ? _pages.sublist(0, 1) : _pages;
+    // 언어 교환이 열려 있으면 언어 교환 두 장이 맨 앞(2026-12-20 사용자 "모든 문구 기획안을 일단 언어교류앱으로 바꾼다").
+    final all = [if (account.peopleEnabled) ..._exchangePages, ..._pages];
+    final pages = widget.firstOnly ? all.sublist(0, 1) : all;
     final last = _i == pages.length - 1;
     return Directionality(
       textDirection: uiRtl ? TextDirection.rtl : TextDirection.ltr,
@@ -246,7 +280,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
             ),
             const SizedBox(height: 26),
           ],
-          if (p.ladder) ...[
+          if (p.core || (p.ladder && !account.peopleEnabled)) ...[
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: BoxDecoration(color: AppColors.coral.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),

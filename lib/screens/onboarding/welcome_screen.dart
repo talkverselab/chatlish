@@ -50,13 +50,13 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   const BrandMark(size: 30),
                   const Spacer(),
-                  const Eyebrow('MEET · TALK · LEARN'),
+                  const Eyebrow('LANGUAGE EXCHANGE'),
                   const SizedBox(height: 14),
                   Text(
-                    tr('외국인 친구와 대화하세요.\n막히면 AI가 도와줘요.', 'Talk with real people.\nAI helps when you get stuck.',
-                        ja: '世界の友達と話そう。\n詰まったらAIが助けます。',
-                        zh: '和外国朋友聊天。\n卡住时 AI 来帮你。',
-                        tw: '和外國朋友聊天。\n卡住時 AI 來幫你。'),
+                    tr('외국인 친구와\n언어를 교환하세요.', 'Language exchange\nwith real people.',
+                        ja: '世界の友達と\n言語交換しよう。',
+                        zh: '和外国朋友\n交换语言。',
+                        tw: '和外國朋友\n交換語言。'),
                     style: const TextStyle(
                       color: AppColors.ink,
                       fontSize: 30,
@@ -67,11 +67,11 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    tr('언어 교환 친구, AI 친구, 코치와 함께 배우는 외국어 회화 앱.',
-                        'Language exchange partners, AI friends and coaches in one conversation app.',
-                        ja: '言語交換の友達、AIフレンド、コーチと学ぶ外国語会話アプリ。',
-                        zh: '语言交换伙伴、AI 朋友和教练，一起练外语口语。',
-                        tw: '語言交換夥伴、AI 朋友和教練，一起練外語會話。'),
+                    tr('내 언어를 가르쳐 주고, 배우는 언어로 대화해요. 서로 문장을 고쳐 주고, 막히면 AI가 도와줘요.',
+                        'Teach your language, practice theirs. Correct each other, and let AI help when you get stuck.',
+                        ja: '自分の言語を教え、学びたい言語で話そう。お互いに文を直し合い、詰まったらAIが助けます。',
+                        zh: '教对方你的语言，用你在学的语言聊天。互相纠正句子，卡住时 AI 来帮忙。',
+                        tw: '教對方你的語言，用你在學的語言聊天。互相糾正句子，卡住時 AI 來幫忙。'),
                     style: TextStyle(
                       color: AppColors.inkSoft,
                       fontSize: 14.5,

@@ -175,8 +175,8 @@ class HeroSplit extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      tr('그냥 대화하세요.\n말하면서 늡니다.', 'Just talk.\nLearn as you go.',
-                          ja: 'とにかく話そう。\n話すほど上達します。', zh: '尽管聊吧。\n边说边进步。', tw: '盡管聊吧。\n邊說邊進步。'),
+                      tr('외국인 친구와\n언어를 교환하세요.', 'Language exchange\nwith real people.',
+                          ja: '世界の友達と\n言語交換しよう。', zh: '和外国朋友\n交换语言。', tw: '和外國朋友\n交換語言。'),
                       style: const TextStyle(
                           color: AppColors.ink, fontSize: 34, height: 1.18, fontWeight: FontWeight.w800, letterSpacing: -0.8),
                     ),
