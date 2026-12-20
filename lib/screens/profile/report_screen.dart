@@ -2,6 +2,12 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+
+import '../../services/points_service.dart';
+import '../points/points_strings.dart';
+import '../points/redo_screen.dart';
+import '../../widgets/two_pane.dart';
+import '../../widgets/ui_kit.dart';
 import 'package:flutter/rendering.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pdf/pdf.dart';
@@ -1564,6 +1570,8 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _summaryCard(context, r),
+                      if (r.improved.isNotEmpty) _improvedCard(r),
+                      if (PointsService.hasRedo(r)) _redoCard(context, r),
                       if (r.corrections.isNotEmpty) ...[
                         const SizedBox(height: 16),
                         _label(
@@ -2278,6 +2286,64 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  /// 지난 리포트의 약점을 이번 대화에서 고쳤다(보너스 포인트).
+  Widget _improvedCard(ConversationReport r) => Container(
+        margin: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(14)),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.trending_up_rounded, color: AppColors.tealDeep, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('${PT.improved()} · +${points.ptsOf('improved')}P', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: AppColors.tealDeep)),
+              const SizedBox(height: 4),
+              Text(r.improved.join(' · '), style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.ink)),
+            ]),
+          ),
+        ]),
+      );
+
+  /// 다시 해 보기(2026-12-20): 고친 문장을 다시 말하거나 쓰는 화면으로. 다 하면 포인트.
+  Widget _redoCard(BuildContext context, ConversationReport r) {
+    final n = PointsService.redoItems(r).length;
+    final done = points.redone(r);
+    return Tappable(
+      key: const ValueKey('report_redo'),
+      onTap: () => openScreen(context, (_) => RedoScreen(report: r, lang: widget.lang)).then((_) {
+        if (mounted) setState(() {});
+      }),
+      child: Container(
+        margin: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          gradient: done ? null : const LinearGradient(colors: [AppColors.teal, AppColors.coral], begin: Alignment.centerLeft, end: Alignment.centerRight),
+          color: done ? AppColors.surfaceAlt : null,
+        ),
+        child: Row(children: [
+          Icon(done ? Icons.check_circle_rounded : Icons.replay_rounded, color: done ? AppColors.tealDeep : Colors.white, size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(done ? PT.redoDone() : PT.redo(), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: done ? AppColors.ink : Colors.white)),
+              const SizedBox(height: 2),
+              Text(PT.redoSub(n), style: TextStyle(fontSize: 12.5, height: 1.35, color: done ? AppColors.inkSoft : Colors.white)),
+            ]),
+          ),
+          if (!done && !points.doneToday('redo'))
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              child: Text('+${points.ptsOf('redo')}P', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.coralDeep)),
+            ),
+          const SizedBox(width: 4),
+          Icon(Icons.chevron_right_rounded, color: done ? AppColors.inkFaint : Colors.white),
+        ]),
       ),
     );
   }

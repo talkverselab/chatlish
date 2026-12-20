@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
+import '../../services/points_service.dart';
+import '../points/points_strings.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -204,6 +207,12 @@ class _PronScreenState extends State<PronScreen> {
     });
     if (_score > 0) {
       pron.add(PronItem(_lang, _text, heard, _score, DateTime.now().millisecondsSinceEpoch));
+      // 포인트: 오늘 엄지 위(4점 이상) 3문장(하루 한 번).
+      if (_score >= 4) {
+        points.pronGood().then((got) {
+          if (got > 0 && mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(PT.earned(got)), duration: const Duration(seconds: 2)));
+        });
+      }
     }
   }
 

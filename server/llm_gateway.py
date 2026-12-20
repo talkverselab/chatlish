@@ -495,6 +495,12 @@ Limits: corrections at most 5 (most useful first), weaknesses at most 4 (pattern
 
 CHAT:
 {chat}"""
+PREV_NOTE = """
+
+PREVIOUS WEAK POINTS (from this learner's last report):
+{items}
+Add one more key to the JSON: "improved": [<items from the list above, copied exactly>].
+List an item only if the LEARNER lines of this chat clearly show the learner now gets it right: at least one correct use, and no repeat of that mistake. If the chat gives no clear evidence either way, leave it out. An empty list is the normal answer."""
 REPORT_MIN = 10
 REPORTS = {}                          # id → {"t": 시각, "status": queued|running|done|error, "result": …} — 메모리에만, 끝난 뒤 24시간(대기 중인 것은 끝날 때까지)
 # 유료는 즉시, 무료는 줄(2026-12-04 사용자 "만들어지면 알려드려요로 바꾸고 유료는 즉시 받아볼 수 있게 하자").
@@ -682,6 +688,9 @@ def _report_run(rid, body):
         prompt = REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)
         if shots:
             prompt += SHOT_NOTE.format(target=target)
+        prev = [one(x, 60) for x in (body.get("prev") or [])[:4] if isinstance(x, str) and one(x, 60)]
+        if prev:    # 지난 리포트의 약점이 이번 대화에서 고쳐졌는지(2026-12-20 포인트 보너스 — 증거가 있을 때만)
+            prompt += PREV_NOTE.format(items="\n".join("- " + x for x in prev))
         raw = None
         model = None
         if REPORT_TEACHER:
@@ -744,6 +753,7 @@ def _report_run(rid, body):
                "wanted": [{"native": txt(w.get("native"), 240), "target": txt(w.get("target"), 240), "tip": txt(w.get("tip"), 200)}
                           for w in (raw.get("wanted") or [])[:4] if isinstance(w, dict) and txt(w.get("target"), 240)],
                "next": [txt(x, 200) for x in (raw.get("next") or [])[:3] if txt(x, 200)],
+               "improved": [x for x in prev if x in [txt(y, 60) for y in (raw.get("improved") or []) if isinstance(y, str)]],
                "turns": sum(1 for t in turns if t.get("mine") and not t.get("sug") and not t.get("old") and not t.get("tr")), "model": model[1], "backend": "claude" if model[0].startswith("https://api.anthropic") else name_of(model[0]), "ms": int((time.time() - t0) * 1000)}
         if not out["summary"]:
             raise RuntimeError("empty")

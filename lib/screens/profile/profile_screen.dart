@@ -4,6 +4,10 @@ import '../../services/people_service.dart';
 import '../people/profile_edit_screen.dart';
 import '../people/safety_screen.dart';
 import 'package:flutter/material.dart';
+
+import '../../services/points_service.dart';
+import '../points/points_screen.dart';
+import '../points/points_strings.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -144,6 +148,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () => openScreen(context, (_) => const PhotoVerifyScreen()).then((_) => setState(() {}))),
             _divider(),
             ],
+            _menuRow(context, Icons.stars_rounded, PT.points(), PT.profileSub(points.balance, points.todayPts),
+                onTap: () => openScreen(context, (_) => const PointsScreen()).then((_) => setState(() {}))),
+            _divider(),
             _menuRow(context, Icons.bar_chart_rounded, tr('학습 리포트', 'Learning report', ja: '学習レポート', zh: '学习报告', tw: '學習報告'),
                 tr('내 대화 분석 · 교정 · 약점 · 다음 연습', 'Chat analysis · corrections · weak points · what to practice next',
                     ja: '会話の分析 · 添削 · 弱点 · 次の練習',

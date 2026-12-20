@@ -1,6 +1,9 @@
 import 'widgets/two_pane.dart';
 import 'services/reminder_service.dart';
 import 'services/push_service.dart';
+import 'services/points_service.dart';
+import 'services/report_service.dart';
+import 'screens/points/points_strings.dart';
 import 'package:flutter/material.dart';
 import 'l10n/tr.dart';
 import 'package:flutter/services.dart';
@@ -43,6 +46,7 @@ Future<void> main() async {
     pron.load(),
     reminder.load(),
     push.load(),
+    points.load(),
   ]);
   // 30일 지난 대화 지우기 · 비고 7일 지난 방은 목록에서 빼기(2026-12-11)
   final goneRooms = await chatMemory.purgeOld();
@@ -51,8 +55,15 @@ Future<void> main() async {
   account.refresh().then((_) {
     purchases.init();
     push.refresh(); // 알림을 허용한 폰이면 푸시 토큰을 다시 올린다
+    points.refresh();
     if (account.peopleEnabled) people.init(); // 언어 친구(사람) 프로필·방 목록 — 서버에서 열려 있을 때만
   });
+  // 리포트가 도착하면: 포인트를 새로 받고, 다시 해 볼 문장이 있으면 내일 한 번 알린다.
+  reportService.onDone = (r) {
+    points.refresh();
+    final n = PointsService.redoItems(r).length;
+    if (n > 0) reminder.scheduleRedo(title: PT.notiTitle(), body: PT.notiBody(n, points.ptsOf('redo')));
+  };
   presence.start(); // 머문 시간(초)·연 횟수를 서버의 날짜별 합계로
   runApp(const TalkverseApp());
 }

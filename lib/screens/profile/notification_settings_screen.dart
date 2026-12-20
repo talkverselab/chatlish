@@ -5,6 +5,7 @@ import '../../services/account_service.dart';
 import '../../services/push_service.dart';
 import '../../services/reminder_service.dart';
 import '../../theme/app_colors.dart';
+import '../points/points_strings.dart';
 
 /// 알림 설정(2026-12-19 사용자 "알림들을 넣어야지 설정도"): 종류별로 켜고 끈다.
 /// 새 메시지·인사·리포트 도착은 서버가 보내는 푸시, 매일 대화 알림은 폰 안에서 예약하는 알림이다.
@@ -83,6 +84,16 @@ class NotificationSettingsScreen extends StatelessWidget {
                   tr('리포트 도착', 'Report ready', ja: 'レポート到着', zh: '报告已生成', tw: '報告已完成'),
                   tr('대화 리포트가 만들어지면 알려 드려요', 'When your conversation report is ready', ja: '会話レポートができあがったとき', zh: '对话报告生成后', tw: '對話報告完成後'),
                   'report',
+                ),
+                _line(),
+                SwitchListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                  activeThumbColor: Colors.white,
+                  activeTrackColor: AppColors.teal,
+                  title: Text(PT.notiSwitch(), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.ink)),
+                  subtitle: Text(PT.notiSwitchSub(), style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+                  value: reminder.redoOn,
+                  onChanged: reminder.setRedoOn,
                 ),
                 _line(),
                 SwitchListTile(

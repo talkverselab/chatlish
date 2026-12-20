@@ -22,6 +22,7 @@ class ReminderService extends ChangeNotifier {
     final p = await SharedPreferences.getInstance();
     on = p.getBool(_onKey) ?? false;
     minutes = p.getInt(_minKey) ?? minutes;
+    redoOn = p.getBool(_redoOnKey) ?? true;
   }
 
   Future<void> _init() async {
@@ -82,6 +83,46 @@ class ReminderService extends ChangeNotifier {
     await p.setInt(_minKey, minutes);
     notifyListeners();
     return true;
+  }
+
+  // ---- 복습 알림(2026-12-20): 리포트에 다시 해 볼 문장이 남아 있으면 다음 날 한 번 알린다. 다 하면 지운다. ----
+  static const _redoOnKey = 'redo_remind_on_v1', _redoId = 7002;
+  bool redoOn = true;
+
+  Future<void> setRedoOn(bool v) async {
+    redoOn = v;
+    (await SharedPreferences.getInstance()).setBool(_redoOnKey, v);
+    if (!v) await cancelRedo();
+    notifyListeners();
+  }
+
+  /// 내일 저녁(매일 대화 알림 시각, 기본 20:00)에 한 번. 권한을 새로 묻지는 않는다(허용돼 있을 때만 울린다).
+  Future<void> scheduleRedo({required String title, required String body}) async {
+    if (!redoOn) return;
+    try {
+      await _init();
+      final now = tz.TZDateTime.now(tz.local);
+      final at = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute).add(const Duration(days: 1));
+      await _plugin.cancel(id: _redoId);
+      await _plugin.zonedSchedule(
+        id: _redoId,
+        scheduledDate: at,
+        title: title,
+        body: body,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails('redo', 'Review reminder', importance: Importance.defaultImportance),
+          iOS: DarwinNotificationDetails(),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    } catch (_) {}
+  }
+
+  Future<void> cancelRedo() async {
+    try {
+      await _init();
+      await _plugin.cancel(id: _redoId);
+    } catch (_) {}
   }
 
   Future<void> disable() async {

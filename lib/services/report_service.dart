@@ -35,6 +35,8 @@ class ConversationReport {
   /// 모국어로 말해 번역되어 올라간 음성 메시지 — 말하고 싶었던 표현(native → target, tip).
   List<Map<String, dynamic>> get wanted => _maps('wanted');
   List<String> get next => [for (final x in (json['next'] as List? ?? const [])) '$x'];
+  /// 지난 리포트의 약점 가운데 이번 대화에서 고쳐진 것(서버가 증거가 있을 때만 준다).
+  List<String> get improved => [for (final x in (json['improved'] as List? ?? const [])) '$x'];
 }
 
 class ReportService extends ChangeNotifier {
@@ -55,6 +57,9 @@ class ReportService extends ChangeNotifier {
     arrived = false;
     notifyListeners();
   }
+
+  /// 리포트 한 장이 도착했을 때(포인트 새로 고침·복습 알림 예약 — main 이 건다).
+  void Function(ConversationReport r)? onDone;
 
   int elapsed = 0; // 만드는 중 경과 초
   String? error;
@@ -98,6 +103,15 @@ class ReportService extends ChangeNotifier {
     }
     await p.setStringList(_histKey(lang), keep);
     await p.remove(_key(lang)); // 예전 한 장짜리 자리는 기록으로 옮겼다
+  }
+
+  /// 화면 시험용(integration_test): 서버에서 받은 결과를 기록에 넣는다.
+  @visibleForTesting
+  Future<void> debugSave(String lang, Map<String, dynamic> result) async {
+    await init();
+    await _addHistory(lang, jsonEncode({'at': DateTime.now().toIso8601String(), 'r': result}));
+    onDone?.call(saved(lang)!);
+    notifyListeners();
   }
 
   ConversationReport? saved(String lang) {
@@ -284,6 +298,8 @@ class ReportService extends ChangeNotifier {
           'pro': progress.tier.atLeast(Tier.pro),
           'turns': turns,
           if (shots != null) 'shots': shots,
+          if (shots == null && saved(lang) != null && saved(lang)!.weaknesses.isNotEmpty)
+            'prev': [for (final w in saved(lang)!.weaknesses.take(4)) '${w['title'] ?? ''}'],
           'tz': DateTime.now().timeZoneOffset.inMinutes, // 서버가 '오늘'을 내 날짜로 센다
         }, timeout: Duration(seconds: shots == null ? 20 : 60));
         final id = '${start['id'] ?? ''}';
@@ -302,7 +318,7 @@ class ReportService extends ChangeNotifier {
         notifyListeners();
         Map<String, dynamic>? g;
         try {
-          g = await ChatlishApi.post('/report/get', {'id': id}, timeout: const Duration(seconds: 15));
+          g = await ChatlishApi.post('/report/get', {'id': id, 'tz': DateTime.now().timeZoneOffset.inMinutes}, timeout: const Duration(seconds: 15));
         } catch (_) {
           g = null; // 잠깐 끊긴 것 — 다음에 다시 묻는다
         }
@@ -318,6 +334,7 @@ class ReportService extends ChangeNotifier {
           await _addHistory(lang, jsonEncode({'at': DateTime.now().toIso8601String(), 'r': g['result']}));
           await _markSeen(_pendingIds(lang)); // 이번에 분석한 문장은 다음 리포트에 다시 쓰지 않는다
           await _prefs?.remove(_pendingKey(lang));
+          onDone?.call(saved(lang)!);
           break;
         }
         if (st == 'error' || st == 'gone') {

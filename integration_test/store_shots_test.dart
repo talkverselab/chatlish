@@ -16,6 +16,10 @@ import 'package:talkverse/main.dart' as app;
 import 'package:talkverse/screens/learn/learn_screen.dart';
 import 'package:talkverse/services/account_service.dart';
 import 'package:talkverse/services/people_service.dart';
+import 'package:talkverse/services/chatlish_api.dart';
+import 'package:talkverse/services/points_service.dart';
+import 'package:talkverse/services/report_service.dart';
+import 'package:talkverse/screens/points/points_strings.dart';
 import 'package:talkverse/state/app_state.dart';
 
 const reqDir = String.fromEnvironment('SHOT_REQ');
@@ -462,6 +466,111 @@ void main() {
     await tap(find.byIcon(Icons.person_outline_rounded), last: true);
     await idle(1200);
     await shot('09_profile');
+    // 포인트·다시 해 보기(2026-12-20, SHOT_POINTS): 실서버로 리포트 한 장을 만들어 넣고 → 리포트의 "다시 해 보기" → 문장마다 가리고 쓰기 → 완료(적립) → 포인트 화면
+    if (const bool.fromEnvironment('SHOT_POINTS')) {
+      final lang = appState.targetLang;
+      const mine = [
+        'I go to Busan last weekend with my friend.', 'We eated a lot of seafood there.', 'The weather was very good and I am happy.',
+        'I want to going there again next month.', 'My friend said she like the beach more than mountain.', 'We was tired but it was fun trip.',
+        'I am interesting in travel these days.', 'Do you have ever been to Korea?', 'I think Busan is more better than Seoul for vacation.',
+        'Next time I will bring my camera for take pictures.',
+      ];
+      Map<String, dynamic>? result;
+      try {
+        final st = await ChatlishApi.post('/report', {
+          'targetLang': lang, 'nativeLang': appState.nativeLang, 'level': appState.level, 'pro': false, 'tz': DateTime.now().timeZoneOffset.inMinutes,
+          'turns': [for (final m in mine) ...[{'mine': false, 'text': 'Oh really? Tell me more.'}, {'mine': true, 'text': m}]],
+        });
+        note('points: report id=${st['id']}');
+        for (var i = 0; i < 60 && result == null; i++) {
+          await idle(4000);
+          final g = await ChatlishApi.post('/report/get', {'id': st['id']});
+          if (g['status'] == 'done') result = (g['result'] as Map).cast<String, dynamic>();
+          if (g['status'] == 'error') break;
+        }
+      } catch (e) {
+        note('points: report failed $e');
+      }
+      note('points: corrections=${(result?['corrections'] as List?)?.length}');
+      if (result != null) {
+        await reportService.debugSave(lang, result);
+        await idle(800);
+        final rep = find.byIcon(Icons.bar_chart_rounded);
+        for (var i = 0; i < 8 && rep.evaluate().isEmpty; i++) {
+          await tester.drag(find.byType(Scrollable).first, const Offset(0, -300), warnIfMissed: false);
+          await idle(400);
+        }
+        await tester.ensureVisible(rep.first);
+        await idle(300);
+        await tester.tap(rep.first, warnIfMissed: false);
+        await idle(2500);
+        final redo = find.byKey(const ValueKey('report_redo'));
+        for (var i = 0; i < 8 && redo.evaluate().isEmpty; i++) {
+          await tester.drag(find.byType(Scrollable).last, const Offset(0, -300), warnIfMissed: false);
+          await idle(400);
+        }
+        if (redo.evaluate().isNotEmpty) {
+          await tester.ensureVisible(redo.first);
+          await idle(400);
+          await shot('r1_report_redo');
+          await tester.tap(redo.first, warnIfMissed: false);
+          await idle(1200);
+          await shot('r2_redo_study');
+          final items = PointsService.redoItems(reportService.saved(lang)!);
+          for (var i = 0; i < items.length; i++) {
+            await tester.tap(find.byKey(const ValueKey('redo_hide')), warnIfMissed: false);
+            await idle(500);
+            if (i == 0) {
+              await tester.enterText(find.byKey(const ValueKey('redo_input')), 'I do not remember');
+              await idle(300);
+              await tester.tap(find.byKey(const ValueKey('redo_check')), warnIfMissed: false);
+              await idle(600);
+              await shot('r3_redo_wrong');
+            }
+            // 틀린 뒤 다시 넣을 때 시뮬레이터 입력기가 옛 글을 되돌려 놓아서, 글은 컨트롤러에 직접 넣는다.
+            tester.widget<TextField>(find.byKey(const ValueKey('redo_input'))).controller!.text = items[i].better.toLowerCase();
+            await idle(300);
+            await tester.tap(find.byKey(const ValueKey('redo_check')), warnIfMissed: false);
+            await idle(600);
+            if (i == 0) await shot('r4_redo_right');
+            await tester.ensureVisible(find.byKey(const ValueKey('redo_next')));
+            await tester.tap(find.byKey(const ValueKey('redo_next')), warnIfMissed: false);
+            await idle(i == items.length - 1 ? 3000 : 600);
+          }
+          await shot('r5_redo_done');
+          note('points: balance=${points.balance} today=${points.today}');
+          await tester.tap(find.byKey(const ValueKey('redo_close')), warnIfMissed: false);
+          await idle(1000);
+          await shot('r6_report_after');
+        } else {
+          note('points: redo card not found');
+        }
+        if (!wide) {
+          if (back.evaluate().isNotEmpty) {
+            await tester.tap(back.last, warnIfMissed: false);
+          } else {
+            tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          }
+          await idle(1200);
+        }
+        final row = find.text(PT.points());
+        for (var i = 0; i < 4 && row.evaluate().isEmpty; i++) {
+          await tester.drag(find.byType(Scrollable).first, const Offset(0, 300), warnIfMissed: false);
+          await idle(400);
+        }
+        if (row.evaluate().isNotEmpty) {
+          await tester.ensureVisible(row.first);
+          await idle(300);
+          await tap(row);
+          await idle(1500);
+          await shot('r7_points');
+          if (!wide) await tester.pageBack();
+          await idle(700);
+        } else {
+          note('points: profile row not found');
+        }
+      }
+    }
     // 알림 설정 화면(2026-12-19)
     if (const bool.fromEnvironment('SHOT_NOTI')) {
       final noti = find.text(tr('알림', 'Notifications', ja: '通知', zh: '通知', tw: '通知'));

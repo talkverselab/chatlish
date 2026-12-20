@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../services/points_service.dart';
+import '../points/points_strings.dart';
+
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/flashcard_service.dart';
@@ -38,6 +41,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   void _rate(Flashcard c, bool ok) {
     flashcards.rate(c, ok: ok);
     setState(() => _flipped = false);
+    // 포인트: 오늘 복습할 카드를 다 넘겼다(하루 한 번).
+    if (flashcards.due.isEmpty) {
+      points.earn('cards', {'n': 1}).then((got) {
+        if (got > 0 && mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(PT.earned(got)), duration: const Duration(seconds: 2)));
+      });
+    }
   }
 
   @override
