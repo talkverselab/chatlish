@@ -26,7 +26,8 @@ class WelcomeScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // 인사말로 만든 세계 지도(2026-12-20 사용자 "사람이 없는 방향인데 밝게... 여러나라 언어가 보이게" · "hinge의 톤" —
-          // 종이색 바탕·먹색 세리프·틸과 코랄은 포인트만. Grok 생성 그림, 바탕색은 그림과 같은 _paper).
+          // 종이색 바탕·세리프). 2026-12-21 사용자 "c3가 좋지 않나?" → 틸·코랄 글자로 촘촘히 채운 C3 느낌. 실제 인사말만 넣어
+          // tools/cover/build.py 로 그린다(Grok 그림에는 없는 낱말이 섞여 있었다). 바탕색은 그림과 같은 _paper.
           SafeArea(
             child: Align(
               alignment: const Alignment(0, -0.42),

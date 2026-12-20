@@ -1,0 +1,60 @@
+<!doctype html><meta charset=utf-8>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Noto+Serif+KR:wght@600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&family=Noto+Serif+Devanagari:wght@600&family=Noto+Serif+Bengali:wght@600&family=Noto+Serif+Tamil:wght@600&family=Noto+Serif+Thai:wght@600&family=Noto+Serif+Khmer:wght@600&family=Noto+Serif+Lao:wght@600&family=Noto+Serif+Myanmar:wght@600&family=Noto+Serif+Georgian:wght@600&family=Noto+Serif+Ethiopic:wght@600&family=Noto+Serif+Hebrew:wght@600&family=Noto+Naskh+Arabic:wght@600&display=block">
+<body><pre id=out></pre><script>
+const LAND=/*LAND*/null;
+const W=2304,PAD=60,TEAL='#16968B',CORAL='#F0595F',PAPER='#FEFBF4',S=2; // S: 겹침 검사 축소 배율
+const FONT='"Source Serif 4","Noto Serif KR","Noto Serif JP","Noto Serif SC","Noto Serif Devanagari","Noto Serif Bengali","Noto Serif Tamil","Noto Serif Thai","Noto Serif Khmer","Noto Serif Lao","Noto Serif Myanmar","Noto Serif Georgian","Noto Serif Ethiopic","Noto Serif Hebrew","Noto Naskh Arabic",serif';
+let seed=7;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const L0=-169,TOP=79,BOT=-56,ST=1.32;
+const mil=a=>1.25*Math.log(Math.tan(Math.PI/4+0.4*a*Math.PI/180));
+const K=(W-2*PAD)/(2*Math.PI);
+const px=(lo)=>PAD+(((lo-L0+360)%360))*Math.PI/180*K, py=la=>PAD+(mil(TOP)-mil(Math.max(-85,la)))*K*ST;
+const H=Math.round(py(BOT)+PAD);
+// 지역별 실제 인사말 [위도, 경도, 낱말…]
+const R=[[64,-150,'Hello','Hi'],[58,-120,'Hello','Bonjour'],[52,-75,'Bonjour','Salut','Hello'],[66,-95,'Hello','Ainngai'],[72,-40,'Aluu','Hej','Aluu'],[42,-110,'Hello','Hi'],[38,-85,'Hello','Hi','Hey'],[22,-102,'Hola','¿Qué tal?'],[14,-87,'Hola'],[19,-72,'Bonjou','Hola'],[4,-73,'Hola','Buenas'],[-12,-74,'Hola','Allillanchu'],[-8,-52,'Olá','Oi','Bom dia'],[-18,-46,'Olá','Oi','Tudo bem?'],[-23,-58,"Mba'éichapa",'Hola'],[-38,-66,'Hola','¿Qué tal?'],[-50,-71,'Hola'],
+[65,-18,'Halló'],[62,9,'Hei'],[62,16,'Hej'],[64,27,'Hei','Moi'],[56,10,'Hej'],[53,-2,'Hello','Hi'],[53,-8,'Dia dhuit'],[47,2,'Bonjour','Salut'],[40,-4,'Hola'],[39,-8,'Olá'],[43,12,'Ciao'],[51,10,'Hallo'],[52,20,'Cześć'],[49,15,'Ahoj'],[47,19,'Szia'],[46,25,'Bună'],[39,22,'Γειά σου'],[43,25,'Здравей'],[49,32,'Привіт'],[44,20,'Zdravo'],[59,26,'Tere'],[57,25,'Sveiki'],[55,24,'Labas'],[39,35,'Merhaba'],[42,44,'გამარჯობა'],
+[57,45,'Привет'],[62,75,'Привет','Здравствуйте'],[64,105,'Привет','Здравствуйте'],[64,140,'Привет','Здравствуйте'],[48,67,'Сәлем'],[41,64,'Salom'],[47,104,'Сайн уу'],
+[31,-7,'مرحبا','سلام'],[28,3,'مرحبا','سلام'],[27,17,'مرحبا'],[27,30,'مرحبا','أهلا'],[24,45,'مرحبا','السلام عليكم'],[31,35,'שלום'],[33,54,'سلام'],[30,68,'سلام'],
+[15,-14,'Nanga def','Bonjour'],[17,-3,'Bonjour','Salut'],[10,8,'Sannu'],[15,20,'Bonjour','مرحبا'],[15,31,'مرحبا'],[9,40,'ሰላም'],[0,37,'Jambo','Habari'],[-6,35,'Jambo','Habari'],[-2,22,'Mbote','Bonjour'],[-12,18,'Olá'],[-18,30,'Mhoro'],[-18,36,'Olá'],[-29,28,'Sawubona'],[-32,23,'Molo','Hallo'],[-19,47,'Salama'],
+[24,78,'नमस्ते'],[28,84,'नमस्ते'],[24,90,'নমস্কার'],[12,78,'வணக்கம்'],[36,85,'你好'],[33,105,'你好'],[30,115,'你好','您好'],[43,122,'你好'],[37,127,'안녕하세요','안녕'],[36,138,'こんにちは'],[43,143,'こんにちは'],[21,96,'မင်္ဂလာပါ'],[16,101,'สวัสดี'],[19,103,'ສະບາຍດີ'],[12,105,'សួស្តី'],[16,108,'Xin chào'],[4,102,'Apa khabar'],[0,102,'Halo'],[-1,114,'Halo','Apa kabar'],[-3,121,'Halo'],[13,122,'Kumusta'],[-5,140,'Halo'],
+[-22,120,"G'day",'Hello'],[-25,135,"G'day",'Hello','Hi'],[-30,147,"G'day",'Hello'],[-42,173,'Kia ora'],[21,-157,'Aloha'],[-18,178,'Bula']];
+// 크게 놓을 낱말 [글, 위도, 경도, 크기, 색]  t=틸 c=코랄
+const BIG=[['Hello',45,-101,168,'c'],['Bonjour',60,-108,70,'t'],['Hola',22,-103,62,'t'],['Olá',-9,-54,138,'c'],['Hola',-32,-65,74,'t'],
+['مرحبا',22,14,124,'t'],['Jambo',-3,26,84,'c'],['Sawubona',-27,24,46,'t'],['Bonjour',47,4,56,'c'],['Merhaba',39,36,44,'t'],['Ciao',43,12.5,36,'t'],['Hej',63,16,44,'t'],
+['Привет',62,78,128,'t'],['Здравствуйте',66,122,62,'c'],['你好',36,97,138,'c'],['नमस्ते',23,79,86,'t'],['안녕하세요',47,122,88,'t'],['こんにちは',36,146,60,'c',1],['Сайн уу',54,104,50,'t'],['안녕',36,128,40,'t',1],['Hello',56,-4,40,'t',1],['Hallo',52,11,38,'t'],
+['สวัสดี',16,101,48,'c'],['Xin chào',13,112,40,'t',1],['Kumusta',11,127,34,'c',1],['سلام',32,55,58,'c'],["G'day",-25,134,98,'t'],['Kia ora',-42,172,40,'c',1],['Halo',-2,114,52,'c',1],['Aluu',73,-40,60,'c'],['ሰላም',9,41,42,'t']];
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+(async()=>{
+ const all=[...new Set([...R.flatMap(r=>r.slice(2)),...BIG.map(b=>b[0])])];
+ await Promise.all(FONT.split(',').filter(f=>f[0]=='"').map(f=>document.fonts.load('600 60px '+f,all.join(' '))));
+ await document.fonts.ready;
+ const cv=mk(W,H),g=cv.getContext('2d');g.fillStyle=PAPER;g.fillRect(0,0,W,H);
+ const w=Math.ceil(W/S),h=Math.ceil(H/S),lc=mk(w,h),lg=lc.getContext('2d',{willReadFrequently:true});
+ const poly=r=>{let pr=null;lg.beginPath();for(const [lo,la] of r){let x=px(lo)/S,y=py(la)/S;if(pr!==null&&Math.abs(x-pr)>w/2)x+=x<pr?w*(W-2*PAD)/W:-w*(W-2*PAD)/W;pr=x;lg.lineTo(x,y)}lg.closePath();lg.fill();lg.lineWidth=13;lg.lineJoin='round';lg.stroke()};
+ for(const f of LAND.features){if(f.geometry.coordinates[0].every(p=>p[1]<-58||(p[1]<-45&&p[0]>60&&p[0]<80)))continue;poly(f.geometry.coordinates[0])}
+ for(const [la,lo] of [[21,-157],[-18,178]]){lg.beginPath();lg.arc(px(lo)/S,py(la)/S,17,0,7);lg.fill()}
+ const ld=lg.getImageData(0,0,w,h).data,land=new Uint8Array(w*h);for(let i=0;i<w*h;i++)land[i]=ld[i*4+3]>100?1:0;
+ const occ=new Uint8Array(w*h),cache={};
+ const glyph=(t,s)=>{const k=t+s;if(cache[k])return cache[k];g.font=`600 ${s}px ${FONT}`;const m=g.measureText(t);
+  const a=Math.ceil(m.actualBoundingBoxAscent),d=Math.ceil(m.actualBoundingBoxDescent),l=Math.ceil(m.actualBoundingBoxLeft),r=Math.ceil(m.actualBoundingBoxRight);
+  const bw=Math.ceil((l+r)/S)+2,bh=Math.ceil((a+d)/S)+2,c=mk(bw,bh),x=c.getContext('2d',{willReadFrequently:true});x.scale(1/S,1/S);x.font=g.font;x.fillText(t,l+S,a+S);
+  const id=x.getImageData(0,0,bw,bh).data,pts=[];for(let j=0;j<bh;j++)for(let i=0;i<bw;i++)if(id[(j*bw+i)*4+3]>40)pts.push(i,j);
+  return cache[k]={bw,bh,pts,l,a}};
+ const fits=(q,x,y,need)=>{let on=0,n=q.pts.length/2;if(x<2||y<2||x+q.bw>w-2||y+q.bh>h-2)return false;
+  for(let i=0;i<q.pts.length;i+=2){const p=(y+q.pts[i+1])*w+x+q.pts[i];if(occ[p])return false;on+=land[p]}return on/n>=need};
+ const put=(t,s,q,x,y,col,al)=>{g.globalAlpha=al;g.fillStyle=col;g.font=`600 ${s}px ${FONT}`;g.fillText(t,x*S+q.l+S,y*S+q.a+S);g.globalAlpha=1;
+  const r=s>70?4:s>30?3:2;for(let i=0;i<q.pts.length;i+=2){const X=x+q.pts[i],Y=y+q.pts[i+1];for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(X+a>=0&&X+a<w&&Y+b>=0&&Y+b<h)occ[(Y+b)*w+X+a]=1}};
+ const log=[];
+ for(const [t,la,lo,s0,c,free] of BIG){let ok=false;for(let s=s0;s>=s0*.6&&!ok;s-=4){const q=glyph(t,s),cx=px(lo)/S-q.bw/2,cy=py(la)/S-q.bh/2;
+   for(let r=0;r<70&&!ok;r+=3)for(let a=0;a<6.28&&!ok;a+=.4){const x=Math.round(cx+r*Math.cos(a)),y=Math.round(cy+r*Math.sin(a)*.7);if(fits(q,x,y,free?0:.8)){put(t,s,q,x,y,c=='t'?TEAL:CORAL,1);ok=true}}}
+  if(!ok)log.push('큰 낱말 못 놓음 '+t)}
+ const pts=[];for(let i=0;i<w*h;i++)if(land[i])pts.push(i);
+ let n=0;
+ for(const [s,tries,need,al] of [[58,6000,.95,1],[44,9000,.95,1],[34,16000,.94,1],[27,26000,.92,.95],[21,45000,.9,.88],[16,70000,.86,.8],[12.5,90000,.82,.72]])
+  for(let k=0;k<tries;k++){const p=pts[Math.floor(rnd()*pts.length)],x0=p%w,y0=(p/w)|0;if(occ[p])continue;
+   let best=null;const near=[];for(const r of R){const dx=px(r[1])/S-x0,dy=py(r[0])/S-y0;near.push([dx*dx+dy*dy,r])}near.sort((a,b)=>a[0]-b[0]);
+   const r=near[1][0]<near[0][0]*2.2&&rnd()<.35?near[1][1]:near[0][1],t=r[2+Math.floor(rnd()*(r.length-2))];
+   const q=glyph(t,s),x=Math.round(x0-q.bw/2),y=Math.round(y0-q.bh/2);if(fits(q,x,y,need)){put(t,s,q,x,y,rnd()<.52?TEAL:CORAL,al);n++}}
+ document.getElementById('out').textContent='LOG '+W+'x'+H+' '+n+' '+log.join('; ')+'\nPNG '+cv.toDataURL('image/png')+' END';
+})().catch(e=>{document.getElementById('out').textContent='ERR '+e.stack});
+</script>
