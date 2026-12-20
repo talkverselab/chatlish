@@ -411,7 +411,7 @@ void main() {
           await shot('p4_person_sheet');
           final hello = find.text(tr('인사하기', 'Say hello', ja: 'あいさつする', zh: '打招呼', tw: '打招呼'));
           if (await waitFor(hello, seconds: 6)) {
-            await tester.tap(hello.first, warnIfMissed: false);
+            await tester.tap(hello.last, warnIfMissed: false);
             await idle(3000);
             await shot('p5_matched');
             final start = find.text(tr('대화 시작', 'Start chatting', ja: 'チャットを始める', zh: '开始聊天', tw: '開始聊天'));
@@ -428,6 +428,44 @@ void main() {
                 if (send.evaluate().isNotEmpty) await tester.tap(send.last, warnIfMissed: false);
                 await idle(3500);
                 await shot('p7_people_chat_sent');
+              }
+              // 도구 줄(2026-12-20): ✦ AI 추천 → 문장 고르기, 교정 → 상대 문장 고쳐 보내기
+              final ai = find.byKey(const ValueKey('tool_ai'));
+              if (ai.evaluate().isNotEmpty) {
+                await tester.tap(ai.first, warnIfMissed: false);
+                final rung = find.byKey(const ValueKey('ai_rung_A2'));
+                final okAi = await waitFor(rung, seconds: 50);
+                await idle(600);
+                await shot('pa_ai_help');
+                note('ai rungs=$okAi');
+                if (okAi) {
+                  await tester.tap(rung.first, warnIfMissed: false);
+                } else {
+                  tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+                }
+                await idle(900);
+                await shot('pb_ai_picked');
+                final f2 = find.byType(TextField);
+                if (f2.evaluate().isNotEmpty) tester.widget<TextField>(f2.last).controller?.clear();
+                await idle(400);
+              } else {
+                note('tool_ai not found');
+              }
+              final fx = find.byKey(const ValueKey('tool_fix'));
+              if (fx.evaluate().isNotEmpty) {
+                await tester.tap(fx.first, warnIfMissed: false);
+                await idle(1200);
+                final fi = find.byKey(const ValueKey('fix_input'));
+                if (fi.evaluate().isNotEmpty) {
+                  tester.widget<TextField>(fi.first).controller?.text = 'Welcome to Chatlish! This room is for testing.';
+                  await idle(500);
+                  await shot('pc_fix_sheet');
+                  await tester.tap(find.byKey(const ValueKey('fix_send')).first, warnIfMissed: false);
+                  await idle(3500);
+                  await shot('pd_fix_sent');
+                } else {
+                  note('fix sheet not open');
+                }
               }
               final more = find.byIcon(Icons.more_vert_rounded);
               if (more.evaluate().isNotEmpty) {

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../data/bot_repository.dart';
 import '../../state/app_state.dart';
-import '../../widgets/bot_avatar.dart';
 import '../../widgets/two_pane.dart';
-import '../discover/discover_screen.dart' show botChatRoom;
+import 'package:flutter/services.dart';
+import '../home/main_shell.dart' show shellTab;
+import 'exchange_strings.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/people_service.dart';
@@ -29,23 +29,6 @@ class PeopleScreen extends StatefulWidget {
 
 class _PeopleScreenState extends State<PeopleScreen> {
   bool _mapNeedsLoc = false; // 서버가 "위치를 켜야 한다"고 답했을 때만 위치 안내를 보인다(지도 전체 공개 중에는 위치 없이도 본다)
-  /// 내 수준 튜터 → 나머지 순서로 코치 5명(배우는 언어).
-  List<Bot> get _coaches {
-    final pool = BotRepository.all
-        .where((b) => b.isCoach && b.lang == appState.targetLang)
-        .toList();
-    int rank(Bot b) => b.level.isNotEmpty
-        ? (b.level == appState.level ? 0 : 3)
-        : (b.goal.isNotEmpty && appState.goals.contains(b.goal) ? 1 : 2);
-    final order = {for (var i = 0; i < pool.length; i++) pool[i].id: i};
-    pool.sort(
-      (a, b) => rank(a) != rank(b)
-          ? rank(a).compareTo(rank(b))
-          : order[a.id]!.compareTo(order[b.id]!),
-    );
-    return pool.take(5).toList();
-  }
-
   String _mode = 'find';
   List<Person>? _deck;
   bool _deckBusy = false;
@@ -544,6 +527,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
               style: const TextStyle(fontSize: 13, color: AppColors.coralDeep),
             ),
           ),
+        _pairBar(me),
         SizedBox(
           height: 46,
           child: ListView(
@@ -573,6 +557,107 @@ class _PeopleScreenState extends State<PeopleScreen> {
           },
         ),
       ],
+    );
+  }
+
+  /// 맨 위 언어 짝 띠 — "내 언어 ⇄ 배우는 언어". 언어 교환 앱임을 첫눈에 알리는 자리(2026-12-20).
+  Widget _pairBar(MyProfile me) {
+    Widget side(String label, String code, {String level = ''}) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.inkFaint)),
+          const SizedBox(height: 4),
+          Row(children: [
+            LangFlag(lang: code, size: 22, ring: false),
+            const SizedBox(width: 7),
+            Flexible(
+              child: Text(Language.byCode(code).native,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800, color: AppColors.ink)),
+            ),
+            if (level.isNotEmpty) ...[
+              const SizedBox(width: 6),
+              Tag(text: level, color: AppColors.tealDeep),
+            ],
+          ]),
+        ],
+      ),
+    );
+    return Tappable(
+      scale: 0.99,
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileEditScreen())),
+      child: Container(
+        key: const ValueKey('people_pair_bar'),
+        margin: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+        decoration: BoxDecoration(
+          color: AppColors.tealSoft,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(children: [
+          side(EX.iSpeak, me.native),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8),
+            child: Icon(Icons.swap_horiz_rounded, color: AppColors.tealDeep, size: 24),
+          ),
+          side(EX.iLearn, me.learning, level: me.level),
+        ]),
+      ),
+    );
+  }
+
+  /// 사람이 적을 때의 안내 — 지어낸 사람 없이, 지도·AI 연습·앱 알리기로 잇는다(2026-12-20).
+  Widget _coldStart() {
+    final me = people.me!;
+    final a = Language.byCode(me.native).native, b = Language.byCode(me.learning).native;
+    return Container(
+      key: const ValueKey('people_cold'),
+      margin: const EdgeInsets.only(top: 18),
+      padding: const EdgeInsets.fromLTRB(18, 20, 18, 14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Column(
+        children: [
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            LangFlag(lang: me.native, size: 34, ring: false),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10),
+              child: Icon(Icons.swap_horiz_rounded, color: AppColors.inkFaint, size: 26),
+            ),
+            LangFlag(lang: me.learning, size: 34, ring: false),
+          ]),
+          const SizedBox(height: 12),
+          Text(EX.coldTitle(a, b),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+          const SizedBox(height: 6),
+          Text(EX.coldSub,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkSoft)),
+          const SizedBox(height: 14),
+          if (!me.minor)
+            GradientButton(
+              label: EX.coldMap,
+              icon: Icons.public_rounded,
+              height: 46,
+              onTap: () => _setMode('map'),
+            ),
+          const SizedBox(height: 8),
+          GhostButton(label: EX.coldAi, height: 44, onTap: () => shellTab.value = 0),
+          TextButton(
+            onPressed: () async {
+              await Clipboard.setData(const ClipboardData(text: 'https://chatlish.talkverse.uk'));
+              if (mounted) toast(context, EX.inviteCopied);
+            },
+            child: Text(EX.coldInvite, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.inkSoft)),
+          ),
+        ],
+      ),
     );
   }
 
@@ -729,7 +814,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(20, 2, 20, 24),
                     children: [
-                      if (_deck!.isEmpty)
+                      if (_deck!.isEmpty && people.filters.any)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 22),
                           child: Column(
@@ -790,90 +875,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
                           Divider(height: 1, color: AppColors.lineSoft),
                         PersonRow(person: _deck![i], onChanged: _loadDeck),
                       ],
-                      // 언어 친구 아래: 코치와 수업(AI) — 2026-12-19 사용자 "코치와수업은 언어친구 밑으로"
-                      if (_coaches.isNotEmpty) ...[
-                        const SizedBox(height: 22),
-                        Text(
-                          tr(
-                            '코치와 수업',
-                            'Lessons with a coach',
-                            ja: 'コーチとレッスン',
-                            zh: '跟教练上课',
-                            tw: '跟教練上課',
-                          ),
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          tr(
-                            'AI 코치 · 문제를 풀고 바로 교정받아요',
-                            'AI coaches · Answer questions and get corrected right away',
-                            ja: 'AIコーチ · 問題を解いて、すぐに添削してもらえます',
-                            zh: 'AI 教练 · 做题并立即获得纠正',
-                            tw: 'AI 教練 · 做題並立即獲得糾正',
-                          ),
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            color: AppColors.inkSoft,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        for (final b in _coaches)
-                          Tappable(
-                            onTap: () =>
-                                openScreen(context, (_) => botChatRoom(b)),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 9),
-                              child: Row(
-                                children: [
-                                  BotAvatar(botId: b.id, size: 52),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          b.name,
-                                          style: const TextStyle(
-                                            fontSize: 15.5,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                        Text(
-                                          b.job,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            fontSize: 12.5,
-                                            color: AppColors.teal,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        Text(
-                                          b.intro,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            fontSize: 12.5,
-                                            color: AppColors.inkSoft,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: AppColors.inkFaint,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ],
+                      if (!people.filters.any && _deck!.length < 4) _coldStart(),
                     ],
                   ),
                 ),

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
@@ -10,6 +11,9 @@ import '../../l10n/tr.dart';
 
 import '../../services/people_service.dart';
 import '../../services/translation_service.dart';
+import '../../services/chatlish_api.dart';
+import '../../state/progress_state.dart';
+import 'exchange_strings.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/ui_kit.dart';
@@ -96,18 +100,18 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
     });
   }
 
-  Future<void> _send() async {
-    final text = _input.text.trim();
+  Future<void> _send({String? override}) async {
+    final text = (override ?? _input.text).trim();
     if (text.isEmpty || _sending || !_open) return;
     setState(() => _sending = true);
     try {
       final m = await people.send(widget.match.id, text);
       if (!mounted) return;
-      _input.clear();
+      if (override == null) _input.clear();
       setState(() {
         if (!_msgs.any((x) => x.id == m.id)) _msgs.add(m);
       });
-      if (m.text != text) toast(
+      if (m.text != text && override == null) toast(
             context,
             tr('처음 3일 동안은 연락처·링크가 가려져요', 'Contact details and links are hidden for the first 3 days',
                 ja: '最初の3日間は、連絡先・リンクが伏せられます', zh: '最初 3 天内，联系方式和链接会被隐藏', tw: '最初 3 天內，聯絡方式和連結會被隱藏'));
@@ -224,6 +228,222 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
     }
   }
 
+  // ---- 교정(서로 고쳐 주기, 2026-12-20) ------------------------------------------
+  // 서버 형식을 바꾸지 않고 보통 글 메시지로 보낸다: "✏️ 원래 문장\n✅ 고친 문장". 예전 빌드에서도 그대로 읽힌다.
+  static const _fixA = '✏️ ', _fixB = '\n✅ ';
+  static (String, String)? _asFix(String t) {
+    if (!t.startsWith(_fixA)) return null;
+    // 서버가 줄바꿈을 빈칸으로 바꾸므로 ✅ 표시만으로 나눈다.
+    final i = t.lastIndexOf('✅');
+    if (i < 0) return null;
+    return (t.substring(_fixA.length, i).trim(), t.substring(i + 1).trim());
+  }
+
+  Future<void> _fix(PeopleMsg m) async {
+    final src = (_asFix(m.text)?.$2 ?? m.text).trim();
+    if (src.isEmpty) return;
+    final c = TextEditingController(text: src);
+    final out = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(EX.fixTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+          const SizedBox(height: 4),
+          Text(EX.fixSub, style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),
+          const SizedBox(height: 12),
+          Text(src, style: const TextStyle(fontSize: 14, color: AppColors.inkFaint, decoration: TextDecoration.lineThrough)),
+          const SizedBox(height: 8),
+          TextField(
+            key: const ValueKey('fix_input'),
+            controller: c,
+            autofocus: true,
+            minLines: 1,
+            maxLines: 5,
+            maxLength: 480,
+            decoration: InputDecoration(
+              counterText: '',
+              filled: true,
+              fillColor: AppColors.tealSoft,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+            ),
+          ),
+          const SizedBox(height: 12),
+          GradientButton(
+            key: const ValueKey('fix_send'),
+            label: EX.fixSend,
+            height: 48,
+            onTap: () => Navigator.pop(ctx, c.text.trim()),
+          ),
+        ]),
+      ),
+    );
+    if (out == null || !mounted) return;
+    if (out.isEmpty || out == src) {
+      toast(context, EX.fixSame);
+      return;
+    }
+    await _send(override: '$_fixA$src$_fixB$out');
+  }
+
+  Future<void> _bubbleMenu(PeopleMsg m) async {
+    if (m.text.isEmpty) return;
+    final v = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const SizedBox(height: 8),
+          if (!m.mine && _open)
+            ListTile(
+              key: const ValueKey('menu_fix'),
+              leading: const Icon(Icons.edit_note_rounded, color: AppColors.tealDeep),
+              title: Text(EX.menuFix, style: const TextStyle(fontWeight: FontWeight.w700)),
+              onTap: () => Navigator.pop(ctx, 'fix'),
+            ),
+          ListTile(
+            leading: const Icon(Icons.translate_rounded, color: AppColors.inkSoft),
+            title: Text(EX.toolTranslate),
+            onTap: () => Navigator.pop(ctx, 'tr'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.copy_rounded, color: AppColors.inkSoft),
+            title: Text(EX.menuCopy),
+            onTap: () => Navigator.pop(ctx, 'copy'),
+          ),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
+    if (!mounted || v == null) return;
+    if (v == 'fix') return _fix(m);
+    if (v == 'tr') return _translate(m);
+    await Clipboard.setData(ClipboardData(text: _asFix(m.text)?.$2 ?? m.text));
+  }
+
+  // ---- ✦ AI 추천(사람 방) -----------------------------------------------------
+  // 상대의 글이 들어가므로 서버는 이 요청을 보관하지 않는다(room: 'people').
+  Future<void> _aiHelp() async {
+    final target = appState.targetLangs.contains(_p.native) ? _p.native : appState.targetLang;
+    final recent = _msgs.where((m) => m.text.isNotEmpty).toList();
+    final hist = recent.length > 8 ? recent.sublist(recent.length - 8) : recent;
+    final fut = ChatlishApi.post('/suggest', {
+      'targetLang': target,
+      'nativeLang': appState.nativeLang,
+      'level': appState.level,
+      'draft': _input.text.trim(),
+      'history': [for (final m in hist) {'mine': m.mine, 'text': _asFix(m.text)?.$2 ?? m.text}],
+      'room': 'people',
+    }, timeout: const Duration(seconds: 60));
+    final pick = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(EX.aiTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+            const SizedBox(height: 4),
+            Text(EX.aiSub, style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+            const SizedBox(height: 12),
+            FutureBuilder<Map<String, dynamic>>(
+              future: fut,
+              builder: (ctx, snap) {
+                if (snap.connectionState != ConnectionState.done) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 28),
+                    child: Center(child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.teal)),
+                  );
+                }
+                final rungs = [
+                  for (final r in ((snap.data?['rungs'] as List?) ?? const []))
+                    if (r is Map && '${r['text'] ?? ''}'.trim().isNotEmpty) ('${r['band'] ?? 'B1'}', '${r['text']}'.trim()),
+                ];
+                if (rungs.isEmpty) {
+                  return Padding(padding: const EdgeInsets.symmetric(vertical: 20), child: Text(EX.aiFail, style: const TextStyle(color: AppColors.inkSoft)));
+                }
+                return Column(children: [
+                  for (final r in rungs)
+                    () {
+                      final locked = progress.rungLocked(r.$1);
+                      return Tappable(
+                        onTap: locked ? null : () => Navigator.pop(ctx, r.$2),
+                        child: Container(
+                          key: ValueKey('ai_rung_${r.$1}'),
+                          width: double.infinity,
+                          margin: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                          decoration: BoxDecoration(
+                            color: locked ? AppColors.surfaceAlt : AppColors.tealSoft,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Tag(text: r.$1, color: locked ? AppColors.inkFaint : AppColors.tealDeep),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(locked ? EX.aiLocked : r.$2,
+                                  style: TextStyle(fontSize: 15.5, height: 1.35, fontWeight: FontWeight.w600, color: locked ? AppColors.inkFaint : AppColors.ink)),
+                            ),
+                          ]),
+                        ),
+                      );
+                    }(),
+                ]);
+              },
+            ),
+          ]),
+        ),
+      ),
+    );
+    fut.ignore();
+    if (pick != null && mounted) {
+      _input.text = pick;
+      _input.selection = TextSelection.collapsed(offset: pick.length);
+    }
+  }
+
+  Widget _toolbar() {
+    Widget chip(IconData? icon, String label, VoidCallback onTap, {bool strong = false, Key? key}) => Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Tappable(
+        onTap: onTap,
+        child: Container(
+          key: key,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: strong ? AppColors.tealSoft : AppColors.surface,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: strong ? AppColors.teal : AppColors.line),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (icon != null) ...[Icon(icon, size: 15, color: strong ? AppColors.tealDeep : AppColors.inkSoft), const SizedBox(width: 5)],
+            Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: strong ? AppColors.tealDeep : AppColors.inkSoft)),
+          ]),
+        ),
+      ),
+    );
+    PeopleMsg? lastPeer;
+    for (final m in _msgs.reversed) {
+      if (!m.mine && m.text.isNotEmpty) { lastPeer = m; break; }
+    }
+    return Container(
+      color: AppColors.bg,
+      padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+      child: Row(children: [
+        chip(null, EX.toolAi, _aiHelp, strong: true, key: const ValueKey('tool_ai')),
+        chip(Icons.edit_note_rounded, EX.toolFix, () => lastPeer == null ? toast(context, EX.hintFix) : _fix(lastPeer), key: const ValueKey('tool_fix')),
+        chip(Icons.translate_rounded, EX.toolTranslate, () => lastPeer == null ? toast(context, EX.hintTranslate) : _translate(lastPeer), key: const ValueKey('tool_tr')),
+      ]),
+    );
+  }
+
   Future<void> _menu(String v) async {
     if (v == 'profile') {
       final r = await showPersonSheet(context, _p, canHello: false);
@@ -327,8 +547,10 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
             child: Text(tr('닫힌 대화방이에요', 'This chat is closed', ja: 'このチャットは閉じられています', zh: '此聊天已关闭', tw: '此聊天已關閉'),
                 textAlign: TextAlign.center, style: const TextStyle(color: AppColors.inkSoft)),
           )
-        else
+        else ...[
+          if (!_recording) _toolbar(),
           _composer(),
+        ],
       ]),
     );
   }
@@ -359,6 +581,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
           Flexible(
             child: GestureDetector(
               onTap: () => _translate(m),
+              onLongPress: () => _bubbleMenu(m),
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 6),
                 padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
@@ -376,7 +599,19 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
                       child: Text(tr('확인한 뒤 전달돼요', 'Delivered after a check', ja: '確認後に届きます', zh: '确认后送达', tw: '確認後送達'),
                           style: const TextStyle(fontSize: 12, color: Colors.white70)),
                     ),
-                  if (m.text.isNotEmpty)
+                  if (_asFix(m.text) != null) ...[
+                    Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.edit_note_rounded, size: 15, color: m.mine ? Colors.white70 : AppColors.tealDeep),
+                      const SizedBox(width: 4),
+                      Text(EX.fixLabel, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: m.mine ? Colors.white70 : AppColors.tealDeep)),
+                    ]),
+                    const SizedBox(height: 4),
+                    Text(_asFix(m.text)!.$1,
+                        style: TextStyle(fontSize: 13.5, height: 1.35, decoration: TextDecoration.lineThrough, color: m.mine ? Colors.white70 : AppColors.inkFaint)),
+                    const SizedBox(height: 3),
+                    Text(_asFix(m.text)!.$2,
+                        style: TextStyle(fontSize: 15, height: 1.38, fontWeight: FontWeight.w700, color: m.mine ? Colors.white : AppColors.tealDeep)),
+                  ] else if (m.text.isNotEmpty)
                     Padding(
                       padding: EdgeInsets.only(top: m.isAudio ? 6 : 0),
                       child: Text(m.text,

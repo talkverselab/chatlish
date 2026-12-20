@@ -10,6 +10,7 @@ import '../../widgets/lang_flag.dart';
 import '../../widgets/ui_kit.dart';
 import '../paywall/upgrade_sheet.dart';
 import 'people_chat_screen.dart';
+import 'exchange_strings.dart';
 
 /// 아바타 24개 — 미성년 구역은 얼굴 사진 대신 이것만 쓴다. 성인도 사진이 없으면 이것.
 const avatarIcons = <IconData>[
@@ -140,12 +141,41 @@ class PersonRow extends StatelessWidget {
               LangPair(person: person, size: 14),
               if (sub.isNotEmpty) ...[
                 const SizedBox(height: 3),
-                Text(sub, style: const TextStyle(fontSize: 12, color: AppColors.inkFaint)),
+                Row(children: [
+                  if (person.active == 'now')
+                    Container(
+                        width: 7,
+                        height: 7,
+                        margin: const EdgeInsets.only(right: 5),
+                        decoration: const BoxDecoration(color: Color(0xFF2DBE6C), shape: BoxShape.circle)),
+                  Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.inkFaint))),
+                ]),
+              ],
+              if (person.interests.isNotEmpty) ...[
+                const SizedBox(height: 5),
+                Text(person.interests.take(3).map((t) => '#${PersonaTags.label(t)}').join('  '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.coral)),
               ],
             ]),
           ),
-          if (person.greeted) Tag(text: tr('인사함', 'Greeted', ja: 'あいさつ済み', zh: '已打招呼', tw: '已打招呼'), color: AppColors.inkFaint),
-          const Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint),
+          const SizedBox(width: 8),
+          if (person.greeted)
+            Tag(text: EX.helloSent, color: AppColors.inkFaint)
+          else
+            Tappable(
+              onTap: () => sayHello(context, person).then((_) => onChanged?.call()),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(gradient: const LinearGradient(colors: AppColors.brandSunset), borderRadius: BorderRadius.circular(18)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.waving_hand_rounded, size: 14, color: Colors.white),
+                  const SizedBox(width: 5),
+                  Text(EX.hello, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                ]),
+              ),
+            ),
         ]),
       ),
     );

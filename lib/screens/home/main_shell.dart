@@ -15,6 +15,10 @@ import '../profile/profile_screen.dart';
 import '../chat/chat_room.dart';
 import '../../state/app_state.dart';
 import '../tutorial/tutorial_screen.dart';
+import '../people/exchange_strings.dart';
+
+/// 다른 화면에서 탭을 바꿀 때(예: 언어 친구 홈의 "AI와 연습하기" → 0 학습). 값은 뜻 번호.
+final shellTab = ValueNotifier<int?>(null);
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key, this.initialIndex = 0, this.openPersonaChat = false});
@@ -40,6 +44,7 @@ class _MainShellState extends State<MainShell> {
     super.initState();
     people.addListener(_onPeople);
     account.addListener(_onPeople);
+    shellTab.addListener(_onShellTab);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 기능 소개(튜토리얼)를 아직 안 본 사람에게 전부 보여 준다 — 새로 가입한 사람은 온보딩 직후,
       // 이미 쓰던 사람은 업데이트 뒤 처음 열 때 한 번(2026-12-13). 그 뒤 새 가입자는 대화방을 연다.
@@ -54,8 +59,16 @@ class _MainShellState extends State<MainShell> {
     if (mounted) setState(() {});
   }
 
+  void _onShellTab() {
+    final t = shellTab.value;
+    if (t == null || !mounted) return;
+    shellTab.value = null;
+    setState(() => _tab = t);
+  }
+
   @override
   void dispose() {
+    shellTab.removeListener(_onShellTab);
     people.removeListener(_onPeople);
     account.removeListener(_onPeople);
     super.dispose();
@@ -76,10 +89,10 @@ class _MainShellState extends State<MainShell> {
   }
 
   static const _tabs = [
-    _TabDef(Icons.school_rounded, Icons.school_outlined),
-    _TabDef(Icons.mode_comment_rounded, Icons.mode_comment_outlined),
-    _TabDef(Icons.people_alt_rounded, Icons.people_alt_outlined),
-    _TabDef(Icons.person_rounded, Icons.person_outline_rounded),
+    _TabDef(Icons.school_rounded, Icons.school_outlined, 1),
+    _TabDef(Icons.mode_comment_rounded, Icons.mode_comment_outlined, 2),
+    _TabDef(Icons.people_alt_rounded, Icons.people_alt_outlined, 0),
+    _TabDef(Icons.person_rounded, Icons.person_outline_rounded, 3),
   ];
 
   @override
@@ -118,7 +131,9 @@ class _MainShellState extends State<MainShell> {
 class _TabDef {
   final IconData active;
   final IconData inactive;
-  const _TabDef(this.active, this.inactive);
+  final int name;
+  const _TabDef(this.active, this.inactive, this.name);
+  String get label => [EX.tabPartners, EX.tabLearn, EX.tabChats, EX.tabMe][name];
 }
 
 class _BottomNav extends StatelessWidget {
@@ -182,20 +197,20 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Hinge-style: icon-only, monochrome. Active = ink, inactive = faint.
+    // 아이콘 + 이름(2026-12-20 — 탭이 무엇인지 바로 읽히게).
     final color = selected ? AppColors.ink : const Color(0xFFB7BAC2);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Center(
-        child: Stack(
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Stack(
           clipBehavior: Clip.none,
           children: [
             AnimatedScale(
               scale: selected ? 1.08 : 1,
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutBack,
-              child: Icon(selected ? def.active : def.inactive, color: color, size: 27),
+              child: Icon(selected ? def.active : def.inactive, color: color, size: 24),
             ),
             if (badge > 0)
               Positioned(
@@ -213,7 +228,12 @@ class _NavItem extends StatelessWidget {
               ),
           ],
         ),
-      ),
+        const SizedBox(height: 2),
+        Text(def.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 10.5, fontWeight: selected ? FontWeight.w800 : FontWeight.w600, color: color)),
+      ]),
     );
   }
 }
