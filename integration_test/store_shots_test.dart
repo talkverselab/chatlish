@@ -21,6 +21,7 @@ import 'package:talkverse/services/points_service.dart';
 import 'package:talkverse/services/report_service.dart';
 import 'package:talkverse/screens/points/points_strings.dart';
 import 'package:talkverse/state/app_state.dart';
+import 'package:talkverse/widgets/two_pane.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const reqDir = String.fromEnvironment('SHOT_REQ');
@@ -476,6 +477,8 @@ void main() {
         } catch (e) {
           note('profile save failed: $e');
         }
+        // 넓은 화면: 오른쪽 칸에 앞에서 연 화면(플래시카드 등)이 남지 않게 비운다.
+        detailNavKey.currentState?.popUntil((r) => r.isFirst);
         await idle(3500);
         await shot('p3_people_find');
         const demo = bool.fromEnvironment('SHOT_DEMO');
@@ -565,8 +568,10 @@ void main() {
                   await idle(500);
                 }
               }
-              if (!wide) {
-                tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+              // 사람 방은 맨 위 내비게이터에 열린다 — 넓은 화면에서도 닫아야 다음 탭을 누를 수 있다.
+              final rootNav = tester.state<NavigatorState>(find.byType(Navigator).first);
+              if (rootNav.canPop()) {
+                rootNav.pop();
                 await idle(900);
               }
             } else {

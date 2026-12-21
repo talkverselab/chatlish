@@ -17,7 +17,7 @@ class EX {
       ja: 'あなたの言語を学んでいる人', zh: '正在学你的语言', tw: '正在學你的語言');
 
   static String coldTitle(String a, String b) => tr('아직 $a ↔ $b 친구가 많지 않아요', 'Not many $a ↔ $b partners yet',
-      ja: '$a ↔ $b の友達はまだ少ないです', zh: '$a ↔ $b 的语伴还不多', tw: '$a ↔ $b 的語伴還不多');
+      ja: '$a ↔ $b の友達はまだ少ないです', zh: '$a ↔ $b 的语伴还不多', tw: '$a ↔ $b 的語伴還不多', /*L10N*/ x: {'ar': 'لا يوجد بعد كثير من شركاء $a ↔ $b', 'de': 'Noch wenige $a ↔ $b Partner', 'el': 'Ακόμα λίγοι φίλοι $a ↔ $b', 'es': 'Aún hay pocos compañeros $a ↔ $b', 'fa': 'هنوز هم‌صحبت $a ↔ $b زیادی نیست', 'fil': 'Kaunti pa ang $a ↔ $b partners', 'fr': 'Encore peu de partenaires $a ↔ $b', 'hi': 'अभी $a ↔ $b पार्टनर कम हैं', 'hu': 'Még kevés a $a ↔ $b partner', 'id': 'Belum banyak partner $a ↔ $b', 'it': 'Ancora pochi partner $a ↔ $b', 'kk': '$a ↔ $b серіктестері әзірге көп емес', 'km': 'ដៃគូ $a ↔ $b នៅមិនទាន់ច្រើនទេ', 'lo': 'ຄູ່ພາສາ $a ↔ $b ຍັງບໍ່ຫຼາຍເທື່ອ', 'mn': '$a ↔ $b түнш одоогоор цөөн байна', 'ms': 'Belum ramai rakan $a ↔ $b', 'my': '$a ↔ $b မိတ်ဖက် မများသေးပါ', 'nl': 'Nog weinig partners voor $a ↔ $b', 'pl': 'Na razie mało partnerów $a ↔ $b', 'pt': 'Ainda há poucos parceiros $a ↔ $b', 'ru': 'Пока мало партнёров $a ↔ $b', 'th': 'ยังมีคู่ภาษา $a ↔ $b ไม่มาก', 'tr': 'Henüz pek $a ↔ $b partneri yok', 'uz': 'Hozircha $a ↔ $b hamkorlari kam', 'vi': 'Chưa có nhiều bạn trao đổi $a ↔ $b'} /*END*/);
   static String get coldSub => tr('새 친구가 인사하면 알림으로 알려 드려요. 기다리는 동안 지도에서 다른 나라 사람을 찾거나 AI와 연습해 보세요.',
       "We'll notify you when someone says hello. Meanwhile, look for people on the map or practice with AI.",
       ja: '新しい友達があいさつしたら通知でお知らせします。待つ間は地図で他の国の人を探すか、AIと練習してみてください。',

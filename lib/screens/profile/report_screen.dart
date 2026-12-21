@@ -415,52 +415,7 @@ class ReportScreen extends StatelessWidget {
                   'Common traps for ${Language.byCode(target).native} learners — make a report above to see weak points from your own chats',
                   ja: '${Language.byCode(target).native} 学習者によくある落とし穴です — 上でレポートを作ると、自分の会話から見つけた弱点に変わります',
                   zh: '这是${Language.byCode(target).native}学习者常见的陷阱 — 在上方生成报告后,会换成从你的对话中找到的弱点',
-                  tw: '這是${Language.byCode(target).native}學習者常見的陷阱 — 在上方產生報告後,會換成從你的對話中找到的弱點',
-                  /*L10N*/ x: {
-                    'ar':
-                        'فخاخ شائعة لمتعلمي ${Language.byCode(target).native} — أنشئ تقريرًا في الأعلى لترى نقاط الضعف من محادثاتك أنت',
-                    'de':
-                        'Typische Fallen beim ${Language.byCode(target).native}-Lernen — erstelle oben einen Bericht, um Schwächen aus deinen eigenen Chats zu sehen',
-                    'el':
-                        'Συνηθισμένες παγίδες για όσους μαθαίνουν ${Language.byCode(target).native} — φτιάξε αναφορά πιο πάνω για να δεις αδύναμα σημεία από τις δικές σου συνομιλίες',
-                    'es':
-                        'Trampas comunes al aprender ${Language.byCode(target).native} — crea un informe arriba para ver los puntos débiles de tus propios chats',
-                    'fa':
-                        'دام‌های رایج زبان‌آموزان ${Language.byCode(target).native} — برای دیدن نقاط ضعف گفت‌وگوهای خودتان، بالا یک گزارش بسازید',
-                    'fil':
-                        'Mga karaniwang patibong para sa mga nag-aaral ng ${Language.byCode(target).native} — gumawa ng report sa itaas para makita ang mga kahinaan mula sa sarili mong mga chat',
-                    'fr':
-                        'Pièges fréquents pour qui apprend ${Language.byCode(target).native} — crée un rapport ci-dessus pour voir les points faibles de tes propres discussions',
-                    'hi':
-                        '${Language.byCode(target).native} सीखने वालों के आम जाल — अपनी चैट की कमज़ोरियाँ देखने के लिए ऊपर रिपोर्ट बनाएँ',
-                    'hu':
-                        'Gyakori csapdák ennél a nyelvnél: ${Language.byCode(target).native} — készíts fent jelentést, hogy a saját beszélgetéseid gyenge pontjait lásd',
-                    'id':
-                        'Jebakan umum bagi pelajar ${Language.byCode(target).native} — buat laporan di atas untuk melihat kelemahan dari obrolanmu sendiri',
-                    'it':
-                        'Trappole comuni per chi studia ${Language.byCode(target).native} — crea un report qui sopra per vedere i punti deboli delle tue chat',
-                    'pl':
-                        'Częste pułapki uczących się języka: ${Language.byCode(target).native} — zrób raport powyżej, aby zobaczyć słabe punkty z własnych rozmów',
-                    'pt':
-                        'Armadilhas comuns para quem aprende ${Language.byCode(target).native} — crie um relatório acima para ver os pontos fracos das suas próprias conversas',
-                    'ru':
-                        'Типичные ловушки для изучающих язык: ${Language.byCode(target).native} — сделай отчёт выше, чтобы увидеть слабые места из своих чатов',
-                    'th':
-                        'กับดักที่ผู้เรียน${Language.byCode(target).native}เจอบ่อย — สร้างรายงานด้านบนเพื่อดูจุดอ่อนจากแชตของคุณเอง',
-                    'tr':
-                        '${Language.byCode(target).native} öğrenenlerin sık düştüğü tuzaklar — kendi sohbetlerindeki zayıf noktaları görmek için yukarıdan rapor oluştur',
-                    'vi':
-                        'Những cái bẫy thường gặp với người học ${Language.byCode(target).native} — tạo báo cáo ở trên để xem điểm yếu từ chính cuộc trò chuyện của bạn',
-                        'kk': 'Үйренушілерге тән тұзақтар (${Language.byCode(target).native}) — өз чаттарыңыздағы әлсіз тұстарды көру үшін жоғарыда есеп жасаңыз',
-                        'km': 'អន្ទាក់ទូទៅសម្រាប់អ្នករៀន ${Language.byCode(target).native} — បង្កើតរបាយការណ៍ខាងលើ ដើម្បីមើលចំណុចខ្សោយពីការជជែករបស់អ្នកផ្ទាល់',
-                        'lo': 'ກັບດັກທີ່ຜູ້ຮຽນ ${Language.byCode(target).native} ພົບເລື້ອຍ — ສ້າງລາຍງານຢູ່ຂ້າງເທິງ ເພື່ອເບິ່ງຈຸດອ່ອນຈາກແຊັດຂອງທ່ານເອງ',
-                        'mn': '${Language.byCode(target).native} хэл суралцагчдын түгээмэл урхи — өөрийн чатаас илэрсэн сул талыг харахын тулд дээрээс тайлан үүсгээрэй',
-                        'ms': 'Perangkap lazim bagi pelajar ${Language.byCode(target).native} — buat laporan di atas untuk melihat kelemahan daripada sembang anda sendiri',
-                        'my': '${Language.byCode(target).native} သင်ယူသူတွေ ကြုံလေ့ရှိတဲ့ ထောင်ချောက်များ — သင့်ချတ်ထဲက အားနည်းချက်တွေ ကြည့်ဖို့ အပေါ်မှာ အစီရင်ခံစာ ပြုလုပ်ပါ',
-                        'nl': 'Bekende valkuilen voor wie ${Language.byCode(target).native} leert — maak hierboven een rapport om de zwakke punten uit je eigen chats te zien',
-                        'uz': '${Language.byCode(target).native} oʻrganuvchilar uchun odatiy tuzoqlar — oʻz suhbatlaringizdagi zaif joylarni koʻrish uchun yuqorida hisobot yarating',
-                  } /*END*/,
-                ),
+                  tw: '這是${Language.byCode(target).native}學習者常見的陷阱 — 在上方產生報告後,會換成從你的對話中找到的弱點', /*L10N*/ x: {'ar': 'فخاخ شائعة لمتعلمي ${Language.byCode(target).native} — أنشئ تقريرًا في الأعلى لترى نقاط الضعف من محادثاتك أنت', 'de': 'Typische Fallen beim ${Language.byCode(target).native}-Lernen — erstelle oben einen Bericht, um Schwächen aus deinen eigenen Chats zu sehen', 'el': 'Συνηθισμένες παγίδες για όσους μαθαίνουν ${Language.byCode(target).native} — φτιάξε αναφορά πιο πάνω για να δεις αδύναμα σημεία από τις δικές σου συνομιλίες', 'es': 'Trampas comunes al aprender ${Language.byCode(target).native} — crea un informe arriba para ver los puntos débiles de tus propios chats', 'fa': 'دام‌های رایج زبان‌آموزان ${Language.byCode(target).native} — برای دیدن نقاط ضعف گفت‌وگوهای خودتان، بالا یک گزارش بسازید', 'fil': 'Mga karaniwang patibong para sa mga nag-aaral ng ${Language.byCode(target).native} — gumawa ng report sa itaas para makita ang mga kahinaan mula sa sarili mong mga chat', 'fr': 'Pièges fréquents pour qui apprend ${Language.byCode(target).native} — crée un rapport ci-dessus pour voir les points faibles de tes propres discussions', 'hi': '${Language.byCode(target).native} सीखने वालों के आम जाल — अपनी चैट की कमज़ोरियाँ देखने के लिए ऊपर रिपोर्ट बनाएँ', 'hu': 'Gyakori csapdák ennél a nyelvnél: ${Language.byCode(target).native} — készíts fent jelentést, hogy a saját beszélgetéseid gyenge pontjait lásd', 'id': 'Jebakan umum bagi pelajar ${Language.byCode(target).native} — buat laporan di atas untuk melihat kelemahan dari obrolanmu sendiri', 'it': 'Trappole comuni per chi studia ${Language.byCode(target).native} — crea un report qui sopra per vedere i punti deboli delle tue chat', 'kk': 'Үйренушілерге тән тұзақтар (${Language.byCode(target).native}) — өз чаттарыңыздағы әлсіз тұстарды көру үшін жоғарыда есеп жасаңыз', 'km': 'អន្ទាក់ទូទៅសម្រាប់អ្នករៀន ${Language.byCode(target).native} — បង្កើតរបាយការណ៍ខាងលើ ដើម្បីមើលចំណុចខ្សោយពីការជជែករបស់អ្នកផ្ទាល់', 'lo': 'ກັບດັກທີ່ຜູ້ຮຽນ ${Language.byCode(target).native} ພົບເລື້ອຍ — ສ້າງລາຍງານຢູ່ຂ້າງເທິງ ເພື່ອເບິ່ງຈຸດອ່ອນຈາກແຊັດຂອງທ່ານເອງ', 'mn': '${Language.byCode(target).native} хэл суралцагчдын түгээмэл урхи — өөрийн чатаас илэрсэн сул талыг харахын тулд дээрээс тайлан үүсгээрэй', 'ms': 'Perangkap lazim bagi pelajar ${Language.byCode(target).native} — buat laporan di atas untuk melihat kelemahan daripada sembang anda sendiri', 'my': '${Language.byCode(target).native} သင်ယူသူတွေ ကြုံလေ့ရှိတဲ့ ထောင်ချောက်များ — သင့်ချတ်ထဲက အားနည်းချက်တွေ ကြည့်ဖို့ အပေါ်မှာ အစီရင်ခံစာ ပြုလုပ်ပါ', 'nl': 'Bekende valkuilen voor wie ${Language.byCode(target).native} leert — maak hierboven een rapport om de zwakke punten uit je eigen chats te zien', 'pl': 'Częste pułapki uczących się języka: ${Language.byCode(target).native} — zrób raport powyżej, aby zobaczyć słabe punkty z własnych rozmów', 'pt': 'Armadilhas comuns para quem aprende ${Language.byCode(target).native} — crie um relatório acima para ver os pontos fracos das suas próprias conversas', 'ru': 'Типичные ловушки для изучающих язык: ${Language.byCode(target).native} — сделай отчёт выше, чтобы увидеть слабые места из своих чатов', 'th': 'กับดักที่ผู้เรียน${Language.byCode(target).native}เจอบ่อย — สร้างรายงานด้านบนเพื่อดูจุดอ่อนจากแชตของคุณเอง', 'tr': '${Language.byCode(target).native} öğrenenlerin sık düştüğü tuzaklar — kendi sohbetlerindeki zayıf noktaları görmek için yukarıdan rapor oluştur', 'uz': '${Language.byCode(target).native} oʻrganuvchilar uchun odatiy tuzoqlar — oʻz suhbatlaringizdagi zaif joylarni koʻrish uchun yuqorida hisobot yarating', 'vi': 'Những cái bẫy thường gặp với người học ${Language.byCode(target).native} — tạo báo cáo ở trên để xem điểm yếu từ chính cuộc trò chuyện của bạn'} /*END*/),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 10),
@@ -548,86 +503,13 @@ class ReportScreen extends StatelessWidget {
                                       'You said: ${it.heard}',
                                       ja: '言ったこと: ${it.heard}',
                                       zh: '你说的:${it.heard}',
-                                      tw: '你說的:${it.heard}',
-                                      /*L10N*/ x: {
-                                        'ar': 'قلتَ: ${it.heard}',
-                                        'de': 'Du hast gesagt: ${it.heard}',
-                                        'el': 'Είπες: ${it.heard}',
-                                        'es': 'Dijiste: ${it.heard}',
-                                        'fa': 'شما گفتید: ${it.heard}',
-                                        'fil': 'Sinabi mo: ${it.heard}',
-                                        'fr': 'Tu as dit : ${it.heard}',
-                                        'hi': 'आपने कहा: ${it.heard}',
-                                        'hu': 'Ezt mondtad: ${it.heard}',
-                                        'id': 'Kamu bilang: ${it.heard}',
-                                        'it': 'Hai detto: ${it.heard}',
-                                        'pl': 'Twoje słowa: ${it.heard}',
-                                        'pt': 'Você disse: ${it.heard}',
-                                        'ru': 'Твои слова: ${it.heard}',
-                                        'th': 'คุณพูดว่า: ${it.heard}',
-                                        'tr': 'Söylediğin: ${it.heard}',
-                                        'vi': 'Bạn đã nói: ${it.heard}',
-                                        'kk': 'Сіз айттыңыз: ${it.heard}',
-                                        'km': 'អ្នកបាននិយាយ៖ ${it.heard}',
-                                        'lo': 'ທ່ານເວົ້າວ່າ: ${it.heard}',
-                                        'mn': 'Таны хэлсэн: ${it.heard}',
-                                        'ms': 'Anda sebut: ${it.heard}',
-                                        'my': 'သင်ပြောခဲ့တာ: ${it.heard}',
-                                        'nl': 'Jij zei: ${it.heard}',
-                                        'uz': 'Siz aytdingiz: ${it.heard}',
-                                      } /*END*/,
-                                    )
+                                      tw: '你說的:${it.heard}', /*L10N*/ x: {'ar': 'قلتَ: ${it.heard}', 'de': 'Du hast gesagt: ${it.heard}', 'el': 'Είπες: ${it.heard}', 'es': 'Dijiste: ${it.heard}', 'fa': 'شما گفتید: ${it.heard}', 'fil': 'Sinabi mo: ${it.heard}', 'fr': 'Tu as dit : ${it.heard}', 'hi': 'आपने कहा: ${it.heard}', 'hu': 'Ezt mondtad: ${it.heard}', 'id': 'Kamu bilang: ${it.heard}', 'it': 'Hai detto: ${it.heard}', 'kk': 'Сіз айттыңыз: ${it.heard}', 'km': 'អ្នកបាននិយាយ៖ ${it.heard}', 'lo': 'ທ່ານເວົ້າວ່າ: ${it.heard}', 'mn': 'Таны хэлсэн: ${it.heard}', 'ms': 'Anda sebut: ${it.heard}', 'my': 'သင်ပြောခဲ့တာ: ${it.heard}', 'nl': 'Jij zei: ${it.heard}', 'pl': 'Twoje słowa: ${it.heard}', 'pt': 'Você disse: ${it.heard}', 'ru': 'Твои слова: ${it.heard}', 'th': 'คุณพูดว่า: ${it.heard}', 'tr': 'Söylediğin: ${it.heard}', 'uz': 'Siz aytdingiz: ${it.heard}', 'vi': 'Bạn đã nói: ${it.heard}'} /*END*/)
                                   : tr(
                                       '들린 말: ${it.heard} · ${pronLabel(it.score)}',
                                       'Heard: ${it.heard} · ${pronLabel(it.score)}',
                                       ja: '聞こえた言葉: ${it.heard} · ${pronLabel(it.score)}',
                                       zh: '听到的:${it.heard} · ${pronLabel(it.score)}',
-                                      tw: '聽到的:${it.heard} · ${pronLabel(it.score)}',
-                                      /*L10N*/ x: {
-                                        'ar':
-                                            'ما سُمع: ${it.heard} · ${pronLabel(it.score)}',
-                                        'de':
-                                            'Gehört: ${it.heard} · ${pronLabel(it.score)}',
-                                        'el':
-                                            'Ακούστηκε: ${it.heard} · ${pronLabel(it.score)}',
-                                        'es':
-                                            'Se oyó: ${it.heard} · ${pronLabel(it.score)}',
-                                        'fa':
-                                            'شنیده شد: ${it.heard} · ${pronLabel(it.score)}',
-                                        'fil':
-                                            'Narinig: ${it.heard} · ${pronLabel(it.score)}',
-                                        'fr':
-                                            'Entendu : ${it.heard} · ${pronLabel(it.score)}',
-                                        'hi':
-                                            'सुनाई दिया: ${it.heard} · ${pronLabel(it.score)}',
-                                        'hu':
-                                            'Ezt hallottuk: ${it.heard} · ${pronLabel(it.score)}',
-                                        'id':
-                                            'Terdengar: ${it.heard} · ${pronLabel(it.score)}',
-                                        'it':
-                                            'Sentito: ${it.heard} · ${pronLabel(it.score)}',
-                                        'pl':
-                                            'Usłyszano: ${it.heard} · ${pronLabel(it.score)}',
-                                        'pt':
-                                            'Ouvido: ${it.heard} · ${pronLabel(it.score)}',
-                                        'ru':
-                                            'Услышано: ${it.heard} · ${pronLabel(it.score)}',
-                                        'th':
-                                            'ที่ได้ยิน: ${it.heard} · ${pronLabel(it.score)}',
-                                        'tr':
-                                            'Duyulan: ${it.heard} · ${pronLabel(it.score)}',
-                                        'vi':
-                                            'Nghe được: ${it.heard} · ${pronLabel(it.score)}',
-                                            'kk': 'Естілгені: ${it.heard} · ${pronLabel(it.score)}',
-                                            'km': 'បានឮ៖ ${it.heard} · ${pronLabel(it.score)}',
-                                            'lo': 'ທີ່ໄດ້ຍິນ: ${it.heard} · ${pronLabel(it.score)}',
-                                            'mn': 'Сонсогдсон: ${it.heard} · ${pronLabel(it.score)}',
-                                            'ms': 'Didengar: ${it.heard} · ${pronLabel(it.score)}',
-                                            'my': 'ကြားရတာ: ${it.heard} · ${pronLabel(it.score)}',
-                                            'nl': 'Gehoord: ${it.heard} · ${pronLabel(it.score)}',
-                                            'uz': 'Eshitildi: ${it.heard} · ${pronLabel(it.score)}',
-                                      } /*END*/,
-                                    ),
+                                      tw: '聽到的:${it.heard} · ${pronLabel(it.score)}', /*L10N*/ x: {'ar': 'ما سُمع: ${it.heard} · ${pronLabel(it.score)}', 'de': 'Gehört: ${it.heard} · ${pronLabel(it.score)}', 'el': 'Ακούστηκε: ${it.heard} · ${pronLabel(it.score)}', 'es': 'Se oyó: ${it.heard} · ${pronLabel(it.score)}', 'fa': 'شنیده شد: ${it.heard} · ${pronLabel(it.score)}', 'fil': 'Narinig: ${it.heard} · ${pronLabel(it.score)}', 'fr': 'Entendu : ${it.heard} · ${pronLabel(it.score)}', 'hi': 'सुनाई दिया: ${it.heard} · ${pronLabel(it.score)}', 'hu': 'Ezt hallottuk: ${it.heard} · ${pronLabel(it.score)}', 'id': 'Terdengar: ${it.heard} · ${pronLabel(it.score)}', 'it': 'Sentito: ${it.heard} · ${pronLabel(it.score)}', 'kk': 'Естілгені: ${it.heard} · ${pronLabel(it.score)}', 'km': 'បានឮ៖ ${it.heard} · ${pronLabel(it.score)}', 'lo': 'ທີ່ໄດ້ຍິນ: ${it.heard} · ${pronLabel(it.score)}', 'mn': 'Сонсогдсон: ${it.heard} · ${pronLabel(it.score)}', 'ms': 'Didengar: ${it.heard} · ${pronLabel(it.score)}', 'my': 'ကြားရတာ: ${it.heard} · ${pronLabel(it.score)}', 'nl': 'Gehoord: ${it.heard} · ${pronLabel(it.score)}', 'pl': 'Usłyszano: ${it.heard} · ${pronLabel(it.score)}', 'pt': 'Ouvido: ${it.heard} · ${pronLabel(it.score)}', 'ru': 'Услышано: ${it.heard} · ${pronLabel(it.score)}', 'th': 'ที่ได้ยิน: ${it.heard} · ${pronLabel(it.score)}', 'tr': 'Duyulan: ${it.heard} · ${pronLabel(it.score)}', 'uz': 'Eshitildi: ${it.heard} · ${pronLabel(it.score)}', 'vi': 'Nghe được: ${it.heard} · ${pronLabel(it.score)}'} /*END*/),
                               style: AppType.micro,
                             ),
                           )
@@ -1130,35 +1012,7 @@ class ReportScreen extends StatelessWidget {
                                 'Frequency $severity%',
                                 ja: '頻度 $severity%',
                                 zh: '频率 $severity%',
-                                tw: '頻率 $severity%',
-                                /*L10N*/ x: {
-                                  'ar': 'التكرار $severity%',
-                                  'de': 'Häufigkeit $severity %',
-                                  'el': 'Συχνότητα $severity%',
-                                  'es': 'Frecuencia $severity%',
-                                  'fa': 'بسامد $severity%',
-                                  'fil': 'Dalas $severity%',
-                                  'fr': 'Fréquence $severity %',
-                                  'hi': 'फ़्रीक्वेंसी $severity%',
-                                  'hu': 'Gyakoriság: $severity%',
-                                  'id': 'Frekuensi $severity%',
-                                  'it': 'Frequenza $severity%',
-                                  'pl': 'Częstość $severity%',
-                                  'pt': 'Frequência $severity%',
-                                  'ru': 'Частота $severity%',
-                                  'th': 'ความถี่ $severity%',
-                                  'tr': 'Sıklık %$severity',
-                                  'vi': 'Tần suất $severity%',
-                                  'kk': 'Жиілігі $severity%',
-                                  'km': 'ភាពញឹកញាប់ $severity%',
-                                  'lo': 'ຄວາມຖີ່ $severity%',
-                                  'mn': 'Давтамж $severity%',
-                                  'ms': 'Kekerapan $severity%',
-                                  'my': 'ကြိမ်နှုန်း $severity%',
-                                  'nl': 'Frequentie $severity%',
-                                  'uz': 'Uchrash chastotasi: $severity%',
-                                } /*END*/,
-                              ),
+                                tw: '頻率 $severity%', /*L10N*/ x: {'ar': 'التكرار $severity%', 'de': 'Häufigkeit $severity %', 'el': 'Συχνότητα $severity%', 'es': 'Frecuencia $severity%', 'fa': 'بسامد $severity%', 'fil': 'Dalas $severity%', 'fr': 'Fréquence $severity %', 'hi': 'फ़्रीक्वेंसी $severity%', 'hu': 'Gyakoriság: $severity%', 'id': 'Frekuensi $severity%', 'it': 'Frequenza $severity%', 'kk': 'Жиілігі $severity%', 'km': 'ភាពញឹកញាប់ $severity%', 'lo': 'ຄວາມຖີ່ $severity%', 'mn': 'Давтамж $severity%', 'ms': 'Kekerapan $severity%', 'my': 'ကြိမ်နှုန်း $severity%', 'nl': 'Frequentie $severity%', 'pl': 'Częstość $severity%', 'pt': 'Frequência $severity%', 'ru': 'Частота $severity%', 'th': 'ความถี่ $severity%', 'tr': 'Sıklık %$severity', 'uz': 'Uchrash chastotasi: $severity%', 'vi': 'Tần suất $severity%'} /*END*/),
                               style: AppType.micro,
                             ),
                           ],
@@ -1665,104 +1519,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
         'Your report is in line (${s.ahead} ahead, about $min min). We’ll let you know when it’s ready — you can use other screens or close the app. chatlish+ reports skip the line.',
         ja: '順番待ちです（前に${s.ahead}件、約$min分）。できたらお知らせします — ほかの画面を使ってもアプリを閉じても大丈夫です。chatlish+ は待たずにすぐ受け取れます。',
         zh: '正在排队（前面还有 ${s.ahead} 份，约 $min 分钟）。生成后会通知你 — 可以去用别的页面，也可以关闭应用。chatlish+ 无需排队，立即生成。',
-        tw: '正在排隊（前面還有 ${s.ahead} 份，約 $min 分鐘）。產生後會通知你 — 可以使用其他頁面，也可以關閉 App。chatlish+ 不必排隊，立即產生。',
-        /*L10N*/ x: {
-          'ar':
-              'تقريرك في قائمة الانتظار (قبلك ${s.ahead}، نحو $min دقيقة). سنخبرك عندما يجهز — يمكنك استخدام شاشات أخرى أو إغلاق التطبيق. تقارير chatlish+ تتخطى الانتظار.',
-          'de':
-              'Dein Bericht ist in der Warteschlange (${s.ahead} davor, etwa $min Min.). Wir sagen dir Bescheid, wenn er fertig ist — du kannst andere Bildschirme nutzen oder die App schließen. Berichte mit chatlish+ kommen ohne Wartezeit.',
-          'el':
-              'Η αναφορά σου είναι σε αναμονή (${s.ahead} πριν από σένα, περίπου $min λεπτά). Θα σε ειδοποιήσουμε όταν ετοιμαστεί — μπορείς να δεις άλλες οθόνες ή να κλείσεις την εφαρμογή. Οι αναφορές chatlish+ δεν περιμένουν στη σειρά.',
-          'es':
-              'Tu informe está en cola (${s.ahead} antes, unos $min min). Te avisaremos cuando esté listo — puedes usar otras pantallas o cerrar la app. Los informes de chatlish+ no hacen cola.',
-          'fa':
-              'گزارش شما در صف است (${s.ahead} نفر جلوتر، حدود $min دقیقه). وقتی آماده شد خبرتان می‌کنیم — می‌توانید به صفحه‌های دیگر بروید یا برنامه را ببندید. گزارش‌های chatlish+ بدون صف ساخته می‌شوند.',
-          'fil':
-              'Nakapila ang report mo (${s.ahead} ang nauuna, mga $min min). Sasabihan ka namin kapag ready na — puwede kang gumamit ng ibang screen o isara ang app. Hindi pumipila ang mga report ng chatlish+.',
-          'fr':
-              'Ton rapport est en file d’attente (${s.ahead} avant toi, environ $min min). On te prévient dès qu’il est prêt — tu peux utiliser d’autres écrans ou fermer l’app. Les rapports chatlish+ passent sans attendre.',
-          'hi':
-              'आपकी रिपोर्ट कतार में है (${s.ahead} आगे, लगभग $min मिनट)। तैयार होते ही हम बता देंगे — आप दूसरी स्क्रीन इस्तेमाल कर सकते हैं या ऐप बंद कर सकते हैं। chatlish+ रिपोर्ट को कतार में नहीं लगना पड़ता।',
-          'hu':
-              'A jelentésed sorban áll (${s.ahead} van előtted, kb. $min perc). Szólunk, ha elkészült — addig használhatsz más képernyőket, vagy be is zárhatod az appot. A chatlish+ jelentései soron kívül készülnek.',
-          'id':
-              'Laporanmu dalam antrean (${s.ahead} di depan, sekitar $min mnt). Kami kabari kalau sudah siap — kamu bisa membuka layar lain atau menutup aplikasi. Laporan chatlish+ tidak perlu antre.',
-          'it':
-              'Il tuo report è in coda (${s.ahead} davanti, circa $min min). Ti avvisiamo quando è pronto — puoi usare altre schermate o chiudere l\'app. I report di chatlish+ saltano la coda.',
-          'pl':
-              'Twój raport czeka w kolejce (przed nim: ${s.ahead}, ok. $min min). Damy znać, gdy będzie gotowy — możesz korzystać z innych ekranów albo zamknąć aplikację. Raporty chatlish+ omijają kolejkę.',
-          'pt':
-              'Seu relatório está na fila (${s.ahead} na frente, cerca de $min min). Avisamos quando estiver pronto — você pode usar outras telas ou fechar o app. Os relatórios do chatlish+ não pegam fila.',
-          'ru':
-              'Твой отчёт в очереди (впереди: ${s.ahead}, около $min мин). Сообщим, когда будет готов — можно открывать другие экраны или закрыть приложение. Отчёты chatlish+ делаются без очереди.',
-          'th':
-              'รายงานของคุณกำลังรอคิว (อีก ${s.ahead} คิว ประมาณ $min นาที) เราจะแจ้งเมื่อพร้อม — ใช้หน้าอื่นหรือปิดแอปได้เลย รายงานของ chatlish+ ไม่ต้องรอคิว',
-          'tr':
-              'Raporun sırada (önünde ${s.ahead} rapor var, yaklaşık $min dk). Hazır olunca haber vereceğiz — başka ekranları kullanabilir veya uygulamayı kapatabilirsin. chatlish+ raporları sıra beklemez.',
-          'vi':
-              'Báo cáo của bạn đang chờ đến lượt (còn ${s.ahead} báo cáo phía trước, khoảng $min phút). Chúng tôi sẽ báo khi xong — bạn có thể dùng màn hình khác hoặc đóng ứng dụng. Báo cáo của chatlish+ không phải chờ.',
-              'kk': 'Есебіңіз кезекте (алда ${s.ahead}, шамамен $min мин). Дайын болғанда хабарлаймыз — басқа экрандарды қолдануға немесе қолданбаны жабуға болады. chatlish+ есептері кезексіз жасалады.',
-              'km': 'របាយការណ៍របស់អ្នកកំពុងរង់ចាំតាមលំដាប់ (${s.ahead} នៅខាងមុខ ប្រហែល $min នាទី)។ យើងនឹងប្រាប់អ្នកពេលរួចរាល់ — អ្នកអាចប្រើអេក្រង់ផ្សេង ឬបិទកម្មវិធីបាន។ របាយការណ៍ chatlish+ មិនចាំបាច់រង់ចាំតាមលំដាប់ទេ។',
-              'lo': 'ລາຍງານຂອງທ່ານກຳລັງລໍຖ້າຄິວ (ອີກ ${s.ahead} ຄິວ, ປະມານ $min ນາທີ) ພວກເຮົາຈະແຈ້ງເມື່ອພ້ອມ — ໃຊ້ໜ້າອື່ນ ຫຼື ປິດແອັບໄດ້ເລີຍ ລາຍງານຂອງ chatlish+ ບໍ່ຕ້ອງລໍຖ້າຄິວ',
-              'mn': 'Таны тайлан дараалалд байна (өмнө нь ${s.ahead}, ойролцоогоор $min мин). Бэлэн болмогц мэдэгдэнэ — та бусад дэлгэцийг ашиглах эсвэл аппыг хааж болно. chatlish+ тайлан дараалалгүй гарна.',
-              'ms': 'Laporan anda dalam giliran (${s.ahead} di hadapan, kira-kira $min min). Kami akan maklumkan apabila sedia — anda boleh menggunakan skrin lain atau menutup aplikasi. Laporan chatlish+ tidak perlu menunggu giliran.',
-              'my': 'သင့်အစီရင်ခံစာ တန်းစီနေပါတယ် (ရှေ့မှာ ${s.ahead} ခု၊ $min မိနစ်ခန့်)။ အသင့်ဖြစ်ရင် အသိပေးပါမယ် — တခြားစခရင်တွေ သုံးနိုင်သလို အက်ပ်ကိုလည်း ပိတ်ထားနိုင်ပါတယ်။ chatlish+ အစီရင်ခံစာတွေက တန်းစီစရာမလိုပါ။',
-              'nl': 'Je rapport staat in de wachtrij (${s.ahead} voor je, ongeveer $min min). Je hoort het als het klaar is — je kunt andere schermen gebruiken of de app sluiten. Rapporten met chatlish+ slaan de wachtrij over.',
-              'uz': 'Hisobotingiz navbatda (oldinda ${s.ahead} ta, taxminan $min daqiqa). Tayyor boʻlgach xabar beramiz — boshqa ekranlardan foydalanishingiz yoki ilovani yopishingiz mumkin. chatlish+ hisobotlari navbatsiz tayyorlanadi.',
-        } /*END*/,
-      );
+        tw: '正在排隊（前面還有 ${s.ahead} 份，約 $min 分鐘）。產生後會通知你 — 可以使用其他頁面，也可以關閉 App。chatlish+ 不必排隊，立即產生。', /*L10N*/ x: {'ar': 'تقريرك في قائمة الانتظار (قبلك ${s.ahead}، نحو $min دقيقة). سنخبرك عندما يجهز — يمكنك استخدام شاشات أخرى أو إغلاق التطبيق. تقارير chatlish+ تتخطى الانتظار.', 'de': 'Dein Bericht ist in der Warteschlange (${s.ahead} davor, etwa $min Min.). Wir sagen dir Bescheid, wenn er fertig ist — du kannst andere Bildschirme nutzen oder die App schließen. Berichte mit chatlish+ kommen ohne Wartezeit.', 'el': 'Η αναφορά σου είναι σε αναμονή (${s.ahead} πριν από σένα, περίπου $min λεπτά). Θα σε ειδοποιήσουμε όταν ετοιμαστεί — μπορείς να δεις άλλες οθόνες ή να κλείσεις την εφαρμογή. Οι αναφορές chatlish+ δεν περιμένουν στη σειρά.', 'es': 'Tu informe está en cola (${s.ahead} antes, unos $min min). Te avisaremos cuando esté listo — puedes usar otras pantallas o cerrar la app. Los informes de chatlish+ no hacen cola.', 'fa': 'گزارش شما در صف است (${s.ahead} نفر جلوتر، حدود $min دقیقه). وقتی آماده شد خبرتان می‌کنیم — می‌توانید به صفحه‌های دیگر بروید یا برنامه را ببندید. گزارش‌های chatlish+ بدون صف ساخته می‌شوند.', 'fil': 'Nakapila ang report mo (${s.ahead} ang nauuna, mga $min min). Sasabihan ka namin kapag ready na — puwede kang gumamit ng ibang screen o isara ang app. Hindi pumipila ang mga report ng chatlish+.', 'fr': 'Ton rapport est en file d’attente (${s.ahead} avant toi, environ $min min). On te prévient dès qu’il est prêt — tu peux utiliser d’autres écrans ou fermer l’app. Les rapports chatlish+ passent sans attendre.', 'hi': 'आपकी रिपोर्ट कतार में है (${s.ahead} आगे, लगभग $min मिनट)। तैयार होते ही हम बता देंगे — आप दूसरी स्क्रीन इस्तेमाल कर सकते हैं या ऐप बंद कर सकते हैं। chatlish+ रिपोर्ट को कतार में नहीं लगना पड़ता।', 'hu': 'A jelentésed sorban áll (${s.ahead} van előtted, kb. $min perc). Szólunk, ha elkészült — addig használhatsz más képernyőket, vagy be is zárhatod az appot. A chatlish+ jelentései soron kívül készülnek.', 'id': 'Laporanmu dalam antrean (${s.ahead} di depan, sekitar $min mnt). Kami kabari kalau sudah siap — kamu bisa membuka layar lain atau menutup aplikasi. Laporan chatlish+ tidak perlu antre.', 'it': 'Il tuo report è in coda (${s.ahead} davanti, circa $min min). Ti avvisiamo quando è pronto — puoi usare altre schermate o chiudere l\'app. I report di chatlish+ saltano la coda.', 'kk': 'Есебіңіз кезекте (алда ${s.ahead}, шамамен $min мин). Дайын болғанда хабарлаймыз — басқа экрандарды қолдануға немесе қолданбаны жабуға болады. chatlish+ есептері кезексіз жасалады.', 'km': 'របាយការណ៍របស់អ្នកកំពុងរង់ចាំតាមលំដាប់ (${s.ahead} នៅខាងមុខ ប្រហែល $min នាទី)។ យើងនឹងប្រាប់អ្នកពេលរួចរាល់ — អ្នកអាចប្រើអេក្រង់ផ្សេង ឬបិទកម្មវិធីបាន។ របាយការណ៍ chatlish+ មិនចាំបាច់រង់ចាំតាមលំដាប់ទេ។', 'lo': 'ລາຍງານຂອງທ່ານກຳລັງລໍຖ້າຄິວ (ອີກ ${s.ahead} ຄິວ, ປະມານ $min ນາທີ) ພວກເຮົາຈະແຈ້ງເມື່ອພ້ອມ — ໃຊ້ໜ້າອື່ນ ຫຼື ປິດແອັບໄດ້ເລີຍ ລາຍງານຂອງ chatlish+ ບໍ່ຕ້ອງລໍຖ້າຄິວ', 'mn': 'Таны тайлан дараалалд байна (өмнө нь ${s.ahead}, ойролцоогоор $min мин). Бэлэн болмогц мэдэгдэнэ — та бусад дэлгэцийг ашиглах эсвэл аппыг хааж болно. chatlish+ тайлан дараалалгүй гарна.', 'ms': 'Laporan anda dalam giliran (${s.ahead} di hadapan, kira-kira $min min). Kami akan maklumkan apabila sedia — anda boleh menggunakan skrin lain atau menutup aplikasi. Laporan chatlish+ tidak perlu menunggu giliran.', 'my': 'သင့်အစီရင်ခံစာ တန်းစီနေပါတယ် (ရှေ့မှာ ${s.ahead} ခု၊ $min မိနစ်ခန့်)။ အသင့်ဖြစ်ရင် အသိပေးပါမယ် — တခြားစခရင်တွေ သုံးနိုင်သလို အက်ပ်ကိုလည်း ပိတ်ထားနိုင်ပါတယ်။ chatlish+ အစီရင်ခံစာတွေက တန်းစီစရာမလိုပါ။', 'nl': 'Je rapport staat in de wachtrij (${s.ahead} voor je, ongeveer $min min). Je hoort het als het klaar is — je kunt andere schermen gebruiken of de app sluiten. Rapporten met chatlish+ slaan de wachtrij over.', 'pl': 'Twój raport czeka w kolejce (przed nim: ${s.ahead}, ok. $min min). Damy znać, gdy będzie gotowy — możesz korzystać z innych ekranów albo zamknąć aplikację. Raporty chatlish+ omijają kolejkę.', 'pt': 'Seu relatório está na fila (${s.ahead} na frente, cerca de $min min). Avisamos quando estiver pronto — você pode usar outras telas ou fechar o app. Os relatórios do chatlish+ não pegam fila.', 'ru': 'Твой отчёт в очереди (впереди: ${s.ahead}, около $min мин). Сообщим, когда будет готов — можно открывать другие экраны или закрыть приложение. Отчёты chatlish+ делаются без очереди.', 'th': 'รายงานของคุณกำลังรอคิว (อีก ${s.ahead} คิว ประมาณ $min นาที) เราจะแจ้งเมื่อพร้อม — ใช้หน้าอื่นหรือปิดแอปได้เลย รายงานของ chatlish+ ไม่ต้องรอคิว', 'tr': 'Raporun sırada (önünde ${s.ahead} rapor var, yaklaşık $min dk). Hazır olunca haber vereceğiz — başka ekranları kullanabilir veya uygulamayı kapatabilirsin. chatlish+ raporları sıra beklemez.', 'uz': 'Hisobotingiz navbatda (oldinda ${s.ahead} ta, taxminan $min daqiqa). Tayyor boʻlgach xabar beramiz — boshqa ekranlardan foydalanishingiz yoki ilovani yopishingiz mumkin. chatlish+ hisobotlari navbatsiz tayyorlanadi.', 'vi': 'Báo cáo của bạn đang chờ đến lượt (còn ${s.ahead} báo cáo phía trước, khoảng $min phút). Chúng tôi sẽ báo khi xong — bạn có thể dùng màn hình khác hoặc đóng ứng dụng. Báo cáo của chatlish+ không phải chờ.'} /*END*/);
     } else if (s.running) {
       sub = tr(
         '대화를 분석하는 중… ${s.elapsed}초 (보통 1~3분. 앱을 나갔다 와도 이어서 받아요)',
         'Analyzing your chats… ${s.elapsed}s (usually 1–3 min. You can leave the app and come back.)',
         ja: '会話を分析中… ${s.elapsed}秒(通常1〜3分。アプリを離れても続きを受け取れます)',
         zh: '正在分析你的对话… ${s.elapsed}秒(通常 1–3 分钟。离开应用再回来也能继续接收)',
-        tw: '正在分析你的對話… ${s.elapsed}秒(通常 1–3 分鐘。離開 App 再回來也能繼續接收)',
-        /*L10N*/ x: {
-          'ar':
-              'جارٍ تحليل محادثاتك… ${s.elapsed} ث (عادةً 1–3 دقائق. يمكنك مغادرة التطبيق والعودة.)',
-          'de':
-              'Deine Chats werden analysiert… ${s.elapsed} s (meist 1–3 Min. Du kannst die App verlassen und zurückkommen.)',
-          'el':
-              'Αναλύονται οι συνομιλίες σου… ${s.elapsed} δ. (συνήθως 1–3 λεπτά. Μπορείς να βγεις από την εφαρμογή και να επιστρέψεις.)',
-          'es':
-              'Analizando tus chats… ${s.elapsed} s (suele tardar 1–3 min. Puedes salir de la app y volver.)',
-          'fa':
-              'در حال تحلیل گفت‌وگوها… ${s.elapsed} ثانیه (معمولاً ۱ تا ۳ دقیقه. می‌توانید از برنامه بیرون بروید و برگردید.)',
-          'fil':
-              'Ina-analyze ang mga chat mo… ${s.elapsed}s (karaniwang 1–3 min. Puwede kang umalis sa app at bumalik.)',
-          'fr':
-              'Analyse de tes discussions… ${s.elapsed} s (en général 1 à 3 min. Tu peux quitter l’app et revenir.)',
-          'hi':
-              'आपकी चैट का विश्लेषण हो रहा है… ${s.elapsed} सेकंड (आम तौर पर 1–3 मिनट। आप ऐप छोड़कर वापस आ सकते हैं।)',
-          'hu':
-              'Elemezzük a beszélgetéseidet… ${s.elapsed} mp (általában 1–3 perc. Kiléphetsz az appból, és visszajöhetsz.)',
-          'id':
-              'Menganalisis obrolanmu… ${s.elapsed} dtk (biasanya 1–3 mnt. Kamu bisa keluar dari aplikasi dan kembali lagi.)',
-          'it':
-              'Analisi delle tue chat… ${s.elapsed}s (di solito 1–3 min. Puoi uscire dall\'app e tornare.)',
-          'pl':
-              'Analizuję twoje rozmowy… ${s.elapsed} s (zwykle 1–3 min. Możesz wyjść z aplikacji i wrócić).',
-          'pt':
-              'Analisando suas conversas… ${s.elapsed}s (em geral 1–3 min. Você pode sair do app e voltar.)',
-          'ru':
-              'Разбираем твои чаты… ${s.elapsed} с (обычно 1–3 мин. Можно выйти из приложения и вернуться.)',
-          'th':
-              'กำลังวิเคราะห์แชตของคุณ… ${s.elapsed} วินาที (ปกติ 1–3 นาที ออกจากแอปแล้วกลับมาใหม่ได้)',
-          'tr':
-              'Sohbetlerin inceleniyor… ${s.elapsed} sn (genelde 1–3 dk. Uygulamadan çıkıp geri dönebilirsin.)',
-          'vi':
-              'Đang phân tích cuộc trò chuyện… ${s.elapsed} giây (thường mất 1–3 phút. Bạn có thể rời ứng dụng rồi quay lại.)',
-              'kk': 'Чаттарыңыз талдануда… ${s.elapsed} с (әдетте 1–3 мин. Қолданбадан шығып, қайта оралуға болады.)',
-              'km': 'កំពុងវិភាគការជជែករបស់អ្នក… ${s.elapsed} វិនាទី (ជាធម្មតា 1–3 នាទី។ អ្នកអាចចេញពីកម្មវិធី ហើយត្រឡប់មកវិញបាន។)',
-              'lo': 'ກຳລັງວິເຄາະແຊັດຂອງທ່ານ… ${s.elapsed} ວິນາທີ (ປົກກະຕິ 1–3 ນາທີ ອອກຈາກແອັບແລ້ວກັບມາໃໝ່ໄດ້)',
-              'mn': 'Чатыг тань шинжилж байна… ${s.elapsed} сек (ихэвчлэн 1–3 мин. Аппаас гараад буцаж ирж болно.)',
-              'ms': 'Menganalisis sembang anda… ${s.elapsed} saat (biasanya 1–3 min. Anda boleh keluar dari aplikasi dan kembali semula.)',
-              'my': 'သင့်ချတ်များကို ခွဲခြမ်းစိတ်ဖြာနေပါတယ်… ${s.elapsed} စက္ကန့် (ပုံမှန် 1–3 မိနစ်။ အက်ပ်ကနေ ထွက်ပြီး ပြန်လာနိုင်ပါတယ်။)',
-              'nl': 'Je chats worden geanalyseerd… ${s.elapsed} s (meestal 1–3 min. Je kunt de app verlaten en terugkomen.)',
-              'uz': 'Suhbatlaringiz tahlil qilinmoqda… ${s.elapsed} soniya (odatda 1–3 daqiqa. Ilovadan chiqib, qaytib kelishingiz mumkin.)',
-        } /*END*/,
-      );
+        tw: '正在分析你的對話… ${s.elapsed}秒(通常 1–3 分鐘。離開 App 再回來也能繼續接收)', /*L10N*/ x: {'ar': 'جارٍ تحليل محادثاتك… ${s.elapsed} ث (عادةً 1–3 دقائق. يمكنك مغادرة التطبيق والعودة.)', 'de': 'Deine Chats werden analysiert… ${s.elapsed} s (meist 1–3 Min. Du kannst die App verlassen und zurückkommen.)', 'el': 'Αναλύονται οι συνομιλίες σου… ${s.elapsed} δ. (συνήθως 1–3 λεπτά. Μπορείς να βγεις από την εφαρμογή και να επιστρέψεις.)', 'es': 'Analizando tus chats… ${s.elapsed} s (suele tardar 1–3 min. Puedes salir de la app y volver.)', 'fa': 'در حال تحلیل گفت‌وگوها… ${s.elapsed} ثانیه (معمولاً ۱ تا ۳ دقیقه. می‌توانید از برنامه بیرون بروید و برگردید.)', 'fil': 'Ina-analyze ang mga chat mo… ${s.elapsed}s (karaniwang 1–3 min. Puwede kang umalis sa app at bumalik.)', 'fr': 'Analyse de tes discussions… ${s.elapsed} s (en général 1 à 3 min. Tu peux quitter l’app et revenir.)', 'hi': 'आपकी चैट का विश्लेषण हो रहा है… ${s.elapsed} सेकंड (आम तौर पर 1–3 मिनट। आप ऐप छोड़कर वापस आ सकते हैं।)', 'hu': 'Elemezzük a beszélgetéseidet… ${s.elapsed} mp (általában 1–3 perc. Kiléphetsz az appból, és visszajöhetsz.)', 'id': 'Menganalisis obrolanmu… ${s.elapsed} dtk (biasanya 1–3 mnt. Kamu bisa keluar dari aplikasi dan kembali lagi.)', 'it': 'Analisi delle tue chat… ${s.elapsed}s (di solito 1–3 min. Puoi uscire dall\'app e tornare.)', 'kk': 'Чаттарыңыз талдануда… ${s.elapsed} с (әдетте 1–3 мин. Қолданбадан шығып, қайта оралуға болады.)', 'km': 'កំពុងវិភាគការជជែករបស់អ្នក… ${s.elapsed} វិនាទី (ជាធម្មតា 1–3 នាទី។ អ្នកអាចចេញពីកម្មវិធី ហើយត្រឡប់មកវិញបាន។)', 'lo': 'ກຳລັງວິເຄາະແຊັດຂອງທ່ານ… ${s.elapsed} ວິນາທີ (ປົກກະຕິ 1–3 ນາທີ ອອກຈາກແອັບແລ້ວກັບມາໃໝ່ໄດ້)', 'mn': 'Чатыг тань шинжилж байна… ${s.elapsed} сек (ихэвчлэн 1–3 мин. Аппаас гараад буцаж ирж болно.)', 'ms': 'Menganalisis sembang anda… ${s.elapsed} saat (biasanya 1–3 min. Anda boleh keluar dari aplikasi dan kembali semula.)', 'my': 'သင့်ချတ်များကို ခွဲခြမ်းစိတ်ဖြာနေပါတယ်… ${s.elapsed} စက္ကန့် (ပုံမှန် 1–3 မိနစ်။ အက်ပ်ကနေ ထွက်ပြီး ပြန်လာနိုင်ပါတယ်။)', 'nl': 'Je chats worden geanalyseerd… ${s.elapsed} s (meestal 1–3 min. Je kunt de app verlaten en terugkomen.)', 'pl': 'Analizuję twoje rozmowy… ${s.elapsed} s (zwykle 1–3 min. Możesz wyjść z aplikacji i wrócić).', 'pt': 'Analisando suas conversas… ${s.elapsed}s (em geral 1–3 min. Você pode sair do app e voltar.)', 'ru': 'Разбираем твои чаты… ${s.elapsed} с (обычно 1–3 мин. Можно выйти из приложения и вернуться.)', 'th': 'กำลังวิเคราะห์แชตของคุณ… ${s.elapsed} วินาที (ปกติ 1–3 นาที ออกจากแอปแล้วกลับมาใหม่ได้)', 'tr': 'Sohbetlerin inceleniyor… ${s.elapsed} sn (genelde 1–3 dk. Uygulamadan çıkıp geri dönebilirsin.)', 'uz': 'Suhbatlaringiz tahlil qilinmoqda… ${s.elapsed} soniya (odatda 1–3 daqiqa. Ilovadan chiqib, qaytib kelishingiz mumkin.)', 'vi': 'Đang phân tích cuộc trò chuyện… ${s.elapsed} giây (thường mất 1–3 phút. Bạn có thể rời ứng dụng rồi quay lại.)'} /*END*/);
     } else if (s.error != null) {
       sub = s.error!;
     } else {
@@ -1774,52 +1538,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
               '$mine new sentences waiting — the oldest $n go into your next report',
               ja: '新しい文 $mine 件が待機中 — 古い順に $n 件で次のレポートを作ります',
               zh: '有 $mine 个新句子待分析 — 最早的 $n 个会用于下一份报告',
-              tw: '有 $mine 個新句子待分析 — 最早的 $n 個會用於下一份報告',
-              /*L10N*/ x: {
-                'ar':
-                    '$mine جملة جديدة بالانتظار — أقدم $n منها تدخل في تقريرك التالي',
-                'de':
-                    '$mine neue Sätze warten — die ältesten $n kommen in deinen nächsten Bericht',
-                'el':
-                    '$mine νέες προτάσεις σε αναμονή — οι $n παλαιότερες μπαίνουν στην επόμενη αναφορά σου',
-                'es':
-                    '$mine oraciones nuevas en espera — las $n más antiguas van a tu siguiente informe',
-                'fa':
-                    '$mine جملهٔ تازه در انتظار — $n جملهٔ قدیمی‌تر در گزارش بعدی می‌آید',
-                'fil':
-                    '$mine bagong pangungusap ang naghihintay — ang $n pinakaluma ang mapupunta sa susunod mong report',
-                'fr':
-                    '$mine nouvelles phrases en attente — les $n plus anciennes iront dans ton prochain rapport',
-                'hi':
-                    '$mine नए वाक्य इंतज़ार में — सबसे पुराने $n आपकी अगली रिपोर्ट में जाएँगे',
-                'hu':
-                    '$mine új mondat vár — a legrégebbi $n kerül a következő jelentésedbe',
-                'id':
-                    '$mine kalimat baru menunggu — $n yang terlama masuk ke laporan berikutnya',
-                'it':
-                    '$mine nuove frasi in attesa — le $n più vecchie entrano nel prossimo report',
-                'pl':
-                    'Czekają nowe zdania: $mine — najstarsze ($n) trafią do następnego raportu',
-                'pt':
-                    '$mine frases novas aguardando — as $n mais antigas entram no seu próximo relatório',
-                'ru':
-                    'Ждут новые предложения: $mine — самые старые $n войдут в следующий отчёт',
-                'th':
-                    'มีประโยคใหม่รออยู่ $mine ประโยค — $n ประโยคที่เก่าที่สุดจะอยู่ในรายงานถัดไป',
-                'tr':
-                    '$mine yeni cümle bekliyor — en eski $n tanesi sonraki raporuna girer',
-                'vi':
-                    '$mine câu mới đang chờ — $n câu cũ nhất sẽ vào báo cáo tiếp theo',
-                    'kk': '$mine жаңа сөйлем күтуде — ең ескі $n сөйлем келесі есебіңізге кіреді',
-                    'km': 'មានប្រយោគថ្មី $mine កំពុងរង់ចាំ — $n ចាស់ជាងគេនឹងចូលក្នុងរបាយការណ៍បន្ទាប់',
-                    'lo': 'ມີປະໂຫຍກໃໝ່ລໍຖ້າຢູ່ $mine ປະໂຫຍກ — $n ປະໂຫຍກທຳອິດຈະຖືກນຳໄປສ້າງເປັນລາຍງານຕໍ່ໄປ',
-                    'mn': '$mine шинэ өгүүлбэр хүлээж байна — хамгийн эртний $n нь дараагийн тайланд орно',
-                    'ms': '$mine ayat baharu menunggu — $n yang paling lama dimasukkan ke laporan seterusnya',
-                    'my': 'ဝါကျသစ် $mine ခု စောင့်နေပါတယ် — အဟောင်းဆုံး $n ခုက နောက်အစီရင်ခံစာထဲ ပါပါမယ်',
-                    'nl': '$mine nieuwe zinnen wachten — de oudste $n komen in je volgende rapport',
-                    'uz': '$mine ta yangi gap kutmoqda — eng eski $n tasi keyingi hisobotingizga kiradi',
-              } /*END*/,
-            )
+              tw: '有 $mine 個新句子待分析 — 最早的 $n 個會用於下一份報告', /*L10N*/ x: {'ar': '$mine جملة جديدة بالانتظار — أقدم $n منها تدخل في تقريرك التالي', 'de': '$mine neue Sätze warten — die ältesten $n kommen in deinen nächsten Bericht', 'el': '$mine νέες προτάσεις σε αναμονή — οι $n παλαιότερες μπαίνουν στην επόμενη αναφορά σου', 'es': '$mine oraciones nuevas en espera — las $n más antiguas van a tu siguiente informe', 'fa': '$mine جملهٔ تازه در انتظار — $n جملهٔ قدیمی‌تر در گزارش بعدی می‌آید', 'fil': '$mine bagong pangungusap ang naghihintay — ang $n pinakaluma ang mapupunta sa susunod mong report', 'fr': '$mine nouvelles phrases en attente — les $n plus anciennes iront dans ton prochain rapport', 'hi': '$mine नए वाक्य इंतज़ार में — सबसे पुराने $n आपकी अगली रिपोर्ट में जाएँगे', 'hu': '$mine új mondat vár — a legrégebbi $n kerül a következő jelentésedbe', 'id': '$mine kalimat baru menunggu — $n yang terlama masuk ke laporan berikutnya', 'it': '$mine nuove frasi in attesa — le $n più vecchie entrano nel prossimo report', 'kk': '$mine жаңа сөйлем күтуде — ең ескі $n сөйлем келесі есебіңізге кіреді', 'km': 'មានប្រយោគថ្មី $mine កំពុងរង់ចាំ — $n ចាស់ជាងគេនឹងចូលក្នុងរបាយការណ៍បន្ទាប់', 'lo': 'ມີປະໂຫຍກໃໝ່ລໍຖ້າຢູ່ $mine ປະໂຫຍກ — $n ປະໂຫຍກທຳອິດຈະຖືກນຳໄປສ້າງເປັນລາຍງານຕໍ່ໄປ', 'mn': '$mine шинэ өгүүлбэр хүлээж байна — хамгийн эртний $n нь дараагийн тайланд орно', 'ms': '$mine ayat baharu menunggu — $n yang paling lama dimasukkan ke laporan seterusnya', 'my': 'ဝါကျသစ် $mine ခု စောင့်နေပါတယ် — အဟောင်းဆုံး $n ခုက နောက်အစီရင်ခံစာထဲ ပါပါမယ်', 'nl': '$mine nieuwe zinnen wachten — de oudste $n komen in je volgende rapport', 'pl': 'Czekają nowe zdania: $mine — najstarsze ($n) trafią do następnego raportu', 'pt': '$mine frases novas aguardando — as $n mais antigas entram no seu próximo relatório', 'ru': 'Ждут новые предложения: $mine — самые старые $n войдут в следующий отчёт', 'th': 'มีประโยคใหม่รออยู่ $mine ประโยค — $n ประโยคที่เก่าที่สุดจะอยู่ในรายงานถัดไป', 'tr': '$mine yeni cümle bekliyor — en eski $n tanesi sonraki raporuna girer', 'uz': '$mine ta yangi gap kutmoqda — eng eski $n tasi keyingi hisobotingizga kiradi', 'vi': '$mine câu mới đang chờ — $n câu cũ nhất sẽ vào báo cáo tiếp theo'} /*END*/)
           : tr(
               '새 문장 $mine개 · ${n - mine}개 더 쓰면 다음 리포트를 만들 수 있어요',
               '${mine == 1 ? '1 new sentence' : '$mine new sentences'} · write ${n - mine} more for your next report',
@@ -1833,52 +1552,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
           "You've made today's free report — get chatlish+ for more\n$wait",
           ja: '今日の無料レポートを作成しました — さらに作るには chatlish+\n$wait',
           zh: '今天的免费报告已生成 — 想要更多请用 chatlish+\n$wait',
-          tw: '今天的免費報告已產生 — 想要更多請用 chatlish+\n$wait',
-          /*L10N*/ x: {
-            'ar':
-                'أنشأتَ تقرير اليوم المجاني — احصل على chatlish+ للمزيد\n$wait',
-            'de':
-                'Du hast den kostenlosen Bericht für heute erstellt — mehr gibt es mit chatlish+\n$wait',
-            'el':
-                'Έφτιαξες τη σημερινή δωρεάν αναφορά — πάρε το chatlish+ για περισσότερες\n$wait',
-            'es':
-                'Ya creaste el informe gratis de hoy — obtén chatlish+ para más\n$wait',
-            'fa':
-                'گزارش رایگان امروز را ساخته‌اید — برای گزارش بیشتر chatlish+ بگیرید\n$wait',
-            'fil':
-                'Nagawa mo na ang libreng report ngayong araw — kunin ang chatlish+ para sa higit pa\n$wait',
-            'fr':
-                'Tu as créé ton rapport gratuit du jour — passe à chatlish+ pour en avoir plus\n$wait',
-            'hi':
-                'आज की फ़्री रिपोर्ट बन चुकी है — और के लिए chatlish+ लें\n$wait',
-            'hu':
-                'A mai ingyenes jelentésed már elkészült — chatlish+ előfizetéssel többet kérhetsz\n$wait',
-            'id':
-                'Laporan gratis hari ini sudah dibuat — dapatkan chatlish+ untuk lebih banyak\n$wait',
-            'it':
-                'Hai già creato il report gratuito di oggi — passa a chatlish+ per averne altri\n$wait',
-            'pl':
-                'Dzisiejszy darmowy raport już zrobiony — po więcej wybierz chatlish+\n$wait',
-            'pt':
-                'Você já criou o relatório grátis de hoje — assine o chatlish+ para mais\n$wait',
-            'ru':
-                'Бесплатный отчёт на сегодня уже сделан — с chatlish+ можно больше\n$wait',
-            'th':
-                'คุณสร้างรายงานฟรีของวันนี้แล้ว — สมัคร chatlish+ เพื่อสร้างเพิ่ม\n$wait',
-            'tr':
-                'Bugünkü ücretsiz raporunu oluşturdun — daha fazlası için chatlish+ al\n$wait',
-            'vi':
-                'Bạn đã tạo báo cáo miễn phí hôm nay — dùng chatlish+ để tạo thêm\n$wait',
-                'kk': 'Бүгінгі тегін есебіңізді жасадыңыз — көбірек жасау үшін chatlish+ алыңыз\n$wait',
-                'km': 'អ្នកបានបង្កើតរបាយការណ៍ឥតគិតថ្លៃរបស់ថ្ងៃនេះហើយ — ជាវ chatlish+ ដើម្បីបង្កើតបន្ថែម\n$wait',
-                'lo': 'ທ່ານສ້າງລາຍງານຟຣີຂອງມື້ນີ້ແລ້ວ — ສະໝັກ chatlish+ ເພື່ອສ້າງເພີ່ມ\n$wait',
-                'mn': 'Өнөөдрийн үнэгүй тайлангаа гаргасан — илүүг авах бол chatlish+\n$wait',
-                'ms': 'Anda sudah menjana laporan percuma hari ini — dapatkan chatlish+ untuk lebih banyak\n$wait',
-                'my': 'ဒီနေ့အတွက် အခမဲ့အစီရင်ခံစာ ပြုလုပ်ပြီးပါပြီ — ထပ်လုပ်ဖို့ chatlish+ ရယူပါ\n$wait',
-                'nl': 'Je hebt het gratis rapport van vandaag gemaakt — met chatlish+ krijg je er meer\n$wait',
-                'uz': 'Bugungi bepul hisobotni yaratdingiz — koʻprogʻi uchun chatlish+ ga oʻting\n$wait',
-          } /*END*/,
-        );
+          tw: '今天的免費報告已產生 — 想要更多請用 chatlish+\n$wait', /*L10N*/ x: {'ar': 'أنشأتَ تقرير اليوم المجاني — احصل على chatlish+ للمزيد\n$wait', 'de': 'Du hast den kostenlosen Bericht für heute erstellt — mehr gibt es mit chatlish+\n$wait', 'el': 'Έφτιαξες τη σημερινή δωρεάν αναφορά — πάρε το chatlish+ για περισσότερες\n$wait', 'es': 'Ya creaste el informe gratis de hoy — obtén chatlish+ para más\n$wait', 'fa': 'گزارش رایگان امروز را ساخته‌اید — برای گزارش بیشتر chatlish+ بگیرید\n$wait', 'fil': 'Nagawa mo na ang libreng report ngayong araw — kunin ang chatlish+ para sa higit pa\n$wait', 'fr': 'Tu as créé ton rapport gratuit du jour — passe à chatlish+ pour en avoir plus\n$wait', 'hi': 'आज की फ़्री रिपोर्ट बन चुकी है — और के लिए chatlish+ लें\n$wait', 'hu': 'A mai ingyenes jelentésed már elkészült — chatlish+ előfizetéssel többet kérhetsz\n$wait', 'id': 'Laporan gratis hari ini sudah dibuat — dapatkan chatlish+ untuk lebih banyak\n$wait', 'it': 'Hai già creato il report gratuito di oggi — passa a chatlish+ per averne altri\n$wait', 'kk': 'Бүгінгі тегін есебіңізді жасадыңыз — көбірек жасау үшін chatlish+ алыңыз\n$wait', 'km': 'អ្នកបានបង្កើតរបាយការណ៍ឥតគិតថ្លៃរបស់ថ្ងៃនេះហើយ — ជាវ chatlish+ ដើម្បីបង្កើតបន្ថែម\n$wait', 'lo': 'ທ່ານສ້າງລາຍງານຟຣີຂອງມື້ນີ້ແລ້ວ — ສະໝັກ chatlish+ ເພື່ອສ້າງເພີ່ມ\n$wait', 'mn': 'Өнөөдрийн үнэгүй тайлангаа гаргасан — илүүг авах бол chatlish+\n$wait', 'ms': 'Anda sudah menjana laporan percuma hari ini — dapatkan chatlish+ untuk lebih banyak\n$wait', 'my': 'ဒီနေ့အတွက် အခမဲ့အစီရင်ခံစာ ပြုလုပ်ပြီးပါပြီ — ထပ်လုပ်ဖို့ chatlish+ ရယူပါ\n$wait', 'nl': 'Je hebt het gratis rapport van vandaag gemaakt — met chatlish+ krijg je er meer\n$wait', 'pl': 'Dzisiejszy darmowy raport już zrobiony — po więcej wybierz chatlish+\n$wait', 'pt': 'Você já criou o relatório grátis de hoje — assine o chatlish+ para mais\n$wait', 'ru': 'Бесплатный отчёт на сегодня уже сделан — с chatlish+ можно больше\n$wait', 'th': 'คุณสร้างรายงานฟรีของวันนี้แล้ว — สมัคร chatlish+ เพื่อสร้างเพิ่ม\n$wait', 'tr': 'Bugünkü ücretsiz raporunu oluşturdun — daha fazlası için chatlish+ al\n$wait', 'uz': 'Bugungi bepul hisobotni yaratdingiz — koʻprogʻi uchun chatlish+ ga oʻting\n$wait', 'vi': 'Bạn đã tạo báo cáo miễn phí hôm nay — dùng chatlish+ để tạo thêm\n$wait'} /*END*/);
       } else if (r != null) {
         final hm =
             '${r.at.hour.toString().padLeft(2, '0')}:${r.at.minute.toString().padLeft(2, '0')}';
@@ -1887,97 +1561,14 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
           '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} sentences analyzed\n$wait',
           ja: '${r.at.month}月${r.at.day}日 $hm · ${r.turns} 文を分析\n$wait',
           zh: '${r.at.month}月${r.at.day}日 $hm · 已分析 ${r.turns} 个句子\n$wait',
-          tw: '${r.at.month}月${r.at.day}日 $hm · 已分析 ${r.turns} 個句子\n$wait',
-          /*L10N*/ x: {
-            'ar':
-                '${r.at.day} ${_months[r.at.month - 1]}، $hm · تم تحليل ${r.turns} جملة\n$wait',
-            'de':
-                '${r.at.day}. ${_months[r.at.month - 1]}, $hm · ${r.turns} Sätze analysiert\n$wait',
-            'el':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · αναλύθηκαν ${r.turns} προτάσεις\n$wait',
-            'es':
-                '${r.at.day} de ${_months[r.at.month - 1]}, $hm · ${r.turns} oraciones analizadas\n$wait',
-            'fa':
-                '${r.at.day} ${_months[r.at.month - 1]}، $hm · ${r.turns} جمله تحلیل شد\n$wait',
-            'fil':
-                '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} pangungusap ang na-analyze\n$wait',
-            'fr':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} phrases analysées\n$wait',
-            'hi':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} वाक्यों का विश्लेषण\n$wait',
-            'hu':
-                '${_months[r.at.month - 1]} ${r.at.day}., $hm · ${r.turns} mondat elemezve\n$wait',
-            'id':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} kalimat dianalisis\n$wait',
-            'it':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} frasi analizzate\n$wait',
-            'pl':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · przeanalizowane zdania: ${r.turns}\n$wait',
-            'pt':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} frases analisadas\n$wait',
-            'ru':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · разобрано предложений: ${r.turns}\n$wait',
-            'th':
-                '${r.at.day} ${_months[r.at.month - 1]} $hm · วิเคราะห์ ${r.turns} ประโยค\n$wait',
-            'tr':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} cümle incelendi\n$wait',
-            'vi':
-                '${r.at.day} ${_months[r.at.month - 1]}, $hm · đã phân tích ${r.turns} câu\n$wait',
-                'kk': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} сөйлем талданды\n$wait',
-                'km': '${r.at.day} ${_months[r.at.month - 1]} $hm · វិភាគ ${r.turns} ប្រយោគ\n$wait',
-                'lo': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ວິເຄາະ ${r.turns} ປະໂຫຍກ\n$wait',
-                'mn': '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} өгүүлбэр шинжилсэн\n$wait',
-                'ms': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} ayat dianalisis\n$wait',
-                'my': '${_months[r.at.month - 1]} ${r.at.day} ရက်၊ $hm · ဝါကျ ${r.turns} ခု ခွဲခြမ်းစိတ်ဖြာပြီး\n$wait',
-                'nl': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} zinnen geanalyseerd\n$wait',
-                'uz': '${r.at.day}-${_months[r.at.month - 1]}, $hm · ${r.turns} ta gap tahlil qilindi\n$wait',
-          } /*END*/,
-        );
+          tw: '${r.at.month}月${r.at.day}日 $hm · 已分析 ${r.turns} 個句子\n$wait', /*L10N*/ x: {'ar': '${r.at.day} ${_months[r.at.month - 1]}، $hm · تم تحليل ${r.turns} جملة\n$wait', 'de': '${r.at.day}. ${_months[r.at.month - 1]}, $hm · ${r.turns} Sätze analysiert\n$wait', 'el': '${r.at.day} ${_months[r.at.month - 1]}, $hm · αναλύθηκαν ${r.turns} προτάσεις\n$wait', 'es': '${r.at.day} de ${_months[r.at.month - 1]}, $hm · ${r.turns} oraciones analizadas\n$wait', 'fa': '${r.at.day} ${_months[r.at.month - 1]}، $hm · ${r.turns} جمله تحلیل شد\n$wait', 'fil': '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} pangungusap ang na-analyze\n$wait', 'fr': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} phrases analysées\n$wait', 'hi': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} वाक्यों का विश्लेषण\n$wait', 'hu': '${_months[r.at.month - 1]} ${r.at.day}., $hm · ${r.turns} mondat elemezve\n$wait', 'id': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} kalimat dianalisis\n$wait', 'it': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} frasi analizzate\n$wait', 'kk': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} сөйлем талданды\n$wait', 'km': '${r.at.day} ${_months[r.at.month - 1]} $hm · វិភាគ ${r.turns} ប្រយោគ\n$wait', 'lo': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ວິເຄາະ ${r.turns} ປະໂຫຍກ\n$wait', 'mn': '${_months[r.at.month - 1]} ${r.at.day}, $hm · ${r.turns} өгүүлбэр шинжилсэн\n$wait', 'ms': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} ayat dianalisis\n$wait', 'my': '${_months[r.at.month - 1]} ${r.at.day} ရက်၊ $hm · ဝါကျ ${r.turns} ခု ခွဲခြမ်းစိတ်ဖြာပြီး\n$wait', 'nl': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} zinnen geanalyseerd\n$wait', 'pl': '${r.at.day} ${_months[r.at.month - 1]}, $hm · przeanalizowane zdania: ${r.turns}\n$wait', 'pt': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} frases analisadas\n$wait', 'ru': '${r.at.day} ${_months[r.at.month - 1]}, $hm · разобрано предложений: ${r.turns}\n$wait', 'th': '${r.at.day} ${_months[r.at.month - 1]} $hm · วิเคราะห์ ${r.turns} ประโยค\n$wait', 'tr': '${r.at.day} ${_months[r.at.month - 1]}, $hm · ${r.turns} cümle incelendi\n$wait', 'uz': '${r.at.day}-${_months[r.at.month - 1]}, $hm · ${r.turns} ta gap tahlil qilindi\n$wait', 'vi': '${r.at.day} ${_months[r.at.month - 1]}, $hm · đã phân tích ${r.turns} câu\n$wait'} /*END*/);
       } else {
         sub = tr(
           '리포트 한 장은 내가 직접 쓴 문장 $n개로 만들어요\n$wait',
           'Each report is made from $n sentences you wrote yourself\n$wait',
           ja: 'レポート1枚は、自分で書いた文 $n 件から作ります\n$wait',
           zh: '每份报告由你自己写的 $n 个句子生成\n$wait',
-          tw: '每份報告由你自己寫的 $n 個句子產生\n$wait',
-          /*L10N*/ x: {
-            'ar': 'يُعدّ كل تقرير من $n جمل كتبتها بنفسك\n$wait',
-            'de':
-                'Jeder Bericht entsteht aus $n Sätzen, die du selbst geschrieben hast\n$wait',
-            'el':
-                'Κάθε αναφορά φτιάχνεται από $n προτάσεις που έγραψες εσύ\n$wait',
-            'es':
-                'Cada informe se crea con $n oraciones que escribiste tú\n$wait',
-            'fa':
-                'هر گزارش از $n جمله‌ای که خودتان نوشته‌اید ساخته می‌شود\n$wait',
-            'fil':
-                'Ginagawa ang bawat report mula sa $n pangungusap na ikaw mismo ang sumulat\n$wait',
-            'fr':
-                'Chaque rapport est créé à partir de $n phrases que tu as écrites toi-même\n$wait',
-            'hi': 'हर रिपोर्ट आपके ख़ुद लिखे $n वाक्यों से बनती है\n$wait',
-            'hu': 'Minden jelentés $n általad írt mondatból készül\n$wait',
-            'id':
-                'Tiap laporan dibuat dari $n kalimat yang kamu tulis sendiri\n$wait',
-            'it': 'Ogni report nasce da $n frasi scritte da te\n$wait',
-            'pl':
-                'Każdy raport powstaje z $n zdań napisanych przez ciebie\n$wait',
-            'pt':
-                'Cada relatório é feito com $n frases que você mesmo escreveu\n$wait',
-            'ru':
-                'Каждый отчёт делается из $n предложений, которые ты написал(а) сам(а)\n$wait',
-            'th': 'รายงานแต่ละฉบับสร้างจาก $n ประโยคที่คุณเขียนเอง\n$wait',
-            'tr': 'Her rapor, kendi yazdığın $n cümleden oluşturulur\n$wait',
-            'vi': 'Mỗi báo cáo được tạo từ $n câu do chính bạn viết\n$wait',
-            'kk': 'Әр есеп өзіңіз жазған $n сөйлемнен жасалады\n$wait',
-            'km': 'របាយការណ៍នីមួយៗបង្កើតពីប្រយោគ $n ដែលអ្នកសរសេរខ្លួនឯង\n$wait',
-            'lo': 'ລາຍງານແຕ່ລະສະບັບສ້າງຈາກ $n ປະໂຫຍກທີ່ທ່ານຂຽນເອງ\n$wait',
-            'mn': 'Тайлан бүрийг таны өөрөө бичсэн $n өгүүлбэрээс гаргана\n$wait',
-            'ms': 'Setiap laporan dibuat daripada $n ayat yang anda tulis sendiri\n$wait',
-            'my': 'အစီရင်ခံစာတစ်ခုစီကို သင်ကိုယ်တိုင်ရေးတဲ့ ဝါကျ $n ခုနဲ့ ပြုလုပ်ပါတယ်\n$wait',
-            'nl': 'Elk rapport wordt gemaakt van $n zinnen die je zelf hebt geschreven\n$wait',
-            'uz': 'Har bir hisobot oʻzingiz yozgan $n ta gapdan tuziladi\n$wait',
-          } /*END*/,
-        );
+          tw: '每份報告由你自己寫的 $n 個句子產生\n$wait', /*L10N*/ x: {'ar': 'يُعدّ كل تقرير من $n جمل كتبتها بنفسك\n$wait', 'de': 'Jeder Bericht entsteht aus $n Sätzen, die du selbst geschrieben hast\n$wait', 'el': 'Κάθε αναφορά φτιάχνεται από $n προτάσεις που έγραψες εσύ\n$wait', 'es': 'Cada informe se crea con $n oraciones que escribiste tú\n$wait', 'fa': 'هر گزارش از $n جمله‌ای که خودتان نوشته‌اید ساخته می‌شود\n$wait', 'fil': 'Ginagawa ang bawat report mula sa $n pangungusap na ikaw mismo ang sumulat\n$wait', 'fr': 'Chaque rapport est créé à partir de $n phrases que tu as écrites toi-même\n$wait', 'hi': 'हर रिपोर्ट आपके ख़ुद लिखे $n वाक्यों से बनती है\n$wait', 'hu': 'Minden jelentés $n általad írt mondatból készül\n$wait', 'id': 'Tiap laporan dibuat dari $n kalimat yang kamu tulis sendiri\n$wait', 'it': 'Ogni report nasce da $n frasi scritte da te\n$wait', 'kk': 'Әр есеп өзіңіз жазған $n сөйлемнен жасалады\n$wait', 'km': 'របាយការណ៍នីមួយៗបង្កើតពីប្រយោគ $n ដែលអ្នកសរសេរខ្លួនឯង\n$wait', 'lo': 'ລາຍງານແຕ່ລະສະບັບສ້າງຈາກ $n ປະໂຫຍກທີ່ທ່ານຂຽນເອງ\n$wait', 'mn': 'Тайлан бүрийг таны өөрөө бичсэн $n өгүүлбэрээс гаргана\n$wait', 'ms': 'Setiap laporan dibuat daripada $n ayat yang anda tulis sendiri\n$wait', 'my': 'အစီရင်ခံစာတစ်ခုစီကို သင်ကိုယ်တိုင်ရေးတဲ့ ဝါကျ $n ခုနဲ့ ပြုလုပ်ပါတယ်\n$wait', 'nl': 'Elk rapport wordt gemaakt van $n zinnen die je zelf hebt geschreven\n$wait', 'pl': 'Każdy raport powstaje z $n zdań napisanych przez ciebie\n$wait', 'pt': 'Cada relatório é feito com $n frases que você mesmo escreveu\n$wait', 'ru': 'Каждый отчёт делается из $n предложений, которые ты написал(а) сам(а)\n$wait', 'th': 'รายงานแต่ละฉบับสร้างจาก $n ประโยคที่คุณเขียนเอง\n$wait', 'tr': 'Her rapor, kendi yazdığın $n cümleden oluşturulur\n$wait', 'uz': 'Har bir hisobot oʻzingiz yozgan $n ta gapdan tuziladi\n$wait', 'vi': 'Mỗi báo cáo được tạo từ $n câu do chính bạn viết\n$wait'} /*END*/);
       }
     }
     final can = !s.running && mine >= ReportService.minTurns;
@@ -2144,35 +1735,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                     'Level from your chats: ${r.level}',
                     ja: '会話から見たレベル: ${r.level}',
                     zh: '对话显示的水平:${r.level}',
-                    tw: '對話顯示的程度:${r.level}',
-                    /*L10N*/ x: {
-                      'ar': 'مستواك من محادثاتك: ${r.level}',
-                      'de': 'Niveau laut deinen Chats: ${r.level}',
-                      'el': 'Επίπεδο από τις συνομιλίες σου: ${r.level}',
-                      'es': 'Nivel según tus chats: ${r.level}',
-                      'fa': 'سطح شما بر پایهٔ گفت‌وگوها: ${r.level}',
-                      'fil': 'Level mula sa mga chat mo: ${r.level}',
-                      'fr': 'Niveau d’après tes discussions : ${r.level}',
-                      'hi': 'आपकी चैट से लेवल: ${r.level}',
-                      'hu': 'Szinted a beszélgetéseid alapján: ${r.level}',
-                      'id': 'Level dari obrolanmu: ${r.level}',
-                      'it': 'Livello dalle tue chat: ${r.level}',
-                      'pl': 'Poziom na podstawie rozmów: ${r.level}',
-                      'pt': 'Nível pelas suas conversas: ${r.level}',
-                      'ru': 'Уровень по твоим чатам: ${r.level}',
-                      'th': 'ระดับจากแชตของคุณ: ${r.level}',
-                      'tr': 'Sohbetlerine göre seviyen: ${r.level}',
-                      'vi': 'Trình độ qua trò chuyện: ${r.level}',
-                      'kk': 'Чаттарыңыз бойынша деңгей: ${r.level}',
-                      'km': 'កម្រិតពីការជជែករបស់អ្នក៖ ${r.level}',
-                      'lo': 'ລະດັບຈາກແຊັດຂອງທ່ານ: ${r.level}',
-                      'mn': 'Таны чатаас гарсан түвшин: ${r.level}',
-                      'ms': 'Tahap daripada sembang anda: ${r.level}',
-                      'my': 'သင့်ချတ်များအရ အဆင့်: ${r.level}',
-                      'nl': 'Niveau volgens je chats: ${r.level}',
-                      'uz': 'Suhbatlaringiz boʻyicha daraja: ${r.level}',
-                    } /*END*/,
-                  ),
+                    tw: '對話顯示的程度:${r.level}', /*L10N*/ x: {'ar': 'مستواك من محادثاتك: ${r.level}', 'de': 'Niveau laut deinen Chats: ${r.level}', 'el': 'Επίπεδο από τις συνομιλίες σου: ${r.level}', 'es': 'Nivel según tus chats: ${r.level}', 'fa': 'سطح شما بر پایهٔ گفت‌وگوها: ${r.level}', 'fil': 'Level mula sa mga chat mo: ${r.level}', 'fr': 'Niveau d’après tes discussions : ${r.level}', 'hi': 'आपकी चैट से लेवल: ${r.level}', 'hu': 'Szinted a beszélgetéseid alapján: ${r.level}', 'id': 'Level dari obrolanmu: ${r.level}', 'it': 'Livello dalle tue chat: ${r.level}', 'kk': 'Чаттарыңыз бойынша деңгей: ${r.level}', 'km': 'កម្រិតពីការជជែករបស់អ្នក៖ ${r.level}', 'lo': 'ລະດັບຈາກແຊັດຂອງທ່ານ: ${r.level}', 'mn': 'Таны чатаас гарсан түвшин: ${r.level}', 'ms': 'Tahap daripada sembang anda: ${r.level}', 'my': 'သင့်ချတ်များအရ အဆင့်: ${r.level}', 'nl': 'Niveau volgens je chats: ${r.level}', 'pl': 'Poziom na podstawie rozmów: ${r.level}', 'pt': 'Nível pelas suas conversas: ${r.level}', 'ru': 'Уровень по твоим чатам: ${r.level}', 'th': 'ระดับจากแชตของคุณ: ${r.level}', 'tr': 'Sohbetlerine göre seviyen: ${r.level}', 'uz': 'Suhbatlaringiz boʻyicha daraja: ${r.level}', 'vi': 'Trình độ qua trò chuyện: ${r.level}'} /*END*/),
                   style: const TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w800,
