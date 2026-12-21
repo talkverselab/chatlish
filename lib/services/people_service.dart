@@ -156,7 +156,12 @@ class PeopleService extends ChangeNotifier {
   int get unread => matches.fold(0, (a, m) => a + m.unread);
   int get hellosLeft => isPro ? -1 : (hellosPerDay - hellosToday).clamp(0, hellosPerDay);
 
+  /// 스토어 화면 찍기 전용(integration_test 가 넣는다): 서버 대신 견본 응답을 돌려준다. 앱에서는 늘 null.
+  static Map<String, dynamic>? Function(String path, Map<String, dynamic> body)? demo;
+
   Future<Map<String, dynamic>> _post(String path, [Map<String, dynamic> body = const {}, int sec = 20]) async {
+    final d = demo?.call(path, body);
+    if (d != null) return d;
     if (!account.ready) await account.refresh();
     try {
       return await ChatlishApi.post('/people/$path', {

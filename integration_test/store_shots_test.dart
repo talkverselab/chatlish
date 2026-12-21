@@ -21,16 +21,73 @@ import 'package:talkverse/services/points_service.dart';
 import 'package:talkverse/services/report_service.dart';
 import 'package:talkverse/screens/points/points_strings.dart';
 import 'package:talkverse/state/app_state.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const reqDir = String.fromEnvironment('SHOT_REQ');
 const shotNative = String.fromEnvironment('SHOT_NATIVE');
 const shotTarget = String.fromEnvironment('SHOT_TARGET');
+
+// 스토어용 견본(SHOT_DEMO): 실제 이용자가 화면에 찍히지 않게 언어 친구 목록·대화방을 지어낸 견본으로 채운다(서버에 아무것도 올리지 않는다).
+const _demoPeople = {
+  'en': [('Emma', 'F', 26, 'Toronto', 'CA', ['movies', 'travel', 'food']), ('James', 'M', 31, 'London', 'GB', ['music', 'sports']), ('Olivia', 'F', 24, 'Sydney', 'AU', ['photo', 'outdoor', 'animals']),
+    ('Noah', 'M', 35, 'Dublin', 'IE', ['books', 'history']), ('Sophie', 'F', 29, 'Auckland', 'NZ', ['art', 'dance']), ('Ethan', 'M', 42, 'Chicago', 'US', ['tech', 'games'])],
+  'es': [('Lucía', 'F', 26, 'Madrid', 'ES', ['movies', 'travel', 'food']), ('Mateo', 'M', 31, 'Ciudad de México', 'MX', ['music', 'sports']), ('Valentina', 'F', 24, 'Bogotá', 'CO', ['photo', 'outdoor', 'animals']),
+    ('Diego', 'M', 35, 'Buenos Aires', 'AR', ['books', 'history']), ('Camila', 'F', 29, 'Santiago', 'CL', ['art', 'dance']), ('Javier', 'M', 42, 'Sevilla', 'ES', ['tech', 'games'])],
+};
+const _demoChat = {
+  'en': ['Hi! I\'m Emma from Toronto 👋 I saw you like movies too.', 'Hi Emma! Yes, I watch movie every weekend.', 'Yes, I watch a movie every weekend.', 'What kind of movies do you like?'],
+  'es': ['¡Hola! Soy Lucía, de Madrid 👋 Vi que también te gusta el cine.', '¡Hola Lucía! Sí, yo miro película cada fin de semana.', 'Sí, veo una película cada fin de semana.', '¿Qué tipo de películas te gustan?'],
+};
+String _demoKey() => appState.targetLang.startsWith('es') ? 'es' : 'en';
+void installDemoPeople() {
+  Map<String, dynamic>? me;
+  final sent = <Map<String, dynamic>>[];
+  Map<String, dynamic> person(int i) {
+    final p = _demoPeople[_demoKey()]![i];
+    return {'id': 'demo$i', 'name': p.$1, 'sex': p.$2, 'age': p.$3, 'city': p.$4, 'country': p.$5, 'interests': p.$6, 'zone': 'adult',
+      'native': appState.targetLang, 'learning': appState.nativeLang, 'level': const ['A2', 'B1', 'A1', 'B1', 'A2', 'B2'][i],
+      'avatar': i + 2, 'verified': true, 'active': i < 2 ? 'now' : (i < 4 ? 'today' : ''), 'match': 2};
+  }
+  final now = DateTime.now().millisecondsSinceEpoch;
+  PeopleService.demo = (path, body) {
+    final base = {'profile': me, 'verifyRequired': true, 'limits': {'hellosToday': 0, 'hellosPerDay': 3}};
+    switch (path) {
+      case 'profile/set':
+        me = {...body, 'id': 'me', 'zone': 'adult', 'verified': true, 'status': 'active', 'age': 30};
+        return {...base, 'profile': me};
+      case 'deck':
+        return {'cards': [for (var i = 0; i < 6; i++) person(i)]};
+      case 'hello':
+        return {'matched': true, 'matchId': 'demoroom'};
+      case 'matches':
+        return {'matches': me == null ? [] : [{'id': 'demoroom', 'lastText': _demoChat[_demoKey()]![3], 'lastAt': now, 'unread': 0, 'lastMine': false, 'person': person(0)}], 'likesMe': 0};
+      case 'msgs':
+        final c = _demoChat[_demoKey()]!;
+        final all = [
+          {'id': 1, 'at': now - 240000, 'mine': false, 'text': c[0]},
+          {'id': 2, 'at': now - 180000, 'mine': true, 'text': c[1]},
+          {'id': 3, 'at': now - 120000, 'mine': false, 'text': '✏️ ${c[1]} ✅ ${c[2]}'},
+          {'id': 4, 'at': now - 60000, 'mine': false, 'text': c[3]},
+          ...sent,
+        ];
+        final after = (body['after'] as num?)?.toInt() ?? 0;
+        return {'msgs': all.where((m) => (m['id'] as int) > after).toList(), 'open': true, 'peerRead': 2};
+      case 'send':
+        final m = {'id': 5 + sent.length, 'at': DateTime.now().millisecondsSinceEpoch, 'mine': true, 'text': '${body['text']}'};
+        sent.add(m);
+        return m;
+      default:
+        return path.startsWith('profile') ? base : <String, dynamic>{};
+    }
+  };
+}
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
   testWidgets('store shots', (tester) async {
+    var req = reqDir;
     Future<void> idle([int ms = 600]) async {
       final end = DateTime.now().add(Duration(milliseconds: ms));
       while (DateTime.now().isBefore(end)) {
@@ -57,7 +114,7 @@ void main() {
       await idle(900);
       // ignore: avoid_print
       print('SHOT $name');
-      final f = File('$reqDir/$name');
+      final f = File('$req/$name');
       f.parent.createSync(recursive: true); // 안드로이드는 앱 안 폴더라 처음엔 없다
       f.writeAsStringSync('x');
       final end = DateTime.now().add(const Duration(seconds: 30));
@@ -72,11 +129,28 @@ void main() {
       print('NOTE $s');
     }
 
+    // M4 시뮬레이터에서 찍을 때(2026-12-21): 빌드는 한 번, 언어는 실행할 때 <SHOT_REQ>/<기기 UDID>/cfg("모국어 학습언어")에서 읽는다.
+    // 앱을 지우지 않고 다시 돌리므로 계정(하루 30개 한도)만 남기고 저장 자료를 비운다.
+    var nat = shotNative, tgt = shotTarget;
+    final udid = Platform.environment['SIMULATOR_UDID'] ?? RegExp(r'Devices/([0-9A-Fa-f-]{36})').firstMatch('${Platform.environment['HOME']} ${Directory.systemTemp.path}')?.group(1) ?? '';
+    if (udid.isNotEmpty && Directory('$reqDir/$udid').existsSync()) {
+      req = '$reqDir/$udid';
+      final cfg = File('$req/cfg');
+      if (cfg.existsSync()) {
+        final p = cfg.readAsStringSync().trim().split(RegExp(r'\s+'));
+        if (p.length >= 2) { nat = p[0]; tgt = p[1]; }
+      }
+      final sp = await SharedPreferences.getInstance();
+      for (final k in sp.getKeys().toList()) {
+        if (!k.startsWith('account_')) await sp.remove(k);
+      }
+    }
+    if (const bool.fromEnvironment('SHOT_DEMO')) installDemoPeople();
     app.main();
     // SHOT_NATIVE = 화면 언어가 될 모국어 코드(es-mx, pt-br, ja …), SHOT_TARGET = 학습 언어. 앱이 설정을 읽은 뒤 덮어쓴다.
     await tester.pump(const Duration(milliseconds: 1500));
-    if (shotNative.isNotEmpty) appState.setNative(shotNative);
-    if (shotTarget.isNotEmpty) appState.setOnlyTarget(shotTarget);
+    if (nat.isNotEmpty) appState.setNative(nat);
+    if (tgt.isNotEmpty) appState.setOnlyTarget(tgt);
     await tester.pump(const Duration(milliseconds: 500));
     note('ui=$uiLang native=${appState.nativeLang} target=${appState.targetLang}');
     final wide = tester.view.physicalSize.width / tester.view.devicePixelRatio >= 640;
@@ -404,7 +478,8 @@ void main() {
         }
         await idle(3500);
         await shot('p3_people_find');
-        final staff = find.textContaining('Chatlish Team');
+        const demo = bool.fromEnvironment('SHOT_DEMO');
+        final staff = find.textContaining(demo ? _demoPeople[_demoKey()]![0].$1 : 'Chatlish Team');
         if (await waitFor(staff, seconds: 12)) {
           await tester.tap(staff.first, warnIfMissed: false);
           await idle(1500);
@@ -421,7 +496,7 @@ void main() {
               note('after start: matches=${people.matches.length} fields=${find.byType(TextField).evaluate().length}');
               await shot('p6_people_chat');
               final field = find.byType(TextField);
-              if (field.evaluate().isNotEmpty) {
+              if (!demo && field.evaluate().isNotEmpty) {
                 await tester.enterText(field.last, 'Hello! Nice to meet you.');
                 await idle(600);
                 final send = find.byIcon(Icons.send_rounded);
@@ -451,8 +526,14 @@ void main() {
               } else {
                 note('tool_ai not found');
               }
+              final trb = find.byKey(const ValueKey('tool_tr'));
+              if (demo && trb.evaluate().isNotEmpty) {
+                await tester.tap(trb.first, warnIfMissed: false);
+                await idle(6000);
+                await shot('pt_translate');
+              }
               final fx = find.byKey(const ValueKey('tool_fix'));
-              if (fx.evaluate().isNotEmpty) {
+              if (!demo && fx.evaluate().isNotEmpty) {
                 await tester.tap(fx.first, warnIfMissed: false);
                 await idle(1200);
                 final fi = find.byKey(const ValueKey('fix_input'));
@@ -643,6 +724,7 @@ void main() {
     } else {
       note('Upgrade not found');
     }
+    await shot('zz_done');
     await idle(500);
   }, timeout: Timeout.none);
 }
