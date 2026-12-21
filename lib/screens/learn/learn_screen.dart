@@ -9,6 +9,7 @@ import '../../data/bot_repository.dart';
 import '../../data/persona_tags.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
+import '../../services/account_service.dart';
 import '../../services/flashcard_service.dart';
 import '../../state/app_state.dart';
 import '../../widgets/two_pane.dart';
@@ -123,10 +124,19 @@ class _LearnScreenState extends State<LearnScreen> {
               ),
             ),
           ]),
+          if (account.peopleEnabled) ...[
+            const SizedBox(height: 14),
+            // 언어 교환이 먼저, AI 는 그 사이의 연습(문구 기획안 COPY_EXCHANGE.md ⑥).
+            Text(tr('AI 연습', 'AI practice', ja: 'AI練習', zh: 'AI 练习', tw: 'AI 練習'), style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 4),
+            Text(tr('언어 친구의 답을 기다리는 동안 AI와 연습해요.', 'Practice with AI while you wait for your partners to reply.',
+                ja: '友達の返事を待つあいだ、AIと練習しましょう。', zh: '等语伴回复的时候，先和 AI 练一练。', tw: '等語伴回覆的時候，先和 AI 練一練。'),
+                style: const TextStyle(fontSize: 13.5, color: AppColors.inkSoft, fontWeight: FontWeight.w500)),
+          ],
           const SizedBox(height: 16),
           BotSearchEntry(key: const Key('learn_search'), tags: true, onClosed: _changed),
           const SizedBox(height: 22),
-          Text(tr('오늘의 학습', 'Today', ja: '今日の学習', zh: '今日学习', tw: '今日學習'), style: Theme.of(context).textTheme.headlineSmall),
+          Text(tr('복습과 리포트', 'Review & report', ja: '復習とレポート', zh: '复习与报告', tw: '複習與報告'), style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 12),
           Row(children: [
             Expanded(
@@ -155,7 +165,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 () => openScreen(context, (_) => const PronScreen())),
           ),
           const SizedBox(height: 26),
-          _header(tr('코치와 수업', 'Lessons with a coach', ja: 'コーチとレッスン', zh: '跟教练上课', tw: '跟教練上課'), tr('문제를 풀고 바로 교정받아요', 'Answer questions and get corrected right away',
+          _header(tr('AI 코치와 수업', 'Lessons with an AI coach', ja: 'AIコーチとレッスン', zh: '跟 AI 教练上课', tw: '跟 AI 教練上課'), tr('문제를 풀고 바로 교정받아요', 'Answer questions and get corrected right away',
               ja: '問題を解いて、すぐに添削してもらえます',
               zh: '做题并立即获得纠正',
               tw: '做題並立即獲得糾正')),
@@ -181,10 +191,10 @@ class _LearnScreenState extends State<LearnScreen> {
               ),
             ),
           const SizedBox(height: 22),
-          _header(tr('대화 연습', 'Chat practice', ja: '会話練習', zh: '对话练习', tw: '對話練習'), tr('AI 상대와 실제 대화처럼 말해 봐요', 'Talk with AI friends like a real conversation',
-              ja: 'AIと本物の会話のように話してみましょう',
-              zh: '像真实对话一样和 AI 聊聊',
-              tw: '像真實對話一樣和 AI 聊聊')),
+          _header(tr('AI와 대화 연습', 'Chat practice with AI', ja: 'AIと会話練習', zh: '和 AI 练对话', tw: '和 AI 練對話'), tr('친구와 말하기 전에 부담 없이 연습해요', 'Warm up before you talk with your partners',
+              ja: '友達と話す前に、気軽に練習しましょう',
+              zh: '和朋友聊天之前，先轻松练一练',
+              tw: '和朋友聊天之前，先輕鬆練一練')),
           for (final b in friends.take(_partners)) _row(b),
           if (friends.length > _partners)
             Align(

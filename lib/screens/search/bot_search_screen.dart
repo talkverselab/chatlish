@@ -462,7 +462,7 @@ String botSearchHint() => tr(
               } /*END*/,
             );
 
-String botSearchTitle() => tr('AI 친구 찾기', 'Find an AI friend', ja: 'AIフレンドを探す', zh: '找 AI 朋友', tw: '找 AI 朋友', /*L10N*/ x: {
+String botSearchTitle() => tr('AI 연습 상대 찾기', 'Find an AI practice partner', ja: 'AIの練習相手を探す', zh: '找 AI 练习对象', tw: '找 AI 練習對象', /*L10N*/ x: {
       'ar': 'ابحث عن صديق AI', 'de': 'AI-Freund finden', 'el': 'Βρες AI φίλο', 'es': 'Busca un amigo AI',
       'fa': 'پیدا کردن دوست AI', 'fil': 'Maghanap ng AI friend', 'fr': 'Trouver un ami AI', 'hi': 'AI दोस्त खोजें',
       'hu': 'AI-barát keresése', 'id': 'Cari teman AI', 'it': 'Trova un amico AI', 'pl': 'Znajdź znajomego AI',
