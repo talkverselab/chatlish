@@ -186,6 +186,21 @@ for line in (PDIR / "kr_drama.txt").read_text(encoding="utf-8").split("\n"):
     bots.append({"id": bid, "lang": "ko", "country": "kr", "flag": "ko", "countryKo": "한국", "countryEn": "South Korea",
                  "mbti": mbti, "name": name, "gender": g, "age": int(age), "city": city, "job": job, "hobbies": [h1, h2], "style": style, "opener": opener})
 assert len({b["id"] for b in bots}) == len(bots)
+# ---- 한국어 존댓말(2026-12-24 사용자 "존댓말 쓰는게 50퍼는되야지"): 처음 만난 사이에 해요체가 자연스러운 직업·나이의 친구 18명은 해요체로.
+# 첫인사 틀 3가지를 돌려 쓰고, 말 단계는 서버 지시문(style)으로 고정한다. kr_drama 의 존댓말 12명과 합쳐 56명 중 30명.
+KR_POLITE = ["kr-intj", "kr-intp", "kr-entj", "kr-infj", "kr-enfj", "kr-istj", "kr-isfj", "kr-estj", "kr-esfj",
+             "kr-intj-f", "kr-intp-m", "kr-entj-f", "kr-infj-f", "kr-enfj-f", "kr-istj-f", "kr-isfj-m", "kr-estj-f", "kr-esfj-m"]
+def _bat(w):  # 받침이 있으면 True
+    c = ord(w[-1]) - 0xAC00
+    return 0 <= c < 11172 and c % 28 != 0
+_KR_OPEN = [lambda n, c, h: f"안녕하세요! {c}에 사는 {n}{'이에요' if _bat(n) else '예요'}. 요즘 {h}에 푹 빠져 있어요. 요즘 어떻게 지내세요?",
+            lambda n, c, h: f"안녕하세요, {n}{'이라고' if _bat(n) else '라고'} 해요. {c}에 살아요. 요즘은 {h}{'이' if _bat(h) else '가'} 제일 재밌어요. 쉬는 날에는 주로 뭐 하세요?",
+            lambda n, c, h: f"반가워요! {c}에서 지내는 {n}{'이에요' if _bat(n) else '예요'}. 요즘 {h}에 빠져서 시간 가는 줄 몰라요. 요즘 뭐에 관심 있으세요?"]
+_byid = {b["id"]: b for b in bots}
+for i, bid in enumerate(KR_POLITE):
+    b = _byid[bid]
+    b["opener"] = _KR_OPEN[i % 3](b["name"], b["city"], b["hobbies"][0])
+    b["style"] = "Speaks polite 해요-style Korean (존댓말) with the learner, friendly but respectful. Keeps 존댓말 unless the learner clearly asks to speak casually."
 # ---- 적극성(drive) 1~3: 1 차분(상대가 이끌게 둠) · 2 보통 · 3 적극(먼저 화제를 꺼내고 이끎). MBTI 와 독립된 축 —
 # 같은 언어·같은 MBTI 의 남녀는 서로 다른 단계가 되고, 언어가 바뀌면 조합이 돌아가서 전체로는 MBTI×성별×3단계가 고르게 나온다.
 ORDER = list(COUNTRY) + [RENAME.get(c, c) for c in LOCALES if c not in ("kr", "jp", "cn", "tw")]
