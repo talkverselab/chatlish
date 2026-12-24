@@ -143,6 +143,12 @@
    "fashion": 1,
    "services": 1,
    "outdoor": 1
+  },
+  "bd": {
+   "office": 2,
+   "legal": 1,
+   "finance": 1,
+   "presentation": 1
   }
  },
  "coach-bg-book": {
@@ -279,6 +285,9 @@
   "opt": {
    "0": 237,
    "1": 122
+  },
+  "bd": {
+   "office": 1
   }
  },
  "coach-business": {
@@ -369,6 +378,26 @@
    "greet": 8,
    "narrate": 6,
    "hypothesize": 2
+  },
+  "bd": {
+   "email": 60,
+   "management": 39,
+   "meetings": 36,
+   "networking": 34,
+   "reports": 33,
+   "sales_service": 30,
+   "scheduling": 29,
+   "negotiation": 25,
+   "supply": 24,
+   "presentation": 22,
+   "office": 21,
+   "hr": 19,
+   "finance": 16,
+   "legal": 14,
+   "phone": 13,
+   "trip": 9,
+   "marketing": 7,
+   "it_product": 3
   },
   "qt": {
    "fill": 257,
@@ -559,6 +588,15 @@
   "opt": {
    "0": 391,
    "1": 209
+  },
+  "bd": {
+   "office": 5,
+   "hr": 2,
+   "finance": 1,
+   "meetings": 1,
+   "presentation": 1,
+   "scheduling": 1,
+   "negotiation": 1
   }
  },
  "coach-de-book": {
@@ -707,6 +745,16 @@
    "games": 1,
    "school": 1,
    "movies": 1
+  },
+  "bd": {
+   "office": 4,
+   "hr": 3,
+   "finance": 3,
+   "email": 2,
+   "reports": 2,
+   "phone": 1,
+   "scheduling": 1,
+   "management": 1
   }
  },
  "coach-el-book": {
@@ -847,6 +895,10 @@
   "opt": {
    "0": 228,
    "1": 131
+  },
+  "bd": {
+   "office": 1,
+   "hr": 1
   }
  },
  "coach-en-level": {
@@ -1003,6 +1055,20 @@
    "thank_praise": 22,
    "introduce": 16,
    "greet": 13
+  },
+  "bd": {
+   "office": 30,
+   "management": 8,
+   "finance": 5,
+   "hr": 4,
+   "scheduling": 4,
+   "meetings": 4,
+   "reports": 2,
+   "negotiation": 2,
+   "phone": 1,
+   "presentation": 1,
+   "sales_service": 1,
+   "legal": 1
   }
  },
  "coach-es-mx-book": {
@@ -1150,6 +1216,12 @@
   "opt": {
    "0": 871,
    "1": 435
+  },
+  "bd": {
+   "email": 2,
+   "networking": 1,
+   "hr": 1,
+   "phone": 1
   }
  },
  "coach-fa-book": {
@@ -1288,6 +1360,9 @@
   "opt": {
    "0": 420,
    "1": 120
+  },
+  "bd": {
+   "hr": 1
   }
  },
  "coach-fil-book": {
@@ -1425,6 +1500,9 @@
   "opt": {
    "0": 378,
    "1": 183
+  },
+  "bd": {
+   "office": 3
   }
  },
  "coach-fr-fr-book": {
@@ -1569,6 +1647,12 @@
    "music": 1,
    "family": 1,
    "business": 1
+  },
+  "bd": {
+   "office": 1,
+   "email": 1,
+   "reports": 1,
+   "finance": 1
   }
  },
  "coach-he-book": {
@@ -1714,6 +1798,10 @@
   "opt": {
    "0": 426,
    "1": 174
+  },
+  "bd": {
+   "office": 1,
+   "networking": 1
   }
  },
  "coach-hi-book": {
@@ -1852,6 +1940,9 @@
   "opt": {
    "0": 333,
    "1": 200
+  },
+  "bd": {
+   "office": 2
   }
  },
  "coach-hr-book": {
@@ -1985,6 +2076,13 @@
   "opt": {
    "0": 239,
    "1": 73
+  },
+  "bd": {
+   "office": 2,
+   "phone": 1,
+   "email": 1,
+   "meetings": 1,
+   "networking": 1
   }
  },
  "coach-id-book": {
@@ -2126,6 +2224,12 @@
    "daily": 1,
    "tech": 1,
    "books": 1
+  },
+  "bd": {
+   "office": 2,
+   "scheduling": 1,
+   "hr": 1,
+   "meetings": 1
   }
  },
  "coach-ielts": {
@@ -2273,6 +2377,13 @@
   "opt": {
    "0": 913,
    "1": 260
+  },
+  "bd": {
+   "office": 7,
+   "hr": 5,
+   "management": 3,
+   "legal": 2,
+   "reports": 1
   }
  },
  "coach-interview": {
@@ -2342,6 +2453,16 @@
    "animals": 1,
    "daily": 1,
    "time": 1
+  },
+  "bd": {
+   "hr": 157,
+   "management": 11,
+   "sales_service": 7,
+   "negotiation": 3,
+   "meetings": 2,
+   "networking": 1,
+   "scheduling": 1,
+   "finance": 1
   },
   "qt": {
    "choice": 130,
@@ -2544,6 +2665,11 @@
    "weather": 1,
    "business": 1,
    "books": 1
+  },
+  "bd": {
+   "office": 4,
+   "legal": 1,
+   "hr": 1
   }
  },
  "coach-ja-book": {
@@ -2689,6 +2815,14 @@
    "tech": 2,
    "family": 1,
    "education": 1
+  },
+  "bd": {
+   "office": 3,
+   "sales_service": 3,
+   "finance": 2,
+   "hr": 2,
+   "email": 1,
+   "reports": 1
   }
  },
  "coach-ja-business": {
@@ -2766,6 +2900,23 @@
    "opinion": 2,
    "describe": 1,
    "transact": 1
+  },
+  "bd": {
+   "email": 34,
+   "networking": 28,
+   "sales_service": 21,
+   "phone": 13,
+   "scheduling": 13,
+   "office": 12,
+   "management": 11,
+   "hr": 8,
+   "meetings": 3,
+   "supply": 3,
+   "negotiation": 3,
+   "reports": 2,
+   "finance": 2,
+   "marketing": 2,
+   "presentation": 1
   },
   "qt": {
    "choice": 118,
@@ -2953,6 +3104,135 @@
    "agree_disagree": 2,
    "thank_praise": 1,
    "present": 1
+  },
+  "bd": {
+   "office": 4,
+   "sales_service": 2,
+   "hr": 1,
+   "marketing": 1,
+   "negotiation": 1
+  }
+ },
+ "coach-ko-book": {
+  "lang": "ko",
+  "units": 336,
+  "items": 1008,
+  "clusters": 334,
+  "lv": {
+   "B2": 95,
+   "B1": 88,
+   "A2": 64,
+   "C1": 57,
+   "A1": 32
+  },
+  "sk": {
+   "grammar": 336
+  },
+  "reg": {
+   "neutral": 226,
+   "formal": 55,
+   "casual": 42,
+   "polite": 13
+  },
+  "free": {
+   "0": 240,
+   "1": 96
+  },
+  "sens": {
+   "0": 334,
+   "1": 2
+  },
+  "wk": {
+   "connectors": 112,
+   "register": 70,
+   "case_particles": 68,
+   "modality": 48,
+   "conjugation": 43,
+   "aspect": 31,
+   "conditionals": 24,
+   "questions": 23,
+   "tense": 21,
+   "clauses": 19,
+   "reported_speech": 19,
+   "spelling_script": 14,
+   "comparison": 14,
+   "negation": 9,
+   "passive_causative": 4,
+   "pronouns": 2,
+   "numbers_counters": 2,
+   "collocation": 2,
+   "vocab_choice": 1
+  },
+  "qt": {
+   "choice": 297,
+   "fill": 232,
+   "produce": 177,
+   "transform": 146,
+   "qa": 58,
+   "correct": 38,
+   "translate": 24,
+   "order": 21,
+   "read": 15
+  },
+  "gm": {
+   "exact": 669,
+   "multi": 177,
+   "free": 162
+  },
+  "al": {
+   "sentence": 702,
+   "word": 186,
+   "multi": 93,
+   "phrase": 27
+  },
+  "ql": {
+   "target": 984,
+   "mixed": 24
+  },
+  "qf": {
+   "ok": 1008
+  },
+  "d": {
+   "2": 445,
+   "1": 346,
+   "3": 217
+  },
+  "vo": {
+   "0": 544,
+   "1": 464
+  },
+  "opt": {
+   "0": 689,
+   "1": 319
+  },
+  "tp": {
+   "time": 6,
+   "family": 3,
+   "transport": 2,
+   "social": 2,
+   "books": 1,
+   "people": 1,
+   "travel": 1,
+   "history": 1
+  },
+  "fn": {
+   "explain": 47,
+   "describe": 44,
+   "narrate": 41,
+   "instruct": 26,
+   "hypothesize": 23,
+   "present": 21,
+   "ask_info": 19,
+   "apologize_complain": 19,
+   "plan": 18,
+   "opinion": 17,
+   "compare": 14,
+   "agree_disagree": 13,
+   "request": 13,
+   "offer_invite": 12,
+   "thank_praise": 11,
+   "introduce": 2,
+   "greet": 2
   }
  },
  "coach-nl-book": {
@@ -3064,6 +3344,9 @@
    "services": 1,
    "work": 1,
    "transport": 1
+  },
+  "bd": {
+   "phone": 1
   }
  },
  "coach-opic": {
@@ -3204,6 +3487,13 @@
   "opt": {
    "0": 378,
    "1": 123
+  },
+  "bd": {
+   "hr": 3,
+   "management": 3,
+   "office": 2,
+   "supply": 1,
+   "finance": 1
   }
  },
  "coach-pl-book": {
@@ -3350,6 +3640,11 @@
   "opt": {
    "0": 419,
    "1": 181
+  },
+  "bd": {
+   "office": 5,
+   "meetings": 2,
+   "scheduling": 1
   }
  },
  "coach-pt-br-book": {
@@ -3488,6 +3783,9 @@
    "home": 1,
    "sports": 1,
    "music": 1
+  },
+  "bd": {
+   "office": 1
   }
  },
  "coach-ro-book": {
@@ -3602,6 +3900,9 @@
   "opt": {
    "0": 52,
    "1": 38
+  },
+  "bd": {
+   "office": 1
   }
  },
  "coach-ru-book": {
@@ -3749,6 +4050,12 @@
   "opt": {
    "0": 790,
    "1": 402
+  },
+  "bd": {
+   "office": 2,
+   "meetings": 1,
+   "scheduling": 1,
+   "management": 1
   }
  },
  "coach-sv-book": {
@@ -3876,6 +4183,9 @@
   "opt": {
    "0": 62,
    "1": 42
+  },
+  "bd": {
+   "office": 1
   }
  },
  "coach-th-book": {
@@ -4017,6 +4327,11 @@
   "opt": {
    "0": 366,
    "1": 183
+  },
+  "bd": {
+   "office": 3,
+   "hr": 1,
+   "reports": 1
   }
  },
  "coach-toeic-speaking": {
@@ -4146,6 +4461,19 @@
    "home": 2,
    "social": 1,
    "outdoor": 1
+  },
+  "bd": {
+   "meetings": 6,
+   "management": 6,
+   "hr": 5,
+   "phone": 2,
+   "supply": 2,
+   "presentation": 2,
+   "sales_service": 2,
+   "scheduling": 1,
+   "finance": 1,
+   "office": 1,
+   "networking": 1
   }
  },
  "coach-toeic": {
@@ -4279,6 +4607,23 @@
    "people": 1,
    "cars": 1,
    "social": 1
+  },
+  "bd": {
+   "office": 25,
+   "hr": 17,
+   "scheduling": 9,
+   "management": 9,
+   "reports": 8,
+   "sales_service": 8,
+   "email": 8,
+   "marketing": 7,
+   "finance": 6,
+   "trip": 5,
+   "supply": 5,
+   "legal": 4,
+   "meetings": 3,
+   "it_product": 3,
+   "networking": 3
   }
  },
  "coach-tr-book": {
@@ -4426,6 +4771,10 @@
    "services": 1,
    "tech": 1,
    "sports": 1
+  },
+  "bd": {
+   "office": 2,
+   "hr": 1
   }
  },
  "coach-travel": {
@@ -4692,6 +5041,9 @@
   "opt": {
    "0": 218,
    "1": 80
+  },
+  "bd": {
+   "office": 2
   }
  },
  "coach-vi-book": {
@@ -4835,6 +5187,13 @@
   "opt": {
    "0": 700,
    "1": 224
+  },
+  "bd": {
+   "office": 3,
+   "reports": 2,
+   "sales_service": 2,
+   "hr": 1,
+   "marketing": 1
   }
  },
  "coach-vi-opi": {
@@ -4918,6 +5277,9 @@
   "opt": {
    "1": 67,
    "0": 18
+  },
+  "bd": {
+   "hr": 2
   }
  },
  "coach-zh-book": {
@@ -5064,6 +5426,14 @@
   "opt": {
    "0": 695,
    "1": 252
+  },
+  "bd": {
+   "office": 3,
+   "hr": 2,
+   "networking": 1,
+   "phone": 1,
+   "management": 1,
+   "meetings": 1
   }
  },
  "coach-zh-hsk": {
@@ -5206,6 +5576,11 @@
   "opt": {
    "0": 295,
    "1": 185
+  },
+  "bd": {
+   "management": 2,
+   "supply": 1,
+   "email": 1
   }
  },
  "level-a1": {
@@ -5341,6 +5716,9 @@
    "travel": 1,
    "science": 1,
    "tech": 1
+  },
+  "bd": {
+   "office": 3
   }
  },
  "level-a2": {
@@ -5482,6 +5860,10 @@
    "art": 1,
    "school": 1,
    "cars": 1
+  },
+  "bd": {
+   "office": 2,
+   "hr": 2
   }
  },
  "level-b1": {
@@ -5623,6 +6005,14 @@
    "weather": 1,
    "transport": 1,
    "art": 1
+  },
+  "bd": {
+   "office": 8,
+   "scheduling": 2,
+   "reports": 2,
+   "presentation": 1,
+   "meetings": 1,
+   "phone": 1
   }
  },
  "level-b2": {
@@ -5758,6 +6148,17 @@
    "science": 1,
    "travel": 1,
    "transport": 1
+  },
+  "bd": {
+   "office": 17,
+   "management": 8,
+   "finance": 5,
+   "meetings": 3,
+   "hr": 2,
+   "scheduling": 2,
+   "negotiation": 2,
+   "sales_service": 1,
+   "legal": 1
   }
  }
 }
