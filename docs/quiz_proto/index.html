@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5분 문제 시제품</title>
+<meta name="claude:search" content="챗리쉬 코치 단원에서 고른 5문제 묶음을 풀어 보는 시제품. 언어와 수준을 고르면 보기 고르기, 빈칸 채우기, 낱말 순서 맞추기 문제 다섯 개가 나오고 바로 채점과 설명을 보여 준다. 문제 은행 미리 보기, 퀴즈 프로토타입.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{ /* 한 화면 도구: 위에 고르는 줄, 가운데 문제 카드 하나, 아래 진행 점 */
+  --bg:#f3f6f5; --card:#ffffff; --ink:#17302d; --mute:#5d7572; --line:#d5e0de; --accent:#0d8f84; --accent-soft:#dff3f0;
+  --good:#1c8a4d; --good-soft:#e2f4ea; --bad:#c2413f; --bad-soft:#fbe6e5;
+  --display:"Gowun Dodum","IBM Plex Sans KR",system-ui,sans-serif; --body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --bg:#0f1716; --card:#172321; --ink:#e4efed; --mute:#93aaa6; --line:#2a3b38; --accent:#4cc9bd; --accent-soft:#1c3531;
+  --good:#58c98a; --good-soft:#173524; --bad:#f08a86; --bad-soft:#3b1f1e; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#0f1716; --card:#172321; --ink:#e4efed; --mute:#93aaa6; --line:#2a3b38; --accent:#4cc9bd; --accent-soft:#1c3531;
+  --good:#58c98a; --good-soft:#173524; --bad:#f08a86; --bad-soft:#3b1f1e; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:400;font-size:26px;margin:0;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);flex:1 1 150px}
+select,button,input{font:inherit;color:inherit}
+select,input[type=text]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px;min-height:44px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] button.primary{color:#06211e}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) button.primary{color:#06211e} }
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mute)}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px}
+.stem{font-size:19px;line-height:1.55;overflow-wrap:anywhere}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:start;font-size:17px}
+.opts button.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opts button.right{border-color:var(--good);background:var(--good-soft)}
+.opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+.tiles.built{border:1px dashed var(--line);border-radius:12px;padding:8px}
+.result{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.result.ok{background:var(--good-soft)} .result.no{background:var(--bad-soft)}
+.result b.ok{color:var(--good)} .result b.no{color:var(--bad)}
+.note{font-size:14px;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.dots{display:flex;gap:6px}
+.dot{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.dot.cur{background:var(--accent)} .dot.ok{background:var(--good)} .dot.no{background:var(--bad)}
+.sum{font-family:var(--display);font-size:22px}
+ul.rev{margin:0;padding-inline-start:20px;font-size:14px;color:var(--mute)}
+[dir=rtl] .stem,[dir=rtl] .opts button{text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>5분 문제 시제품</h1>
+    <p class="sub">코치 단원에서 폰이 바로 채점할 수 있는 문제만 골라 다섯 개씩 묶었습니다. 언어마다 수준별 앞 세 묶음이 들어 있습니다.</p>
+  </header>
+  <div class="bar">
+    <label for="lang">배우는 언어<select id="lang"></select></label>
+    <label for="lv">수준<select id="lv"></select></label>
+    <label for="set">묶음<select id="set"></select></label>
+  </div>
+  <section class="card" id="card" aria-live="polite"><p class="note">문제를 불러오는 중입니다.</p></section>
+  <div class="row"><div class="dots" id="dots"></div><span class="note" id="count"></span></div>
+</main>
+<script>
+const NAMES={"ar-eg":"아랍어","bg":"불가리아어","bn":"벵골어","ca-es":"카탈루냐어","cs":"체코어","da":"덴마크어","de":"독일어","el":"그리스어","en":"영어","es-mx":"스페인어","et":"에스토니아어","fa":"페르시아어","fi":"핀란드어","fil":"필리핀어","fr-fr":"프랑스어","gu":"구자라트어","he":"히브리어","hi":"힌디어","hr":"크로아티아어","hu":"헝가리어","id":"인도네시아어","is":"아이슬란드어","it":"이탈리아어","ja":"일본어","kn":"칸나다어","ko":"한국어","lt":"리투아니아어","lv":"라트비아어","ml":"말라얄람어","mr":"마라티어","nl":"네덜란드어","no":"노르웨이어","pa":"펀자브어","pl":"폴란드어","pt-br":"포르투갈어","ro":"루마니아어","ru":"러시아어","sk":"슬로바키아어","sl":"슬로베니아어","sr":"세르비아어","sv":"스웨덴어","sw-ke":"스와힐리어","ta":"타밀어","te":"텔루구어","th":"태국어","tr":"튀르키예어","uk":"우크라이나어","ur":"우르두어","vi":"베트남어","zh":"중국어","zu":"줄루어"};
+const RTL=new Set(["ar-eg","he","fa","ur"]);
+const TYPE={choice:"보기 고르기",fill:"빈칸 채우기",order:"순서 맞추기"};
+const $=id=>document.getElementById(id);
+let DATA={},cur=[],pos=0,marks=[],state=null;
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/[\p{P}\p{Z}\p{S}\p{C}]/gu,"");
+function el(tag,attrs={},kids=[]){const e=document.createElement(tag);for(const k in attrs){if(k==="text")e.textContent=attrs[k];else if(k==="cls")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}for(const c of [].concat(kids))if(c)e.append(c);return e;}
+function fillSelect(sel,items,val){sel.replaceChildren(...items.map(([v,t])=>el("option",{value:v,text:t})));if(val!=null&&items.some(i=>i[0]===val))sel.value=val;}
+function onLang(){const d=DATA[$("lang").value];const lvs=Object.keys(d.sets).filter(l=>d.sets[l].length).sort();fillSelect($("lv"),lvs.map(l=>[l,l]),lvs.includes("A2")?"A2":lvs[0]);onLv();}
+function onLv(){const d=DATA[$("lang").value];const n=d.sets[$("lv").value].length;fillSelect($("set"),Array.from({length:n},(_,i)=>[String(i),(i+1)+"번째 묶음"]),"0");start();}
+function start(){const d=DATA[$("lang").value];cur=d.sets[$("lv").value][+$("set").value].map(id=>d.items[id]);pos=0;marks=[];show();try{localStorage.setItem("quizproto",JSON.stringify([$("lang").value,$("lv").value]))}catch(e){}}
+function dots(){$("dots").replaceChildren(...cur.map((_,i)=>el("span",{cls:"dot "+(i<marks.length?(marks[i]?"ok":"no"):i===pos?"cur":"")})));$("count").textContent=pos<cur.length?(pos+1)+" / "+cur.length:"";}
+function show(){dots();const card=$("card");card.dir=RTL.has($("lang").value)?"rtl":"ltr";
+  if(pos>=cur.length)return done();
+  const x=cur[pos];state={x,answered:false,pick:null,built:[]};
+  const meta=el("div",{cls:"meta",dir:"ltr"},[el("span",{cls:"chip",text:TYPE[x.t]}),el("span",{text:x.lv+" · 난이도 "+x.d})]);
+  const body=el("div",{id:"body"});const foot=el("div",{id:"foot",dir:"ltr"});
+  card.replaceChildren(meta,el("div",{cls:"stem",text:x.stem||"낱말을 순서대로 눌러 문장을 만드세요."}),body,foot);
+  if(x.t==="choice"){body.className="opts";x.opts.forEach((o,i)=>body.append(el("button",{type:"button",text:o,onclick:()=>check(i)})));}
+  else if(x.t==="fill"){const inp=el("input",{type:"text",id:"ans",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"빈칸에 들어갈 말"});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&inp.value.trim())check(inp.value)});
+    body.append(inp);foot.append(el("button",{type:"button",cls:"primary",text:"확인",onclick:()=>inp.value.trim()&&check(inp.value)}));inp.focus();}
+  else{const built=el("div",{cls:"tiles built",id:"built"}),pool=el("div",{cls:"tiles",id:"pool"});
+    const order=x.tokens.map((t,i)=>i);for(let i=order.length-1;i>0;i--){const j=(i*7+pos*3+x.tokens.length)%(i+1);[order[i],order[j]]=[order[j],order[i]];}
+    order.forEach(i=>pool.append(el("button",{type:"button",text:x.tokens[i],"data-i":i,onclick:e=>move(e.currentTarget)})));
+    body.append(built,pool);body.style.cssText="display:flex;flex-direction:column;gap:10px";
+    foot.append(el("button",{type:"button",cls:"primary",id:"okbtn",text:"확인",disabled:"",onclick:()=>check([...$("built").children].map(b=>b.textContent).join(" "))}));}
+}
+function move(b){if(state.answered)return;const to=b.parentElement.id==="pool"?$("built"):$("pool");to.append(b);$("okbtn").disabled=$("pool").children.length>0;}
+function check(v){if(state.answered)return;state.answered=true;const x=state.x;let ok,shown;
+  if(x.t==="choice"){ok=v===x.ans;shown=x.opts[x.ans];[...$("body").children].forEach((b,i)=>{b.disabled=true;if(i===x.ans)b.classList.add("right");else if(i===v)b.classList.add("wrong");});}
+  else if(x.t==="fill"){ok=(x.accept||[x.answer]).some(a=>norm(a)===norm(v));shown=x.answer;$("ans").disabled=true;}
+  else{ok=norm(v)===norm(x.answer);shown=x.answer;[...document.querySelectorAll("#body button")].forEach(b=>b.disabled=true);}
+  marks.push(ok);dots();
+  const res=el("div",{cls:"result "+(ok?"ok":"no"),dir:"ltr"},[el("b",{cls:ok?"ok":"no",text:ok?"맞았습니다":"틀렸습니다"}),ok&&x.t==="choice"?null:el("div",{text:"정답: "+shown}),
+    x.why?el("div",{text:x.why}):null,x.pt?el("div",{cls:"note",text:"배우는 것: "+x.pt}):null,x.tip?el("div",{cls:"note",text:x.tip}):null]);
+  $("foot").replaceChildren(res,el("div",{cls:"row"},[el("span"),el("button",{type:"button",cls:"primary",id:"next",text:pos+1<cur.length?"다음 문제":"결과 보기",onclick:()=>{pos++;show();}})]));
+  $("foot").style.cssText="display:flex;flex-direction:column;gap:12px";$("next").focus();}
+function done(){const n=marks.filter(Boolean).length;const miss=cur.filter((_,i)=>!marks[i]);const sel=$("set");const more=+sel.value+1<sel.options.length;
+  $("card").dir="ltr";$("card").replaceChildren(el("div",{cls:"sum",text:cur.length+"문제 중 "+n+"문제 맞았습니다"}),
+    miss.length?el("div",{cls:"note",text:"다시 볼 것"}):el("div",{cls:"note",text:"이 묶음은 다 맞았습니다."}),
+    miss.length?el("ul",{cls:"rev"},miss.map(x=>el("li",{text:x.pt}))):null,
+    el("div",{cls:"row"},[el("button",{type:"button",text:"다시 풀기",onclick:start}),more?el("button",{type:"button",cls:"primary",text:"다음 묶음",onclick:()=>{sel.value=String(+sel.value+1);start();}}):el("span")]));}
+fetch("starter.json").then(r=>r.json()).then(d=>{DATA=d;const langs=Object.keys(d).sort((a,b)=>(NAMES[a]||a).localeCompare(NAMES[b]||b,"ko"));
+  let saved=[];try{saved=JSON.parse(localStorage.getItem("quizproto")||"[]")}catch(e){}
+  fillSelect($("lang"),langs.map(l=>[l,(NAMES[l]||l)+" · "+d[l].total+"문제 보유"]),saved[0]||"en");
+  $("lang").addEventListener("change",onLang);$("lv").addEventListener("change",onLv);$("set").addEventListener("change",start);onLang();
+  if(saved[1]&&[...$("lv").options].some(o=>o.value===saved[1])){$("lv").value=saved[1];onLv();}
+}).catch(()=>{$("card").replaceChildren(el("p",{cls:"note",text:"문제 파일을 불러오지 못했습니다. 페이지를 새로 고쳐 주세요."}));});
+</script>
+</body>
+</html>
