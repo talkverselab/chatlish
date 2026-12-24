@@ -5,10 +5,11 @@
   "items": 600,
   "clusters": 200,
   "lv": {
-   "B1": 68,
-   "A2": 59,
-   "B2": 43,
-   "A1": 30
+   "A2": 66,
+   "B1": 62,
+   "B2": 38,
+   "A1": 32,
+   "C1": 2
   },
   "sk": {
    "grammar": 141,
@@ -25,8 +26,8 @@
    "casual": 3
   },
   "free": {
-   "0": 111,
-   "1": 89
+   "0": 102,
+   "1": 98
   },
   "sens": {
    "0": 197,
@@ -142,12 +143,6 @@
    "fashion": 1,
    "services": 1,
    "outdoor": 1
-  },
-  "bd": {
-   "office": 2,
-   "legal": 1,
-   "finance": 1,
-   "presentation": 1
   }
  },
  "coach-bg-book": {
@@ -156,10 +151,10 @@
   "items": 359,
   "clusters": 118,
   "lv": {
-   "A2": 52,
-   "B1": 39,
-   "A1": 25,
-   "B2": 4
+   "A2": 63,
+   "A1": 29,
+   "B1": 25,
+   "B2": 3
   },
   "sk": {
    "grammar": 83,
@@ -173,8 +168,8 @@
    "casual": 3
   },
   "free": {
-   "1": 75,
-   "0": 45
+   "1": 90,
+   "0": 30
   },
   "sens": {
    "0": 119,
@@ -210,8 +205,8 @@
   "tp": {
    "time": 9,
    "people": 4,
-   "feelings": 4,
    "daily": 4,
+   "feelings": 4,
    "home": 3,
    "shopping": 2,
    "family": 2,
@@ -284,20 +279,18 @@
   "opt": {
    "0": 237,
    "1": 122
-  },
-  "bd": {
-   "office": 1
   }
  },
  "coach-business": {
   "lang": "en",
   "units": 318,
   "items": 888,
-  "clusters": 312,
+  "clusters": 311,
   "lv": {
-   "B1": 149,
-   "B2": 124,
-   "A2": 45
+   "B1": 143,
+   "B2": 131,
+   "A2": 39,
+   "C1": 5
   },
   "sk": {
    "vocab": 119,
@@ -312,8 +305,8 @@
    "casual": 7
   },
   "free": {
-   "0": 273,
-   "1": 45
+   "0": 279,
+   "1": 39
   },
   "sens": {
    "0": 318
@@ -377,26 +370,6 @@
    "narrate": 6,
    "hypothesize": 2
   },
-  "bd": {
-   "email": 60,
-   "management": 39,
-   "meetings": 36,
-   "networking": 34,
-   "reports": 33,
-   "sales_service": 30,
-   "scheduling": 29,
-   "negotiation": 25,
-   "supply": 24,
-   "presentation": 22,
-   "office": 21,
-   "hr": 19,
-   "finance": 16,
-   "legal": 14,
-   "phone": 13,
-   "trip": 9,
-   "marketing": 7,
-   "it_product": 3
-  },
   "qt": {
    "fill": 257,
    "qa": 234,
@@ -446,12 +419,12 @@
   "lang": "cs",
   "units": 200,
   "items": 600,
-  "clusters": 198,
+  "clusters": 199,
   "lv": {
-   "A2": 78,
-   "B1": 75,
-   "A1": 25,
-   "B2": 22
+   "A2": 94,
+   "B1": 63,
+   "A1": 31,
+   "B2": 12
   },
   "sk": {
    "grammar": 137,
@@ -466,8 +439,8 @@
    "casual": 6
   },
   "free": {
-   "1": 101,
-   "0": 99
+   "1": 124,
+   "0": 76
   },
   "sens": {
    "0": 197,
@@ -514,8 +487,8 @@
    "family": 3,
    "home": 3,
    "daily": 2,
-   "weather": 2,
    "sports": 2,
+   "weather": 2,
    "animals": 2,
    "business": 2,
    "education": 1,
@@ -586,27 +559,18 @@
   "opt": {
    "0": 391,
    "1": 209
-  },
-  "bd": {
-   "office": 5,
-   "hr": 2,
-   "finance": 1,
-   "meetings": 1,
-   "presentation": 1,
-   "scheduling": 1,
-   "negotiation": 1
   }
  },
  "coach-de-book": {
   "lang": "de",
   "units": 399,
   "items": 1196,
-  "clusters": 369,
+  "clusters": 365,
   "lv": {
-   "A2": 148,
-   "B1": 131,
-   "A1": 73,
-   "B2": 47
+   "A2": 153,
+   "B1": 121,
+   "A1": 81,
+   "B2": 44
   },
   "sk": {
    "grammar": 238,
@@ -620,8 +584,8 @@
    "casual": 8
   },
   "free": {
-   "1": 201,
-   "0": 198
+   "1": 211,
+   "0": 188
   },
   "sens": {
    "0": 399
@@ -743,16 +707,6 @@
    "games": 1,
    "school": 1,
    "movies": 1
-  },
-  "bd": {
-   "office": 4,
-   "hr": 3,
-   "finance": 3,
-   "email": 2,
-   "reports": 2,
-   "phone": 1,
-   "scheduling": 1,
-   "management": 1
   }
  },
  "coach-el-book": {
@@ -761,10 +715,9 @@
   "items": 359,
   "clusters": 120,
   "lv": {
-   "A2": 55,
-   "B1": 36,
-   "A1": 25,
-   "B2": 4
+   "A2": 61,
+   "A1": 38,
+   "B1": 21
   },
   "sk": {
    "grammar": 78,
@@ -780,8 +733,8 @@
    "formal": 1
   },
   "free": {
-   "1": 80,
-   "0": 40
+   "1": 99,
+   "0": 21
   },
   "sens": {
    "0": 118,
@@ -827,8 +780,8 @@
    "services": 2,
    "work": 2,
    "home": 2,
-   "fashion": 1,
    "weather": 1,
+   "fashion": 1,
    "health": 1,
    "travel": 1
   },
@@ -894,22 +847,19 @@
   "opt": {
    "0": 228,
    "1": 131
-  },
-  "bd": {
-   "office": 1,
-   "hr": 1
   }
  },
  "coach-en-level": {
   "lang": "en",
   "units": 1419,
   "items": 4069,
-  "clusters": 1288,
+  "clusters": 1283,
   "lv": {
-   "B1": 455,
-   "A2": 381,
-   "B2": 326,
-   "A1": 257
+   "B1": 467,
+   "A2": 392,
+   "B2": 331,
+   "A1": 220,
+   "C1": 9
   },
   "sk": {
    "grammar": 732,
@@ -926,8 +876,8 @@
    "formal": 5
   },
   "free": {
-   "0": 857,
-   "1": 562
+   "0": 877,
+   "1": 542
   },
   "sens": {
    "0": 1416,
@@ -1053,32 +1003,18 @@
    "thank_praise": 22,
    "introduce": 16,
    "greet": 13
-  },
-  "bd": {
-   "office": 30,
-   "management": 8,
-   "finance": 5,
-   "hr": 4,
-   "scheduling": 4,
-   "meetings": 4,
-   "reports": 2,
-   "negotiation": 2,
-   "phone": 1,
-   "presentation": 1,
-   "sales_service": 1,
-   "legal": 1
   }
  },
  "coach-es-mx-book": {
   "lang": "es-mx",
   "units": 438,
   "items": 1306,
-  "clusters": 419,
+  "clusters": 417,
   "lv": {
-   "B1": 186,
-   "A2": 116,
-   "B2": 97,
-   "A1": 39
+   "B1": 178,
+   "A2": 124,
+   "B2": 93,
+   "A1": 43
   },
   "sk": {
    "grammar": 270,
@@ -1094,8 +1030,8 @@
    "casual": 9
   },
   "free": {
-   "0": 287,
-   "1": 151
+   "0": 276,
+   "1": 162
   },
   "sens": {
    "0": 436,
@@ -1214,12 +1150,6 @@
   "opt": {
    "0": 871,
    "1": 435
-  },
-  "bd": {
-   "email": 2,
-   "networking": 1,
-   "hr": 1,
-   "phone": 1
   }
  },
  "coach-fa-book": {
@@ -1229,9 +1159,9 @@
   "clusters": 178,
   "lv": {
    "A2": 67,
-   "B1": 60,
-   "A1": 31,
-   "B2": 22
+   "B1": 61,
+   "A1": 38,
+   "B2": 14
   },
   "sk": {
    "grammar": 122,
@@ -1246,8 +1176,8 @@
    "casual": 3
   },
   "free": {
-   "1": 96,
-   "0": 84
+   "1": 103,
+   "0": 77
   },
   "sens": {
    "0": 178,
@@ -1358,9 +1288,6 @@
   "opt": {
    "0": 420,
    "1": 120
-  },
-  "bd": {
-   "hr": 1
   }
  },
  "coach-fil-book": {
@@ -1369,10 +1296,10 @@
   "items": 561,
   "clusters": 187,
   "lv": {
-   "B1": 77,
-   "A2": 56,
-   "A1": 29,
-   "B2": 25
+   "A2": 69,
+   "B1": 69,
+   "A1": 35,
+   "B2": 14
   },
   "sk": {
    "grammar": 122,
@@ -1386,8 +1313,8 @@
    "formal": 3
   },
   "free": {
-   "0": 102,
-   "1": 85
+   "1": 104,
+   "0": 83
   },
   "sens": {
    "0": 187
@@ -1411,8 +1338,8 @@
    "comparison": 6,
    "clauses": 6,
    "prepositions": 5,
-   "passive_causative": 5,
    "conditionals": 5,
+   "passive_causative": 5,
    "tense": 4,
    "collocation": 2,
    "reported_speech": 2
@@ -1498,9 +1425,6 @@
   "opt": {
    "0": 378,
    "1": 183
-  },
-  "bd": {
-   "office": 3
   }
  },
  "coach-fr-fr-book": {
@@ -1509,10 +1433,10 @@
   "items": 580,
   "clusters": 191,
   "lv": {
-   "A2": 76,
-   "B1": 67,
-   "A1": 39,
-   "B2": 17
+   "A2": 78,
+   "B1": 60,
+   "A1": 46,
+   "B2": 15
   },
   "sk": {
    "grammar": 147,
@@ -1528,8 +1452,8 @@
    "casual": 2
   },
   "free": {
-   "1": 115,
-   "0": 84
+   "1": 124,
+   "0": 75
   },
   "sens": {
    "0": 196,
@@ -1645,24 +1569,18 @@
    "music": 1,
    "family": 1,
    "business": 1
-  },
-  "bd": {
-   "office": 1,
-   "email": 1,
-   "reports": 1,
-   "finance": 1
   }
  },
  "coach-he-book": {
   "lang": "he",
   "units": 200,
   "items": 600,
-  "clusters": 198,
+  "clusters": 199,
   "lv": {
-   "A2": 85,
-   "B1": 69,
-   "A1": 34,
-   "B2": 12
+   "A2": 95,
+   "B1": 55,
+   "A1": 45,
+   "B2": 5
   },
   "sk": {
    "grammar": 144,
@@ -1678,8 +1596,8 @@
    "casual": 2
   },
   "free": {
-   "1": 119,
-   "0": 81
+   "1": 140,
+   "0": 60
   },
   "sens": {
    "0": 199,
@@ -1720,12 +1638,12 @@
    "people": 4,
    "family": 4,
    "shopping": 3,
-   "transport": 3,
    "education": 3,
+   "transport": 3,
    "travel": 3,
    "work": 2,
-   "food": 2,
    "daily": 2,
+   "food": 2,
    "health": 2,
    "weather": 1,
    "music": 1,
@@ -1796,10 +1714,6 @@
   "opt": {
    "0": 426,
    "1": 174
-  },
-  "bd": {
-   "office": 1,
-   "networking": 1
   }
  },
  "coach-hi-book": {
@@ -1808,9 +1722,9 @@
   "items": 533,
   "clusters": 195,
   "lv": {
-   "B1": 67,
-   "A2": 64,
-   "B2": 38,
+   "A2": 69,
+   "B1": 65,
+   "B2": 35,
    "A1": 31
   },
   "sk": {
@@ -1828,8 +1742,8 @@
    "casual": 7
   },
   "free": {
-   "0": 107,
-   "1": 93
+   "0": 102,
+   "1": 98
   },
   "sens": {
    "0": 199,
@@ -1847,8 +1761,8 @@
    "modality": 14,
    "collocation": 12,
    "clauses": 12,
-   "tense": 11,
    "numbers_counters": 11,
+   "tense": 11,
    "connectors": 11,
    "spelling_script": 9,
    "comparison": 8,
@@ -1938,9 +1852,6 @@
   "opt": {
    "0": 333,
    "1": 200
-  },
-  "bd": {
-   "office": 2
   }
  },
  "coach-hr-book": {
@@ -1949,10 +1860,9 @@
   "items": 312,
   "clusters": 104,
   "lv": {
-   "A2": 41,
-   "B1": 33,
-   "A1": 23,
-   "B2": 7
+   "A2": 56,
+   "A1": 32,
+   "B1": 16
   },
   "sk": {
    "grammar": 44,
@@ -1967,8 +1877,8 @@
    "formal": 3
   },
   "free": {
-   "1": 64,
-   "0": 40
+   "1": 88,
+   "0": 16
   },
   "sens": {
    "0": 103,
@@ -2075,13 +1985,6 @@
   "opt": {
    "0": 239,
    "1": 73
-  },
-  "bd": {
-   "office": 2,
-   "phone": 1,
-   "email": 1,
-   "meetings": 1,
-   "networking": 1
   }
  },
  "coach-id-book": {
@@ -2090,10 +1993,10 @@
   "items": 827,
   "clusters": 268,
   "lv": {
-   "B1": 116,
-   "A2": 88,
-   "B2": 44,
-   "A1": 28
+   "B1": 115,
+   "A2": 93,
+   "B2": 39,
+   "A1": 29
   },
   "sk": {
    "grammar": 137,
@@ -2108,8 +2011,8 @@
    "casual": 13
   },
   "free": {
-   "0": 165,
-   "1": 111
+   "0": 159,
+   "1": 117
   },
   "sens": {
    "0": 274,
@@ -2124,8 +2027,8 @@
    "collocation": 26,
    "numbers_counters": 20,
    "prepositions": 19,
-   "word_order": 19,
    "pronouns": 19,
+   "word_order": 19,
    "passive_causative": 19,
    "negation": 17,
    "modality": 15,
@@ -2223,23 +2126,18 @@
    "daily": 1,
    "tech": 1,
    "books": 1
-  },
-  "bd": {
-   "office": 2,
-   "scheduling": 1,
-   "hr": 1,
-   "meetings": 1
   }
  },
  "coach-ielts": {
   "lang": "en",
   "units": 399,
   "items": 1173,
-  "clusters": 389,
+  "clusters": 388,
   "lv": {
-   "B1": 175,
-   "B2": 164,
-   "A2": 60
+   "B1": 190,
+   "B2": 149,
+   "A2": 54,
+   "C1": 6
   },
   "sk": {
    "grammar": 197,
@@ -2254,8 +2152,8 @@
    "casual": 4
   },
   "free": {
-   "0": 340,
-   "1": 59
+   "0": 346,
+   "1": 53
   },
   "sens": {
    "0": 398,
@@ -2375,13 +2273,6 @@
   "opt": {
    "0": 913,
    "1": 260
-  },
-  "bd": {
-   "office": 7,
-   "hr": 5,
-   "management": 3,
-   "legal": 2,
-   "reports": 1
   }
  },
  "coach-interview": {
@@ -2390,9 +2281,9 @@
   "items": 444,
   "clusters": 156,
   "lv": {
-   "B1": 86,
-   "B2": 55,
-   "A2": 16
+   "B1": 105,
+   "B2": 42,
+   "A2": 10
   },
   "sk": {
    "grammar": 75,
@@ -2405,8 +2296,8 @@
    "formal": 4
   },
   "free": {
-   "0": 141,
-   "1": 16
+   "0": 147,
+   "1": 10
   },
   "sens": {
    "0": 157
@@ -2452,34 +2343,6 @@
    "daily": 1,
    "time": 1
   },
-  "fn": {
-   "describe": 61,
-   "explain": 21,
-   "opinion": 16,
-   "narrate": 13,
-   "introduce": 9,
-   "plan": 6,
-   "ask_info": 5,
-   "compare": 5,
-   "hypothesize": 4,
-   "greet": 3,
-   "agree_disagree": 3,
-   "request": 2,
-   "present": 2,
-   "thank_praise": 2,
-   "apologize_complain": 2,
-   "transact": 2
-  },
-  "bd": {
-   "hr": 157,
-   "management": 11,
-   "sales_service": 7,
-   "negotiation": 3,
-   "meetings": 2,
-   "networking": 1,
-   "scheduling": 1,
-   "finance": 1
-  },
   "qt": {
    "choice": 130,
    "qa": 113,
@@ -2520,6 +2383,24 @@
   "opt": {
    "0": 293,
    "1": 151
+  },
+  "fn": {
+   "describe": 61,
+   "explain": 21,
+   "opinion": 16,
+   "narrate": 13,
+   "introduce": 9,
+   "plan": 6,
+   "ask_info": 5,
+   "compare": 5,
+   "hypothesize": 4,
+   "greet": 3,
+   "agree_disagree": 3,
+   "request": 2,
+   "present": 2,
+   "thank_praise": 2,
+   "apologize_complain": 2,
+   "transact": 2
   }
  },
  "coach-it-book": {
@@ -2528,10 +2409,10 @@
   "items": 597,
   "clusters": 199,
   "lv": {
-   "B1": 87,
-   "A2": 58,
-   "B2": 34,
-   "A1": 21
+   "B1": 85,
+   "A2": 57,
+   "B2": 30,
+   "A1": 28
   },
   "sk": {
    "grammar": 123,
@@ -2545,8 +2426,8 @@
    "formal": 4
   },
   "free": {
-   "0": 121,
-   "1": 79
+   "0": 115,
+   "1": 85
   },
   "sens": {
    "0": 198,
@@ -2663,11 +2544,6 @@
    "weather": 1,
    "business": 1,
    "books": 1
-  },
-  "bd": {
-   "office": 4,
-   "legal": 1,
-   "hr": 1
   }
  },
  "coach-ja-book": {
@@ -2677,9 +2553,10 @@
   "clusters": 457,
   "lv": {
    "B1": 207,
-   "B2": 124,
-   "A2": 119,
-   "A1": 29
+   "A2": 128,
+   "B2": 101,
+   "A1": 32,
+   "C1": 11
   },
   "sk": {
    "grammar": 265,
@@ -2696,8 +2573,8 @@
    "casual": 10
   },
   "free": {
-   "0": 341,
-   "1": 138
+   "0": 329,
+   "1": 150
   },
   "sens": {
    "0": 472,
@@ -2812,25 +2689,18 @@
    "tech": 2,
    "family": 1,
    "education": 1
-  },
-  "bd": {
-   "office": 3,
-   "sales_service": 3,
-   "finance": 2,
-   "hr": 2,
-   "email": 1,
-   "reports": 1
   }
  },
  "coach-ja-business": {
   "lang": "ja",
   "units": 119,
   "items": 314,
-  "clusters": 114,
+  "clusters": 115,
   "lv": {
-   "B1": 73,
-   "B2": 30,
-   "A2": 16
+   "B1": 66,
+   "B2": 44,
+   "A2": 7,
+   "C1": 2
   },
   "sk": {
    "expression": 80,
@@ -2844,8 +2714,8 @@
    "neutral": 2
   },
   "free": {
-   "0": 103,
-   "1": 16
+   "0": 112,
+   "1": 7
   },
   "sens": {
    "0": 117,
@@ -2864,10 +2734,10 @@
    "questions": 2,
    "aspect": 2,
    "connectors": 2,
-   "reported_speech": 1,
    "collocation": 1,
    "word_order": 1,
-   "numbers_counters": 1
+   "numbers_counters": 1,
+   "reported_speech": 1
   },
   "tp": {
    "business": 84,
@@ -2897,23 +2767,6 @@
    "describe": 1,
    "transact": 1
   },
-  "bd": {
-   "email": 34,
-   "networking": 28,
-   "sales_service": 21,
-   "phone": 13,
-   "scheduling": 13,
-   "office": 12,
-   "management": 11,
-   "hr": 8,
-   "meetings": 3,
-   "supply": 3,
-   "negotiation": 3,
-   "reports": 2,
-   "finance": 2,
-   "marketing": 2,
-   "presentation": 1
-  },
   "qt": {
    "choice": 118,
    "qa": 92,
@@ -2932,8 +2785,8 @@
   "al": {
    "sentence": 105,
    "word": 101,
-   "multi": 54,
-   "phrase": 54
+   "phrase": 54,
+   "multi": 54
   },
   "ql": {
    "target": 313,
@@ -2960,12 +2813,13 @@
   "lang": "ja",
   "units": 240,
   "items": 716,
-  "clusters": 215,
+  "clusters": 217,
   "lv": {
-   "B2": 94,
-   "B1": 65,
-   "A2": 53,
-   "A1": 28
+   "B2": 65,
+   "B1": 63,
+   "A2": 57,
+   "C1": 29,
+   "A1": 26
   },
   "sk": {
    "grammar": 107,
@@ -2982,8 +2836,8 @@
    "casual": 7
   },
   "free": {
-   "0": 163,
-   "1": 77
+   "0": 161,
+   "1": 79
   },
   "sens": {
    "0": 239,
@@ -3097,15 +2951,8 @@
    "greet": 2,
    "apologize_complain": 2,
    "agree_disagree": 2,
-   "present": 1,
-   "thank_praise": 1
-  },
-  "bd": {
-   "office": 4,
-   "sales_service": 2,
-   "hr": 1,
-   "negotiation": 1,
-   "marketing": 1
+   "thank_praise": 1,
+   "present": 1
   }
  },
  "coach-nl-book": {
@@ -3114,10 +2961,9 @@
   "items": 105,
   "clusters": 35,
   "lv": {
-   "A2": 13,
-   "A1": 11,
-   "B1": 9,
-   "B2": 2
+   "A2": 19,
+   "A1": 10,
+   "B1": 6
   },
   "sk": {
    "grammar": 30,
@@ -3128,8 +2974,8 @@
    "polite": 4
   },
   "free": {
-   "1": 24,
-   "0": 11
+   "1": 29,
+   "0": 6
   },
   "sens": {
    "0": 34,
@@ -3218,20 +3064,18 @@
    "services": 1,
    "work": 1,
    "transport": 1
-  },
-  "bd": {
-   "phone": 1
   }
  },
  "coach-opic": {
   "lang": "en",
   "units": 185,
   "items": 501,
-  "clusters": 183,
+  "clusters": 181,
   "lv": {
-   "B1": 116,
-   "A2": 39,
-   "B2": 30
+   "B1": 120,
+   "A2": 40,
+   "B2": 24,
+   "C1": 1
   },
   "sk": {
    "vocab": 77,
@@ -3265,8 +3109,8 @@
    "tense": 13,
    "clauses": 11,
    "word_order": 9,
-   "passive_causative": 9,
    "questions": 9,
+   "passive_causative": 9,
    "comparison": 7,
    "modality": 4,
    "negation": 2,
@@ -3360,13 +3204,6 @@
   "opt": {
    "0": 378,
    "1": 123
-  },
-  "bd": {
-   "hr": 3,
-   "management": 3,
-   "office": 2,
-   "supply": 1,
-   "finance": 1
   }
  },
  "coach-pl-book": {
@@ -3375,10 +3212,10 @@
   "items": 600,
   "clusters": 200,
   "lv": {
-   "A2": 75,
-   "B1": 68,
-   "A1": 34,
-   "B2": 23
+   "A2": 90,
+   "B1": 57,
+   "A1": 43,
+   "B2": 10
   },
   "sk": {
    "grammar": 126,
@@ -3395,8 +3232,8 @@
    "formal": 6
   },
   "free": {
-   "1": 109,
-   "0": 91
+   "1": 133,
+   "0": 67
   },
   "sens": {
    "0": 199,
@@ -3436,19 +3273,19 @@
    "feelings": 7,
    "home": 5,
    "shopping": 4,
-   "social": 4,
    "food": 4,
    "services": 4,
+   "social": 4,
    "family": 2,
    "fashion": 2,
    "daily": 2,
-   "health": 2,
    "weather": 2,
+   "health": 2,
    "sports": 2,
    "outdoor": 2,
    "education": 1,
-   "music": 1,
    "school": 1,
+   "music": 1,
    "business": 1
   },
   "fn": {
@@ -3513,23 +3350,18 @@
   "opt": {
    "0": 419,
    "1": 181
-  },
-  "bd": {
-   "office": 5,
-   "meetings": 2,
-   "scheduling": 1
   }
  },
  "coach-pt-br-book": {
   "lang": "pt-br",
   "units": 160,
   "items": 478,
-  "clusters": 154,
+  "clusters": 155,
   "lv": {
-   "B1": 59,
-   "A2": 58,
-   "A1": 27,
-   "B2": 16
+   "A2": 64,
+   "B1": 49,
+   "A1": 36,
+   "B2": 11
   },
   "sk": {
    "grammar": 115,
@@ -3543,8 +3375,8 @@
    "formal": 5
   },
   "free": {
-   "1": 84,
-   "0": 76
+   "1": 97,
+   "0": 63
   },
   "sens": {
    "0": 160
@@ -3656,9 +3488,6 @@
    "home": 1,
    "sports": 1,
    "music": 1
-  },
-  "bd": {
-   "office": 1
   }
  },
  "coach-ro-book": {
@@ -3667,9 +3496,9 @@
   "items": 90,
   "clusters": 30,
   "lv": {
-   "A1": 11,
-   "A2": 10,
-   "B1": 9
+   "A2": 16,
+   "A1": 12,
+   "B1": 2
   },
   "sk": {
    "grammar": 22,
@@ -3682,8 +3511,8 @@
    "formal": 1
   },
   "free": {
-   "1": 21,
-   "0": 9
+   "1": 28,
+   "0": 2
   },
   "sens": {
    "0": 30
@@ -3773,21 +3602,18 @@
   "opt": {
    "0": 52,
    "1": 38
-  },
-  "bd": {
-   "office": 1
   }
  },
  "coach-ru-book": {
   "lang": "ru",
   "units": 398,
   "items": 1192,
-  "clusters": 367,
+  "clusters": 364,
   "lv": {
-   "B1": 154,
-   "A2": 140,
+   "A2": 173,
+   "B1": 132,
    "A1": 59,
-   "B2": 45
+   "B2": 34
   },
   "sk": {
    "grammar": 276,
@@ -3804,8 +3630,8 @@
    "formal": 5
   },
   "free": {
-   "0": 216,
-   "1": 182
+   "1": 212,
+   "0": 186
   },
   "sens": {
    "0": 396,
@@ -3923,12 +3749,6 @@
   "opt": {
    "0": 790,
    "1": 402
-  },
-  "bd": {
-   "office": 2,
-   "meetings": 1,
-   "scheduling": 1,
-   "management": 1
   }
  },
  "coach-sv-book": {
@@ -3937,9 +3757,9 @@
   "items": 104,
   "clusters": 35,
   "lv": {
-   "A2": 14,
-   "B1": 11,
-   "A1": 9,
+   "A2": 19,
+   "B1": 8,
+   "A1": 7,
    "B2": 1
   },
   "sk": {
@@ -3953,8 +3773,8 @@
    "casual": 1
   },
   "free": {
-   "1": 23,
-   "0": 12
+   "1": 26,
+   "0": 9
   },
   "sens": {
    "0": 35
@@ -3969,10 +3789,10 @@
    "modality": 3,
    "conjugation": 3,
    "idiom": 3,
-   "articles": 2,
    "numbers_counters": 2,
-   "aspect": 2,
    "register": 2,
+   "articles": 2,
+   "aspect": 2,
    "comparison": 2,
    "connectors": 2,
    "clauses": 2,
@@ -3989,9 +3809,9 @@
    "food": 2,
    "transport": 2,
    "family": 1,
-   "daily": 1,
    "health": 1,
    "work": 1,
+   "daily": 1,
    "shopping": 1,
    "fashion": 1,
    "services": 1,
@@ -4056,21 +3876,18 @@
   "opt": {
    "0": 62,
    "1": 42
-  },
-  "bd": {
-   "office": 1
   }
  },
  "coach-th-book": {
   "lang": "th",
   "units": 199,
   "items": 549,
-  "clusters": 184,
+  "clusters": 182,
   "lv": {
-   "B1": 82,
-   "A2": 81,
-   "A1": 21,
-   "B2": 15
+   "A2": 86,
+   "B1": 74,
+   "A1": 27,
+   "B2": 12
   },
   "sk": {
    "grammar": 115,
@@ -4086,8 +3903,8 @@
    "polite": 14
   },
   "free": {
-   "0": 103,
-   "1": 96
+   "1": 105,
+   "0": 94
   },
   "sens": {
    "0": 198,
@@ -4200,11 +4017,6 @@
   "opt": {
    "0": 366,
    "1": 183
-  },
-  "bd": {
-   "office": 3,
-   "hr": 1,
-   "reports": 1
   }
  },
  "coach-toeic-speaking": {
@@ -4213,9 +4025,9 @@
   "items": 330,
   "clusters": 118,
   "lv": {
-   "B1": 67,
-   "A2": 35,
-   "B2": 16
+   "B1": 79,
+   "A2": 38,
+   "B2": 1
   },
   "sk": {
    "grammar": 47,
@@ -4230,8 +4042,8 @@
    "polite": 2
   },
   "free": {
-   "0": 83,
-   "1": 35
+   "0": 80,
+   "1": 38
   },
   "sens": {
    "0": 118
@@ -4334,30 +4146,18 @@
    "home": 2,
    "social": 1,
    "outdoor": 1
-  },
-  "bd": {
-   "meetings": 6,
-   "management": 6,
-   "hr": 5,
-   "phone": 2,
-   "supply": 2,
-   "presentation": 2,
-   "sales_service": 2,
-   "scheduling": 1,
-   "finance": 1,
-   "office": 1,
-   "networking": 1
   }
  },
  "coach-toeic": {
   "lang": "en",
   "units": 317,
   "items": 891,
-  "clusters": 295,
+  "clusters": 294,
   "lv": {
-   "B1": 196,
-   "B2": 73,
-   "A2": 48
+   "B1": 203,
+   "B2": 65,
+   "A2": 48,
+   "C1": 1
   },
   "sk": {
    "grammar": 146,
@@ -4479,23 +4279,6 @@
    "people": 1,
    "cars": 1,
    "social": 1
-  },
-  "bd": {
-   "office": 25,
-   "hr": 17,
-   "scheduling": 9,
-   "management": 9,
-   "reports": 8,
-   "sales_service": 8,
-   "email": 8,
-   "marketing": 7,
-   "finance": 6,
-   "trip": 5,
-   "supply": 5,
-   "legal": 4,
-   "meetings": 3,
-   "it_product": 3,
-   "networking": 3
   }
  },
  "coach-tr-book": {
@@ -4504,10 +4287,10 @@
   "items": 1197,
   "clusters": 368,
   "lv": {
-   "B1": 152,
-   "A2": 130,
-   "B2": 62,
-   "A1": 55
+   "B1": 144,
+   "A2": 142,
+   "A1": 57,
+   "B2": 56
   },
   "sk": {
    "grammar": 259,
@@ -4524,8 +4307,8 @@
    "casual": 7
   },
   "free": {
-   "0": 232,
-   "1": 167
+   "0": 219,
+   "1": 180
   },
   "sens": {
    "0": 396,
@@ -4635,18 +4418,14 @@
    "travel": 4,
    "work": 3,
    "family": 2,
-   "fashion": 2,
    "weather": 2,
+   "fashion": 2,
    "school": 1,
    "education": 1,
    "history": 1,
    "services": 1,
    "tech": 1,
    "sports": 1
-  },
-  "bd": {
-   "office": 2,
-   "hr": 1
   }
  },
  "coach-travel": {
@@ -4655,10 +4434,10 @@
   "items": 578,
   "clusters": 200,
   "lv": {
-   "A2": 91,
-   "B1": 82,
-   "A1": 17,
-   "B2": 10
+   "A2": 97,
+   "B1": 81,
+   "A1": 15,
+   "B2": 7
   },
   "sk": {
    "expression": 98,
@@ -4673,8 +4452,8 @@
    "formal": 2
   },
   "free": {
-   "1": 108,
-   "0": 92
+   "1": 112,
+   "0": 88
   },
   "sens": {
    "0": 198,
@@ -4721,24 +4500,6 @@
    "history": 1,
    "feelings": 1
   },
-  "fn": {
-   "request": 52,
-   "ask_info": 51,
-   "transact": 24,
-   "apologize_complain": 13,
-   "describe": 8,
-   "explain": 7,
-   "instruct": 6,
-   "opinion": 6,
-   "offer_invite": 5,
-   "greet": 4,
-   "compare": 3,
-   "thank_praise": 2,
-   "agree_disagree": 2,
-   "plan": 1,
-   "narrate": 1,
-   "hypothesize": 1
-  },
   "qt": {
    "fill": 153,
    "qa": 108,
@@ -4779,6 +4540,24 @@
   "opt": {
    "0": 431,
    "1": 147
+  },
+  "fn": {
+   "request": 52,
+   "ask_info": 51,
+   "transact": 24,
+   "apologize_complain": 13,
+   "describe": 8,
+   "explain": 7,
+   "instruct": 6,
+   "opinion": 6,
+   "offer_invite": 5,
+   "greet": 4,
+   "compare": 3,
+   "thank_praise": 2,
+   "agree_disagree": 2,
+   "plan": 1,
+   "narrate": 1,
+   "hypothesize": 1
   }
  },
  "coach-ur-book": {
@@ -4787,9 +4566,9 @@
   "items": 298,
   "clusters": 100,
   "lv": {
-   "A2": 47,
-   "B1": 28,
-   "A1": 22,
+   "A2": 53,
+   "A1": 24,
+   "B1": 20,
    "B2": 3
   },
   "sk": {
@@ -4804,8 +4583,8 @@
    "casual": 2
   },
   "free": {
-   "1": 69,
-   "0": 31
+   "1": 77,
+   "0": 23
   },
   "sens": {
    "0": 100
@@ -4913,21 +4692,18 @@
   "opt": {
    "0": 218,
    "1": 80
-  },
-  "bd": {
-   "office": 2
   }
  },
  "coach-vi-book": {
   "lang": "vi",
   "units": 315,
   "items": 924,
-  "clusters": 279,
+  "clusters": 275,
   "lv": {
-   "B1": 134,
-   "A2": 101,
-   "A1": 42,
-   "B2": 38
+   "B1": 119,
+   "A2": 103,
+   "B2": 51,
+   "A1": 42
   },
   "sk": {
    "grammar": 212,
@@ -4944,8 +4720,8 @@
    "formal": 11
   },
   "free": {
-   "0": 189,
-   "1": 126
+   "0": 187,
+   "1": 128
   },
   "sens": {
    "0": 312,
@@ -5059,13 +4835,6 @@
   "opt": {
    "0": 700,
    "1": 224
-  },
-  "bd": {
-   "office": 3,
-   "reports": 2,
-   "sales_service": 2,
-   "hr": 1,
-   "marketing": 1
   }
  },
  "coach-vi-opi": {
@@ -5074,8 +4843,9 @@
   "items": 85,
   "clusters": 16,
   "lv": {
-   "A2": 8,
-   "B1": 8
+   "B1": 8,
+   "A2": 7,
+   "A1": 1
   },
   "sk": {
    "exam": 16
@@ -5148,21 +4918,18 @@
   "opt": {
    "1": 67,
    "0": 18
-  },
-  "bd": {
-   "hr": 2
   }
  },
  "coach-zh-book": {
   "lang": "zh",
   "units": 316,
   "items": 947,
-  "clusters": 288,
+  "clusters": 286,
   "lv": {
-   "B1": 134,
-   "A2": 114,
+   "B1": 133,
+   "A2": 116,
    "A1": 38,
-   "B2": 30
+   "B2": 29
   },
   "sk": {
    "grammar": 217,
@@ -5180,8 +4947,8 @@
    "formal": 2
   },
   "free": {
-   "0": 176,
-   "1": 140
+   "0": 175,
+   "1": 141
   },
   "sens": {
    "0": 308,
@@ -5208,8 +4975,8 @@
    "passive_causative": 4,
    "case_particles": 2,
    "reported_speech": 2,
-   "conjugation": 2,
    "spelling_script": 2,
+   "conjugation": 2,
    "tense": 1
   },
   "tp": {
@@ -5297,26 +5064,18 @@
   "opt": {
    "0": 695,
    "1": 252
-  },
-  "bd": {
-   "office": 3,
-   "hr": 2,
-   "networking": 1,
-   "phone": 1,
-   "management": 1,
-   "meetings": 1
   }
  },
  "coach-zh-hsk": {
   "lang": "zh",
   "units": 160,
   "items": 480,
-  "clusters": 155,
+  "clusters": 156,
   "lv": {
-   "B2": 79,
-   "B1": 44,
-   "A2": 25,
-   "A1": 12
+   "B2": 74,
+   "B1": 55,
+   "A2": 24,
+   "A1": 7
   },
   "sk": {
    "grammar": 99,
@@ -5332,8 +5091,8 @@
    "polite": 2
   },
   "free": {
-   "0": 123,
-   "1": 37
+   "0": 129,
+   "1": 31
   },
   "sens": {
    "0": 159,
@@ -5447,363 +5206,350 @@
   "opt": {
    "0": 295,
    "1": 185
-  },
-  "bd": {
-   "management": 2,
-   "supply": 1,
-   "email": 1
   }
  },
  "level-a1": {
   "lang": "en",
-  "units": 514,
-  "items": 1522,
-  "clusters": 231,
+  "units": 440,
+  "items": 1303,
+  "clusters": 201,
   "lv": {
-   "A1": 514
+   "A1": 440
   },
   "sk": {
-   "expression": 316,
-   "grammar": 146,
-   "vocab": 45,
+   "expression": 274,
+   "grammar": 123,
+   "vocab": 36,
    "pronunciation": 4,
    "script": 3
   },
   "reg": {
-   "neutral": 484,
-   "polite": 27,
+   "neutral": 412,
+   "polite": 25,
    "casual": 3
   },
   "free": {
-   "0": 283,
-   "1": 231
+   "0": 239,
+   "1": 201
   },
   "sens": {
-   "0": 514
+   "0": 440
   },
   "wk": {
-   "vocab_choice": 298,
-   "questions": 60,
-   "idiom": 46,
-   "prepositions": 46,
-   "conjugation": 42,
-   "word_order": 30,
-   "agreement": 27,
-   "tense": 23,
-   "collocation": 17,
-   "numbers_counters": 16,
-   "articles": 16,
-   "pronouns": 13,
-   "modality": 12,
-   "negation": 12,
-   "spelling_script": 11,
-   "register": 10,
+   "vocab_choice": 255,
+   "questions": 53,
+   "prepositions": 40,
+   "idiom": 40,
+   "conjugation": 31,
+   "word_order": 27,
+   "agreement": 26,
+   "numbers_counters": 15,
+   "articles": 15,
+   "collocation": 14,
+   "pronouns": 12,
+   "negation": 10,
+   "modality": 10,
+   "spelling_script": 10,
+   "register": 9,
+   "tense": 8,
    "aspect": 7,
-   "comparison": 5,
    "pronunciation": 5,
-   "connectors": 4,
-   "clauses": 1,
-   "passive_causative": 1
-  },
-  "tp": {
-   "daily": 30,
-   "time": 18,
-   "people": 15,
-   "shopping": 13,
-   "food": 10,
-   "transport": 9,
-   "home": 9,
-   "services": 8,
-   "health": 7,
-   "social": 7,
-   "fashion": 6,
-   "feelings": 4,
-   "work": 4,
-   "movies": 3,
-   "family": 3,
-   "education": 3,
-   "music": 3,
-   "books": 2,
-   "school": 2,
-   "travel": 2,
-   "sports": 2,
-   "tech": 1,
-   "science": 1,
-   "animals": 1
+   "comparison": 4,
+   "connectors": 3,
+   "clauses": 1
   },
   "fn": {
-   "ask_info": 79,
-   "describe": 36,
-   "narrate": 14,
-   "introduce": 13,
-   "request": 13,
-   "offer_invite": 12,
-   "greet": 8,
+   "ask_info": 71,
+   "describe": 33,
+   "request": 12,
+   "introduce": 11,
+   "offer_invite": 10,
    "opinion": 8,
-   "transact": 7,
-   "agree_disagree": 7,
    "instruct": 7,
-   "explain": 6,
+   "greet": 7,
+   "transact": 7,
    "thank_praise": 6,
-   "compare": 3,
+   "agree_disagree": 6,
+   "explain": 5,
    "apologize_complain": 3,
-   "plan": 2
+   "compare": 2,
+   "narrate": 1,
+   "plan": 1
   },
   "qt": {
-   "transform": 802,
-   "fill": 194,
-   "qa": 176,
-   "choice": 145,
-   "correct": 103,
-   "order": 87,
-   "translate": 15
+   "transform": 684,
+   "fill": 163,
+   "qa": 154,
+   "choice": 128,
+   "correct": 85,
+   "order": 77,
+   "translate": 12
   },
   "gm": {
-   "multi": 909,
-   "exact": 587,
-   "free": 26
+   "multi": 783,
+   "exact": 499,
+   "free": 21
   },
   "al": {
-   "sentence": 1195,
-   "word": 184,
-   "phrase": 122,
-   "multi": 21
+   "sentence": 1027,
+   "word": 160,
+   "phrase": 100,
+   "multi": 16
   },
   "ql": {
-   "en": 1522
+   "en": 1303
   },
   "qf": {
-   "ok": 1520,
+   "ok": 1301,
    "context": 1,
    "doubt": 1
   },
   "d": {
-   "2": 1116,
-   "1": 312,
-   "3": 94
+   "2": 952,
+   "1": 276,
+   "3": 75
   },
   "vo": {
-   "1": 1183,
-   "0": 339
+   "1": 1012,
+   "0": 291
   },
   "opt": {
-   "0": 1320,
-   "1": 202
+   "0": 1127,
+   "1": 176
   },
-  "bd": {
-   "office": 4
+  "tp": {
+   "daily": 26,
+   "people": 14,
+   "time": 13,
+   "shopping": 11,
+   "food": 10,
+   "home": 9,
+   "transport": 9,
+   "services": 7,
+   "fashion": 6,
+   "social": 5,
+   "health": 5,
+   "feelings": 4,
+   "work": 3,
+   "family": 3,
+   "movies": 3,
+   "education": 3,
+   "music": 3,
+   "sports": 2,
+   "school": 2,
+   "books": 2,
+   "travel": 1,
+   "science": 1,
+   "tech": 1
   }
  },
  "level-a2": {
   "lang": "en",
-  "units": 762,
-  "items": 2219,
-  "clusters": 333,
+  "units": 783,
+  "items": 2289,
+  "clusters": 343,
   "lv": {
-   "A2": 762
+   "A2": 783
   },
   "sk": {
-   "expression": 444,
-   "grammar": 229,
-   "vocab": 80,
+   "expression": 451,
+   "grammar": 236,
+   "vocab": 87,
    "pronunciation": 7,
    "script": 2
   },
   "reg": {
-   "neutral": 716,
-   "polite": 28,
-   "casual": 18
+   "neutral": 742,
+   "polite": 27,
+   "casual": 14
   },
   "free": {
-   "0": 429,
-   "1": 333
+   "0": 440,
+   "1": 343
   },
   "sens": {
-   "0": 762
+   "0": 783
   },
   "wk": {
-   "vocab_choice": 449,
-   "idiom": 68,
-   "prepositions": 59,
-   "conjugation": 53,
-   "word_order": 43,
-   "questions": 38,
-   "tense": 31,
-   "pronouns": 29,
+   "vocab_choice": 460,
+   "idiom": 71,
+   "prepositions": 62,
+   "conjugation": 60,
+   "tense": 43,
+   "word_order": 42,
+   "questions": 40,
    "modality": 29,
+   "pronouns": 27,
    "numbers_counters": 26,
-   "collocation": 22,
-   "aspect": 21,
-   "comparison": 19,
-   "clauses": 19,
+   "collocation": 23,
+   "comparison": 20,
+   "clauses": 17,
+   "aspect": 16,
    "negation": 16,
-   "articles": 14,
-   "connectors": 14,
-   "register": 12,
+   "connectors": 15,
+   "articles": 15,
+   "register": 10,
    "agreement": 8,
    "conditionals": 7,
    "pronunciation": 6,
-   "spelling_script": 5,
-   "reported_speech": 4
-  },
-  "tp": {
-   "home": 20,
-   "time": 19,
-   "shopping": 16,
-   "transport": 14,
-   "food": 13,
-   "travel": 12,
-   "social": 12,
-   "feelings": 12,
-   "people": 10,
-   "tech": 7,
-   "services": 7,
-   "movies": 5,
-   "fashion": 5,
-   "daily": 4,
-   "education": 3,
-   "health": 3,
-   "work": 2,
-   "photo": 1,
-   "history": 1,
-   "outdoor": 1,
-   "art": 1,
-   "school": 1,
-   "family": 1,
-   "books": 1,
-   "cars": 1
+   "spelling_script": 6,
+   "reported_speech": 4,
+   "passive_causative": 1
   },
   "fn": {
-   "ask_info": 51,
-   "describe": 47,
-   "explain": 36,
-   "offer_invite": 34,
-   "opinion": 24,
-   "request": 24,
+   "ask_info": 53,
+   "describe": 49,
+   "offer_invite": 36,
+   "explain": 32,
+   "narrate": 29,
    "plan": 24,
+   "opinion": 22,
+   "request": 22,
    "compare": 19,
-   "narrate": 19,
    "instruct": 16,
    "transact": 14,
    "apologize_complain": 13,
-   "agree_disagree": 9,
+   "agree_disagree": 7,
+   "greet": 4,
+   "introduce": 4,
    "hypothesize": 4,
-   "greet": 3,
-   "introduce": 2,
    "thank_praise": 1
   },
   "qt": {
-   "transform": 1208,
-   "fill": 277,
-   "qa": 219,
-   "choice": 219,
-   "correct": 176,
-   "order": 78,
-   "translate": 37,
+   "transform": 1237,
+   "fill": 292,
+   "qa": 230,
+   "choice": 218,
+   "correct": 186,
+   "order": 83,
+   "translate": 38,
    "produce": 5
   },
   "gm": {
-   "multi": 1355,
-   "exact": 837,
-   "free": 27
+   "multi": 1393,
+   "exact": 865,
+   "free": 31
   },
   "al": {
-   "sentence": 1762,
-   "word": 262,
-   "phrase": 150,
-   "multi": 45
+   "sentence": 1808,
+   "word": 274,
+   "phrase": 159,
+   "multi": 48
   },
   "ql": {
-   "en": 2219
+   "en": 2289
   },
   "qf": {
-   "ok": 2217,
+   "ok": 2287,
    "doubt": 2
   },
   "d": {
-   "2": 1657,
-   "1": 411,
-   "3": 151
+   "2": 1704,
+   "1": 423,
+   "3": 162
   },
   "vo": {
-   "1": 1723,
-   "0": 496
+   "1": 1779,
+   "0": 510
   },
   "opt": {
-   "0": 1923,
-   "1": 296
+   "0": 1989,
+   "1": 300
   },
-  "bd": {
-   "hr": 1,
-   "office": 1
+  "tp": {
+   "time": 23,
+   "home": 19,
+   "shopping": 17,
+   "transport": 14,
+   "travel": 13,
+   "food": 13,
+   "social": 12,
+   "people": 11,
+   "feelings": 10,
+   "daily": 8,
+   "services": 7,
+   "tech": 6,
+   "movies": 5,
+   "fashion": 5,
+   "health": 5,
+   "work": 4,
+   "education": 3,
+   "outdoor": 1,
+   "photo": 1,
+   "history": 1,
+   "animals": 1,
+   "family": 1,
+   "art": 1,
+   "school": 1,
+   "cars": 1
   }
  },
  "level-b1": {
   "lang": "en",
-  "units": 846,
-  "items": 2475,
-  "clusters": 427,
+  "units": 858,
+  "items": 2503,
+  "clusters": 430,
   "lv": {
-   "B1": 846
+   "B1": 858
   },
   "sk": {
-   "expression": 476,
-   "grammar": 259,
+   "expression": 482,
+   "grammar": 267,
    "vocab": 95,
-   "pronunciation": 8,
-   "script": 8
+   "script": 8,
+   "pronunciation": 6
   },
   "reg": {
-   "neutral": 809,
-   "casual": 24,
-   "polite": 13
+   "neutral": 817,
+   "casual": 26,
+   "polite": 15
   },
   "free": {
-   "0": 846
+   "0": 858
   },
   "sens": {
-   "0": 844,
+   "0": 856,
    "1": 2
   },
   "wk": {
-   "vocab_choice": 457,
-   "idiom": 124,
-   "conjugation": 70,
-   "prepositions": 57,
-   "clauses": 52,
-   "modality": 40,
-   "aspect": 31,
+   "vocab_choice": 459,
+   "idiom": 125,
+   "conjugation": 74,
+   "prepositions": 60,
+   "clauses": 53,
+   "modality": 37,
+   "aspect": 33,
+   "word_order": 30,
    "connectors": 26,
-   "word_order": 26,
-   "questions": 23,
-   "collocation": 23,
-   "pronouns": 21,
-   "tense": 19,
-   "register": 18,
+   "collocation": 25,
+   "questions": 25,
+   "pronouns": 24,
+   "register": 21,
+   "tense": 21,
    "comparison": 16,
    "spelling_script": 15,
-   "passive_causative": 14,
-   "numbers_counters": 14,
-   "negation": 10,
-   "reported_speech": 8,
-   "pronunciation": 8,
+   "numbers_counters": 15,
+   "passive_causative": 13,
+   "negation": 11,
    "articles": 8,
+   "reported_speech": 8,
    "conditionals": 8,
-   "agreement": 3
+   "pronunciation": 6,
+   "agreement": 4
   },
   "fn": {
-   "describe": 81,
-   "explain": 70,
-   "opinion": 70,
-   "narrate": 35,
-   "offer_invite": 32,
-   "hypothesize": 29,
-   "ask_info": 21,
-   "apologize_complain": 20,
-   "agree_disagree": 20,
-   "plan": 18,
-   "compare": 15,
-   "request": 14,
+   "describe": 80,
+   "explain": 74,
+   "opinion": 71,
+   "narrate": 36,
+   "offer_invite": 31,
+   "ask_info": 26,
+   "hypothesize": 25,
+   "agree_disagree": 21,
+   "apologize_complain": 19,
+   "plan": 19,
+   "compare": 16,
+   "request": 16,
    "thank_praise": 7,
    "instruct": 4,
    "greet": 2,
@@ -5811,139 +5557,186 @@
    "introduce": 1
   },
   "qt": {
-   "transform": 1289,
-   "fill": 348,
-   "choice": 291,
-   "qa": 260,
-   "correct": 189,
-   "order": 48,
-   "translate": 41,
+   "transform": 1294,
+   "fill": 351,
+   "choice": 298,
+   "qa": 261,
+   "correct": 194,
+   "order": 53,
+   "translate": 43,
    "produce": 5,
    "meaning": 4
   },
   "gm": {
    "multi": 1423,
-   "exact": 1010,
-   "free": 42
+   "exact": 1039,
+   "free": 41
   },
   "al": {
-   "sentence": 1876,
+   "sentence": 1898,
    "word": 351,
-   "phrase": 175,
-   "multi": 73
+   "phrase": 182,
+   "multi": 72
   },
   "ql": {
-   "en": 2475
+   "en": 2503
   },
   "qf": {
-   "ok": 2475
+   "ok": 2503
   },
   "d": {
-   "2": 1797,
-   "1": 527,
-   "3": 151
+   "2": 1816,
+   "1": 538,
+   "3": 149
   },
   "vo": {
-   "1": 1832,
-   "0": 643
+   "1": 1850,
+   "0": 653
   },
   "opt": {
-   "0": 2099,
-   "1": 376
+   "0": 2116,
+   "1": 387
   },
   "tp": {
-   "time": 23,
-   "people": 22,
-   "feelings": 20,
-   "work": 13,
-   "tech": 7,
-   "social": 7,
-   "home": 7,
-   "shopping": 7,
+   "time": 24,
+   "feelings": 22,
+   "people": 21,
+   "work": 12,
+   "social": 9,
+   "shopping": 8,
+   "home": 8,
+   "tech": 8,
    "sports": 6,
+   "services": 6,
    "health": 6,
-   "services": 5,
    "family": 4,
    "fashion": 4,
    "food": 4,
    "travel": 3,
    "daily": 3,
    "science": 2,
-   "business": 2,
+   "books": 2,
    "school": 2,
-   "weather": 1,
+   "business": 2,
+   "education": 1,
    "cars": 1,
-   "art": 1,
-   "books": 1,
-   "photo": 1,
+   "weather": 1,
    "transport": 1,
-   "animals": 1,
-   "education": 1
-  },
-  "bd": {
-   "office": 8,
-   "scheduling": 2,
-   "reports": 2,
-   "hr": 1,
-   "meetings": 1,
-   "presentation": 1,
-   "phone": 1
+   "art": 1
   }
  },
  "level-b2": {
   "lang": "en",
-  "units": 652,
-  "items": 1918,
-  "clusters": 301,
+  "units": 680,
+  "items": 2000,
+  "clusters": 313,
   "lv": {
-   "B2": 652
+   "B2": 671,
+   "C1": 9
   },
   "sk": {
-   "expression": 334,
-   "vocab": 205,
-   "grammar": 98,
-   "pronunciation": 9,
+   "expression": 350,
+   "vocab": 207,
+   "grammar": 106,
+   "pronunciation": 11,
    "culture": 6
   },
   "reg": {
-   "neutral": 638,
+   "neutral": 663,
+   "casual": 7,
    "formal": 5,
-   "casual": 5,
-   "polite": 4
+   "polite": 5
   },
   "free": {
-   "0": 652
+   "0": 680
   },
   "sens": {
-   "0": 651,
+   "0": 679,
    "1": 1
   },
   "wk": {
-   "vocab_choice": 377,
-   "idiom": 172,
+   "vocab_choice": 394,
+   "idiom": 174,
    "conjugation": 29,
+   "modality": 24,
+   "aspect": 24,
    "prepositions": 22,
-   "aspect": 21,
-   "clauses": 20,
-   "modality": 19,
-   "tense": 14,
+   "clauses": 21,
+   "tense": 15,
+   "passive_causative": 13,
    "connectors": 12,
-   "passive_causative": 12,
+   "pronunciation": 11,
    "conditionals": 10,
-   "pronunciation": 9,
    "collocation": 8,
    "register": 7,
    "pronouns": 4,
-   "comparison": 3,
+   "negation": 3,
    "spelling_script": 3,
    "agreement": 3,
-   "negation": 2,
+   "questions": 3,
+   "comparison": 3,
    "articles": 2,
    "word_order": 1,
    "numbers_counters": 1
   },
+  "fn": {
+   "describe": 86,
+   "opinion": 58,
+   "explain": 36,
+   "narrate": 34,
+   "offer_invite": 26,
+   "hypothesize": 24,
+   "apologize_complain": 17,
+   "plan": 12,
+   "request": 11,
+   "thank_praise": 8,
+   "compare": 5,
+   "agree_disagree": 3,
+   "ask_info": 3
+  },
+  "qt": {
+   "transform": 1111,
+   "fill": 310,
+   "choice": 290,
+   "qa": 190,
+   "correct": 51,
+   "translate": 25,
+   "meaning": 12,
+   "produce": 8,
+   "order": 3
+  },
+  "gm": {
+   "multi": 1199,
+   "exact": 768,
+   "free": 33
+  },
+  "al": {
+   "sentence": 1410,
+   "phrase": 261,
+   "word": 255,
+   "multi": 74
+  },
+  "ql": {
+   "en": 2000
+  },
+  "qf": {
+   "ok": 2000
+  },
+  "d": {
+   "2": 1328,
+   "1": 497,
+   "3": 175
+  },
+  "vo": {
+   "1": 1388,
+   "0": 612
+  },
+  "opt": {
+   "0": 1692,
+   "1": 308
+  },
   "tp": {
-   "people": 47,
+   "people": 48,
    "work": 27,
    "feelings": 27,
    "shopping": 13,
@@ -5952,85 +5745,19 @@
    "social": 7,
    "time": 6,
    "education": 3,
-   "food": 2,
-   "family": 2,
    "home": 2,
-   "tech": 1,
-   "transport": 1,
-   "school": 1,
-   "weather": 1,
-   "animals": 1,
+   "family": 2,
+   "animals": 2,
+   "food": 2,
+   "services": 1,
    "cars": 1,
+   "weather": 1,
+   "school": 1,
+   "tech": 1,
+   "photo": 1,
    "science": 1,
    "travel": 1,
-   "services": 1
-  },
-  "fn": {
-   "describe": 84,
-   "opinion": 57,
-   "explain": 35,
-   "narrate": 32,
-   "offer_invite": 25,
-   "hypothesize": 20,
-   "apologize_complain": 16,
-   "plan": 12,
-   "request": 10,
-   "thank_praise": 8,
-   "compare": 5,
-   "ask_info": 2,
-   "agree_disagree": 1
-  },
-  "qt": {
-   "transform": 1066,
-   "fill": 297,
-   "choice": 279,
-   "qa": 180,
-   "correct": 48,
-   "translate": 25,
-   "meaning": 12,
-   "produce": 8,
-   "order": 3
-  },
-  "gm": {
-   "multi": 1150,
-   "exact": 737,
-   "free": 31
-  },
-  "al": {
-   "sentence": 1349,
-   "phrase": 255,
-   "word": 243,
-   "multi": 71
-  },
-  "ql": {
-   "en": 1918
-  },
-  "qf": {
-   "ok": 1918
-  },
-  "d": {
-   "2": 1269,
-   "1": 484,
-   "3": 165
-  },
-  "vo": {
-   "1": 1330,
-   "0": 588
-  },
-  "opt": {
-   "0": 1621,
-   "1": 297
-  },
-  "bd": {
-   "office": 17,
-   "management": 8,
-   "finance": 5,
-   "meetings": 3,
-   "scheduling": 2,
-   "negotiation": 2,
-   "hr": 2,
-   "legal": 1,
-   "sales_service": 1
+   "transport": 1
   }
  }
 }

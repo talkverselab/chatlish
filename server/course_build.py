@@ -8,7 +8,7 @@ import glob, json, os, re, sys
 
 SAMPLES = os.path.expanduser("~/chatlish-data/teach/samples")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course")
-LV = {"A1": 0, "A2": 1, "B1": 2, "B2": 3}
+LV = {"A1": 0, "A2": 1, "B1": 2, "B2": 3, "C1": 4}
 
 
 def norm(s):
@@ -83,6 +83,9 @@ def main(src):
         total += n
         print(f"{coach}: 단원 {len(units)} · 문제 {n} · 형식 오류 {bad} · 책과 겹쳐 버림 {copied}")
     print("문제 합계", total)
+    # 수준은 Fable 판단(course_tags 의 lvx)을 다시 입힌다 — tools/course_tags/apply_levels.py
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "course_tags", "apply_levels.py")], check=False)
 
 
 if __name__ == "__main__":

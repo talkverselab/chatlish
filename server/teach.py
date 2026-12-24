@@ -153,10 +153,11 @@ def _level(system, default="A2"):
 
 def unit_block(units, coach, seed, turns, target="English", system=""):
     """단원의 문제를 턴마다 하나씩. 답과 이유가 같이 있어 채점이 정확하다. 한 단원의 문제를 다 쓰면 다음 단원."""
-    lv = _level(system)
+    m = re.search(r"CEFR ([ABC][12])", system or "")
+    lv = {"C2": "C1"}.get(m.group(1), m.group(1)) if m else "A2"    # 단원 수준에 C1 이 있다(2026-12-24 Fable 판단)
     pool = [u for u in units if u.get("lv") == lv]
     if len(pool) < 6:          # 그 수준 단원이 적으면 이웃 수준까지
-        order = ["A1", "A2", "B1", "B2"]
+        order = ["A1", "A2", "B1", "B2", "C1"]
         i = order.index(lv) if lv in order else 1
         near = set(order[max(0, i - 1):i + 2])
         pool = [u for u in units if u.get("lv") in near] or units

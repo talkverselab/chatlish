@@ -59,7 +59,7 @@ def main():
         book = []
         bp = os.path.join(HERE, "course", "coach-en-level.jsonl")
         if os.path.exists(bp):
-            book = [u for u in (json.loads(l) for l in open(bp, encoding="utf-8")) if u.get("lv") == b and u.get("items")]
+            book = [u for u in (json.loads(l) for l in open(bp, encoding="utf-8")) if (u.get("lv") == b or (b == "B2" and u.get("lv") == "C1")) and u.get("items")]   # C1 로 판단된 책 단원은 B2 튜터에
             rnd.shuffle(book)
         if book:
             mixed = []
