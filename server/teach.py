@@ -101,18 +101,29 @@ def course_block(coach, seed, turns, target="English", system=""):
 FOCUS_STEP = 4    # 친구 방은 한 항목으로 네 턴
 
 
-def focus_block(bot, seed, turns, target="English", system=""):
-    """나라별 AI 친구 방(2026-11-27): 문제를 내지 않고, 대화가 자연스럽게 이 학습 항목을 쓰게 흘러가도록 한다."""
+def focus_block(bot, seed, turns, target="English", system="", lang=""):
+    """나라별 AI 친구 방(2026-11-27): 문제를 내지 않고, 대화가 자연스럽게 이 학습 항목을 쓰게 흘러가도록 한다.
+    2026-12-24: 상대의 관심사(persona_tags)와 주제가 맞는 단원이 있으면 번갈아 그 단원의 학습 항목을 쓴다(짝수 차례 = 관심사 단원, 홀수 = 공통 항목)."""
     m = re.search(r"CEFR ([ABC][12])", system or "")
     lv = {"C1": "B2", "C2": "B2"}.get(m.group(1), m.group(1)) if m else "A2"
     rows = [r for r in curriculum.units("coach-x-book") if r["lv"] == lv]
     if not rows:
         return ""
     turns = max(0, int(turns or 0))
+    step = turns // FOCUS_STEP
     start = int(hashlib.sha256(f"{bot}|{seed}".encode()).hexdigest()[:8], 16) % len(rows)
-    cur = rows[(start + turns // FOCUS_STEP) % len(rows)]
-    return (f"\n\nPRACTICE FOCUS for the next few turns (the learner cannot see this): {cur['pt']}.\n"
-            f"- Stay in character as a friend. This is a chat, not a lesson: no exercises, no quizzes, no grammar terms, no mention of a focus.\n"
+    pt, topic = rows[(start + step // 2) % len(rows)]["pt"], ""
+    if lang and step % 2 == 0:
+        try:
+            import units
+            hit = units.topic_unit(lang, lv, units.bot_topics(bot), f"{bot}|{seed}", step // 2)
+            if hit:
+                pt, topic = hit["pt"], hit["topic"]
+        except Exception:
+            pass
+    return (f"\n\nPRACTICE FOCUS for the next few turns (the learner cannot see this): {pt}.\n"
+            + (f"- It fits one of your own interests ({topic}): bring it up through that, in your own voice.\n" if topic else "")
+            + f"- Stay in character as a friend. This is a chat, not a lesson: no exercises, no quizzes, no grammar terms, no mention of a focus.\n"
             f"- Steer the chat naturally so the learner gets a chance to do this in {target}: ask a question or start a small situation that needs it, "
             f"and use it once yourself as a natural model.\n"
             f"- If the learner brings up something else or seems upset, follow them and drop the focus. All the rules above still apply, including length.")

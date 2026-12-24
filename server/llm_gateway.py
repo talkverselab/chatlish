@@ -11,6 +11,7 @@ PC 의 Ollama 는 무인증이라 직접 내놓지 않는다. 이 게이트웨�
 """
 import base64, hashlib, hmac, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 import lookup
+import units
 import teach  # 파서 라우팅·룩업 수집(같은 폴더 lookup.py)
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -488,13 +489,19 @@ Return JSON only, in this shape:
  "level_estimate": "<A1|A2|B1|B2|C1, from the evidence>",
  "axes": {{"naturalness": {{"score": <0-100>, "note": "<{native}>"}}, "utility": {{"score": <0-100>, "note": "<{native}>"}}, "learning": {{"score": <0-100>, "note": "<{native}>"}}}},
  "corrections": [{{"original": "<learner sentence>", "better": "<natural {target} version>", "why": "<one short reason in {native}>"}}],
- "weaknesses": [{{"title": "<short name in {native}>", "detail": "<one sentence in {native}>", "example": "<wrong> → <right>"}}],
+ "weaknesses": [{{"title": "<short name in {native}>", "detail": "<one sentence in {native}>", "example": "<wrong> → <right>", "code": "<the one closest code from WEAKNESS CODES>"}}],
  "wanted": [{{"native": "<what they said in {native}, from a VOICE line>", "target": "<a natural {target} sentence for it that fits their level>", "tip": "<one short note in {native}: the key word or pattern to remember>"}}],
  "next": ["<one concrete thing to practise next, in {native}>"]}}
 Limits: corrections at most 5 (most useful first), weaknesses at most 4 (patterns that repeat or matter most), wanted at most 4 (only from VOICE lines; empty list if there are none), next at most 3.
+WEAKNESS CODES (for "code" only, copy one exactly): {codes}
 
 CHAT:
 {chat}"""
+# 약점 코드(2026-12-24 자산화 4일차): 단원 태그의 wk 와 같은 25개 — 리포트 약점에 붙여 "처방 문제"(units.drill)로 잇는다.
+try:
+    WK_CODES = list(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_tags", "_taxonomy.json"), encoding="utf-8"))["wk"])
+except Exception:
+    WK_CODES = []
 PREV_NOTE = """
 
 PREVIOUS WEAK POINTS (from this learner's last report):
@@ -685,7 +692,7 @@ def _report_run(rid, body):
                 chat = ocr_chat(shots, tcode, ncode)
                 if chat.count("RIGHT:") < 3:
                     raise ValueError("too_few")
-        prompt = REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat)
+        prompt = REPORT_PROMPT.format(target=target, native=native, level=str(body.get("level") or "B1")[:4], chat=chat, codes=", ".join(WK_CODES))
         if shots:
             prompt += SHOT_NOTE.format(target=target)
         prev = [one(x, 60) for x in (body.get("prev") or [])[:4] if isinstance(x, str) and one(x, 60)]
@@ -748,7 +755,8 @@ def _report_run(rid, body):
                         for k in ("naturalness", "utility", "learning")},
                "corrections": [{"original": txt(c.get("original"), 300), "better": txt(c.get("better"), 300), "why": txt(c.get("why"), 200)}
                                for c in (raw.get("corrections") or [])[:5] if isinstance(c, dict) and txt(c.get("better"), 300)],
-               "weaknesses": [{"title": txt(w.get("title"), 60), "detail": txt(w.get("detail"), 240), "example": txt(w.get("example"), 200)}
+               "weaknesses": [{"title": txt(w.get("title"), 60), "detail": txt(w.get("detail"), 240), "example": txt(w.get("example"), 200),
+                               "code": (str(w.get("code") or "").strip().lower() if str(w.get("code") or "").strip().lower() in WK_CODES else "")}
                               for w in (raw.get("weaknesses") or [])[:4] if isinstance(w, dict) and txt(w.get("title"), 60)],
                "wanted": [{"native": txt(w.get("native"), 240), "target": txt(w.get("target"), 240), "tip": txt(w.get("tip"), 200)}
                           for w in (raw.get("wanted") or [])[:4] if isinstance(w, dict) and txt(w.get("target"), 240)],
@@ -1294,7 +1302,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, {"error": "unauthorized"})
         w = self.headers.get("x-who") or ""
         _CTX.who = w if w in ("app", "test") else "anon"
-        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach"):
+        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach", "/v1/units/find", "/v1/units/drill"):
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length") or 0)
         if n <= 0 or n > (MAX_AUDIO_BODY if self.path == "/v1/transcribe" else MAX_PHOTO_BODY if self.path in ("/v1/verify/photo", "/v1/face/detect", "/v1/report") else MAX_BODY):
@@ -1307,6 +1315,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {"error": "too few turns"})
             except Exception as e:
                 return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path in ("/v1/units/find", "/v1/units/drill"):
+            # 태그로 단원 찾기·약점 처방 문제(2026-12-24). 모델을 부르지 않는다 — 파일에서 고른다.
+            try:
+                b = json.loads(self.rfile.read(n))
+                lang, seed = str(b.get("lang") or "")[:8], str(b.get("seed") or "")[:80]
+                if self.path == "/v1/units/drill":
+                    return self._send(200, units.drill(lang, str(b.get("level") or "A2")[:2], b.get("wk"), b.get("n") or 5, seed, bool(b.get("voice"))))
+                free = b.get("free")
+                return self._send(200, units.find(lang, lv=b.get("lv"), wk=b.get("wk"), tp=b.get("tp"), sk=str(b.get("sk") or "")[:20] or None,
+                                                  fn=b.get("fn"), qt=b.get("qt"), reg=str(b.get("reg") or "")[:12] or None, bd=b.get("bd"),
+                                                  coach=str(b.get("coach") or "")[:60] or None, ex=str(b.get("ex") or "")[:12] or None,
+                                                  voice=bool(b.get("voice")), free=None if free is None else bool(free),
+                                                  limit=b.get("limit") or 10, seed=seed, items=b.get("items") is not False))
+            except Exception as e:
+                return self._send(502, {"error": "units: " + type(e).__name__})
         if self.path == "/v1/teach":
             # 클라우드 예비 경로용(2026-11-28): 코치 단원·친구 방 연습 초점 글만 내준다 — Worker 가 Haiku 로 넘길 때 붙인다.
             try:
@@ -1317,7 +1340,7 @@ class Handler(BaseHTTPRequestHandler):
                 if coach and teach.has(coach):
                     return self._send(200, {"block": teach.block(coach, seed, turns, target, system), "coach": True})
                 if body.get("focus"):
-                    return self._send(200, {"block": teach.focus_block(str(body.get("focus"))[:60], seed, turns, target, system), "coach": False})
+                    return self._send(200, {"block": teach.focus_block(str(body.get("focus"))[:60], seed, turns, target, system, str(body.get("lang") or "")[:8]), "coach": False})
                 return self._send(200, {"block": "", "coach": False})
             except Exception as e:
                 return self._send(502, {"error": "teach: " + type(e).__name__})
@@ -1422,7 +1445,7 @@ class Handler(BaseHTTPRequestHandler):
                 system += teach.block(coach, str(body.get("seed") or "")[:120], body.get("turns"), target or "English", system)
                 max_tokens, limit = 170, 28   # 문제를 읽어 줘야 해서 길다
             elif body.get("focus"):   # 나라별 AI 친구 방: 같은 커리큘럼의 항목을 대화 속에 녹인다(문제는 내지 않음, 2026-11-27)
-                system += teach.focus_block(str(body.get("focus"))[:60], str(body.get("seed") or "")[:120], body.get("turns"), target or "English", system)
+                system += teach.focus_block(str(body.get("focus"))[:60], str(body.get("seed") or "")[:120], body.get("turns"), target or "English", system, lang)
         except Exception:
             return self._send(400, {"error": "bad request"})
         if model is None or not SLOTS.acquire(timeout=4):
