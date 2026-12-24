@@ -123,6 +123,7 @@ def pair_chunks(path):
     return rows
 
 
+PAIR_MOVE = {"es_pairs_179_b175": "coach-it-book"}   # 스페인어 폴더에 들어 있는 이탈리아어 책(2026-12-25 — 다음에 이 스크립트를 돌릴 때부터 적용)
 PAIRS = {}
 for d in sorted(glob.glob(os.path.join(ROOT, "pairs", "*"))):
     lang = os.path.basename(d)
@@ -131,6 +132,8 @@ for d in sorted(glob.glob(os.path.join(ROOT, "pairs", "*"))):
         coach = PAIR_DIR.get(lang) if lang != "영어" else next((c for k, c in EN_PAIR if k.lower() in title.lower()), None)
         if lang == "일본어" and "JLPT" in title.upper(): coach = "coach-ja-jlpt"
         if lang == "중국어" and "HSK" in title.upper(): coach = "coach-zh-hsk"
+        tag = (re.search(r"\[([^\]]*)\]\s*$", os.path.basename(f)[:-6]) or [None, ""])[1]
+        coach = PAIR_MOVE.get(tag, coach)     # 폴더가 잘못된 쌍 파일(파일 꼬리표로 바로잡는다)
         if coach:
             PAIRS.setdefault(coach, []).append((title, f))
 
