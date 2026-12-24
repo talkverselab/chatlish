@@ -1,5 +1,8 @@
 import '../../l10n/pron_strings.dart';
 import '../pron/pron_screen.dart';
+import '../diary/diary_screen.dart';
+import '../../l10n/study_strings.dart';
+import '../../widgets/prep_card.dart';
 import 'lang_sheet.dart';
 import 'dart:math';
 
@@ -164,6 +167,12 @@ class _LearnScreenState extends State<LearnScreen> {
             child: _tile(Icons.record_voice_over_rounded, AppColors.coral, pl('title'), pl('tile_sub'),
                 () => openScreen(context, (_) => const PronScreen())),
           ),
+          const SizedBox(height: 12),
+          KeyedSubtree(
+            key: const Key('learn_diary'),
+            child: _tile(Icons.edit_note_rounded, AppColors.teal, sl('diary_title'), sl('diary_sub'),
+                () => openScreen(context, (_) => const DiaryScreen())),
+          ),
           const SizedBox(height: 26),
           _header(tr('AI 코치와 수업', 'Lessons with an AI coach', ja: 'AIコーチとレッスン', zh: '跟 AI 教练上课', tw: '跟 AI 教練上課'), tr('문제를 풀고 바로 교정받아요', 'Answer questions and get corrected right away',
               ja: '問題を解いて、すぐに添削してもらえます',
@@ -274,10 +283,11 @@ class _LearnScreenState extends State<LearnScreen> {
 Future<bool> showBotPreview(BuildContext context, Bot bot) async {
   final go = await showModalBottomSheet<bool>(
       context: context,
+      isScrollControlled: true, // 준비 카드가 붙으면 기본 높이를 넘을 수 있다
       backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -305,6 +315,7 @@ Future<bool> showBotPreview(BuildContext context, Bot bot) async {
             ],
             const SizedBox(height: 10),
             Text('"${bot.opener}"', style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.inkSoft)),
+            if (!bot.isCoach) PrepCard(botId: bot.id, lang: bot.lang, level: appState.level),
             const SizedBox(height: 10),
             Text(tr('AI 가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', 'You\'ll be chatting with an AI, not a real person.',
                 ja: '会話の相手はAIです。実在の人ではありません。',

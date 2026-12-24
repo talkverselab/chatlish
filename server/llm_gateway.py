@@ -576,7 +576,8 @@ def sonnet_report(prompt, images=None):
 
 def diary_correct(body):
     """일기 교정: 고친 곳마다 약점 코드·오류 모양·심각도. 글은 어디에도 저장하지 않는다."""
-    _CTX.who = body.get("_who") or "anon"
+    if body.get("_who"):
+        _CTX.who = body.get("_who")
     text = str(body.get("text") or "").strip()[:4000]
     if len(text) < 8:
         raise ValueError("too short")
@@ -1329,7 +1330,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, {"error": "unauthorized"})
         w = self.headers.get("x-who") or ""
         _CTX.who = w if w in ("app", "test") else "anon"
-        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach", "/v1/units/find", "/v1/units/drill", "/v1/diary/prompts", "/v1/diary/correct"):
+        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach", "/v1/units/find", "/v1/units/drill", "/v1/units/prep", "/v1/diary/prompts", "/v1/diary/correct"):
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length") or 0)
         if n <= 0 or n > (MAX_AUDIO_BODY if self.path == "/v1/transcribe" else MAX_PHOTO_BODY if self.path in ("/v1/verify/photo", "/v1/face/detect", "/v1/report") else MAX_BODY):
@@ -1355,11 +1356,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {"error": str(e)[:40]})
             except Exception as e:
                 return self._send(502, {"error": "diary: " + type(e).__name__})
-        if self.path in ("/v1/units/find", "/v1/units/drill"):
+        if self.path in ("/v1/units/find", "/v1/units/drill", "/v1/units/prep"):
             # 태그로 단원 찾기·약점 처방 문제(2026-12-24). 모델을 부르지 않는다 — 파일에서 고른다.
             try:
                 b = json.loads(self.rfile.read(n))
                 lang, seed = str(b.get("lang") or "")[:8], str(b.get("seed") or "")[:80]
+                if self.path == "/v1/units/prep":      # 대화 전 준비 카드(2026-12-25): 상대 관심사에 맞는 단원에서 써 볼 표현
+                    return self._send(200, units.prep(lang, str(b.get("level") or "A2")[:2], str(b.get("bot") or "")[:40], seed))
                 if self.path == "/v1/units/drill":
                     return self._send(200, units.drill(lang, str(b.get("level") or "A2")[:2], b.get("wk"), b.get("n") or 5, seed, bool(b.get("voice"))))
                 free = b.get("free")

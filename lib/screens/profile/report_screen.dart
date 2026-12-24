@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../../services/points_service.dart';
 import '../points/points_strings.dart';
 import '../points/redo_screen.dart';
+import '../drill/drill_screen.dart';
+import '../../l10n/study_strings.dart';
 import '../../widgets/two_pane.dart';
 import '../../widgets/ui_kit.dart';
 import 'package:flutter/rendering.dart';
@@ -1452,6 +1454,7 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
                         ),
                         for (var i = 0; i < r.weaknesses.length; i++)
                           _weakness(context, i, r.weaknesses[i]),
+                        if (_drillCodes(r).isNotEmpty) _drillCard(context, r),
                       ],
                       if (r.wanted.isNotEmpty) ...[
                         const SizedBox(height: 16),
@@ -1906,6 +1909,36 @@ class _ConversationReportSectionState extends State<ConversationReportSection> {
             ),
           const SizedBox(width: 4),
           Icon(Icons.chevron_right_rounded, color: done ? AppColors.inkFaint : Colors.white),
+        ]),
+      ),
+    );
+  }
+
+  /// 약점 처방 문제(2026-12-25): 서버가 약점마다 붙여 준 코드(단원 태그와 같은 것)로 문제를 고른다. 잠긴 약점(무료 3번째부터)의 코드는 쓰지 않는다.
+  List<String> _drillCodes(ConversationReport r) {
+    final open = progress.tier.atLeast(Tier.pro) ? r.weaknesses : r.weaknesses.take(2);
+    return {for (final w in open) if ('${w['code'] ?? ''}'.isNotEmpty) '${w['code']}'}.toList();
+  }
+
+  Widget _drillCard(BuildContext context, ConversationReport r) {
+    return Tappable(
+      key: const ValueKey('report_drill'),
+      onTap: () => openScreen(context, (_) => DrillScreen(lang: widget.lang, level: appState.level, codes: _drillCodes(r))),
+      child: Container(
+        margin: const EdgeInsets.only(top: 4),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(14)),
+        child: Row(children: [
+          const Icon(Icons.fitness_center_rounded, color: AppColors.tealDeep, size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(sl('drill_card'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.ink)),
+              const SizedBox(height: 2),
+              Text(sl('drill_card_sub'), style: const TextStyle(fontSize: 12.5, height: 1.35, color: AppColors.inkSoft)),
+            ]),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint),
         ]),
       ),
     );

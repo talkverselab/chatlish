@@ -252,11 +252,49 @@ def topic_unit(lang, lv, topics, seed="", step=0):
     return {"k": r["k"], "pt": r["pt"], "topic": sorted(ts & set(r["tp"]))[0], "n": len(hit)}
 
 
+def prep(lang, lv, bot="", seed="", topics=None):
+    """대화 전 준비 카드: 상대의 관심사와 주제가 맞는 단원 하나에서 '오늘 써 볼 표현'을 꺼낸다(모델 없음).
+    결과 {k, pt, tip, topic, say[≤3 본보기 문장], try(말로 답할 문제 하나)} · 맞는 단원이 없으면 {}."""
+    c = _load()
+    lang = str(lang or "").lower()
+    pool = c["by_lang"].get(lang) or c["by_lang"].get(FOCUS_ALIAS.get(lang, "")) or []
+    ts = set(topics or bot_topics(bot) or [])
+    gen = [r for r in pool if not r["sens"] and (r["coach"].endswith("-book") or r["coach"] == "coach-en-level")
+           and r["sk"] in ("grammar", "expression", "vocab", "function")]
+    order = [lv] + [x for x in _near(lv) if x != lv]
+    hit, topic = [], ""
+    for L in order[:2]:
+        hit = [r for r in gen if r["lv"] == L and ts & set(r["tp"])]
+        if hit:
+            break
+    if not hit:
+        hit = [r for r in gen if r["lv"] == lv and r["sk"] == "expression"] or [r for r in gen if r["lv"] == lv]
+    if not hit:
+        return {}
+    hit.sort(key=lambda r: _h(seed, r["k"]))
+    has_say = lambda r: any(t.get("qf") == "ok" and t.get("al") == "sentence" for t in r["it"][:len(r["items"])])
+    r = next((x for x in hit[:12] if has_say(x)), hit[0])     # 본보기 문장이 있는 단원을 먼저
+    topic = sorted(ts & set(r["tp"]))[0] if ts & set(r["tp"]) else ""
+    say, ask = [], None
+    for i in range(min(len(r["items"]), len(r["it"]))):
+        t, it = r["it"][i], r["items"][i]
+        if t.get("qf") != "ok":
+            continue
+        a = str(it.get("a") or "").strip()
+        if t.get("al") == "sentence" and 8 <= len(a) <= 140 and "\n" not in a and " / " not in a and not a.startswith("("):
+            say.append(a)
+        if ask is None and t.get("vo") and t.get("qt") in ("qa", "produce", "translate", "transform"):
+            ask = {"q": it["q"], "a": a, "why": it.get("why", "")}
+    return {"k": r["k"], "lv": r["lv"], "pt": r["pt"], "tip": r["tip"], "topic": topic, "say": say[:3], "try": ask}
+
+
 if __name__ == "__main__":
     import sys
     a = sys.argv[1:]
     if a and a[0] == "drill":
         print(json.dumps(drill(a[1], a[2], a[3], seed="t"), ensure_ascii=False, indent=1))
+    elif a and a[0] == "prep":
+        print(json.dumps(prep(a[1], a[2], a[3] if len(a) > 3 else "", seed="t"), ensure_ascii=False, indent=1))
     elif a and a[0] == "find":
         print(json.dumps(find(a[1], lv=a[2] if len(a) > 2 else None, wk=a[3] if len(a) > 3 else None, limit=3, seed="t"), ensure_ascii=False, indent=1))
     else:
