@@ -1,0 +1,177 @@
+{
+ "app": {
+  "target": "ko",
+  "name_note": "이름·번들은 정해지지 않음(사용자 결정 전)",
+  "ui_langs": "챗리쉬와 같은 30개 화면 언어를 쓸 수 있다",
+  "built": "app_config_build.py 가 만든다 — 손으로 고치지 말 것"
+ },
+ "levels": {
+  "scale": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1"
+  ],
+  "topik_map": {
+   "1급": "A1",
+   "2급": "A2",
+   "3급": "B1",
+   "4급": "B2",
+   "5급": "C1",
+   "6급": "C1"
+  },
+  "note": "등급 → CEFR 대응은 우리가 정한 어림. 단원 수준은 Fable 판단으로 다시 매겼다(원래 등급 = course_tags/_lv_orig.json)"
+ },
+ "speech": {
+  "default_for_learner": "haeyo",
+  "ladder_registers": {
+   "c": "반말(친한 사이)",
+   "p": "해요체(가깝지 않은 사이)"
+  },
+  "rule": "A1·A2 학습자에게는 해요체를 먼저 보여 주고 반말은 눌러서 본다. AI 상대가 반말을 쓰면 반말 줄을 먼저.",
+  "partners": {
+   "banmal": 26,
+   "haeyo": 27,
+   "hapsyo": 3
+  }
+ },
+ "assets": {
+  "ladder": {
+   "file": "server/ko/ladder.jsonl",
+   "meanings": 1190,
+   "sentences": 9520,
+   "shape": "뜻마다 a1·a2·b1·b2 × {c 반말, p 해요체} + key(익힐 문형)",
+   "rewritten_safe": 14,
+   "use": [
+    "대화방 ✦ 추천의 기준 문장(같은 뜻을 내 수준·한 단계 위로)",
+    "수준 올려 말하기 연습(한 단계 쉬운 문장 → 내 수준 문장)",
+    "AI 추천 품질을 재는 기준"
+   ]
+  },
+  "course": {
+   "file": "server/course/coach-ko-book.jsonl",
+   "tags": "server/course_tags/coach-ko-book.jsonl",
+   "units": 417,
+   "exercises": 1251,
+   "by_level": {
+    "A1": 44,
+    "A2": 88,
+    "B1": 115,
+    "B2": 112,
+    "C1": 58
+   },
+   "top_weak_points": [
+    "connectors",
+    "register",
+    "case_particles",
+    "modality",
+    "conjugation",
+    "pronunciation",
+    "spelling_script",
+    "aspect"
+   ],
+   "use": [
+    "코치 수업",
+    "약점 처방 문제(/api/drill)",
+    "대화 전 준비 카드(/api/prep)",
+    "일기 유도 문형"
+   ]
+  },
+  "quiz": {
+   "file": "server/quiz/ko.json",
+   "items": 393,
+   "types": {
+    "choice": 379,
+    "order": 7,
+    "fill": 7
+   },
+   "sets_by_level": {
+    "A1": 7,
+    "A2": 15,
+    "B1": 22,
+    "B2": 21,
+    "C1": 11
+   },
+   "notes_ko": "server/quiz/tr_ko/ko.json",
+   "use": [
+    "5분 문제(폰에서 채점)"
+   ]
+  },
+  "vocab": {
+   "file": "server/ko/vocab_levels.json",
+   "words": 10635,
+   "by_level": {
+    "A1": 735,
+    "A2": 1100,
+    "B1": 1655,
+    "B2": 2200,
+    "C1": 4945
+   },
+   "use": [
+    "낱말 수준 표시",
+    "수준에 맞는 낱말로 추천 문장 거르기"
+   ]
+  },
+  "partners": {
+   "file": "assets/data/personas.json (lang ko)",
+   "tags": "server/persona_tags/ko.jsonl",
+   "count": 56,
+   "types": {
+    "blunt_realist": 6,
+    "calm_listener": 4,
+    "driven_leader": 5,
+    "energetic_cheerleader": 5,
+    "formal_reserved": 3,
+    "hearty_buddy": 4,
+    "laidback_local": 2,
+    "nerdy_explainer": 6,
+    "playful_joker": 5,
+    "quiet_creative": 4,
+    "trend_explorer": 3,
+    "warm_caregiver": 6,
+    "witty_professional": 3
+   },
+   "fits_level": {
+    "A1": 2,
+    "A2": 23,
+    "B1": 47,
+    "B2": 37,
+    "C1": 8
+   },
+   "use": [
+    "AI 대화 상대",
+    "수준·말 단계로 상대 고르기"
+   ]
+  },
+  "diary_prompts": {
+   "file": "server/diary/prompts.jsonl",
+   "count": 340,
+   "use": [
+    "한국어 일기 글감(언어와 무관한 글감 + 한국어 단원을 유도 문형으로)"
+   ]
+  }
+ },
+ "server": {
+  "drill": "/api/drill",
+  "prep": "/api/prep",
+  "units": "/api/units/find",
+  "diary": [
+   "/api/diary/prompts",
+   "/api/diary/correct"
+  ],
+  "chat": "/api/chat (학습 언어 ko)",
+  "note": "전부 챗리쉬 Worker·게이트웨이를 같이 쓴다"
+ },
+ "credits": [
+  "국립국어원, 「국제 통용 한국어 표준 교육과정 적용 연구(4단계)」 어휘 등급 목록(2017), 공공누리 제1유형(출처표시)",
+  "국립국어원 「국제 통용 한국어 표준 교육과정」 문법 등급 목록 — 학습 항목 이름·등급만 참고, 문장은 새로 씀(공공누리 제1유형, 출처표시)"
+ ],
+ "missing": [
+  "한국어 코치 봇(persona) — coaches_lang.txt 에 넣고 build_personas.py·Worker 배포·앱 빌드가 있어야 앱에 보인다",
+  "A1 에 맞는 AI 상대가 적다",
+  "사투리 쓰는 상대 없음",
+  "사다리·단원 모두 원어민 검수 없음",
+  "AI Hub 말뭉치로 만든 표현 빈도 목록(존디버그 세션 대기)"
+ ]
+}
