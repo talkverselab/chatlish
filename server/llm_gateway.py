@@ -12,6 +12,7 @@ PC 의 Ollama 는 무인증이라 직접 내놓지 않는다. 이 게이트웨�
 import base64, hashlib, hmac, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 import lookup
 import units
+import diary
 import teach  # 파서 라우팅·룩업 수집(같은 폴더 lookup.py)
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -571,6 +572,32 @@ def sonnet_report(prompt, images=None):
     if a < 0 or b <= a:
         raise RuntimeError("no json")
     return json.loads(text[a:b + 1]), d.get("model", REPORT_TEACHER_MODEL), d.get("usage") or {}
+
+
+def diary_correct(body):
+    """일기 교정: 고친 곳마다 약점 코드·오류 모양·심각도. 글은 어디에도 저장하지 않는다."""
+    _CTX.who = body.get("_who") or "anon"
+    text = str(body.get("text") or "").strip()[:4000]
+    if len(text) < 8:
+        raise ValueError("too short")
+    tcode, ncode = str(body.get("lang") or "en")[:8], str(body.get("native") or "ko")[:8]
+    target, native = LANG.get(tcode) or ALL_LANG.get(tcode) or "English", LANG.get(ncode) or ALL_LANG.get(ncode) or "Korean"
+    level = str(body.get("level") or "A2")[:2]
+    p = next((x for x in diary.bank() if x.get("id") == body.get("prompt")), None) if body.get("prompt") else None
+    t0 = time.time()
+    d = anthropic_call({"model": REPORT_TEACHER_MODEL, "max_tokens": 6000, "output_config": {"effort": "low"},
+                        "messages": [{"role": "user", "content": diary.correct_prompt(text, target, native, level, p) + "\n\nReturn only the JSON object, no other text."}]}, 120, "diary")
+    if d.get("stop_reason") == "max_tokens":
+        raise RuntimeError("cut off")
+    out = "".join(x.get("text", "") for x in d.get("content") or [] if x.get("type") == "text")
+    a, z = out.find("{"), out.rfind("}")
+    if a < 0 or z <= a:
+        raise RuntimeError("no json")
+    res = diary.clean(json.loads(out[a:z + 1]), text)
+    if not res.get("error"):
+        res["drill"] = units.drill(tcode, level, res["codes"], 5, hashlib.sha256(text.encode()).hexdigest()[:12])["items"] if res["codes"] else []
+        res["model"], res["ms"] = d.get("model", REPORT_TEACHER_MODEL), int((time.time() - t0) * 1000)
+    return res
 
 
 CHAT_OCR = os.path.expanduser(os.environ.get("CHAT_OCR", "~/chatlish-data/ocr/chat_ocr"))
@@ -1302,7 +1329,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, {"error": "unauthorized"})
         w = self.headers.get("x-who") or ""
         _CTX.who = w if w in ("app", "test") else "anon"
-        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach", "/v1/units/find", "/v1/units/drill"):
+        if self.path not in ("/v1/chat", "/v1/flashcards", "/v1/memory", "/v1/suggest", "/v1/transcribe", "/v1/translate", "/v1/report", "/v1/report/get", "/v1/verify/photo", "/v1/face/detect", "/v1/teach", "/v1/units/find", "/v1/units/drill", "/v1/diary/prompts", "/v1/diary/correct"):
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length") or 0)
         if n <= 0 or n > (MAX_AUDIO_BODY if self.path == "/v1/transcribe" else MAX_PHOTO_BODY if self.path in ("/v1/verify/photo", "/v1/face/detect", "/v1/report") else MAX_BODY):
@@ -1315,6 +1342,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {"error": "too few turns"})
             except Exception as e:
                 return self._send(502, {"error": "upstream: " + type(e).__name__})
+        if self.path in ("/v1/diary/prompts", "/v1/diary/correct"):
+            # 외국어 일기(2026-12-25 자산화 7일차): 글감 고르기(모델 없음) · 교정(Sonnet, 저장하지 않음)
+            try:
+                b = json.loads(self.rfile.read(n))
+                lang = str(b.get("lang") or "")[:8].lower()
+                if self.path == "/v1/diary/prompts":
+                    return self._send(200, diary.pick(lang, str(b.get("level") or "A2")[:2], str(b.get("tp") or "")[:20] or None, str(b.get("kind") or "")[:12] or None,
+                                                      str(b.get("seed") or "")[:80], b.get("n") or 3, [str(x)[:12] for x in (b.get("done") or [])[:400]]))
+                return self._send(200, diary_correct(b))
+            except ValueError as e:
+                return self._send(400, {"error": str(e)[:40]})
+            except Exception as e:
+                return self._send(502, {"error": "diary: " + type(e).__name__})
         if self.path in ("/v1/units/find", "/v1/units/drill"):
             # 태그로 단원 찾기·약점 처방 문제(2026-12-24). 모델을 부르지 않는다 — 파일에서 고른다.
             try:
