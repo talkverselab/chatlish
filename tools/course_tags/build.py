@@ -1,6 +1,9 @@
-"""코치 단원에 태그 붙이기 (2026-12-24, 사용자 "우리 자산을 최대한 활용할 수 있게 태그들을 붙이고 … 자산화").
+"""[2026-12-24 사용자 "하이쿠 쓰지마" · "태그는 opus 5.6 난이도배정은 fable"] 이 파일의 API 호출 경로(Haiku)는 더 쓰지 않는다.
+태그 = agent_prep.py → Opus 하위 작업 → agent_merge.py --apply → build.py --write-only → derive.py (난이도·수준 lvx 는 Fable 하위 작업).
 
-server/course/<코치>.jsonl 의 단원마다 Haiku 5.5 가 server/course_tags/_taxonomy.json 의 키로
+코치 단원에 태그 붙이기 (2026-12-24, 사용자 "우리 자산을 최대한 활용할 수 있게 태그들을 붙이고 … 자산화").
+
+server/course/<코치>.jsonl 의 단원마다 모델이 server/course_tags/_taxonomy.json 의 키로
 영역(sk)·약점(wk)·주제(tp)·말하기 기능(fn)·말투(reg)·문제 유형(qt, 문제마다)·시험 급수(ex, JLPT·HSK 코치만)를 고른다.
 결과는 단원 파일을 건드리지 않고 옆 파일 server/course_tags/<코치>.jsonl 에 둔다(course_build.py 가 단원 파일을 다시 써도 남는다).
 단원 열쇠 = sha1(학습 항목 + 첫 문제)[:12]. 분류 결과는 cache.json 에 남아 다시 돌리면 새 단원만 묻는다.
@@ -138,8 +141,8 @@ def main():
         if args and name not in args:
             continue
         courses[name] = [json.loads(l) for l in open(f) if l.strip()]
-    client = anthropic.Anthropic(api_key=api_key())
-    for rnd in range(2):                                             # 두 번째 바퀴 = 빠진 것만 다시
+    client = None if '--write-only' in sys.argv else anthropic.Anthropic(api_key=api_key())
+    for rnd in range(0 if '--write-only' in sys.argv else 2):                                             # 두 번째 바퀴 = 빠진 것만 다시
         jobs = []
         for name, units in courses.items():
             if name.startswith('level-'):
@@ -172,7 +175,7 @@ def main():
                          'it': [{'qt': 'transform', 'gm': 'multi', 'al': 'sentence', 'ql': 'en', 'd': 2, 'qf': 'ok', 'opt': 0} for _ in u['items']]}
                 if not t:
                     miss += 1; continue
-                row = {'k': k, **t}
+                row = {'k': k, **{a: ([dict(x) for x in b] if a == 'it' else b) for a, b in t.items()}}
                 for x in row['it']:
                     x['vo'] = 1 if x['qt'] in VOICE else 0
                 w.write(json.dumps(row, ensure_ascii=False) + '\n')

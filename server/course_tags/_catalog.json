@@ -11,142 +11,150 @@
    "A1": 30
   },
   "sk": {
-   "grammar": 147,
-   "expression": 25,
-   "vocab": 23,
-   "script": 3,
-   "pronunciation": 2
+   "grammar": 141,
+   "expression": 27,
+   "vocab": 24,
+   "script": 5,
+   "culture": 2,
+   "pronunciation": 1
   },
   "reg": {
-   "neutral": 179,
-   "polite": 18,
-   "formal": 3
+   "neutral": 162,
+   "polite": 19,
+   "formal": 16,
+   "casual": 3
   },
   "free": {
    "0": 111,
    "1": 89
   },
   "sens": {
-   "0": 199,
-   "1": 1
+   "0": 197,
+   "1": 3
   },
   "wk": {
-   "agreement": 33,
-   "conjugation": 32,
-   "case_particles": 22,
-   "connectors": 20,
+   "conjugation": 34,
+   "agreement": 32,
+   "case_particles": 32,
+   "vocab_choice": 30,
+   "numbers_counters": 29,
+   "prepositions": 26,
+   "connectors": 21,
    "pronouns": 18,
-   "vocab_choice": 16,
-   "numbers_counters": 15,
-   "prepositions": 15,
+   "articles": 16,
    "negation": 14,
-   "collocation": 10,
-   "questions": 7,
-   "tense": 6,
-   "comparison": 6,
-   "spelling_script": 5,
-   "modality": 5,
-   "clauses": 5,
-   "articles": 4,
-   "aspect": 4,
-   "word_order": 3,
-   "register": 3,
-   "conditionals": 3,
-   "pronunciation": 2,
-   "passive_causative": 2,
-   "idiom": 1
+   "tense": 14,
+   "modality": 13,
+   "clauses": 13,
+   "idiom": 11,
+   "questions": 9,
+   "comparison": 9,
+   "word_order": 8,
+   "spelling_script": 7,
+   "aspect": 6,
+   "collocation": 5,
+   "conditionals": 5,
+   "passive_causative": 5,
+   "register": 4,
+   "pronunciation": 3,
+   "reported_speech": 2
   },
   "fn": {
-   "describe": 25,
-   "ask_info": 23,
+   "describe": 59,
+   "ask_info": 25,
+   "narrate": 22,
+   "explain": 12,
+   "plan": 11,
+   "opinion": 10,
+   "compare": 10,
+   "request": 9,
+   "introduce": 8,
+   "instruct": 8,
    "greet": 7,
-   "instruct": 7,
-   "narrate": 7,
-   "plan": 6,
+   "offer_invite": 6,
+   "thank_praise": 5,
    "transact": 5,
-   "opinion": 5,
-   "introduce": 4,
-   "thank_praise": 4,
-   "compare": 4,
-   "offer_invite": 3,
-   "explain": 3,
-   "hypothesize": 3,
-   "request": 2,
-   "apologize_complain": 2,
-   "present": 2,
-   "agree_disagree": 1
+   "hypothesize": 5,
+   "present": 5,
+   "agree_disagree": 2,
+   "apologize_complain": 1
   },
   "qt": {
-   "choice": 201,
-   "translate": 126,
-   "transform": 75,
-   "correct": 57,
-   "fill": 53,
-   "qa": 34,
-   "produce": 27,
+   "choice": 217,
+   "translate": 124,
+   "transform": 73,
+   "qa": 65,
+   "correct": 56,
+   "fill": 36,
    "order": 21,
-   "read": 5,
-   "meaning": 1
+   "meaning": 4,
+   "read": 4
   },
   "gm": {
-   "exact": 376,
-   "multi": 201,
-   "free": 23
+   "exact": 461,
+   "multi": 122,
+   "free": 17
   },
   "al": {
-   "sentence": 297,
-   "word": 239,
-   "phrase": 58,
-   "multi": 6
+   "sentence": 310,
+   "word": 238,
+   "phrase": 41,
+   "multi": 11
   },
   "ql": {
-   "target": 418,
-   "mixed": 155,
-   "en": 27
+   "target": 465,
+   "mixed": 121,
+   "en": 14
   },
   "qf": {
-   "ok": 595,
-   "doubt": 4,
-   "context": 1
+   "ok": 600
   },
   "d": {
-   "1": 308,
-   "2": 280,
-   "3": 12
+   "2": 276,
+   "1": 222,
+   "3": 102
   },
   "vo": {
-   "1": 340,
-   "0": 260
+   "1": 339,
+   "0": 261
   },
   "opt": {
-   "0": 381,
-   "1": 219
+   "0": 356,
+   "1": 244
   },
   "tp": {
-   "time": 6,
-   "social": 4,
-   "food": 3,
+   "social": 14,
+   "time": 8,
+   "feelings": 6,
+   "people": 4,
+   "travel": 4,
+   "food": 4,
+   "history": 4,
+   "transport": 3,
    "health": 3,
    "work": 2,
-   "feelings": 2,
-   "transport": 2,
+   "family": 2,
+   "education": 2,
    "shopping": 2,
-   "travel": 2,
-   "family": 1,
+   "daily": 2,
+   "business": 2,
    "weather": 1,
-   "daily": 1,
-   "history": 1,
-   "fashion": 1
+   "fashion": 1,
+   "services": 1,
+   "outdoor": 1
   },
   "bd": {
-   "hr": 2
+   "office": 2,
+   "legal": 1,
+   "finance": 1,
+   "presentation": 1
   }
  },
  "coach-bg-book": {
   "lang": "bg",
   "units": 120,
   "items": 359,
-  "clusters": 120,
+  "clusters": 118,
   "lv": {
    "A2": 52,
    "B1": 39,
@@ -154,149 +162,154 @@
    "B2": 4
   },
   "sk": {
-   "grammar": 100,
-   "vocab": 10,
-   "expression": 9,
+   "grammar": 83,
+   "expression": 25,
+   "vocab": 11,
    "pronunciation": 1
   },
   "reg": {
-   "neutral": 105,
+   "neutral": 104,
    "polite": 13,
-   "casual": 2
+   "casual": 3
   },
   "free": {
-   "1": 77,
-   "0": 43
+   "1": 75,
+   "0": 45
   },
   "sens": {
-   "0": 120
+   "0": 119,
+   "1": 1
   },
   "wk": {
-   "pronouns": 23,
-   "agreement": 22,
-   "prepositions": 16,
-   "conjugation": 15,
+   "agreement": 28,
+   "pronouns": 22,
+   "prepositions": 19,
+   "vocab_choice": 12,
+   "word_order": 12,
+   "collocation": 11,
+   "numbers_counters": 11,
+   "conjugation": 10,
+   "clauses": 10,
    "tense": 8,
-   "vocab_choice": 7,
-   "word_order": 7,
-   "case_particles": 7,
-   "numbers_counters": 6,
-   "clauses": 6,
-   "connectors": 6,
-   "negation": 5,
-   "articles": 5,
-   "questions": 4,
-   "modality": 4,
-   "aspect": 4,
-   "spelling_script": 2,
+   "connectors": 8,
+   "negation": 7,
+   "articles": 7,
+   "aspect": 7,
+   "modality": 6,
+   "questions": 5,
+   "register": 4,
+   "spelling_script": 4,
+   "case_particles": 4,
    "comparison": 2,
-   "collocation": 2,
    "reported_speech": 2,
-   "register": 1,
    "pronunciation": 1,
    "passive_causative": 1,
    "conditionals": 1,
    "idiom": 1
   },
+  "tp": {
+   "time": 9,
+   "people": 4,
+   "feelings": 4,
+   "daily": 4,
+   "home": 3,
+   "shopping": 2,
+   "family": 2,
+   "transport": 2,
+   "food": 2,
+   "work": 1,
+   "education": 1,
+   "weather": 1,
+   "health": 1,
+   "services": 1,
+   "social": 1
+  },
   "fn": {
-   "ask_info": 17,
-   "describe": 11,
-   "request": 5,
-   "opinion": 4,
+   "describe": 36,
+   "ask_info": 23,
+   "narrate": 12,
+   "plan": 9,
+   "request": 7,
+   "introduce": 6,
+   "opinion": 5,
+   "offer_invite": 5,
    "instruct": 4,
    "explain": 4,
+   "greet": 3,
+   "apologize_complain": 3,
    "transact": 3,
-   "narrate": 3,
-   "greet": 2,
    "thank_praise": 2,
-   "plan": 2,
-   "offer_invite": 2,
-   "introduce": 1,
-   "apologize_complain": 1,
-   "compare": 1
+   "compare": 2,
+   "hypothesize": 1
   },
   "qt": {
-   "choice": 97,
+   "choice": 94,
    "fill": 89,
-   "translate": 50,
-   "transform": 45,
+   "translate": 51,
+   "transform": 44,
+   "qa": 34,
    "correct": 29,
-   "qa": 21,
    "order": 13,
-   "produce": 12,
-   "meaning": 2,
+   "meaning": 4,
    "read": 1
   },
   "gm": {
-   "exact": 257,
-   "multi": 90,
-   "free": 12
+   "exact": 272,
+   "multi": 80,
+   "free": 7
   },
   "al": {
-   "word": 159,
    "sentence": 153,
-   "phrase": 47
+   "word": 140,
+   "phrase": 65,
+   "multi": 1
   },
   "ql": {
-   "target": 304,
-   "mixed": 55
+   "target": 310,
+   "mixed": 49
   },
   "qf": {
    "ok": 358,
    "doubt": 1
   },
   "d": {
-   "1": 210,
-   "2": 146,
-   "3": 3
+   "1": 153,
+   "2": 136,
+   "3": 70
   },
   "vo": {
-   "0": 189,
-   "1": 170
+   "0": 188,
+   "1": 171
   },
   "opt": {
-   "0": 255,
-   "1": 104
-  },
-  "tp": {
-   "time": 5,
-   "family": 2,
-   "home": 2,
-   "food": 2,
-   "feelings": 2,
-   "work": 1,
-   "shopping": 1,
-   "education": 1,
-   "transport": 1,
-   "weather": 1,
-   "health": 1,
-   "tech": 1
+   "0": 237,
+   "1": 122
   },
   "bd": {
-   "hr": 1
+   "office": 1
   }
  },
  "coach-business": {
   "lang": "en",
   "units": 318,
   "items": 888,
-  "clusters": 318,
+  "clusters": 312,
   "lv": {
    "B1": 149,
    "B2": 124,
    "A2": 45
   },
   "sk": {
-   "expression": 167,
-   "vocab": 84,
-   "grammar": 66,
+   "vocab": 119,
+   "expression": 112,
+   "grammar": 86,
    "script": 1
   },
   "reg": {
-   "formal": 116,
-   "neutral": 106,
-   "polite": 90,
-   "casual": 6
+   "neutral": 126,
+   "formal": 122,
+   "polite": 63,
+   "casual": 7
   },
   "free": {
    "0": 273,
@@ -306,130 +319,134 @@
    "0": 318
   },
   "wk": {
-   "collocation": 123,
-   "vocab_choice": 52,
-   "prepositions": 52,
-   "register": 28,
-   "idiom": 28,
-   "word_order": 17,
-   "conjugation": 14,
-   "connectors": 13,
-   "tense": 10,
-   "modality": 8,
-   "conditionals": 7,
-   "questions": 6,
-   "passive_causative": 6,
+   "idiom": 127,
+   "prepositions": 87,
+   "collocation": 70,
+   "vocab_choice": 64,
+   "register": 54,
+   "conjugation": 43,
+   "connectors": 24,
+   "word_order": 15,
+   "clauses": 15,
+   "modality": 14,
+   "passive_causative": 12,
+   "questions": 8,
+   "conditionals": 8,
+   "tense": 7,
+   "aspect": 5,
+   "comparison": 5,
+   "agreement": 4,
+   "numbers_counters": 4,
    "pronouns": 3,
-   "agreement": 3,
-   "comparison": 3,
-   "numbers_counters": 2,
-   "clauses": 2,
-   "negation": 1,
-   "articles": 1,
-   "aspect": 1,
-   "spelling_script": 1
+   "spelling_script": 3,
+   "negation": 2
   },
   "tp": {
-   "work": 69,
-   "business": 46,
-   "services": 10,
-   "time": 8,
-   "shopping": 8,
+   "work": 209,
+   "business": 94,
+   "time": 17,
+   "services": 11,
+   "shopping": 11,
+   "social": 8,
    "travel": 7,
-   "social": 4,
-   "tech": 3,
-   "food": 2,
-   "transport": 1
+   "tech": 6,
+   "food": 4,
+   "feelings": 4,
+   "weather": 1,
+   "transport": 1,
+   "fashion": 1,
+   "education": 1
   },
   "fn": {
-   "request": 36,
-   "ask_info": 33,
-   "explain": 30,
-   "present": 27,
-   "offer_invite": 26,
-   "agree_disagree": 26,
-   "apologize_complain": 25,
+   "explain": 52,
+   "present": 50,
+   "offer_invite": 42,
+   "request": 40,
+   "ask_info": 32,
+   "agree_disagree": 28,
+   "plan": 26,
    "describe": 22,
-   "plan": 17,
-   "thank_praise": 13,
-   "greet": 12,
-   "opinion": 8,
-   "introduce": 8,
-   "transact": 8,
-   "instruct": 8,
-   "compare": 7,
-   "narrate": 2,
+   "instruct": 21,
+   "apologize_complain": 19,
+   "thank_praise": 17,
+   "opinion": 11,
+   "transact": 10,
+   "compare": 10,
+   "introduce": 9,
+   "greet": 8,
+   "narrate": 6,
    "hypothesize": 2
   },
   "bd": {
-   "email": 47,
-   "meetings": 43,
-   "management": 34,
-   "networking": 29,
-   "sales_service": 29,
-   "negotiation": 26,
-   "scheduling": 25,
-   "presentation": 23,
-   "office": 20,
-   "supply": 20,
+   "email": 60,
+   "management": 39,
+   "meetings": 36,
+   "networking": 34,
+   "reports": 33,
+   "sales_service": 30,
+   "scheduling": 29,
+   "negotiation": 25,
+   "supply": 24,
+   "presentation": 22,
+   "office": 21,
    "hr": 19,
-   "finance": 19,
-   "reports": 18,
-   "phone": 16,
-   "legal": 9,
-   "trip": 8,
+   "finance": 16,
+   "legal": 14,
+   "phone": 13,
+   "trip": 9,
    "marketing": 7,
-   "it_product": 6
+   "it_product": 3
   },
   "qt": {
-   "fill": 251,
-   "produce": 220,
-   "choice": 203,
+   "fill": 257,
+   "qa": 234,
+   "choice": 197,
    "correct": 83,
    "order": 46,
-   "transform": 42,
-   "translate": 19,
-   "qa": 14,
+   "transform": 43,
+   "translate": 17,
    "meaning": 6,
-   "read": 4
+   "read": 4,
+   "produce": 1
   },
   "gm": {
-   "exact": 578,
-   "multi": 192,
-   "free": 118
+   "exact": 619,
+   "multi": 238,
+   "free": 31
   },
   "al": {
-   "sentence": 430,
-   "word": 342,
-   "phrase": 82,
-   "multi": 34
+   "sentence": 405,
+   "word": 311,
+   "multi": 86,
+   "phrase": 86
   },
   "ql": {
    "en": 888
   },
   "qf": {
-   "ok": 885,
-   "context": 3
+   "ok": 886,
+   "doubt": 1,
+   "context": 1
   },
   "d": {
-   "1": 556,
-   "2": 325,
-   "3": 7
+   "1": 399,
+   "2": 284,
+   "3": 205
   },
   "vo": {
    "0": 464,
    "1": 424
   },
   "opt": {
-   "0": 660,
-   "1": 228
+   "0": 656,
+   "1": 232
   }
  },
  "coach-cs-book": {
   "lang": "cs",
   "units": 200,
   "items": 600,
-  "clusters": 200,
+  "clusters": 198,
   "lv": {
    "A2": 78,
    "B1": 75,
@@ -437,145 +454,154 @@
    "B2": 22
   },
   "sk": {
-   "grammar": 139,
-   "vocab": 33,
-   "expression": 27,
+   "grammar": 137,
+   "vocab": 37,
+   "expression": 25,
    "script": 1
   },
   "reg": {
-   "neutral": 169,
-   "polite": 23,
-   "formal": 5,
-   "casual": 3
+   "neutral": 160,
+   "polite": 26,
+   "formal": 8,
+   "casual": 6
   },
   "free": {
-   "1": 103,
-   "0": 97
+   "1": 101,
+   "0": 99
   },
   "sens": {
-   "0": 200
+   "0": 197,
+   "1": 3
   },
   "wk": {
    "case_particles": 61,
-   "vocab_choice": 32,
-   "agreement": 25,
-   "conjugation": 22,
-   "prepositions": 22,
-   "collocation": 20,
-   "pronouns": 16,
-   "numbers_counters": 11,
-   "tense": 10,
+   "vocab_choice": 44,
+   "agreement": 34,
+   "prepositions": 32,
+   "collocation": 31,
+   "conjugation": 23,
+   "pronouns": 20,
+   "aspect": 14,
+   "numbers_counters": 13,
+   "idiom": 12,
+   "tense": 11,
    "modality": 9,
-   "aspect": 8,
-   "connectors": 8,
-   "register": 5,
-   "questions": 5,
-   "negation": 4,
+   "clauses": 8,
+   "register": 7,
+   "questions": 7,
+   "connectors": 7,
+   "negation": 5,
    "comparison": 4,
-   "word_order": 4,
-   "clauses": 3,
+   "word_order": 3,
+   "conditionals": 3,
+   "reported_speech": 3,
    "passive_causative": 3,
-   "conditionals": 2,
-   "reported_speech": 2,
    "spelling_script": 1,
-   "idiom": 1
+   "pronunciation": 1
+  },
+  "tp": {
+   "time": 12,
+   "social": 10,
+   "transport": 10,
+   "work": 9,
+   "feelings": 9,
+   "health": 6,
+   "people": 5,
+   "shopping": 5,
+   "food": 5,
+   "fashion": 4,
+   "travel": 4,
+   "family": 3,
+   "home": 3,
+   "daily": 2,
+   "weather": 2,
+   "sports": 2,
+   "animals": 2,
+   "business": 2,
+   "education": 1,
+   "music": 1,
+   "movies": 1,
+   "history": 1,
+   "services": 1
   },
   "fn": {
-   "describe": 24,
-   "ask_info": 22,
-   "transact": 12,
+   "describe": 72,
+   "ask_info": 35,
+   "plan": 22,
+   "narrate": 21,
+   "transact": 13,
+   "instruct": 11,
+   "opinion": 9,
    "request": 9,
-   "narrate": 7,
-   "opinion": 6,
-   "plan": 5,
+   "introduce": 8,
+   "explain": 7,
+   "hypothesize": 6,
+   "present": 6,
+   "thank_praise": 5,
+   "apologize_complain": 5,
    "greet": 4,
-   "instruct": 4,
-   "offer_invite": 3,
-   "thank_praise": 3,
-   "apologize_complain": 3,
-   "explain": 3,
-   "introduce": 2,
-   "compare": 2,
-   "hypothesize": 2,
-   "agree_disagree": 1,
-   "present": 1
+   "offer_invite": 4,
+   "agree_disagree": 4,
+   "compare": 4
   },
   "qt": {
-   "fill": 183,
-   "choice": 159,
-   "translate": 82,
+   "fill": 190,
+   "choice": 153,
+   "translate": 79,
+   "qa": 62,
    "correct": 55,
-   "transform": 43,
-   "qa": 37,
-   "produce": 28,
+   "transform": 45,
    "order": 11,
-   "read": 1,
-   "meaning": 1
+   "produce": 4,
+   "read": 1
   },
   "gm": {
-   "exact": 427,
-   "multi": 142,
-   "free": 31
+   "exact": 417,
+   "multi": 165,
+   "free": 18
   },
   "al": {
-   "word": 242,
-   "sentence": 238,
-   "phrase": 114,
-   "multi": 6
+   "word": 276,
+   "sentence": 235,
+   "phrase": 68,
+   "multi": 21
   },
   "ql": {
-   "target": 449,
-   "en": 93,
-   "mixed": 58
+   "target": 519,
+   "mixed": 58,
+   "en": 23
   },
   "qf": {
-   "ok": 596,
-   "doubt": 4
+   "ok": 600
   },
   "d": {
-   "1": 326,
-   "2": 268,
-   "3": 6
+   "2": 251,
+   "1": 250,
+   "3": 99
   },
   "vo": {
    "0": 344,
    "1": 256
   },
   "opt": {
-   "0": 436,
-   "1": 164
-  },
-  "tp": {
-   "time": 8,
-   "transport": 6,
-   "shopping": 5,
-   "food": 5,
-   "health": 4,
-   "work": 4,
-   "fashion": 3,
-   "travel": 3,
-   "family": 2,
-   "home": 2,
-   "feelings": 2,
-   "weather": 2,
-   "sports": 2,
-   "social": 2,
-   "education": 1,
-   "music": 1,
-   "movies": 1,
-   "services": 1
+   "0": 391,
+   "1": 209
   },
   "bd": {
+   "office": 5,
    "hr": 2,
+   "finance": 1,
    "meetings": 1,
-   "presentation": 1
+   "presentation": 1,
+   "scheduling": 1,
+   "negotiation": 1
   }
  },
  "coach-de-book": {
   "lang": "de",
   "units": 399,
   "items": 1196,
-  "clusters": 393,
+  "clusters": 369,
   "lv": {
    "A2": 148,
    "B1": 131,
@@ -583,134 +609,150 @@
    "B2": 47
   },
   "sk": {
-   "grammar": 267,
-   "vocab": 68,
-   "expression": 64
+   "grammar": 238,
+   "expression": 97,
+   "vocab": 64
   },
   "reg": {
-   "neutral": 326,
-   "polite": 52,
-   "formal": 13,
+   "neutral": 336,
+   "polite": 36,
+   "formal": 19,
    "casual": 8
   },
   "free": {
-   "1": 218,
-   "0": 181
+   "1": 201,
+   "0": 198
   },
   "sens": {
    "0": 399
   },
   "wk": {
-   "case_particles": 75,
-   "prepositions": 61,
-   "word_order": 55,
-   "vocab_choice": 52,
-   "collocation": 49,
+   "vocab_choice": 104,
+   "prepositions": 93,
+   "case_particles": 66,
+   "word_order": 62,
    "conjugation": 37,
-   "pronouns": 29,
-   "connectors": 28,
-   "agreement": 27,
-   "tense": 25,
-   "articles": 19,
-   "modality": 16,
-   "comparison": 14,
-   "questions": 13,
-   "register": 12,
-   "negation": 12,
-   "numbers_counters": 11,
-   "clauses": 11,
-   "passive_causative": 7,
-   "idiom": 5,
-   "conditionals": 3,
-   "spelling_script": 2,
-   "aspect": 1,
-   "reported_speech": 1
+   "agreement": 37,
+   "pronouns": 37,
+   "collocation": 33,
+   "idiom": 33,
+   "connectors": 30,
+   "clauses": 24,
+   "articles": 23,
+   "modality": 20,
+   "questions": 18,
+   "tense": 17,
+   "aspect": 16,
+   "register": 14,
+   "numbers_counters": 14,
+   "negation": 13,
+   "comparison": 13,
+   "passive_causative": 8,
+   "spelling_script": 6,
+   "conditionals": 6,
+   "reported_speech": 2
   },
   "fn": {
-   "ask_info": 54,
-   "describe": 36,
-   "explain": 23,
-   "request": 18,
-   "transact": 18,
-   "opinion": 16,
-   "narrate": 14,
-   "offer_invite": 13,
-   "introduce": 11,
+   "ask_info": 42,
+   "describe": 32,
+   "narrate": 21,
+   "explain": 21,
+   "request": 20,
+   "transact": 17,
+   "opinion": 14,
+   "plan": 13,
+   "compare": 12,
    "instruct": 11,
-   "apologize_complain": 11,
-   "plan": 9,
+   "introduce": 10,
+   "apologize_complain": 10,
+   "offer_invite": 9,
+   "hypothesize": 9,
+   "present": 9,
+   "agree_disagree": 8,
    "thank_praise": 7,
-   "agree_disagree": 7,
-   "greet": 5,
-   "compare": 5,
-   "hypothesize": 4
+   "greet": 4
   },
   "qt": {
-   "fill": 344,
-   "choice": 291,
-   "transform": 156,
-   "produce": 104,
-   "translate": 98,
+   "fill": 351,
+   "choice": 279,
+   "transform": 168,
+   "qa": 154,
+   "translate": 94,
    "correct": 79,
-   "qa": 66,
-   "order": 58
+   "order": 58,
+   "produce": 6,
+   "meaning": 5,
+   "read": 2
   },
   "gm": {
-   "exact": 820,
-   "multi": 318,
-   "free": 58
+   "exact": 907,
+   "multi": 237,
+   "free": 52
   },
   "al": {
-   "sentence": 525,
-   "word": 419,
-   "phrase": 236,
-   "multi": 16
+   "sentence": 538,
+   "word": 498,
+   "phrase": 120,
+   "multi": 40
   },
   "ql": {
-   "target": 903,
-   "mixed": 169,
-   "en": 124
+   "target": 1101,
+   "mixed": 95
   },
   "qf": {
    "ok": 1194,
-   "context": 2
+   "context": 1,
+   "doubt": 1
   },
   "d": {
-   "1": 748,
-   "2": 444,
-   "3": 4
+   "1": 488,
+   "2": 468,
+   "3": 240
   },
   "vo": {
-   "0": 635,
-   "1": 561
+   "0": 637,
+   "1": 559
   },
   "opt": {
-   "0": 896,
-   "1": 300
+   "0": 854,
+   "1": 342
   },
   "tp": {
-   "time": 15,
-   "shopping": 9,
-   "services": 8,
-   "work": 6,
-   "transport": 6,
-   "family": 4,
-   "food": 4,
-   "home": 4,
-   "health": 4,
-   "travel": 4,
-   "sports": 2,
+   "time": 24,
+   "shopping": 12,
+   "services": 10,
+   "social": 10,
+   "transport": 10,
+   "work": 9,
+   "people": 9,
+   "travel": 9,
+   "food": 8,
+   "daily": 8,
+   "home": 8,
+   "feelings": 8,
+   "family": 6,
+   "health": 5,
+   "business": 5,
+   "sports": 3,
+   "education": 3,
    "weather": 2,
    "animals": 2,
    "fashion": 2,
-   "social": 2,
-   "daily": 1,
-   "people": 1,
-   "school": 1
+   "books": 2,
+   "music": 1,
+   "games": 1,
+   "school": 1,
+   "movies": 1
   },
   "bd": {
-   "hr": 6,
-   "finance": 1
+   "office": 4,
+   "hr": 3,
+   "finance": 3,
+   "email": 2,
+   "reports": 2,
+   "phone": 1,
+   "scheduling": 1,
+   "management": 1
   }
  },
  "coach-el-book": {
@@ -725,16 +767,16 @@
    "B2": 4
   },
   "sk": {
-   "grammar": 79,
-   "expression": 19,
-   "vocab": 14,
-   "script": 7,
-   "pronunciation": 1
+   "grammar": 78,
+   "expression": 23,
+   "vocab": 12,
+   "script": 5,
+   "pronunciation": 2
   },
   "reg": {
-   "neutral": 105,
-   "polite": 13,
-   "casual": 1,
+   "neutral": 107,
+   "polite": 8,
+   "casual": 4,
    "formal": 1
   },
   "free": {
@@ -742,122 +784,127 @@
    "0": 40
   },
   "sens": {
-   "0": 120
+   "0": 118,
+   "1": 2
   },
   "wk": {
-   "agreement": 21,
-   "conjugation": 19,
-   "pronouns": 14,
+   "agreement": 27,
+   "conjugation": 24,
+   "pronouns": 16,
+   "articles": 14,
    "vocab_choice": 13,
-   "case_particles": 12,
-   "numbers_counters": 8,
+   "idiom": 11,
+   "numbers_counters": 11,
+   "prepositions": 11,
+   "case_particles": 11,
+   "tense": 11,
+   "spelling_script": 10,
    "register": 7,
-   "spelling_script": 7,
-   "prepositions": 6,
-   "negation": 4,
-   "word_order": 4,
-   "aspect": 4,
-   "articles": 3,
-   "tense": 3,
+   "clauses": 6,
+   "word_order": 5,
+   "negation": 5,
+   "questions": 5,
+   "pronunciation": 4,
+   "collocation": 4,
+   "modality": 4,
+   "comparison": 4,
    "connectors": 3,
-   "modality": 3,
-   "comparison": 3,
-   "pronunciation": 2,
-   "questions": 2,
-   "idiom": 1,
-   "collocation": 1,
-   "clauses": 1,
+   "aspect": 3,
    "conditionals": 1,
    "passive_causative": 1
   },
+  "tp": {
+   "social": 9,
+   "time": 8,
+   "daily": 5,
+   "feelings": 4,
+   "shopping": 4,
+   "people": 3,
+   "family": 3,
+   "food": 3,
+   "transport": 3,
+   "education": 2,
+   "services": 2,
+   "work": 2,
+   "home": 2,
+   "fashion": 1,
+   "weather": 1,
+   "health": 1,
+   "travel": 1
+  },
   "fn": {
-   "ask_info": 17,
-   "describe": 13,
-   "narrate": 6,
-   "greet": 5,
-   "transact": 5,
-   "opinion": 4,
-   "plan": 4,
+   "ask_info": 26,
+   "describe": 20,
+   "request": 11,
+   "introduce": 10,
+   "plan": 9,
+   "greet": 8,
+   "narrate": 8,
+   "transact": 7,
+   "opinion": 5,
+   "instruct": 5,
    "offer_invite": 4,
-   "introduce": 3,
-   "agree_disagree": 3,
-   "request": 3,
-   "instruct": 2,
-   "compare": 2,
-   "thank_praise": 1,
-   "explain": 1,
-   "hypothesize": 1
+   "thank_praise": 3,
+   "compare": 3,
+   "hypothesize": 3,
+   "agree_disagree": 2,
+   "explain": 2,
+   "apologize_complain": 1
   },
   "qt": {
-   "choice": 115,
-   "fill": 68,
-   "transform": 38,
+   "choice": 116,
+   "fill": 70,
+   "qa": 37,
    "translate": 37,
-   "qa": 35,
+   "transform": 36,
    "correct": 29,
-   "produce": 19,
    "order": 16,
+   "produce": 16,
    "read": 1,
    "meaning": 1
   },
   "gm": {
-   "exact": 254,
-   "multi": 91,
-   "free": 14
+   "exact": 270,
+   "multi": 71,
+   "free": 18
   },
   "al": {
-   "word": 151,
-   "sentence": 134,
-   "phrase": 69,
-   "multi": 5
+   "word": 136,
+   "sentence": 133,
+   "phrase": 81,
+   "multi": 9
   },
   "ql": {
-   "target": 319,
-   "mixed": 28,
-   "en": 12
+   "target": 322,
+   "mixed": 37
   },
   "qf": {
-   "ok": 357,
-   "doubt": 1,
+   "ok": 358,
    "context": 1
   },
   "d": {
-   "1": 261,
-   "2": 96,
-   "3": 2
+   "2": 157,
+   "1": 138,
+   "3": 64
   },
   "vo": {
-   "0": 185,
-   "1": 174
+   "0": 188,
+   "1": 171
   },
   "opt": {
-   "0": 244,
-   "1": 115
-  },
-  "tp": {
-   "time": 6,
-   "family": 2,
-   "work": 2,
-   "food": 2,
-   "shopping": 2,
-   "transport": 2,
-   "daily": 2,
-   "education": 1,
-   "home": 1,
-   "weather": 1,
-   "health": 1,
-   "services": 1,
-   "travel": 1
+   "0": 228,
+   "1": 131
   },
   "bd": {
-   "hr": 2
+   "office": 1,
+   "hr": 1
   }
  },
  "coach-en-level": {
   "lang": "en",
   "units": 1419,
   "items": 4069,
-  "clusters": 1370,
+  "clusters": 1288,
   "lv": {
    "B1": 455,
    "A2": 381,
@@ -865,158 +912,168 @@
    "A1": 257
   },
   "sk": {
-   "grammar": 691,
-   "expression": 383,
-   "vocab": 294,
-   "pronunciation": 34,
-   "script": 17
+   "grammar": 732,
+   "vocab": 425,
+   "expression": 215,
+   "pronunciation": 28,
+   "script": 13,
+   "culture": 6
   },
   "reg": {
-   "neutral": 1140,
-   "casual": 171,
-   "polite": 100,
-   "formal": 8
+   "neutral": 1292,
+   "polite": 72,
+   "casual": 50,
+   "formal": 5
   },
   "free": {
-   "0": 812,
-   "1": 607
+   "0": 857,
+   "1": 562
   },
   "sens": {
-   "0": 1414,
-   "1": 5
+   "0": 1416,
+   "1": 3
   },
   "wk": {
-   "collocation": 253,
-   "vocab_choice": 225,
-   "idiom": 168,
-   "prepositions": 117,
-   "word_order": 97,
-   "modality": 89,
-   "questions": 86,
-   "tense": 80,
-   "conjugation": 77,
-   "aspect": 51,
-   "articles": 49,
-   "connectors": 47,
-   "agreement": 43,
-   "pronouns": 42,
-   "clauses": 39,
-   "comparison": 36,
-   "negation": 33,
-   "spelling_script": 30,
-   "register": 27,
-   "pronunciation": 24,
-   "conditionals": 22,
-   "passive_causative": 17,
-   "numbers_counters": 16,
-   "reported_speech": 6,
-   "case_particles": 3
+   "idiom": 410,
+   "vocab_choice": 226,
+   "conjugation": 194,
+   "prepositions": 184,
+   "questions": 121,
+   "word_order": 100,
+   "modality": 100,
+   "clauses": 92,
+   "tense": 87,
+   "aspect": 80,
+   "collocation": 70,
+   "pronouns": 67,
+   "numbers_counters": 57,
+   "connectors": 56,
+   "register": 47,
+   "comparison": 43,
+   "agreement": 41,
+   "negation": 40,
+   "articles": 40,
+   "spelling_script": 34,
+   "pronunciation": 28,
+   "passive_causative": 27,
+   "conditionals": 25,
+   "reported_speech": 12
   },
   "qt": {
-   "fill": 1107,
-   "choice": 949,
-   "produce": 596,
-   "correct": 520,
-   "transform": 311,
-   "qa": 223,
-   "order": 217,
-   "translate": 98,
-   "meaning": 39,
-   "read": 9
+   "fill": 1116,
+   "choice": 934,
+   "qa": 835,
+   "correct": 516,
+   "transform": 300,
+   "order": 216,
+   "translate": 118,
+   "produce": 18,
+   "meaning": 16
   },
   "gm": {
-   "exact": 2814,
-   "multi": 920,
-   "free": 335
+   "exact": 3171,
+   "multi": 772,
+   "free": 126
   },
   "al": {
-   "sentence": 2038,
-   "word": 1199,
-   "phrase": 767,
-   "multi": 65
+   "sentence": 2117,
+   "word": 1040,
+   "phrase": 702,
+   "multi": 210
   },
   "ql": {
-   "en": 4068,
-   "mixed": 1
+   "en": 4069
   },
   "qf": {
-   "ok": 4053,
-   "context": 16
+   "ok": 4065,
+   "doubt": 3,
+   "context": 1
   },
   "d": {
-   "1": 2976,
-   "2": 1079,
-   "3": 14
+   "2": 1774,
+   "1": 1734,
+   "3": 561
   },
   "vo": {
-   "0": 2104,
-   "1": 1965
+   "0": 2066,
+   "1": 2003
   },
   "opt": {
-   "0": 3076,
-   "1": 993
-  },
-  "fn": {
-   "describe": 174,
-   "ask_info": 139,
-   "explain": 85,
-   "offer_invite": 76,
-   "opinion": 75,
-   "request": 64,
-   "narrate": 63,
-   "apologize_complain": 43,
-   "thank_praise": 42,
-   "instruct": 40,
-   "agree_disagree": 38,
-   "plan": 37,
-   "transact": 36,
-   "hypothesize": 23,
-   "compare": 19,
-   "greet": 14,
-   "introduce": 10,
-   "present": 3
+   "0": 2898,
+   "1": 1171
   },
   "tp": {
-   "shopping": 25,
-   "social": 24,
-   "feelings": 23,
-   "health": 18,
-   "food": 17,
-   "work": 17,
-   "time": 16,
-   "transport": 16,
-   "daily": 12,
-   "people": 11,
-   "home": 10,
-   "travel": 10,
-   "services": 10,
-   "school": 8,
-   "tech": 5,
-   "family": 5,
-   "fashion": 5,
-   "movies": 4,
-   "business": 4,
-   "sports": 3,
+   "people": 94,
+   "time": 66,
+   "feelings": 63,
+   "shopping": 49,
+   "work": 46,
+   "home": 38,
+   "daily": 37,
+   "social": 33,
+   "food": 29,
+   "health": 26,
+   "transport": 25,
+   "services": 21,
+   "travel": 18,
+   "tech": 16,
+   "fashion": 15,
+   "education": 10,
+   "family": 10,
+   "business": 10,
+   "movies": 8,
+   "sports": 8,
+   "school": 6,
+   "books": 4,
+   "science": 4,
+   "music": 3,
+   "animals": 3,
    "cars": 3,
-   "animals": 2,
+   "art": 2,
+   "photo": 2,
    "weather": 2,
    "history": 1,
-   "books": 1,
-   "science": 1
+   "outdoor": 1
+  },
+  "fn": {
+   "describe": 248,
+   "opinion": 159,
+   "ask_info": 153,
+   "explain": 147,
+   "offer_invite": 103,
+   "narrate": 100,
+   "request": 61,
+   "plan": 56,
+   "hypothesize": 53,
+   "apologize_complain": 52,
+   "compare": 42,
+   "agree_disagree": 37,
+   "instruct": 27,
+   "transact": 22,
+   "thank_praise": 22,
+   "introduce": 16,
+   "greet": 13
   },
   "bd": {
-   "hr": 12,
-   "management": 5,
+   "office": 30,
+   "management": 8,
    "finance": 5,
-   "office": 3,
-   "scheduling": 1
+   "hr": 4,
+   "scheduling": 4,
+   "meetings": 4,
+   "reports": 2,
+   "negotiation": 2,
+   "phone": 1,
+   "presentation": 1,
+   "sales_service": 1,
+   "legal": 1
   }
  },
  "coach-es-mx-book": {
   "lang": "es-mx",
   "units": 438,
   "items": 1306,
-  "clusters": 434,
+  "clusters": 419,
   "lv": {
    "B1": 186,
    "A2": 116,
@@ -1024,150 +1081,152 @@
    "A1": 39
   },
   "sk": {
-   "grammar": 304,
-   "expression": 71,
-   "vocab": 55,
-   "script": 8
+   "grammar": 270,
+   "expression": 116,
+   "vocab": 45,
+   "script": 6,
+   "reading": 1
   },
   "reg": {
-   "neutral": 382,
-   "polite": 35,
-   "casual": 14,
-   "formal": 7
+   "neutral": 389,
+   "polite": 26,
+   "formal": 14,
+   "casual": 9
   },
   "free": {
-   "0": 283,
-   "1": 155
+   "0": 287,
+   "1": 151
   },
   "sens": {
-   "0": 437,
-   "1": 1
+   "0": 436,
+   "1": 2
   },
   "wk": {
-   "vocab_choice": 83,
-   "conjugation": 79,
-   "agreement": 51,
-   "pronouns": 44,
-   "collocation": 44,
-   "prepositions": 41,
-   "connectors": 38,
-   "tense": 35,
-   "numbers_counters": 19,
-   "modality": 15,
-   "aspect": 15,
+   "prepositions": 87,
+   "vocab_choice": 82,
+   "pronouns": 64,
+   "agreement": 60,
+   "clauses": 59,
+   "conjugation": 51,
+   "connectors": 44,
+   "collocation": 42,
+   "tense": 34,
+   "aspect": 31,
+   "numbers_counters": 29,
+   "idiom": 27,
+   "articles": 22,
+   "modality": 21,
+   "questions": 17,
+   "comparison": 16,
+   "register": 15,
    "spelling_script": 14,
-   "articles": 13,
+   "negation": 13,
    "word_order": 11,
-   "case_particles": 11,
-   "register": 11,
-   "comparison": 11,
-   "clauses": 10,
-   "negation": 9,
-   "conditionals": 9,
-   "idiom": 8,
-   "questions": 7,
+   "conditionals": 8,
+   "passive_causative": 5,
    "reported_speech": 4,
-   "pronunciation": 2,
-   "passive_causative": 1
-  },
-  "fn": {
-   "describe": 59,
-   "ask_info": 39,
-   "explain": 34,
-   "narrate": 31,
-   "request": 20,
-   "opinion": 17,
-   "instruct": 16,
-   "hypothesize": 16,
-   "transact": 14,
-   "plan": 14,
-   "compare": 9,
-   "offer_invite": 8,
-   "apologize_complain": 8,
-   "agree_disagree": 7,
-   "introduce": 5,
-   "thank_praise": 5,
-   "greet": 4,
-   "present": 2
-  },
-  "qt": {
-   "choice": 360,
-   "fill": 354,
-   "translate": 172,
-   "correct": 104,
-   "transform": 104,
-   "produce": 85,
-   "qa": 74,
-   "order": 45,
-   "meaning": 6,
-   "read": 2
-  },
-  "gm": {
-   "exact": 906,
-   "multi": 339,
-   "free": 61
-  },
-  "al": {
-   "sentence": 555,
-   "word": 480,
-   "phrase": 250,
-   "multi": 21
-  },
-  "ql": {
-   "target": 1050,
-   "mixed": 202,
-   "en": 54
-  },
-  "qf": {
-   "ok": 1302,
-   "doubt": 3,
-   "context": 1
-  },
-  "d": {
-   "1": 787,
-   "2": 506,
-   "3": 13
-  },
-  "vo": {
-   "0": 722,
-   "1": 584
-  },
-  "opt": {
-   "0": 913,
-   "1": 393
+   "pronunciation": 3
   },
   "tp": {
-   "time": 17,
+   "time": 34,
+   "feelings": 23,
+   "people": 12,
+   "social": 11,
+   "daily": 10,
+   "services": 9,
    "shopping": 8,
-   "feelings": 5,
-   "daily": 5,
-   "food": 5,
-   "health": 5,
-   "transport": 4,
-   "services": 4,
-   "fashion": 4,
+   "family": 7,
+   "food": 7,
+   "fashion": 6,
+   "transport": 6,
+   "health": 4,
+   "work": 3,
    "weather": 3,
-   "people": 3,
-   "family": 3,
+   "travel": 2,
+   "books": 2,
+   "tech": 2,
+   "home": 2,
    "sports": 2,
-   "work": 2,
-   "travel": 1,
+   "business": 2,
+   "movies": 1,
    "music": 1,
-   "social": 1,
-   "home": 1,
-   "tech": 1,
    "cars": 1
   },
+  "fn": {
+   "describe": 76,
+   "narrate": 48,
+   "ask_info": 35,
+   "explain": 31,
+   "opinion": 23,
+   "request": 23,
+   "instruct": 18,
+   "compare": 16,
+   "apologize_complain": 15,
+   "transact": 13,
+   "hypothesize": 13,
+   "plan": 12,
+   "agree_disagree": 12,
+   "offer_invite": 10,
+   "thank_praise": 7,
+   "introduce": 5,
+   "greet": 4,
+   "present": 4
+  },
+  "qt": {
+   "fill": 368,
+   "choice": 325,
+   "translate": 172,
+   "qa": 165,
+   "correct": 105,
+   "transform": 91,
+   "order": 43,
+   "meaning": 34,
+   "produce": 2,
+   "read": 1
+  },
+  "gm": {
+   "exact": 1028,
+   "multi": 231,
+   "free": 47
+  },
+  "al": {
+   "sentence": 577,
+   "word": 464,
+   "phrase": 236,
+   "multi": 29
+  },
+  "ql": {
+   "target": 1134,
+   "mixed": 172
+  },
+  "qf": {
+   "ok": 1306
+  },
+  "d": {
+   "2": 621,
+   "1": 542,
+   "3": 143
+  },
+  "vo": {
+   "0": 728,
+   "1": 578
+  },
+  "opt": {
+   "0": 871,
+   "1": 435
+  },
   "bd": {
+   "email": 2,
+   "networking": 1,
    "hr": 1,
-   "meetings": 1
+   "phone": 1
   }
  },
  "coach-fa-book": {
   "lang": "fa",
   "units": 180,
   "items": 540,
-  "clusters": 180,
+  "clusters": 178,
   "lv": {
    "A2": 67,
    "B1": 60,
@@ -1175,128 +1234,130 @@
    "B2": 22
   },
   "sk": {
-   "grammar": 117,
-   "vocab": 35,
-   "expression": 26,
-   "script": 1,
-   "culture": 1
+   "grammar": 122,
+   "expression": 32,
+   "vocab": 25,
+   "script": 1
   },
   "reg": {
-   "neutral": 137,
-   "polite": 33,
-   "formal": 7,
+   "neutral": 140,
+   "polite": 27,
+   "formal": 10,
    "casual": 3
   },
   "free": {
-   "1": 98,
-   "0": 82
+   "1": 96,
+   "0": 84
   },
   "sens": {
-   "0": 180
+   "0": 178,
+   "1": 2
   },
   "wk": {
-   "vocab_choice": 34,
-   "conjugation": 30,
-   "collocation": 17,
-   "prepositions": 16,
-   "numbers_counters": 14,
+   "conjugation": 53,
+   "vocab_choice": 28,
+   "prepositions": 23,
+   "collocation": 22,
+   "numbers_counters": 20,
+   "modality": 18,
+   "questions": 17,
+   "tense": 17,
+   "register": 15,
    "connectors": 14,
-   "pronouns": 11,
-   "modality": 11,
-   "negation": 9,
-   "word_order": 7,
-   "questions": 6,
-   "case_particles": 6,
-   "register": 6,
-   "aspect": 6,
-   "tense": 5,
-   "agreement": 4,
-   "comparison": 4,
-   "spelling_script": 3,
-   "conditionals": 3,
-   "clauses": 2,
-   "articles": 1,
-   "idiom": 1,
+   "idiom": 13,
+   "negation": 12,
+   "word_order": 12,
+   "pronouns": 10,
+   "case_particles": 10,
+   "spelling_script": 10,
+   "aspect": 8,
+   "clauses": 8,
+   "agreement": 5,
+   "comparison": 5,
+   "conditionals": 4,
+   "articles": 2,
+   "reported_speech": 1,
    "passive_causative": 1
   },
-  "fn": {
-   "ask_info": 31,
-   "describe": 23,
-   "greet": 8,
-   "request": 8,
-   "narrate": 7,
-   "instruct": 7,
-   "transact": 6,
-   "opinion": 6,
-   "explain": 6,
-   "introduce": 5,
-   "compare": 5,
-   "offer_invite": 5,
-   "plan": 5,
-   "thank_praise": 3,
-   "agree_disagree": 2,
-   "hypothesize": 2
-  },
-  "qt": {
-   "fill": 151,
-   "choice": 106,
-   "translate": 98,
-   "transform": 66,
-   "qa": 37,
-   "correct": 33,
-   "produce": 25,
-   "order": 23,
-   "meaning": 1
-  },
-  "gm": {
-   "exact": 335,
-   "multi": 181,
-   "free": 24
-  },
-  "al": {
-   "sentence": 263,
-   "word": 225,
-   "phrase": 49,
-   "multi": 3
-  },
-  "ql": {
-   "target": 382,
-   "mixed": 108,
-   "en": 50
-  },
-  "qf": {
-   "ok": 539,
-   "doubt": 1
-  },
-  "d": {
-   "1": 342,
-   "2": 192,
-   "3": 6
-  },
-  "vo": {
-   "1": 282,
-   "0": 258
-  },
-  "opt": {
-   "0": 424,
-   "1": 116
-  },
   "tp": {
-   "time": 7,
+   "social": 10,
+   "time": 10,
+   "feelings": 7,
    "shopping": 6,
-   "food": 5,
-   "transport": 3,
+   "food": 6,
+   "people": 5,
+   "transport": 5,
+   "daily": 3,
+   "travel": 3,
    "health": 2,
-   "travel": 2,
+   "services": 2,
+   "history": 2,
    "fashion": 2,
    "family": 1,
-   "services": 1,
    "weather": 1,
-   "history": 1,
-   "daily": 1,
-   "feelings": 1,
-   "work": 1,
-   "social": 1
+   "home": 1,
+   "education": 1,
+   "work": 1
+  },
+  "fn": {
+   "describe": 57,
+   "ask_info": 42,
+   "narrate": 21,
+   "request": 14,
+   "instruct": 12,
+   "plan": 12,
+   "greet": 9,
+   "transact": 9,
+   "opinion": 9,
+   "offer_invite": 9,
+   "introduce": 8,
+   "explain": 8,
+   "thank_praise": 8,
+   "hypothesize": 8,
+   "present": 7,
+   "compare": 6,
+   "agree_disagree": 2,
+   "apologize_complain": 1
+  },
+  "qt": {
+   "fill": 153,
+   "choice": 106,
+   "translate": 92,
+   "qa": 70,
+   "transform": 63,
+   "correct": 33,
+   "order": 23
+  },
+  "gm": {
+   "exact": 331,
+   "multi": 206,
+   "free": 3
+  },
+  "al": {
+   "sentence": 270,
+   "word": 200,
+   "phrase": 59,
+   "multi": 11
+  },
+  "ql": {
+   "target": 436,
+   "mixed": 104
+  },
+  "qf": {
+   "ok": 540
+  },
+  "d": {
+   "1": 245,
+   "2": 233,
+   "3": 62
+  },
+  "vo": {
+   "1": 281,
+   "0": 259
+  },
+  "opt": {
+   "0": 420,
+   "1": 120
   },
   "bd": {
    "hr": 1
@@ -1314,15 +1375,15 @@
    "B2": 25
   },
   "sk": {
-   "grammar": 121,
-   "vocab": 37,
-   "expression": 29
+   "grammar": 122,
+   "vocab": 40,
+   "expression": 25
   },
   "reg": {
-   "neutral": 158,
-   "polite": 20,
+   "neutral": 165,
+   "polite": 12,
    "casual": 7,
-   "formal": 2
+   "formal": 3
   },
   "free": {
    "0": 102,
@@ -1332,116 +1393,121 @@
    "0": 187
   },
   "wk": {
-   "vocab_choice": 37,
-   "conjugation": 29,
-   "case_particles": 17,
-   "numbers_counters": 15,
-   "pronouns": 14,
-   "connectors": 12,
-   "register": 10,
-   "aspect": 9,
-   "questions": 8,
-   "word_order": 7,
-   "modality": 7,
-   "negation": 6,
-   "prepositions": 6,
+   "conjugation": 43,
+   "vocab_choice": 41,
+   "aspect": 21,
+   "idiom": 20,
+   "numbers_counters": 20,
+   "pronouns": 19,
+   "connectors": 15,
+   "register": 14,
+   "modality": 14,
+   "case_particles": 13,
+   "questions": 13,
+   "word_order": 12,
+   "negation": 7,
+   "spelling_script": 7,
+   "agreement": 6,
+   "comparison": 6,
+   "clauses": 6,
+   "prepositions": 5,
    "passive_causative": 5,
-   "agreement": 4,
-   "comparison": 4,
-   "clauses": 3,
-   "spelling_script": 2,
-   "tense": 2,
-   "articles": 1,
-   "reported_speech": 1,
-   "collocation": 1
-  },
-  "fn": {
-   "ask_info": 26,
-   "describe": 25,
-   "request": 10,
-   "instruct": 8,
-   "greet": 7,
-   "explain": 7,
-   "introduce": 6,
-   "narrate": 6,
-   "opinion": 4,
-   "agree_disagree": 4,
-   "thank_praise": 3,
-   "offer_invite": 3,
-   "transact": 3,
-   "compare": 2,
-   "hypothesize": 2,
-   "apologize_complain": 1
-  },
-  "qt": {
-   "choice": 141,
-   "fill": 131,
-   "translate": 131,
-   "transform": 40,
-   "qa": 31,
-   "produce": 31,
-   "correct": 25,
-   "order": 21,
-   "meaning": 9,
-   "read": 1
-  },
-  "gm": {
-   "exact": 354,
-   "multi": 199,
-   "free": 8
-  },
-  "al": {
-   "sentence": 260,
-   "word": 211,
-   "phrase": 88,
-   "multi": 2
-  },
-  "ql": {
-   "mixed": 249,
-   "en": 162,
-   "target": 150
-  },
-  "qf": {
-   "ok": 558,
-   "doubt": 3
-  },
-  "d": {
-   "1": 352,
-   "2": 206,
-   "3": 3
-  },
-  "vo": {
-   "0": 282,
-   "1": 279
-  },
-  "opt": {
-   "0": 385,
-   "1": 176
+   "conditionals": 5,
+   "tense": 4,
+   "collocation": 2,
+   "reported_speech": 2
   },
   "tp": {
-   "time": 9,
-   "food": 5,
+   "social": 11,
+   "time": 11,
+   "people": 9,
+   "food": 8,
+   "home": 5,
+   "daily": 5,
+   "feelings": 5,
+   "health": 4,
    "shopping": 4,
+   "services": 4,
    "family": 3,
-   "health": 3,
+   "work": 3,
    "transport": 2,
-   "daily": 2,
-   "work": 2,
-   "home": 1,
-   "services": 1,
-   "feelings": 1,
-   "social": 1,
-   "people": 1
+   "education": 1,
+   "weather": 1,
+   "travel": 1
+  },
+  "fn": {
+   "describe": 43,
+   "ask_info": 26,
+   "narrate": 19,
+   "instruct": 14,
+   "request": 11,
+   "explain": 10,
+   "transact": 8,
+   "greet": 7,
+   "offer_invite": 7,
+   "introduce": 6,
+   "hypothesize": 6,
+   "plan": 5,
+   "thank_praise": 4,
+   "opinion": 4,
+   "agree_disagree": 4,
+   "apologize_complain": 3,
+   "compare": 3,
+   "present": 1
+  },
+  "qt": {
+   "fill": 144,
+   "translate": 123,
+   "choice": 104,
+   "qa": 64,
+   "transform": 41,
+   "meaning": 28,
+   "correct": 25,
+   "order": 21,
+   "read": 7,
+   "produce": 4
+  },
+  "gm": {
+   "exact": 373,
+   "multi": 181,
+   "free": 7
+  },
+  "al": {
+   "sentence": 269,
+   "word": 203,
+   "phrase": 75,
+   "multi": 14
+  },
+  "ql": {
+   "target": 437,
+   "mixed": 124
+  },
+  "qf": {
+   "ok": 560,
+   "doubt": 1
+  },
+  "d": {
+   "2": 263,
+   "1": 241,
+   "3": 57
+  },
+  "vo": {
+   "0": 283,
+   "1": 278
+  },
+  "opt": {
+   "0": 378,
+   "1": 183
   },
   "bd": {
-   "hr": 2
+   "office": 3
   }
  },
  "coach-fr-fr-book": {
   "lang": "fr-fr",
   "units": 199,
   "items": 580,
-  "clusters": 196,
+  "clusters": 191,
   "lv": {
    "A2": 76,
    "B1": 67,
@@ -1449,140 +1515,149 @@
    "B2": 17
   },
   "sk": {
-   "grammar": 155,
-   "expression": 24,
-   "vocab": 17,
-   "pronunciation": 2,
-   "script": 1
+   "grammar": 147,
+   "expression": 33,
+   "vocab": 16,
+   "script": 2,
+   "pronunciation": 1
   },
   "reg": {
-   "neutral": 169,
-   "polite": 21,
-   "casual": 7,
-   "formal": 2
+   "neutral": 178,
+   "polite": 14,
+   "formal": 5,
+   "casual": 2
   },
   "free": {
    "1": 115,
    "0": 84
   },
   "sens": {
-   "0": 199
+   "0": 196,
+   "1": 3
   },
   "wk": {
-   "conjugation": 34,
-   "pronouns": 31,
-   "prepositions": 26,
-   "vocab_choice": 21,
-   "agreement": 18,
-   "word_order": 18,
-   "articles": 15,
-   "negation": 14,
-   "tense": 13,
-   "collocation": 9,
-   "clauses": 9,
-   "connectors": 8,
-   "register": 7,
-   "modality": 7,
-   "comparison": 7,
-   "spelling_script": 6,
-   "questions": 6,
-   "reported_speech": 5,
-   "numbers_counters": 3,
-   "aspect": 3,
+   "pronouns": 39,
+   "prepositions": 33,
+   "conjugation": 27,
+   "vocab_choice": 24,
+   "clauses": 22,
+   "agreement": 21,
+   "tense": 21,
+   "articles": 17,
+   "negation": 17,
+   "word_order": 17,
+   "collocation": 16,
+   "modality": 15,
+   "numbers_counters": 12,
+   "idiom": 10,
+   "questions": 9,
+   "register": 8,
+   "comparison": 8,
+   "spelling_script": 7,
+   "reported_speech": 6,
+   "aspect": 5,
+   "connectors": 5,
+   "passive_causative": 4,
    "conditionals": 3,
-   "pronunciation": 1,
-   "passive_causative": 1
+   "pronunciation": 1
   },
   "fn": {
-   "describe": 33,
-   "ask_info": 19,
+   "describe": 46,
+   "ask_info": 20,
+   "narrate": 16,
    "transact": 12,
-   "opinion": 11,
-   "request": 10,
-   "instruct": 8,
-   "narrate": 8,
-   "plan": 4,
-   "apologize_complain": 3,
-   "explain": 3,
+   "opinion": 10,
+   "instruct": 10,
+   "explain": 10,
+   "request": 9,
+   "plan": 6,
+   "compare": 6,
+   "introduce": 5,
    "hypothesize": 3,
-   "introduce": 2,
+   "greet": 2,
    "agree_disagree": 2,
-   "greet": 1,
-   "compare": 1,
-   "offer_invite": 1
+   "apologize_complain": 2,
+   "offer_invite": 2,
+   "present": 1
   },
   "qt": {
-   "choice": 144,
-   "fill": 129,
-   "transform": 117,
-   "translate": 52,
+   "choice": 145,
+   "fill": 125,
+   "transform": 112,
+   "qa": 72,
+   "translate": 51,
    "correct": 42,
-   "produce": 41,
-   "qa": 32,
    "order": 21,
-   "read": 2
+   "produce": 8,
+   "read": 3,
+   "meaning": 1
   },
   "gm": {
-   "exact": 409,
-   "multi": 144,
-   "free": 27
+   "exact": 482,
+   "multi": 82,
+   "free": 16
   },
   "al": {
-   "sentence": 292,
-   "word": 174,
-   "phrase": 110,
-   "multi": 4
+   "sentence": 297,
+   "word": 204,
+   "phrase": 71,
+   "multi": 8
   },
   "ql": {
-   "target": 443,
-   "en": 83,
+   "target": 526,
    "mixed": 54
   },
   "qf": {
-   "ok": 577,
-   "context": 2,
-   "doubt": 1
+   "ok": 579,
+   "context": 1
   },
   "d": {
-   "1": 374,
-   "2": 200,
-   "3": 6
+   "2": 250,
+   "1": 199,
+   "3": 131
   },
   "vo": {
-   "1": 305,
-   "0": 275
+   "1": 306,
+   "0": 274
   },
   "opt": {
-   "0": 435,
-   "1": 145
+   "0": 423,
+   "1": 157
   },
   "tp": {
-   "time": 8,
-   "food": 8,
-   "shopping": 5,
+   "time": 12,
+   "food": 9,
+   "feelings": 8,
+   "people": 6,
+   "shopping": 6,
+   "daily": 5,
+   "travel": 5,
    "transport": 4,
-   "feelings": 3,
+   "home": 2,
    "health": 2,
-   "daily": 2,
-   "travel": 2,
-   "work": 1,
+   "work": 2,
+   "fashion": 2,
+   "social": 2,
+   "services": 2,
+   "education": 1,
    "weather": 1,
    "sports": 1,
    "music": 1,
-   "fashion": 1,
-   "social": 1,
-   "services": 1,
-   "people": 1
+   "family": 1,
+   "business": 1
   },
   "bd": {
-   "hr": 1
+   "office": 1,
+   "email": 1,
+   "reports": 1,
+   "finance": 1
   }
  },
  "coach-he-book": {
   "lang": "he",
   "units": 200,
   "items": 600,
-  "clusters": 200,
+  "clusters": 198,
   "lv": {
    "A2": 85,
    "B1": 69,
@@ -1590,18 +1665,17 @@
    "B2": 12
   },
   "sk": {
-   "grammar": 143,
+   "grammar": 144,
    "vocab": 28,
    "expression": 24,
    "script": 3,
-   "pronunciation": 1,
-   "culture": 1
+   "pronunciation": 1
   },
   "reg": {
    "neutral": 183,
-   "polite": 13,
-   "casual": 2,
-   "formal": 2
+   "polite": 12,
+   "formal": 3,
+   "casual": 2
   },
   "free": {
    "1": 119,
@@ -1612,109 +1686,119 @@
    "1": 1
   },
   "wk": {
-   "conjugation": 42,
+   "agreement": 55,
+   "conjugation": 51,
    "vocab_choice": 37,
-   "agreement": 33,
-   "prepositions": 26,
-   "pronouns": 20,
-   "tense": 15,
-   "numbers_counters": 10,
-   "connectors": 10,
-   "modality": 8,
+   "pronouns": 27,
+   "prepositions": 27,
+   "tense": 25,
+   "numbers_counters": 17,
+   "collocation": 17,
+   "idiom": 14,
+   "modality": 12,
+   "word_order": 10,
+   "connectors": 9,
+   "clauses": 9,
+   "questions": 8,
+   "articles": 8,
    "negation": 7,
-   "collocation": 7,
-   "questions": 6,
-   "case_particles": 6,
-   "word_order": 6,
-   "articles": 3,
-   "spelling_script": 3,
-   "clauses": 3,
-   "pronunciation": 1,
-   "comparison": 1,
-   "register": 1,
-   "conditionals": 1,
-   "aspect": 1
+   "spelling_script": 6,
+   "comparison": 5,
+   "case_particles": 4,
+   "register": 4,
+   "passive_causative": 3,
+   "pronunciation": 2,
+   "aspect": 2,
+   "reported_speech": 1,
+   "conditionals": 1
+  },
+  "tp": {
+   "time": 7,
+   "feelings": 7,
+   "social": 6,
+   "home": 5,
+   "people": 4,
+   "family": 4,
+   "shopping": 3,
+   "transport": 3,
+   "education": 3,
+   "travel": 3,
+   "work": 2,
+   "food": 2,
+   "daily": 2,
+   "health": 2,
+   "weather": 1,
+   "music": 1,
+   "sports": 1,
+   "services": 1
   },
   "fn": {
-   "ask_info": 17,
-   "describe": 15,
-   "request": 8,
-   "introduce": 6,
-   "opinion": 5,
-   "narrate": 4,
+   "describe": 69,
+   "ask_info": 32,
+   "plan": 28,
+   "narrate": 22,
+   "request": 20,
+   "introduce": 13,
+   "opinion": 11,
+   "explain": 9,
+   "instruct": 7,
+   "compare": 7,
+   "greet": 6,
+   "transact": 6,
+   "thank_praise": 5,
+   "apologize_complain": 5,
    "offer_invite": 4,
-   "greet": 3,
-   "thank_praise": 3,
-   "transact": 3,
-   "instruct": 3,
-   "explain": 3,
-   "plan": 2,
+   "present": 3,
    "agree_disagree": 2,
-   "apologize_complain": 1,
-   "compare": 1,
    "hypothesize": 1
   },
   "qt": {
    "fill": 152,
-   "choice": 150,
-   "translate": 141,
-   "transform": 48,
+   "choice": 151,
+   "translate": 137,
+   "transform": 54,
+   "qa": 41,
    "correct": 35,
-   "qa": 25,
-   "produce": 22,
    "order": 20,
-   "meaning": 5,
+   "produce": 6,
+   "meaning": 2,
    "read": 2
   },
   "gm": {
-   "exact": 411,
-   "multi": 174,
-   "free": 15
+   "exact": 456,
+   "multi": 134,
+   "free": 10
   },
   "al": {
-   "word": 267,
-   "sentence": 251,
-   "phrase": 79,
-   "multi": 3
+   "word": 258,
+   "sentence": 250,
+   "phrase": 85,
+   "multi": 7
   },
   "ql": {
-   "target": 387,
-   "mixed": 184,
-   "en": 29
+   "target": 452,
+   "mixed": 120,
+   "en": 28
   },
   "qf": {
-   "ok": 598,
-   "doubt": 2
+   "ok": 599,
+   "context": 1
   },
   "d": {
-   "1": 420,
-   "2": 180
+   "1": 274,
+   "2": 218,
+   "3": 108
   },
   "vo": {
-   "0": 309,
-   "1": 291
+   "0": 307,
+   "1": 293
   },
   "opt": {
-   "0": 435,
-   "1": 165
-  },
-  "tp": {
-   "time": 7,
-   "transport": 3,
-   "home": 3,
-   "shopping": 2,
-   "feelings": 2,
-   "health": 2,
-   "family": 1,
-   "food": 1,
-   "daily": 1,
-   "work": 1,
-   "weather": 1,
-   "people": 1,
-   "social": 1,
-   "travel": 1
+   "0": 426,
+   "1": 174
   },
   "bd": {
+   "office": 1,
    "networking": 1
   }
  },
@@ -1722,7 +1806,7 @@
   "lang": "hi",
   "units": 200,
   "items": 533,
-  "clusters": 200,
+  "clusters": 195,
   "lv": {
    "B1": 67,
    "A2": 64,
@@ -1730,123 +1814,133 @@
    "A1": 31
   },
   "sk": {
-   "grammar": 113,
-   "vocab": 62,
-   "expression": 18,
-   "script": 5,
-   "pronunciation": 2
+   "grammar": 109,
+   "vocab": 58,
+   "expression": 23,
+   "script": 8,
+   "pronunciation": 1,
+   "culture": 1
   },
   "reg": {
-   "neutral": 177,
-   "polite": 17,
-   "casual": 4,
-   "formal": 2
+   "neutral": 145,
+   "formal": 35,
+   "polite": 13,
+   "casual": 7
   },
   "free": {
-   "0": 105,
-   "1": 95
+   "0": 107,
+   "1": 93
   },
   "sens": {
-   "0": 198,
-   "1": 2
+   "0": 199,
+   "1": 1
   },
   "wk": {
-   "vocab_choice": 50,
-   "case_particles": 31,
-   "agreement": 27,
+   "vocab_choice": 61,
+   "agreement": 34,
+   "case_particles": 24,
+   "prepositions": 23,
    "conjugation": 17,
-   "aspect": 14,
+   "aspect": 16,
+   "register": 15,
+   "pronouns": 14,
+   "modality": 14,
+   "collocation": 12,
+   "clauses": 12,
    "tense": 11,
-   "connectors": 10,
+   "numbers_counters": 11,
+   "connectors": 11,
    "spelling_script": 9,
-   "pronouns": 9,
-   "numbers_counters": 8,
-   "modality": 8,
-   "register": 7,
-   "prepositions": 7,
-   "collocation": 6,
-   "questions": 5,
-   "comparison": 5,
-   "passive_causative": 4,
-   "word_order": 2,
-   "idiom": 2,
-   "articles": 1,
-   "pronunciation": 1,
-   "negation": 1,
-   "conditionals": 1,
-   "reported_speech": 1,
-   "clauses": 1
-  },
-  "fn": {
-   "ask_info": 22,
-   "describe": 20,
-   "offer_invite": 8,
-   "narrate": 7,
-   "opinion": 7,
-   "request": 6,
-   "greet": 5,
-   "instruct": 5,
-   "explain": 5,
-   "plan": 4,
-   "introduce": 3,
-   "transact": 3,
-   "compare": 2,
-   "thank_praise": 1,
-   "agree_disagree": 1
-  },
-  "qt": {
-   "fill": 162,
-   "choice": 112,
-   "translate": 105,
-   "transform": 55,
-   "correct": 31,
-   "produce": 25,
-   "order": 18,
-   "qa": 14,
-   "meaning": 11
-  },
-  "gm": {
-   "exact": 359,
-   "multi": 153,
-   "free": 21
-  },
-  "al": {
-   "word": 255,
-   "sentence": 221,
-   "phrase": 54,
-   "multi": 3
-  },
-  "ql": {
-   "target": 310,
-   "mixed": 183,
-   "en": 40
-  },
-  "qf": {
-   "ok": 531,
-   "doubt": 2
-  },
-  "d": {
-   "1": 315,
-   "2": 215,
-   "3": 3
-  },
-  "vo": {
-   "0": 285,
-   "1": 248
-  },
-  "opt": {
-   "0": 336,
-   "1": 197
+   "comparison": 8,
+   "questions": 7,
+   "idiom": 6,
+   "pronunciation": 5,
+   "passive_causative": 5,
+   "word_order": 4,
+   "negation": 3,
+   "reported_speech": 3,
+   "conditionals": 1
   },
   "tp": {
-   "time": 6,
-   "transport": 3,
-   "feelings": 3,
-   "services": 2,
+   "people": 10,
+   "time": 9,
+   "daily": 6,
+   "social": 5,
+   "feelings": 5,
+   "services": 3,
+   "transport": 2,
+   "food": 2,
+   "work": 2,
    "family": 1,
-   "food": 1,
-   "people": 1,
+   "health": 1,
+   "shopping": 1,
    "weather": 1
+  },
+  "fn": {
+   "describe": 74,
+   "ask_info": 29,
+   "narrate": 21,
+   "explain": 17,
+   "request": 12,
+   "instruct": 10,
+   "opinion": 10,
+   "introduce": 8,
+   "plan": 8,
+   "offer_invite": 7,
+   "compare": 5,
+   "hypothesize": 5,
+   "greet": 4,
+   "thank_praise": 4,
+   "agree_disagree": 3,
+   "transact": 3,
+   "present": 3
+  },
+  "qt": {
+   "fill": 183,
+   "translate": 101,
+   "choice": 95,
+   "transform": 53,
+   "qa": 40,
+   "correct": 32,
+   "order": 17,
+   "produce": 10,
+   "meaning": 2
+  },
+  "gm": {
+   "exact": 360,
+   "multi": 154,
+   "free": 19
+  },
+  "al": {
+   "sentence": 231,
+   "word": 210,
+   "phrase": 86,
+   "multi": 6
+  },
+  "ql": {
+   "target": 420,
+   "mixed": 99,
+   "en": 14
+  },
+  "qf": {
+   "ok": 532,
+   "context": 1
+  },
+  "d": {
+   "2": 245,
+   "1": 217,
+   "3": 71
+  },
+  "vo": {
+   "0": 280,
+   "1": 253
+  },
+  "opt": {
+   "0": 333,
+   "1": 200
+  },
+  "bd": {
+   "office": 2
   }
  },
  "coach-hr-book": {
@@ -1861,97 +1955,118 @@
    "B2": 7
   },
   "sk": {
-   "grammar": 55,
-   "expression": 32,
+   "grammar": 44,
+   "expression": 43,
    "vocab": 16,
    "script": 1
   },
   "reg": {
-   "neutral": 59,
-   "polite": 42,
-   "casual": 2,
-   "formal": 1
+   "neutral": 76,
+   "polite": 22,
+   "casual": 3,
+   "formal": 3
   },
   "free": {
    "1": 64,
    "0": 40
   },
   "sens": {
-   "0": 104
+   "0": 103,
+   "1": 1
   },
   "wk": {
-   "case_particles": 30,
-   "agreement": 23,
-   "numbers_counters": 13,
-   "vocab_choice": 12,
-   "conjugation": 11,
-   "prepositions": 11,
-   "pronouns": 7,
-   "register": 5,
-   "negation": 4,
-   "comparison": 4,
+   "vocab_choice": 27,
+   "case_particles": 27,
+   "agreement": 21,
+   "prepositions": 19,
+   "numbers_counters": 16,
+   "pronouns": 13,
+   "conjugation": 10,
+   "questions": 9,
+   "collocation": 8,
+   "register": 7,
+   "word_order": 5,
+   "negation": 5,
+   "clauses": 5,
+   "comparison": 5,
+   "tense": 5,
+   "idiom": 4,
    "modality": 3,
-   "word_order": 3,
-   "questions": 2,
-   "tense": 2,
-   "clauses": 1,
-   "aspect": 1,
    "spelling_script": 1,
-   "conditionals": 1,
-   "collocation": 1,
    "connectors": 1
   },
+  "tp": {
+   "shopping": 9,
+   "time": 7,
+   "transport": 7,
+   "social": 7,
+   "food": 7,
+   "work": 6,
+   "feelings": 5,
+   "travel": 5,
+   "health": 5,
+   "people": 4,
+   "daily": 3,
+   "services": 3,
+   "family": 2,
+   "weather": 2,
+   "education": 1,
+   "home": 1,
+   "fashion": 1,
+   "sports": 1
+  },
   "fn": {
-   "ask_info": 22,
-   "transact": 15,
-   "request": 11,
-   "describe": 9,
-   "greet": 6,
-   "introduce": 5,
-   "thank_praise": 5,
-   "apologize_complain": 5,
-   "instruct": 4,
-   "opinion": 3,
+   "ask_info": 23,
+   "describe": 16,
+   "request": 13,
+   "transact": 13,
+   "greet": 7,
+   "introduce": 7,
+   "thank_praise": 7,
+   "apologize_complain": 7,
+   "instruct": 5,
+   "opinion": 4,
+   "agree_disagree": 3,
+   "plan": 3,
+   "explain": 3,
    "offer_invite": 3,
-   "agree_disagree": 2,
-   "plan": 2,
-   "compare": 2,
-   "explain": 2,
-   "narrate": 1
+   "compare": 3,
+   "narrate": 2,
+   "present": 1
   },
   "qt": {
    "fill": 95,
-   "choice": 72,
-   "produce": 41,
-   "translate": 36,
-   "qa": 27,
+   "choice": 71,
+   "qa": 71,
+   "translate": 26,
    "correct": 18,
+   "transform": 17,
    "order": 11,
-   "transform": 11,
-   "read": 1
+   "read": 2,
+   "produce": 1
   },
   "gm": {
-   "exact": 211,
-   "multi": 87,
-   "free": 14
+   "exact": 214,
+   "multi": 93,
+   "free": 5
   },
   "al": {
    "word": 143,
-   "sentence": 126,
+   "sentence": 124,
    "phrase": 41,
-   "multi": 2
+   "multi": 4
   },
   "ql": {
-   "target": 247,
-   "mixed": 57,
-   "en": 8
+   "target": 284,
+   "mixed": 28
   },
   "qf": {
    "ok": 312
   },
   "d": {
-   "1": 221,
-   "2": 91
+   "2": 136,
+   "1": 123,
+   "3": 53
   },
   "vo": {
    "0": 168,
@@ -1961,23 +2076,11 @@
    "0": 239,
    "1": 73
   },
-  "tp": {
-   "time": 7,
-   "food": 6,
-   "transport": 5,
-   "shopping": 4,
-   "health": 4,
-   "services": 3,
-   "family": 2,
-   "weather": 2,
-   "feelings": 2,
-   "travel": 2,
-   "social": 1,
-   "fashion": 1,
-   "work": 1,
-   "sports": 1
-  },
   "bd": {
+   "office": 2,
+   "phone": 1,
+   "email": 1,
+   "meetings": 1,
    "networking": 1
   }
  },
@@ -1985,7 +2088,7 @@
   "lang": "id",
   "units": 276,
   "items": 827,
-  "clusters": 275,
+  "clusters": 268,
   "lv": {
    "B1": 116,
    "A2": 88,
@@ -1993,308 +2096,313 @@
    "A1": 28
   },
   "sk": {
-   "grammar": 139,
-   "vocab": 76,
-   "expression": 60,
+   "grammar": 137,
+   "expression": 76,
+   "vocab": 62,
    "reading": 1
   },
   "reg": {
-   "neutral": 207,
-   "polite": 43,
-   "casual": 16,
-   "formal": 10
+   "neutral": 219,
+   "polite": 26,
+   "formal": 18,
+   "casual": 13
   },
   "free": {
-   "0": 161,
-   "1": 115
+   "0": 165,
+   "1": 111
   },
   "sens": {
-   "0": 276
+   "0": 274,
+   "1": 2
   },
   "wk": {
-   "vocab_choice": 104,
-   "connectors": 31,
-   "conjugation": 28,
-   "word_order": 21,
-   "numbers_counters": 16,
-   "prepositions": 13,
-   "pronouns": 12,
-   "collocation": 11,
-   "register": 10,
-   "negation": 9,
-   "modality": 9,
-   "idiom": 8,
-   "questions": 7,
-   "comparison": 7,
-   "aspect": 5,
-   "clauses": 3,
-   "tense": 3,
-   "passive_causative": 3,
-   "case_particles": 2,
-   "conditionals": 2,
-   "reported_speech": 2,
+   "vocab_choice": 62,
+   "connectors": 40,
+   "conjugation": 37,
+   "idiom": 27,
+   "register": 27,
+   "collocation": 26,
+   "numbers_counters": 20,
+   "prepositions": 19,
+   "word_order": 19,
+   "pronouns": 19,
+   "passive_causative": 19,
+   "negation": 17,
+   "modality": 15,
+   "comparison": 10,
+   "aspect": 8,
+   "questions": 8,
+   "clauses": 7,
+   "conditionals": 4,
+   "spelling_script": 3,
+   "reported_speech": 3,
+   "tense": 2,
    "articles": 1,
    "agreement": 1
   },
   "fn": {
-   "describe": 61,
-   "ask_info": 30,
-   "explain": 22,
-   "narrate": 17,
+   "describe": 80,
+   "explain": 33,
+   "ask_info": 26,
+   "narrate": 25,
+   "transact": 14,
+   "request": 12,
+   "opinion": 11,
    "thank_praise": 10,
-   "instruct": 9,
-   "request": 9,
-   "transact": 9,
-   "offer_invite": 9,
-   "opinion": 7,
-   "apologize_complain": 5,
-   "introduce": 5,
-   "greet": 4,
-   "plan": 4,
-   "compare": 3,
-   "agree_disagree": 3,
-   "hypothesize": 3
+   "instruct": 10,
+   "offer_invite": 10,
+   "greet": 9,
+   "compare": 8,
+   "apologize_complain": 7,
+   "introduce": 6,
+   "plan": 6,
+   "agree_disagree": 6,
+   "present": 5,
+   "hypothesize": 4
   },
   "qt": {
-   "choice": 240,
-   "fill": 179,
-   "translate": 103,
-   "produce": 75,
-   "transform": 72,
+   "choice": 219,
+   "fill": 204,
+   "qa": 117,
+   "translate": 99,
+   "transform": 78,
    "order": 63,
-   "qa": 54,
-   "correct": 25,
-   "meaning": 12,
+   "correct": 24,
+   "produce": 12,
+   "meaning": 7,
    "read": 4
   },
   "gm": {
-   "exact": 523,
-   "multi": 212,
-   "free": 92
+   "exact": 557,
+   "multi": 197,
+   "free": 73
   },
   "al": {
-   "sentence": 372,
-   "word": 365,
-   "phrase": 75,
-   "multi": 15
+   "sentence": 400,
+   "word": 338,
+   "phrase": 58,
+   "multi": 31
   },
   "ql": {
-   "target": 579,
-   "en": 134,
-   "mixed": 114
+   "target": 724,
+   "mixed": 96,
+   "en": 7
   },
   "qf": {
-   "ok": 826,
-   "context": 1
+   "ok": 827
   },
   "d": {
-   "1": 528,
-   "2": 298,
-   "3": 1
+   "1": 416,
+   "2": 291,
+   "3": 120
   },
   "vo": {
-   "0": 435,
-   "1": 392
+   "0": 434,
+   "1": 393
   },
   "opt": {
-   "0": 554,
-   "1": 273
+   "0": 536,
+   "1": 291
   },
   "tp": {
-   "time": 9,
+   "time": 14,
+   "feelings": 11,
+   "people": 10,
    "food": 7,
-   "travel": 6,
-   "transport": 6,
-   "people": 6,
+   "transport": 5,
+   "social": 5,
+   "work": 5,
    "health": 4,
-   "work": 3,
+   "travel": 4,
    "services": 3,
+   "fashion": 2,
    "family": 2,
    "shopping": 2,
-   "feelings": 2,
-   "history": 2,
-   "home": 1,
-   "fashion": 1,
-   "tech": 1
+   "weather": 1,
+   "cars": 1,
+   "daily": 1,
+   "tech": 1,
+   "books": 1
   },
   "bd": {
-   "hr": 2,
-   "scheduling": 1
+   "office": 2,
+   "scheduling": 1,
+   "hr": 1,
+   "meetings": 1
   }
  },
  "coach-ielts": {
   "lang": "en",
   "units": 399,
   "items": 1173,
-  "clusters": 396,
+  "clusters": 389,
   "lv": {
    "B1": 175,
    "B2": 164,
    "A2": 60
   },
   "sk": {
-   "grammar": 169,
-   "vocab": 131,
-   "expression": 82,
-   "exam": 9,
-   "reading": 7,
-   "culture": 1
+   "grammar": 197,
+   "vocab": 120,
+   "exam": 41,
+   "expression": 41
   },
   "reg": {
-   "neutral": 309,
-   "formal": 56,
-   "polite": 29,
-   "casual": 5
+   "neutral": 356,
+   "polite": 22,
+   "formal": 17,
+   "casual": 4
   },
   "free": {
-   "0": 341,
-   "1": 58
+   "0": 340,
+   "1": 59
   },
   "sens": {
-   "0": 399
+   "0": 398,
+   "1": 1
   },
   "wk": {
-   "collocation": 114,
-   "vocab_choice": 76,
-   "prepositions": 42,
+   "prepositions": 105,
+   "vocab_choice": 98,
+   "conjugation": 70,
+   "collocation": 61,
    "connectors": 40,
-   "word_order": 27,
-   "conjugation": 24,
-   "tense": 20,
-   "register": 15,
-   "numbers_counters": 14,
-   "passive_causative": 11,
-   "modality": 10,
-   "clauses": 10,
-   "comparison": 9,
-   "agreement": 8,
-   "negation": 7,
+   "register": 37,
+   "idiom": 35,
+   "numbers_counters": 29,
+   "clauses": 28,
+   "passive_causative": 22,
+   "tense": 21,
+   "comparison": 16,
+   "modality": 14,
+   "word_order": 13,
+   "negation": 10,
+   "agreement": 10,
+   "spelling_script": 8,
+   "conditionals": 7,
    "pronouns": 7,
-   "articles": 6,
-   "conditionals": 6,
-   "aspect": 5,
-   "idiom": 5,
-   "spelling_script": 4,
-   "questions": 3,
-   "case_particles": 1,
+   "aspect": 4,
+   "pronunciation": 3,
+   "articles": 3,
+   "questions": 2,
    "reported_speech": 1
   },
+  "tp": {
+   "time": 22,
+   "people": 17,
+   "social": 16,
+   "shopping": 15,
+   "tech": 13,
+   "services": 12,
+   "travel": 12,
+   "work": 11,
+   "transport": 10,
+   "education": 10,
+   "feelings": 10,
+   "science": 9,
+   "health": 8,
+   "home": 7,
+   "family": 6,
+   "business": 5,
+   "sports": 4,
+   "outdoor": 4,
+   "history": 4,
+   "food": 4,
+   "movies": 3,
+   "daily": 3,
+   "animals": 3,
+   "weather": 2,
+   "books": 2,
+   "fashion": 2,
+   "cars": 1
+  },
   "fn": {
-   "describe": 83,
-   "opinion": 72,
-   "explain": 60,
-   "ask_info": 27,
-   "narrate": 22,
-   "compare": 18,
-   "apologize_complain": 12,
-   "request": 11,
-   "transact": 9,
-   "instruct": 9,
-   "agree_disagree": 9,
-   "offer_invite": 7,
-   "plan": 7,
-   "present": 7,
-   "hypothesize": 5,
-   "thank_praise": 2,
+   "explain": 66,
+   "describe": 65,
+   "opinion": 61,
+   "compare": 25,
+   "narrate": 12,
+   "apologize_complain": 11,
+   "instruct": 10,
+   "offer_invite": 9,
+   "ask_info": 8,
+   "plan": 8,
+   "transact": 7,
+   "request": 6,
+   "hypothesize": 6,
+   "agree_disagree": 4,
+   "present": 3,
    "introduce": 1
   },
   "qt": {
-   "fill": 270,
-   "choice": 232,
-   "produce": 200,
+   "qa": 313,
+   "fill": 265,
+   "choice": 209,
    "correct": 165,
-   "transform": 122,
-   "qa": 96,
+   "transform": 118,
    "order": 40,
-   "read": 26,
-   "translate": 18,
-   "meaning": 4
+   "meaning": 28,
+   "translate": 16,
+   "produce": 11,
+   "read": 8
   },
   "gm": {
-   "exact": 724,
-   "free": 266,
-   "multi": 183
+   "exact": 867,
+   "free": 210,
+   "multi": 96
   },
   "al": {
-   "sentence": 458,
-   "word": 373,
-   "multi": 201,
-   "phrase": 141
+   "sentence": 482,
+   "word": 325,
+   "multi": 214,
+   "phrase": 152
   },
   "ql": {
    "en": 1173
   },
   "qf": {
-   "ok": 1171,
-   "context": 2
+   "ok": 1173
   },
   "d": {
-   "1": 668,
-   "2": 461,
-   "3": 44
+   "1": 457,
+   "2": 428,
+   "3": 288
   },
   "vo": {
-   "1": 641,
-   "0": 532
+   "1": 663,
+   "0": 510
   },
   "opt": {
-   "0": 930,
-   "1": 243
-  },
-  "tp": {
-   "shopping": 11,
-   "time": 10,
-   "social": 10,
-   "transport": 8,
-   "travel": 7,
-   "home": 6,
-   "school": 6,
-   "health": 5,
-   "science": 5,
-   "services": 4,
-   "work": 4,
-   "outdoor": 4,
-   "family": 3,
-   "sports": 3,
-   "food": 3,
-   "history": 3,
-   "daily": 2,
-   "tech": 2,
-   "movies": 2,
-   "people": 2,
-   "business": 2,
-   "feelings": 1,
-   "books": 1,
-   "education": 1,
-   "fashion": 1,
-   "art": 1,
-   "animals": 1
+   "0": 913,
+   "1": 260
   },
   "bd": {
-   "hr": 4,
-   "management": 1,
-   "finance": 1
+   "office": 7,
+   "hr": 5,
+   "management": 3,
+   "legal": 2,
+   "reports": 1
   }
  },
  "coach-interview": {
   "lang": "en",
   "units": 157,
   "items": 444,
-  "clusters": 157,
+  "clusters": 156,
   "lv": {
    "B1": 86,
    "B2": 55,
    "A2": 16
   },
   "sk": {
-   "expression": 85,
-   "grammar": 58,
-   "vocab": 14
+   "grammar": 75,
+   "expression": 73,
+   "vocab": 9
   },
   "reg": {
-   "formal": 101,
-   "polite": 43,
-   "neutral": 13
+   "neutral": 134,
+   "polite": 19,
+   "formal": 4
   },
   "free": {
    "0": 141,
@@ -2304,125 +2412,121 @@
    "0": 157
   },
   "wk": {
-   "collocation": 42,
-   "prepositions": 23,
-   "vocab_choice": 20,
-   "conjugation": 17,
-   "connectors": 14,
-   "clauses": 11,
-   "register": 10,
-   "aspect": 9,
-   "tense": 9,
-   "word_order": 6,
-   "conditionals": 6,
-   "agreement": 5,
-   "idiom": 4,
-   "pronouns": 3,
-   "comparison": 3,
-   "articles": 2,
-   "numbers_counters": 2,
-   "modality": 2,
-   "reported_speech": 2,
-   "questions": 1,
-   "negation": 1,
-   "passive_causative": 1,
-   "case_particles": 1
+   "prepositions": 59,
+   "conjugation": 46,
+   "clauses": 28,
+   "vocab_choice": 25,
+   "connectors": 19,
+   "register": 19,
+   "tense": 14,
+   "collocation": 12,
+   "idiom": 12,
+   "numbers_counters": 5,
+   "comparison": 5,
+   "conditionals": 5,
+   "questions": 4,
+   "agreement": 4,
+   "aspect": 4,
+   "modality": 4,
+   "word_order": 3,
+   "reported_speech": 3,
+   "passive_causative": 3,
+   "pronouns": 2,
+   "articles": 1,
+   "spelling_script": 1,
+   "negation": 1
   },
   "tp": {
-   "work": 102,
-   "school": 4,
-   "travel": 2,
-   "business": 2,
+   "work": 122,
+   "people": 8,
+   "education": 6,
+   "business": 6,
+   "travel": 5,
+   "services": 3,
+   "social": 2,
+   "feelings": 1,
+   "sports": 1,
    "books": 1,
    "movies": 1,
-   "photo": 1,
-   "social": 1,
-   "services": 1
+   "animals": 1,
+   "daily": 1,
+   "time": 1
   },
   "fn": {
-   "describe": 64,
-   "explain": 26,
-   "narrate": 21,
-   "opinion": 11,
-   "present": 7,
-   "plan": 7,
-   "agree_disagree": 7,
-   "introduce": 5,
-   "greet": 4,
-   "apologize_complain": 4,
-   "ask_info": 3,
-   "thank_praise": 3,
-   "compare": 3,
+   "describe": 61,
+   "explain": 21,
+   "opinion": 16,
+   "narrate": 13,
+   "introduce": 9,
+   "plan": 6,
+   "ask_info": 5,
+   "compare": 5,
+   "hypothesize": 4,
+   "greet": 3,
+   "agree_disagree": 3,
    "request": 2,
-   "hypothesize": 2,
-   "instruct": 1
+   "present": 2,
+   "thank_praise": 2,
+   "apologize_complain": 2,
+   "transact": 2
   },
   "bd": {
-   "hr": 127,
-   "management": 10,
-   "sales_service": 8,
-   "networking": 4,
-   "presentation": 4,
-   "scheduling": 3,
+   "hr": 157,
+   "management": 11,
+   "sales_service": 7,
    "negotiation": 3,
-   "meetings": 3,
-   "marketing": 2,
-   "trip": 2,
-   "finance": 2,
-   "supply": 1,
-   "office": 1
+   "meetings": 2,
+   "networking": 1,
+   "scheduling": 1,
+   "finance": 1
   },
   "qt": {
-   "choice": 140,
-   "produce": 73,
-   "correct": 64,
+   "choice": 130,
+   "qa": 113,
+   "correct": 65,
    "fill": 60,
-   "qa": 44,
    "order": 30,
-   "transform": 17,
-   "translate": 13,
-   "meaning": 2,
-   "read": 1
+   "transform": 16,
+   "translate": 14,
+   "meaning": 12,
+   "produce": 4
   },
   "gm": {
-   "exact": 298,
-   "free": 93,
+   "exact": 324,
+   "free": 67,
    "multi": 53
   },
   "al": {
-   "sentence": 207,
-   "word": 153,
-   "multi": 55,
-   "phrase": 29
+   "sentence": 237,
+   "word": 93,
+   "multi": 59,
+   "phrase": 55
   },
   "ql": {
-   "en": 441,
-   "mixed": 3
+   "en": 444
   },
   "qf": {
-   "ok": 440,
-   "context": 3,
-   "doubt": 1
+   "ok": 444
   },
   "d": {
-   "1": 259,
-   "2": 175,
-   "3": 10
+   "1": 190,
+   "2": 138,
+   "3": 116
   },
   "vo": {
-   "1": 241,
-   "0": 203
+   "1": 242,
+   "0": 202
   },
   "opt": {
-   "0": 302,
-   "1": 142
+   "0": 293,
+   "1": 151
   }
  },
  "coach-it-book": {
   "lang": "it",
   "units": 200,
   "items": 597,
-  "clusters": 200,
+  "clusters": 199,
   "lv": {
    "B1": 87,
    "A2": 58,
@@ -2430,138 +2534,147 @@
    "A1": 21
   },
   "sk": {
-   "grammar": 150,
-   "expression": 34,
-   "vocab": 16
+   "grammar": 123,
+   "expression": 47,
+   "vocab": 30
   },
   "reg": {
-   "neutral": 170,
-   "polite": 23,
-   "casual": 6,
-   "formal": 1
+   "neutral": 158,
+   "polite": 20,
+   "casual": 18,
+   "formal": 4
   },
   "free": {
    "0": 121,
    "1": 79
   },
   "sens": {
-   "0": 200
+   "0": 198,
+   "1": 2
   },
   "wk": {
-   "agreement": 38,
-   "conjugation": 37,
-   "pronouns": 37,
-   "collocation": 27,
-   "vocab_choice": 22,
-   "prepositions": 21,
-   "tense": 19,
-   "articles": 11,
-   "connectors": 11,
-   "numbers_counters": 7,
-   "idiom": 6,
-   "modality": 5,
-   "register": 4,
-   "negation": 3,
-   "word_order": 3,
-   "aspect": 3,
-   "comparison": 3,
+   "pronouns": 49,
+   "agreement": 45,
+   "prepositions": 33,
+   "conjugation": 29,
+   "collocation": 26,
+   "vocab_choice": 24,
+   "clauses": 20,
+   "tense": 18,
+   "articles": 16,
+   "idiom": 16,
+   "register": 13,
+   "numbers_counters": 11,
+   "connectors": 9,
+   "questions": 7,
+   "word_order": 7,
+   "comparison": 7,
+   "modality": 6,
+   "negation": 6,
+   "aspect": 6,
+   "passive_causative": 5,
+   "conditionals": 4,
    "reported_speech": 3,
-   "clauses": 3,
-   "conditionals": 3,
-   "questions": 2,
-   "case_particles": 2,
-   "passive_causative": 2
+   "spelling_script": 1
   },
   "fn": {
-   "describe": 19,
-   "narrate": 19,
-   "ask_info": 13,
-   "request": 11,
-   "opinion": 10,
-   "explain": 8,
-   "plan": 8,
-   "transact": 7,
-   "offer_invite": 7,
-   "apologize_complain": 4,
-   "instruct": 4,
-   "agree_disagree": 4,
-   "hypothesize": 4,
-   "greet": 3,
+   "describe": 39,
+   "narrate": 27,
+   "ask_info": 22,
+   "opinion": 18,
+   "request": 18,
+   "explain": 16,
+   "plan": 13,
+   "transact": 9,
+   "instruct": 9,
+   "offer_invite": 9,
+   "hypothesize": 8,
+   "apologize_complain": 6,
+   "agree_disagree": 6,
+   "compare": 5,
+   "greet": 4,
    "introduce": 3,
-   "compare": 2
+   "thank_praise": 3,
+   "present": 1
   },
   "qt": {
-   "fill": 166,
-   "choice": 128,
+   "fill": 165,
+   "choice": 118,
+   "qa": 91,
    "correct": 71,
-   "transform": 64,
-   "translate": 57,
-   "produce": 53,
-   "qa": 40,
-   "order": 16,
-   "read": 1,
-   "meaning": 1
+   "transform": 66,
+   "translate": 55,
+   "order": 15,
+   "meaning": 11,
+   "produce": 4,
+   "read": 1
   },
   "gm": {
-   "exact": 395,
-   "multi": 164,
-   "free": 38
+   "exact": 442,
+   "multi": 115,
+   "free": 40
   },
   "al": {
-   "sentence": 277,
-   "phrase": 159,
-   "word": 147,
-   "multi": 14
+   "sentence": 289,
+   "phrase": 188,
+   "word": 96,
+   "multi": 24
   },
   "ql": {
-   "target": 469,
-   "en": 94,
-   "mixed": 34
+   "target": 540,
+   "mixed": 40,
+   "en": 17
   },
   "qf": {
-   "ok": 593,
-   "doubt": 2,
-   "context": 2
+   "ok": 595,
+   "doubt": 2
   },
   "d": {
-   "1": 329,
-   "2": 258,
-   "3": 10
+   "2": 270,
+   "1": 265,
+   "3": 62
   },
   "vo": {
-   "1": 301,
-   "0": 296
+   "1": 302,
+   "0": 295
   },
   "opt": {
-   "0": 467,
-   "1": 130
+   "0": 454,
+   "1": 143
   },
   "tp": {
-   "time": 6,
-   "food": 5,
-   "shopping": 3,
-   "travel": 3,
-   "feelings": 3,
-   "work": 2,
-   "daily": 2,
-   "health": 2,
-   "transport": 2,
-   "family": 1,
-   "fashion": 1,
+   "feelings": 13,
+   "time": 11,
+   "people": 6,
+   "food": 6,
+   "shopping": 5,
+   "transport": 5,
+   "work": 5,
+   "travel": 5,
+   "daily": 4,
+   "social": 4,
+   "fashion": 3,
+   "education": 3,
+   "health": 3,
+   "family": 2,
+   "home": 2,
+   "services": 2,
+   "history": 2,
    "weather": 1,
-   "services": 1,
-   "home": 1,
-   "people": 1
+   "business": 1,
+   "books": 1
   },
   "bd": {
-   "office": 2
+   "office": 4,
+   "legal": 1,
+   "hr": 1
   }
  },
  "coach-ja-book": {
   "lang": "ja",
   "units": 479,
   "items": 1388,
-  "clusters": 475,
+  "clusters": 457,
   "lv": {
    "B1": 207,
    "B2": 124,
@@ -2569,272 +2682,274 @@
    "A1": 29
   },
   "sk": {
-   "grammar": 263,
-   "vocab": 159,
-   "expression": 49,
+   "grammar": 265,
+   "vocab": 153,
+   "expression": 52,
    "reading": 4,
-   "script": 3,
-   "pronunciation": 1
+   "culture": 3,
+   "script": 2
   },
   "reg": {
-   "neutral": 358,
-   "polite": 85,
-   "casual": 20,
-   "formal": 16
+   "neutral": 384,
+   "polite": 47,
+   "formal": 38,
+   "casual": 10
   },
   "free": {
-   "0": 333,
-   "1": 146
+   "0": 341,
+   "1": 138
   },
   "sens": {
-   "0": 477,
-   "1": 2
+   "0": 472,
+   "1": 7
   },
   "wk": {
-   "vocab_choice": 159,
-   "conjugation": 70,
-   "connectors": 67,
-   "case_particles": 43,
-   "collocation": 38,
-   "register": 32,
-   "negation": 26,
-   "modality": 23,
-   "idiom": 15,
-   "numbers_counters": 11,
-   "aspect": 11,
-   "conditionals": 9,
-   "spelling_script": 7,
-   "comparison": 7,
-   "reported_speech": 7,
-   "tense": 6,
-   "clauses": 6,
+   "vocab_choice": 161,
+   "connectors": 90,
+   "conjugation": 64,
+   "modality": 56,
+   "case_particles": 49,
+   "register": 47,
+   "collocation": 37,
+   "negation": 33,
+   "aspect": 31,
+   "idiom": 28,
+   "comparison": 20,
+   "numbers_counters": 16,
+   "conditionals": 13,
+   "spelling_script": 11,
+   "passive_causative": 10,
+   "reported_speech": 8,
+   "clauses": 8,
+   "tense": 7,
+   "questions": 7,
    "pronouns": 5,
-   "prepositions": 4,
-   "passive_causative": 4,
-   "questions": 2,
-   "word_order": 2,
-   "pronunciation": 1,
-   "agreement": 1
-  },
-  "qt": {
-   "choice": 478,
-   "fill": 233,
-   "translate": 213,
-   "transform": 135,
-   "produce": 124,
-   "correct": 72,
-   "qa": 56,
-   "order": 45,
-   "meaning": 18,
-   "read": 14
-  },
-  "gm": {
-   "exact": 862,
-   "multi": 426,
-   "free": 100
-  },
-  "al": {
-   "word": 648,
-   "sentence": 596,
-   "phrase": 135,
-   "multi": 9
-  },
-  "ql": {
-   "target": 1040,
-   "mixed": 280,
-   "en": 68
-  },
-  "qf": {
-   "ok": 1386,
-   "context": 1,
-   "doubt": 1
-  },
-  "d": {
-   "1": 703,
-   "2": 669,
-   "3": 16
-  },
-  "vo": {
-   "0": 743,
-   "1": 645
-  },
-  "opt": {
-   "0": 887,
-   "1": 501
+   "pronunciation": 4,
+   "prepositions": 3,
+   "word_order": 2
   },
   "fn": {
-   "describe": 91,
-   "explain": 63,
-   "ask_info": 32,
-   "narrate": 28,
-   "opinion": 21,
-   "offer_invite": 20,
-   "instruct": 20,
-   "request": 19,
-   "plan": 16,
-   "transact": 14,
+   "describe": 163,
+   "narrate": 54,
+   "explain": 51,
+   "opinion": 39,
+   "ask_info": 31,
+   "request": 31,
+   "plan": 29,
+   "instruct": 29,
+   "offer_invite": 22,
+   "compare": 20,
+   "transact": 18,
+   "hypothesize": 16,
+   "thank_praise": 14,
    "apologize_complain": 13,
-   "thank_praise": 12,
-   "compare": 9,
-   "hypothesize": 5,
-   "greet": 4,
-   "agree_disagree": 4,
-   "introduce": 3
+   "present": 13,
+   "introduce": 9,
+   "agree_disagree": 9,
+   "greet": 4
+  },
+  "qt": {
+   "choice": 516,
+   "fill": 224,
+   "translate": 206,
+   "qa": 166,
+   "transform": 118,
+   "correct": 73,
+   "order": 44,
+   "produce": 15,
+   "read": 14,
+   "meaning": 12
+  },
+  "gm": {
+   "exact": 966,
+   "multi": 377,
+   "free": 45
+  },
+  "al": {
+   "word": 664,
+   "sentence": 615,
+   "phrase": 79,
+   "multi": 30
+  },
+  "ql": {
+   "target": 1180,
+   "mixed": 208
+  },
+  "qf": {
+   "ok": 1388
+  },
+  "d": {
+   "1": 618,
+   "2": 569,
+   "3": 201
+  },
+  "vo": {
+   "0": 766,
+   "1": 622
+  },
+  "opt": {
+   "0": 872,
+   "1": 516
   },
   "tp": {
-   "shopping": 11,
-   "health": 7,
-   "fashion": 5,
-   "daily": 4,
-   "food": 4,
-   "work": 4,
-   "services": 4,
-   "time": 3,
+   "shopping": 15,
+   "food": 11,
+   "time": 11,
+   "services": 10,
+   "feelings": 10,
+   "daily": 9,
+   "social": 9,
+   "health": 9,
+   "home": 8,
+   "transport": 6,
+   "people": 6,
+   "work": 5,
+   "business": 5,
+   "travel": 4,
+   "fashion": 4,
    "weather": 3,
-   "travel": 3,
-   "transport": 3,
-   "tech": 3,
-   "people": 3,
-   "home": 2,
-   "social": 2,
-   "school": 2,
+   "school": 3,
+   "tech": 2,
    "family": 1,
-   "business": 1,
-   "feelings": 1
+   "education": 1
   },
   "bd": {
+   "office": 3,
+   "sales_service": 3,
+   "finance": 2,
    "hr": 2,
-   "office": 2,
-   "finance": 1
+   "email": 1,
+   "reports": 1
   }
  },
  "coach-ja-business": {
   "lang": "ja",
   "units": 119,
   "items": 314,
-  "clusters": 119,
+  "clusters": 114,
   "lv": {
    "B1": 73,
    "B2": 30,
    "A2": 16
   },
   "sk": {
-   "expression": 84,
-   "grammar": 22,
-   "vocab": 10,
+   "expression": 80,
+   "grammar": 24,
+   "vocab": 12,
    "culture": 3
   },
   "reg": {
-   "formal": 89,
-   "polite": 27,
-   "neutral": 3
+   "formal": 96,
+   "polite": 21,
+   "neutral": 2
   },
   "free": {
    "0": 103,
    "1": 16
   },
   "sens": {
-   "0": 118,
-   "1": 1
+   "0": 117,
+   "1": 2
   },
   "wk": {
-   "register": 87,
-   "vocab_choice": 31,
-   "conjugation": 7,
-   "conditionals": 2,
-   "passive_causative": 2,
+   "register": 101,
+   "idiom": 57,
+   "vocab_choice": 19,
+   "modality": 8,
+   "passive_causative": 7,
+   "conjugation": 4,
+   "conditionals": 3,
    "case_particles": 2,
-   "aspect": 1,
-   "modality": 1,
+   "spelling_script": 2,
+   "questions": 2,
+   "aspect": 2,
+   "connectors": 2,
+   "reported_speech": 1,
    "collocation": 1,
-   "negation": 1,
-   "connectors": 1,
    "word_order": 1,
-   "pronouns": 1
+   "numbers_counters": 1
   },
   "tp": {
-   "work": 55,
-   "business": 14,
-   "services": 7,
-   "shopping": 3,
-   "social": 2,
-   "time": 2,
+   "business": 84,
+   "work": 35,
+   "time": 4,
+   "shopping": 2,
+   "weather": 1,
    "food": 1,
+   "social": 1,
+   "tech": 1,
    "transport": 1
   },
   "fn": {
-   "request": 23,
-   "apologize_complain": 16,
-   "greet": 11,
-   "thank_praise": 11,
-   "introduce": 8,
-   "ask_info": 8,
-   "offer_invite": 7,
-   "present": 6,
-   "explain": 6,
-   "plan": 5,
-   "agree_disagree": 4,
-   "instruct": 4,
+   "request": 25,
+   "apologize_complain": 17,
+   "explain": 15,
+   "greet": 14,
+   "introduce": 11,
+   "ask_info": 10,
+   "thank_praise": 9,
+   "agree_disagree": 9,
+   "offer_invite": 6,
+   "plan": 6,
+   "present": 5,
+   "instruct": 5,
    "opinion": 2,
-   "transact": 2
+   "describe": 1,
+   "transact": 1
   },
   "bd": {
-   "email": 36,
-   "office": 26,
-   "networking": 17,
+   "email": 34,
+   "networking": 28,
+   "sales_service": 21,
    "phone": 13,
-   "sales_service": 11,
-   "hr": 6,
-   "scheduling": 6,
-   "management": 5,
-   "meetings": 4,
-   "supply": 2,
+   "scheduling": 13,
+   "office": 12,
+   "management": 11,
+   "hr": 8,
+   "meetings": 3,
+   "supply": 3,
+   "negotiation": 3,
    "reports": 2,
    "finance": 2,
-   "trip": 1,
-   "negotiation": 1,
+   "marketing": 2,
    "presentation": 1
   },
   "qt": {
-   "choice": 113,
-   "produce": 75,
-   "fill": 50,
-   "transform": 31,
-   "correct": 15,
-   "qa": 11,
+   "choice": 118,
+   "qa": 92,
+   "fill": 46,
+   "transform": 34,
+   "correct": 14,
    "order": 8,
-   "translate": 8,
-   "meaning": 2,
-   "read": 1
+   "read": 1,
+   "translate": 1
   },
   "gm": {
-   "exact": 179,
-   "multi": 83,
-   "free": 52
+   "exact": 200,
+   "multi": 113,
+   "free": 1
   },
   "al": {
-   "word": 133,
-   "sentence": 124,
-   "phrase": 35,
-   "multi": 22
+   "sentence": 105,
+   "word": 101,
+   "multi": 54,
+   "phrase": 54
   },
   "ql": {
-   "target": 309,
-   "en": 3,
-   "mixed": 2
+   "target": 313,
+   "en": 1
   },
   "qf": {
-   "ok": 312,
-   "doubt": 2
+   "ok": 314
   },
   "d": {
-   "2": 157,
-   "1": 146,
-   "3": 11
+   "1": 134,
+   "2": 102,
+   "3": 78
   },
   "vo": {
-   "0": 166,
-   "1": 148
+   "0": 165,
+   "1": 149
   },
   "opt": {
    "0": 196,
@@ -2845,7 +2960,7 @@
   "lang": "ja",
   "units": 240,
   "items": 716,
-  "clusters": 238,
+  "clusters": 215,
   "lv": {
    "B2": 94,
    "B1": 65,
@@ -2853,131 +2968,144 @@
    "A1": 28
   },
   "sk": {
-   "grammar": 109,
-   "vocab": 87,
-   "script": 33,
-   "reading": 7,
-   "expression": 3,
-   "pronunciation": 1
+   "grammar": 107,
+   "vocab": 83,
+   "script": 36,
+   "reading": 6,
+   "exam": 4,
+   "expression": 4
   },
   "reg": {
-   "neutral": 210,
-   "polite": 12,
-   "formal": 12,
-   "casual": 6
+   "neutral": 134,
+   "polite": 65,
+   "formal": 34,
+   "casual": 7
   },
   "free": {
-   "0": 159,
-   "1": 81
+   "0": 163,
+   "1": 77
   },
   "sens": {
-   "0": 240
+   "0": 239,
+   "1": 1
   },
   "wk": {
-   "vocab_choice": 98,
-   "connectors": 34,
-   "conjugation": 33,
-   "spelling_script": 29,
-   "collocation": 22,
-   "case_particles": 12,
-   "modality": 10,
-   "register": 9,
-   "numbers_counters": 8,
-   "aspect": 6,
-   "idiom": 6,
-   "pronunciation": 5,
-   "prepositions": 3,
+   "vocab_choice": 94,
+   "connectors": 48,
+   "spelling_script": 45,
+   "modality": 30,
+   "conjugation": 27,
+   "register": 18,
+   "case_particles": 15,
+   "aspect": 13,
+   "numbers_counters": 10,
+   "collocation": 10,
+   "pronunciation": 9,
+   "negation": 9,
+   "comparison": 5,
+   "idiom": 4,
+   "conditionals": 4,
+   "questions": 3,
    "pronouns": 3,
-   "questions": 2,
-   "negation": 2,
+   "clauses": 2,
+   "prepositions": 2,
    "passive_causative": 2,
    "reported_speech": 2,
-   "conditionals": 2,
-   "comparison": 1,
-   "word_order": 1,
-   "tense": 1
+   "word_order": 1
   },
   "tp": {
-   "time": 5,
-   "transport": 2,
-   "daily": 1,
-   "family": 1,
-   "work": 1,
-   "food": 1,
-   "people": 1,
-   "services": 1
+   "time": 12,
+   "travel": 7,
+   "transport": 6,
+   "food": 6,
+   "family": 5,
+   "daily": 5,
+   "people": 5,
+   "weather": 5,
+   "work": 5,
+   "services": 5,
+   "health": 4,
+   "business": 4,
+   "home": 3,
+   "shopping": 2,
+   "school": 2,
+   "animals": 1,
+   "sports": 1,
+   "social": 1,
+   "feelings": 1
   },
   "ex": {
-   "N3": 65,
+   "N3": 63,
    "N2": 58,
-   "N4": 53,
+   "N4": 56,
    "N1": 36,
-   "N5": 28
+   "N5": 27
   },
   "qt": {
-   "choice": 458,
-   "fill": 82,
+   "choice": 471,
+   "fill": 68,
    "translate": 58,
-   "transform": 42,
+   "meaning": 31,
+   "transform": 28,
+   "qa": 24,
    "correct": 21,
    "order": 14,
-   "read": 14,
-   "produce": 10,
-   "qa": 9,
-   "meaning": 8
+   "produce": 1
   },
   "gm": {
-   "exact": 603,
-   "multi": 108,
+   "exact": 634,
+   "multi": 77,
    "free": 5
   },
   "al": {
-   "word": 503,
-   "sentence": 144,
-   "phrase": 68,
-   "multi": 1
+   "word": 487,
+   "sentence": 185,
+   "phrase": 44
   },
   "ql": {
-   "target": 607,
-   "mixed": 100,
-   "en": 9
+   "target": 658,
+   "mixed": 58
   },
   "qf": {
-   "ok": 714,
-   "context": 1,
-   "doubt": 1
+   "ok": 716
   },
   "d": {
-   "2": 395,
-   "1": 302,
-   "3": 19
+   "1": 431,
+   "2": 236,
+   "3": 49
   },
   "vo": {
-   "0": 562,
-   "1": 154
+   "0": 570,
+   "1": 146
   },
   "opt": {
-   "1": 475,
-   "0": 241
+   "1": 471,
+   "0": 245
   },
   "fn": {
-   "describe": 14,
-   "explain": 13,
-   "instruct": 7,
-   "narrate": 6,
-   "ask_info": 5,
-   "opinion": 5,
-   "request": 4,
+   "describe": 103,
+   "narrate": 38,
+   "explain": 23,
+   "instruct": 12,
+   "plan": 11,
+   "opinion": 10,
+   "request": 9,
+   "ask_info": 7,
+   "hypothesize": 6,
+   "offer_invite": 5,
+   "compare": 5,
    "greet": 2,
-   "compare": 1,
-   "apologize_complain": 1,
-   "hypothesize": 1,
-   "plan": 1,
-   "agree_disagree": 1,
-   "offer_invite": 1
+   "apologize_complain": 2,
+   "agree_disagree": 2,
+   "present": 1,
+   "thank_praise": 1
   },
   "bd": {
-   "office": 1
+   "office": 4,
+   "sales_service": 2,
+   "hr": 1,
+   "negotiation": 1,
+   "marketing": 1
   }
  },
  "coach-nl-book": {
@@ -2992,9 +3120,8 @@
    "B2": 2
   },
   "sk": {
-   "grammar": 29,
-   "expression": 5,
-   "vocab": 1
+   "grammar": 30,
+   "expression": 5
   },
   "reg": {
    "neutral": 31,
@@ -3005,236 +3132,241 @@
    "0": 11
   },
   "sens": {
-   "0": 35
+   "0": 34,
+   "1": 1
   },
   "wk": {
+   "word_order": 8,
    "conjugation": 7,
    "pronouns": 7,
-   "word_order": 5,
-   "agreement": 4,
+   "agreement": 6,
    "tense": 4,
    "register": 3,
+   "idiom": 3,
+   "negation": 3,
    "modality": 3,
    "prepositions": 3,
    "questions": 2,
-   "connectors": 2,
-   "negation": 1,
+   "clauses": 2,
+   "articles": 1,
    "numbers_counters": 1,
    "collocation": 1,
    "comparison": 1,
    "aspect": 1,
+   "connectors": 1,
    "reported_speech": 1,
-   "passive_causative": 1,
-   "clauses": 1
+   "passive_causative": 1
   },
   "fn": {
-   "ask_info": 5,
+   "describe": 16,
+   "ask_info": 7,
+   "explain": 4,
+   "narrate": 4,
    "request": 3,
-   "narrate": 3,
-   "introduce": 2,
-   "describe": 2,
+   "instruct": 3,
    "greet": 1,
-   "instruct": 1,
-   "explain": 1,
+   "introduce": 1,
    "plan": 1,
+   "offer_invite": 1,
    "compare": 1
   },
   "qt": {
    "fill": 31,
    "transform": 25,
    "choice": 22,
-   "order": 8,
+   "order": 9,
    "correct": 8,
    "produce": 6,
-   "qa": 4,
+   "qa": 3,
    "translate": 1
   },
   "gm": {
-   "exact": 81,
-   "multi": 19,
-   "free": 5
+   "exact": 78,
+   "multi": 24,
+   "free": 3
   },
   "al": {
-   "sentence": 49,
-   "word": 29,
-   "phrase": 24,
+   "sentence": 51,
+   "word": 48,
+   "phrase": 3,
    "multi": 3
   },
   "ql": {
-   "target": 102,
-   "mixed": 2,
-   "en": 1
+   "target": 104,
+   "mixed": 1
   },
   "qf": {
    "ok": 105
   },
   "d": {
-   "1": 72,
-   "2": 32,
-   "3": 1
+   "2": 53,
+   "1": 28,
+   "3": 24
   },
   "vo": {
    "0": 53,
    "1": 52
   },
   "opt": {
-   "0": 82,
-   "1": 23
+   "0": 76,
+   "1": 29
   },
   "tp": {
    "time": 2,
+   "people": 1,
+   "daily": 1,
    "services": 1,
+   "work": 1,
    "transport": 1
+  },
+  "bd": {
+   "phone": 1
   }
  },
  "coach-opic": {
   "lang": "en",
   "units": 185,
   "items": 501,
-  "clusters": 185,
+  "clusters": 183,
   "lv": {
    "B1": 116,
    "A2": 39,
    "B2": 30
   },
   "sk": {
-   "expression": 65,
-   "vocab": 63,
-   "grammar": 53,
+   "vocab": 77,
+   "grammar": 63,
+   "expression": 42,
    "exam": 2,
-   "culture": 1,
    "pronunciation": 1
   },
   "reg": {
-   "neutral": 138,
-   "polite": 36,
-   "casual": 10,
+   "neutral": 163,
+   "polite": 17,
+   "casual": 4,
    "formal": 1
   },
   "free": {
-   "0": 146,
-   "1": 39
+   "0": 147,
+   "1": 38
   },
   "sens": {
-   "0": 183,
-   "1": 2
+   "0": 182,
+   "1": 3
   },
   "wk": {
-   "collocation": 63,
-   "vocab_choice": 34,
-   "connectors": 15,
-   "word_order": 12,
-   "conjugation": 11,
-   "idiom": 10,
-   "register": 9,
-   "tense": 9,
-   "prepositions": 7,
-   "passive_causative": 6,
-   "modality": 6,
-   "aspect": 6,
-   "clauses": 6,
-   "comparison": 5,
-   "questions": 3,
+   "vocab_choice": 71,
+   "idiom": 35,
+   "conjugation": 35,
+   "collocation": 31,
+   "prepositions": 24,
+   "connectors": 17,
+   "register": 17,
+   "tense": 13,
+   "clauses": 11,
+   "word_order": 9,
+   "passive_causative": 9,
+   "questions": 9,
+   "comparison": 7,
+   "modality": 4,
+   "negation": 2,
+   "aspect": 2,
+   "conditionals": 2,
    "reported_speech": 2,
-   "negation": 1,
-   "agreement": 1,
-   "conditionals": 1,
+   "articles": 1,
    "numbers_counters": 1,
    "pronunciation": 1
   },
   "tp": {
-   "home": 19,
-   "tech": 12,
-   "food": 10,
-   "travel": 9,
-   "services": 8,
-   "movies": 8,
-   "social": 8,
-   "shopping": 6,
+   "home": 23,
+   "tech": 15,
+   "social": 13,
+   "food": 12,
+   "daily": 10,
+   "travel": 10,
+   "movies": 9,
+   "shopping": 8,
+   "health": 8,
+   "work": 7,
    "transport": 6,
-   "work": 6,
-   "health": 5,
-   "fashion": 4,
-   "sports": 4,
-   "weather": 3,
-   "outdoor": 3,
-   "music": 3,
-   "daily": 3,
-   "people": 3,
-   "science": 3,
-   "time": 2,
-   "family": 2,
-   "cars": 2,
-   "business": 2,
+   "sports": 6,
+   "music": 5,
+   "people": 5,
+   "services": 5,
+   "weather": 4,
+   "outdoor": 4,
+   "family": 4,
+   "fashion": 3,
+   "feelings": 3,
+   "cars": 3,
+   "business": 3,
+   "time": 1,
    "animals": 1,
-   "history": 1,
-   "school": 1
+   "education": 1
   },
   "fn": {
-   "describe": 67,
-   "narrate": 30,
-   "explain": 24,
-   "request": 19,
-   "opinion": 18,
-   "ask_info": 17,
-   "apologize_complain": 15,
-   "transact": 11,
-   "compare": 9,
-   "offer_invite": 7,
-   "introduce": 4,
-   "plan": 3,
-   "agree_disagree": 3,
+   "describe": 57,
+   "narrate": 31,
+   "ask_info": 14,
+   "explain": 12,
+   "request": 8,
+   "opinion": 8,
+   "transact": 7,
+   "apologize_complain": 7,
+   "compare": 6,
+   "plan": 4,
+   "offer_invite": 3,
    "instruct": 3,
-   "greet": 1,
+   "introduce": 1,
+   "agree_disagree": 1,
    "hypothesize": 1
   },
   "qt": {
+   "qa": 142,
    "fill": 134,
-   "choice": 120,
-   "qa": 84,
-   "produce": 59,
-   "correct": 47,
-   "order": 29,
-   "transform": 20,
-   "translate": 7,
-   "meaning": 1
+   "choice": 107,
+   "correct": 45,
+   "order": 28,
+   "transform": 22,
+   "meaning": 15,
+   "translate": 8
   },
   "gm": {
-   "exact": 315,
-   "free": 143,
-   "multi": 43
+   "exact": 347,
+   "free": 106,
+   "multi": 48
   },
   "al": {
-   "word": 157,
-   "multi": 136,
-   "sentence": 125,
-   "phrase": 83
+   "word": 147,
+   "multi": 142,
+   "sentence": 131,
+   "phrase": 81
   },
   "ql": {
-   "en": 500,
-   "mixed": 1
+   "en": 501
   },
   "qf": {
-   "ok": 497,
-   "doubt": 4
+   "ok": 501
   },
   "d": {
-   "1": 290,
-   "2": 207,
-   "3": 4
+   "1": 218,
+   "2": 142,
+   "3": 141
   },
   "vo": {
-   "0": 255,
-   "1": 246
+   "0": 256,
+   "1": 245
   },
   "opt": {
-   "0": 379,
-   "1": 122
+   "0": 378,
+   "1": 123
   },
   "bd": {
-   "hr": 6,
-   "marketing": 1,
-   "management": 1
+   "hr": 3,
+   "management": 3,
+   "office": 2,
+   "supply": 1,
+   "finance": 1
   }
  },
  "coach-pl-book": {
@@ -3249,17 +3381,18 @@
    "B2": 23
   },
   "sk": {
-   "grammar": 132,
-   "expression": 41,
+   "grammar": 126,
+   "expression": 47,
    "vocab": 22,
-   "script": 4,
-   "pronunciation": 1
+   "script": 3,
+   "pronunciation": 1,
+   "reading": 1
   },
   "reg": {
-   "neutral": 167,
-   "polite": 26,
-   "casual": 5,
-   "formal": 2
+   "neutral": 157,
+   "polite": 27,
+   "casual": 10,
+   "formal": 6
   },
   "free": {
    "1": 109,
@@ -3270,125 +3403,128 @@
    "1": 1
   },
   "wk": {
-   "case_particles": 71,
-   "prepositions": 26,
+   "case_particles": 75,
+   "prepositions": 35,
+   "idiom": 26,
+   "agreement": 25,
    "conjugation": 23,
-   "vocab_choice": 22,
-   "agreement": 17,
-   "pronouns": 16,
-   "collocation": 14,
-   "tense": 11,
-   "register": 9,
-   "numbers_counters": 8,
-   "comparison": 7,
+   "vocab_choice": 23,
+   "collocation": 22,
+   "register": 18,
+   "pronouns": 17,
+   "numbers_counters": 14,
+   "tense": 12,
+   "modality": 10,
+   "connectors": 9,
+   "aspect": 8,
+   "comparison": 8,
+   "questions": 7,
    "negation": 6,
-   "modality": 6,
-   "aspect": 6,
-   "connectors": 6,
-   "questions": 5,
-   "spelling_script": 5,
-   "word_order": 3,
-   "clauses": 3,
-   "idiom": 2,
-   "conditionals": 2,
-   "pronunciation": 1,
-   "passive_causative": 1
+   "spelling_script": 6,
+   "clauses": 5,
+   "word_order": 4,
+   "pronunciation": 3,
+   "conditionals": 3,
+   "passive_causative": 2
+  },
+  "tp": {
+   "time": 12,
+   "people": 9,
+   "travel": 9,
+   "work": 7,
+   "transport": 7,
+   "feelings": 7,
+   "home": 5,
+   "shopping": 4,
+   "social": 4,
+   "food": 4,
+   "services": 4,
+   "family": 2,
+   "fashion": 2,
+   "daily": 2,
+   "health": 2,
+   "weather": 2,
+   "sports": 2,
+   "outdoor": 2,
+   "education": 1,
+   "music": 1,
+   "school": 1,
+   "business": 1
   },
   "fn": {
-   "ask_info": 31,
-   "describe": 22,
-   "request": 12,
-   "opinion": 9,
-   "narrate": 9,
+   "describe": 45,
+   "ask_info": 42,
+   "narrate": 23,
+   "plan": 20,
+   "request": 18,
+   "opinion": 13,
+   "transact": 13,
+   "greet": 10,
    "offer_invite": 9,
-   "plan": 7,
-   "transact": 7,
-   "greet": 6,
-   "thank_praise": 5,
-   "compare": 5,
-   "introduce": 4,
-   "apologize_complain": 4,
-   "instruct": 4,
-   "explain": 4,
-   "hypothesize": 3,
-   "agree_disagree": 1,
-   "present": 1
+   "introduce": 8,
+   "compare": 8,
+   "thank_praise": 7,
+   "instruct": 7,
+   "explain": 7,
+   "apologize_complain": 6,
+   "hypothesize": 4,
+   "agree_disagree": 2,
+   "present": 2
   },
   "qt": {
-   "fill": 181,
-   "choice": 167,
-   "translate": 53,
-   "produce": 46,
+   "fill": 184,
+   "choice": 165,
+   "qa": 71,
+   "translate": 49,
+   "transform": 49,
    "correct": 45,
-   "transform": 45,
-   "qa": 36,
    "order": 24,
+   "produce": 10,
    "meaning": 2,
    "read": 1
   },
   "gm": {
-   "exact": 447,
-   "multi": 117,
-   "free": 36
+   "exact": 433,
+   "multi": 145,
+   "free": 22
   },
   "al": {
-   "word": 279,
-   "sentence": 219,
-   "phrase": 90,
-   "multi": 12
+   "word": 285,
+   "sentence": 222,
+   "phrase": 73,
+   "multi": 20
   },
   "ql": {
-   "target": 380,
-   "mixed": 147,
-   "en": 73
+   "target": 549,
+   "mixed": 51
   },
   "qf": {
-   "ok": 599,
-   "context": 1
+   "ok": 600
   },
   "d": {
-   "1": 371,
-   "2": 229
+   "1": 265,
+   "2": 201,
+   "3": 134
   },
   "vo": {
-   "0": 351,
-   "1": 249
+   "0": 352,
+   "1": 248
   },
   "opt": {
-   "0": 431,
-   "1": 169
-  },
-  "tp": {
-   "time": 11,
-   "transport": 6,
-   "work": 5,
-   "travel": 4,
-   "food": 4,
-   "shopping": 3,
-   "home": 3,
-   "services": 3,
-   "family": 2,
-   "daily": 2,
-   "health": 2,
-   "weather": 2,
-   "fashion": 1,
-   "sports": 1,
-   "school": 1,
-   "feelings": 1,
-   "outdoor": 1
+   "0": 419,
+   "1": 181
   },
   "bd": {
-   "office": 3,
-   "meetings": 1,
-   "scheduling": 1,
-   "management": 1
+   "office": 5,
+   "meetings": 2,
+   "scheduling": 1
   }
  },
  "coach-pt-br-book": {
   "lang": "pt-br",
   "units": 160,
   "items": 478,
-  "clusters": 160,
+  "clusters": 154,
   "lv": {
    "B1": 59,
    "A2": 58,
@@ -3396,122 +3532,133 @@
    "B2": 16
   },
   "sk": {
-   "grammar": 117,
-   "expression": 27,
-   "vocab": 16
+   "grammar": 115,
+   "expression": 33,
+   "vocab": 12
   },
   "reg": {
    "neutral": 136,
-   "polite": 17,
+   "polite": 13,
    "casual": 6,
-   "formal": 1
+   "formal": 5
   },
   "free": {
-   "1": 85,
-   "0": 75
+   "1": 84,
+   "0": 76
   },
   "sens": {
    "0": 160
   },
   "wk": {
+   "conjugation": 32,
+   "prepositions": 32,
    "vocab_choice": 28,
-   "conjugation": 28,
-   "collocation": 22,
-   "prepositions": 19,
-   "tense": 16,
-   "agreement": 14,
-   "connectors": 12,
-   "pronouns": 10,
-   "numbers_counters": 6,
-   "aspect": 6,
-   "modality": 5,
-   "questions": 4,
+   "collocation": 23,
+   "agreement": 20,
+   "pronouns": 18,
+   "tense": 17,
+   "idiom": 13,
+   "numbers_counters": 12,
+   "aspect": 12,
+   "register": 11,
+   "modality": 10,
+   "connectors": 10,
+   "clauses": 10,
+   "questions": 8,
+   "articles": 6,
+   "word_order": 6,
+   "spelling_script": 6,
+   "comparison": 6,
+   "conditionals": 5,
    "negation": 4,
-   "register": 4,
-   "word_order": 4,
-   "clauses": 4,
-   "comparison": 3,
-   "articles": 2,
-   "spelling_script": 2,
-   "idiom": 2,
-   "case_particles": 1,
-   "passive_causative": 1
+   "passive_causative": 3,
+   "reported_speech": 1
   },
   "fn": {
-   "ask_info": 23,
-   "describe": 20,
-   "narrate": 17,
-   "opinion": 7,
-   "request": 7,
-   "offer_invite": 5,
-   "explain": 5,
+   "describe": 39,
+   "ask_info": 33,
+   "narrate": 22,
+   "request": 14,
+   "instruct": 9,
+   "explain": 9,
+   "opinion": 8,
+   "introduce": 7,
+   "offer_invite": 7,
+   "hypothesize": 7,
+   "plan": 6,
+   "transact": 5,
+   "thank_praise": 5,
+   "apologize_complain": 5,
    "greet": 4,
-   "introduce": 4,
-   "transact": 4,
-   "plan": 3,
-   "instruct": 3,
-   "apologize_complain": 3,
-   "thank_praise": 2,
-   "compare": 2,
-   "hypothesize": 2
+   "compare": 4,
+   "agree_disagree": 2,
+   "present": 2
   },
   "qt": {
-   "fill": 137,
-   "choice": 109,
+   "fill": 136,
+   "choice": 103,
    "translate": 59,
-   "transform": 51,
+   "qa": 54,
+   "transform": 52,
    "correct": 47,
-   "produce": 37,
-   "qa": 24,
    "order": 13,
-   "meaning": 1
+   "produce": 8,
+   "meaning": 6
   },
   "gm": {
-   "exact": 316,
-   "multi": 134,
-   "free": 28
+   "exact": 319,
+   "multi": 138,
+   "free": 21
   },
   "al": {
-   "sentence": 220,
-   "word": 169,
-   "phrase": 83,
-   "multi": 6
+   "sentence": 217,
+   "word": 188,
+   "phrase": 47,
+   "multi": 26
   },
   "ql": {
-   "target": 322,
-   "en": 101,
-   "mixed": 55
+   "target": 419,
+   "mixed": 59
   },
   "qf": {
-   "ok": 477,
-   "doubt": 1
+   "ok": 478
   },
   "d": {
-   "1": 324,
-   "2": 150,
-   "3": 4
+   "1": 202,
+   "2": 198,
+   "3": 78
   },
   "vo": {
-   "0": 247,
-   "1": 231
+   "0": 245,
+   "1": 233
   },
   "opt": {
-   "0": 366,
-   "1": 112
+   "0": 342,
+   "1": 136
   },
   "tp": {
-   "time": 5,
-   "transport": 3,
+   "time": 9,
+   "feelings": 7,
+   "people": 6,
+   "transport": 4,
+   "social": 4,
+   "health": 3,
    "shopping": 3,
+   "daily": 3,
    "food": 2,
    "travel": 2,
    "services": 2,
-   "feelings": 2,
-   "health": 1,
+   "work": 1,
    "weather": 1,
-   "daily": 1,
-   "social": 1,
-   "fashion": 1
+   "family": 1,
+   "fashion": 1,
+   "movies": 1,
+   "home": 1,
+   "sports": 1,
+   "music": 1
+  },
+  "bd": {
+   "office": 1
   }
  },
  "coach-ro-book": {
@@ -3526,12 +3673,12 @@
   },
   "sk": {
    "grammar": 22,
-   "expression": 5,
-   "vocab": 3
+   "expression": 6,
+   "vocab": 2
   },
   "reg": {
-   "neutral": 25,
-   "polite": 4,
+   "neutral": 27,
+   "polite": 2,
    "formal": 1
   },
   "free": {
@@ -3542,80 +3689,90 @@
    "0": 30
   },
   "wk": {
-   "conjugation": 9,
-   "pronouns": 7,
-   "agreement": 6,
-   "tense": 4,
-   "vocab_choice": 3,
+   "conjugation": 11,
+   "agreement": 11,
+   "pronouns": 8,
+   "vocab_choice": 5,
+   "case_particles": 3,
+   "tense": 3,
+   "register": 2,
+   "idiom": 2,
+   "word_order": 2,
    "numbers_counters": 2,
    "modality": 2,
-   "case_particles": 2,
    "articles": 1,
    "questions": 1,
    "prepositions": 1,
-   "comparison": 1
+   "collocation": 1,
+   "comparison": 1,
+   "negation": 1
+  },
+  "tp": {
+   "people": 2,
+   "feelings": 2,
+   "daily": 1,
+   "weather": 1,
+   "time": 1,
+   "family": 1,
+   "work": 1,
+   "transport": 1,
+   "food": 1,
+   "health": 1
   },
   "fn": {
-   "ask_info": 4,
-   "describe": 3,
-   "greet": 1,
+   "describe": 11,
+   "ask_info": 7,
+   "instruct": 3,
+   "plan": 3,
+   "greet": 2,
+   "request": 2,
+   "narrate": 2,
    "introduce": 1,
    "offer_invite": 1,
    "transact": 1,
-   "narrate": 1,
-   "plan": 1,
    "opinion": 1,
-   "compare": 1,
-   "instruct": 1
+   "compare": 1
   },
   "qt": {
    "choice": 27,
    "fill": 26,
+   "qa": 12,
    "translate": 8,
    "transform": 8,
-   "qa": 7,
-   "produce": 6,
    "correct": 6,
-   "order": 2
+   "order": 2,
+   "produce": 1
   },
   "gm": {
-   "exact": 69,
-   "multi": 14,
-   "free": 7
+   "exact": 66,
+   "multi": 21,
+   "free": 3
   },
   "al": {
-   "word": 43,
+   "word": 42,
    "sentence": 32,
-   "phrase": 12,
+   "phrase": 13,
    "multi": 3
   },
   "ql": {
-   "target": 81,
-   "mixed": 9
+   "target": 82,
+   "mixed": 8
   },
   "qf": {
    "ok": 90
   },
   "d": {
-   "1": 60,
-   "2": 30
+   "1": 46,
+   "2": 32,
+   "3": 12
   },
   "vo": {
    "0": 53,
    "1": 37
   },
   "opt": {
-   "0": 59,
-   "1": 31
-  },
-  "tp": {
-   "weather": 1,
-   "family": 1,
-   "work": 1,
-   "transport": 1,
-   "food": 1,
-   "feelings": 1,
-   "health": 1
+   "0": 52,
+   "1": 38
   },
   "bd": {
    "office": 1
@@ -3625,7 +3782,7 @@
   "lang": "ru",
   "units": 398,
   "items": 1192,
-  "clusters": 394,
+  "clusters": 367,
   "lv": {
    "B1": 154,
    "A2": 140,
@@ -3633,142 +3790,145 @@
    "B2": 45
   },
   "sk": {
-   "grammar": 307,
-   "vocab": 43,
-   "expression": 34,
-   "pronunciation": 8,
-   "script": 5,
-   "culture": 1
+   "grammar": 276,
+   "vocab": 60,
+   "expression": 46,
+   "pronunciation": 7,
+   "script": 6,
+   "culture": 3
   },
   "reg": {
-   "neutral": 351,
-   "polite": 34,
-   "casual": 8,
+   "neutral": 369,
+   "polite": 19,
+   "casual": 5,
    "formal": 5
   },
   "free": {
-   "0": 201,
-   "1": 197
+   "0": 216,
+   "1": 182
   },
   "sens": {
-   "0": 397,
-   "1": 1
+   "0": 396,
+   "1": 2
   },
   "wk": {
-   "case_particles": 135,
-   "conjugation": 47,
-   "agreement": 46,
-   "vocab_choice": 46,
-   "prepositions": 45,
-   "aspect": 30,
-   "numbers_counters": 26,
-   "collocation": 24,
-   "connectors": 21,
-   "pronouns": 18,
-   "tense": 16,
+   "case_particles": 148,
+   "vocab_choice": 78,
+   "prepositions": 61,
+   "agreement": 47,
+   "conjugation": 46,
+   "aspect": 39,
+   "collocation": 32,
+   "numbers_counters": 30,
+   "pronouns": 23,
+   "connectors": 22,
+   "idiom": 21,
+   "tense": 20,
+   "modality": 17,
+   "clauses": 17,
+   "register": 15,
    "comparison": 13,
-   "modality": 12,
-   "negation": 11,
-   "register": 10,
-   "pronunciation": 8,
-   "spelling_script": 8,
-   "questions": 7,
-   "clauses": 7,
-   "word_order": 5,
-   "reported_speech": 4,
-   "conditionals": 3,
-   "passive_causative": 2
-  },
-  "fn": {
-   "ask_info": 51,
-   "describe": 46,
-   "narrate": 20,
-   "instruct": 15,
-   "request": 14,
-   "explain": 14,
-   "opinion": 12,
-   "offer_invite": 10,
-   "plan": 10,
-   "transact": 10,
-   "greet": 7,
-   "thank_praise": 5,
-   "apologize_complain": 5,
-   "introduce": 4,
-   "compare": 3,
-   "hypothesize": 3,
-   "agree_disagree": 2,
-   "present": 1
-  },
-  "qt": {
-   "choice": 335,
-   "fill": 335,
-   "translate": 157,
-   "correct": 105,
-   "transform": 92,
-   "produce": 80,
-   "qa": 58,
-   "order": 16,
-   "meaning": 11,
-   "read": 3
-  },
-  "gm": {
-   "exact": 827,
-   "multi": 294,
-   "free": 71
-  },
-  "al": {
-   "word": 522,
-   "sentence": 453,
-   "phrase": 201,
-   "multi": 16
-  },
-  "ql": {
-   "target": 870,
-   "en": 193,
-   "mixed": 129
-  },
-  "qf": {
-   "ok": 1189,
-   "context": 3
-  },
-  "d": {
-   "1": 756,
-   "2": 429,
-   "3": 7
-  },
-  "vo": {
-   "0": 684,
-   "1": 508
-  },
-  "opt": {
-   "0": 842,
-   "1": 350
+   "questions": 12,
+   "spelling_script": 11,
+   "pronunciation": 9,
+   "negation": 8,
+   "word_order": 8,
+   "passive_causative": 5,
+   "conditionals": 4,
+   "reported_speech": 3
   },
   "tp": {
-   "time": 14,
-   "transport": 10,
-   "health": 4,
-   "shopping": 4,
-   "food": 4,
-   "social": 4,
-   "feelings": 3,
-   "daily": 3,
-   "weather": 3,
-   "travel": 3,
-   "home": 3,
-   "services": 3,
+   "time": 29,
+   "transport": 24,
+   "people": 15,
+   "feelings": 13,
+   "social": 11,
+   "food": 10,
+   "home": 10,
+   "daily": 7,
+   "shopping": 6,
+   "health": 5,
+   "travel": 5,
+   "services": 5,
+   "weather": 4,
+   "work": 4,
+   "sports": 4,
+   "fashion": 4,
+   "family": 4,
+   "education": 3,
+   "tech": 3,
    "school": 3,
-   "work": 2,
-   "sports": 2,
-   "fashion": 2,
-   "education": 1,
-   "movies": 1,
-   "family": 1,
-   "tech": 1,
-   "people": 1
+   "music": 2,
+   "movies": 2
+  },
+  "fn": {
+   "describe": 43,
+   "ask_info": 37,
+   "narrate": 28,
+   "request": 21,
+   "instruct": 17,
+   "opinion": 16,
+   "explain": 16,
+   "plan": 14,
+   "compare": 11,
+   "greet": 10,
+   "introduce": 10,
+   "present": 9,
+   "offer_invite": 8,
+   "transact": 8,
+   "thank_praise": 7,
+   "apologize_complain": 6,
+   "agree_disagree": 3,
+   "hypothesize": 3
+  },
+  "qt": {
+   "choice": 334,
+   "fill": 334,
+   "qa": 157,
+   "translate": 152,
+   "correct": 105,
+   "transform": 83,
+   "order": 16,
+   "meaning": 5,
+   "read": 4,
+   "produce": 2
+  },
+  "gm": {
+   "exact": 904,
+   "multi": 232,
+   "free": 56
+  },
+  "al": {
+   "word": 490,
+   "sentence": 449,
+   "phrase": 204,
+   "multi": 49
+  },
+  "ql": {
+   "target": 1037,
+   "mixed": 155
+  },
+  "qf": {
+   "ok": 1192
+  },
+  "d": {
+   "2": 486,
+   "1": 474,
+   "3": 232
+  },
+  "vo": {
+   "0": 677,
+   "1": 515
+  },
+  "opt": {
+   "0": 790,
+   "1": 402
   },
   "bd": {
-   "office": 2
+   "office": 2,
+   "meetings": 1,
+   "scheduling": 1,
+   "management": 1
   }
  },
  "coach-sv-book": {
@@ -3783,13 +3943,14 @@
    "B2": 1
   },
   "sk": {
-   "grammar": 22,
-   "expression": 9,
-   "vocab": 4
+   "grammar": 21,
+   "expression": 11,
+   "vocab": 3
   },
   "reg": {
-   "neutral": 29,
-   "polite": 6
+   "neutral": 30,
+   "polite": 4,
+   "casual": 1
   },
   "free": {
    "1": 23,
@@ -3799,93 +3960,102 @@
    "0": 35
   },
   "wk": {
-   "prepositions": 5,
+   "vocab_choice": 7,
+   "collocation": 6,
+   "prepositions": 6,
+   "pronouns": 5,
    "word_order": 5,
-   "vocab_choice": 5,
-   "pronouns": 4,
-   "collocation": 3,
-   "connectors": 3,
-   "agreement": 2,
+   "agreement": 3,
+   "modality": 3,
+   "conjugation": 3,
+   "idiom": 3,
    "articles": 2,
    "numbers_counters": 2,
-   "tense": 2,
-   "comparison": 1,
+   "aspect": 2,
+   "register": 2,
+   "comparison": 2,
+   "connectors": 2,
+   "clauses": 2,
+   "tense": 1,
    "questions": 1,
-   "negation": 1,
-   "conjugation": 1,
+   "passive_causative": 1,
    "reported_speech": 1,
-   "idiom": 1,
    "conditionals": 1
   },
   "tp": {
    "time": 3,
+   "social": 2,
    "home": 2,
+   "food": 2,
    "transport": 2,
    "family": 1,
    "daily": 1,
-   "food": 1,
    "health": 1,
    "work": 1,
    "shopping": 1,
    "fashion": 1,
-   "services": 1
+   "services": 1,
+   "people": 1,
+   "travel": 1
   },
   "fn": {
-   "describe": 8,
-   "ask_info": 4,
+   "describe": 11,
+   "ask_info": 9,
+   "request": 5,
+   "narrate": 4,
+   "explain": 4,
+   "instruct": 3,
+   "apologize_complain": 3,
+   "agree_disagree": 3,
+   "introduce": 2,
+   "thank_praise": 2,
    "opinion": 2,
-   "apologize_complain": 2,
-   "thank_praise": 1,
-   "request": 1,
-   "introduce": 1,
-   "instruct": 1,
    "transact": 1,
-   "narrate": 1,
    "compare": 1,
    "plan": 1,
-   "explain": 1,
-   "agree_disagree": 1
+   "hypothesize": 1,
+   "offer_invite": 1
   },
   "qt": {
    "fill": 28,
    "choice": 27,
+   "qa": 15,
    "correct": 11,
-   "produce": 9,
    "translate": 9,
    "transform": 8,
-   "qa": 7,
-   "order": 5
+   "order": 5,
+   "produce": 1
   },
   "gm": {
-   "exact": 79,
-   "multi": 15,
-   "free": 10
+   "exact": 76,
+   "multi": 20,
+   "free": 8
   },
   "al": {
-   "sentence": 41,
-   "word": 40,
-   "phrase": 20,
-   "multi": 3
+   "sentence": 38,
+   "word": 34,
+   "phrase": 24,
+   "multi": 8
   },
   "ql": {
-   "target": 91,
-   "mixed": 12,
-   "en": 1
+   "target": 95,
+   "mixed": 9
   },
   "qf": {
    "ok": 104
   },
   "d": {
-   "1": 61,
-   "2": 43
+   "1": 44,
+   "2": 38,
+   "3": 22
   },
   "vo": {
    "0": 55,
    "1": 49
   },
   "opt": {
-   "0": 74,
-   "1": 30
+   "0": 62,
+   "1": 42
   },
   "bd": {
    "office": 1
@@ -3895,7 +4065,7 @@
   "lang": "th",
   "units": 199,
   "items": 549,
-  "clusters": 196,
+  "clusters": 184,
   "lv": {
    "B1": 82,
    "A2": 81,
@@ -3903,138 +4073,138 @@
    "B2": 15
   },
   "sk": {
-   "grammar": 108,
-   "vocab": 49,
-   "expression": 28,
-   "script": 6,
-   "pronunciation": 6,
-   "reading": 2
+   "grammar": 115,
+   "vocab": 36,
+   "expression": 34,
+   "script": 13,
+   "pronunciation": 1
   },
   "reg": {
-   "neutral": 153,
-   "polite": 25,
-   "formal": 14,
-   "casual": 7
+   "neutral": 145,
+   "casual": 21,
+   "formal": 19,
+   "polite": 14
   },
   "free": {
-   "0": 100,
-   "1": 99
+   "0": 103,
+   "1": 96
   },
   "sens": {
-   "0": 199
+   "0": 198,
+   "1": 1
   },
   "wk": {
-   "vocab_choice": 50,
-   "word_order": 23,
-   "numbers_counters": 21,
-   "connectors": 21,
-   "collocation": 17,
-   "register": 13,
-   "questions": 11,
-   "spelling_script": 11,
-   "pronouns": 10,
-   "negation": 8,
-   "prepositions": 6,
-   "aspect": 6,
-   "modality": 6,
-   "pronunciation": 6,
-   "passive_causative": 4,
-   "comparison": 3,
-   "clauses": 3,
-   "reported_speech": 2,
-   "tense": 1,
-   "articles": 1,
-   "conjugation": 1,
-   "conditionals": 1,
-   "case_particles": 1,
-   "idiom": 1
-  },
-  "fn": {
-   "ask_info": 31,
-   "describe": 30,
-   "narrate": 13,
-   "explain": 13,
-   "instruct": 11,
-   "request": 9,
-   "offer_invite": 8,
-   "transact": 7,
-   "agree_disagree": 5,
-   "compare": 5,
-   "opinion": 4,
-   "apologize_complain": 4,
-   "introduce": 3,
-   "plan": 3,
-   "thank_praise": 3,
-   "greet": 2,
-   "hypothesize": 1,
-   "present": 1
-  },
-  "qt": {
-   "choice": 139,
-   "translate": 101,
-   "fill": 97,
-   "order": 65,
-   "qa": 46,
-   "transform": 33,
-   "produce": 25,
-   "meaning": 22,
-   "correct": 14,
-   "read": 7
-  },
-  "gm": {
-   "exact": 346,
-   "multi": 181,
-   "free": 22
-  },
-  "al": {
-   "sentence": 257,
-   "word": 204,
-   "phrase": 86,
-   "multi": 2
-  },
-  "ql": {
-   "target": 421,
-   "mixed": 109,
-   "en": 19
-  },
-  "qf": {
-   "ok": 546,
-   "doubt": 2,
-   "context": 1
-  },
-  "d": {
-   "1": 351,
-   "2": 195,
-   "3": 3
-  },
-  "vo": {
-   "1": 284,
-   "0": 265
-  },
-  "opt": {
-   "0": 368,
-   "1": 181
+   "vocab_choice": 52,
+   "word_order": 30,
+   "numbers_counters": 28,
+   "connectors": 25,
+   "register": 23,
+   "questions": 20,
+   "idiom": 17,
+   "aspect": 16,
+   "modality": 16,
+   "spelling_script": 14,
+   "collocation": 13,
+   "pronouns": 11,
+   "negation": 11,
+   "prepositions": 10,
+   "pronunciation": 10,
+   "clauses": 9,
+   "comparison": 7,
+   "passive_causative": 7,
+   "tense": 3,
+   "conditionals": 3,
+   "reported_speech": 1
   },
   "tp": {
-   "time": 9,
-   "transport": 4,
-   "shopping": 4,
+   "time": 15,
+   "social": 7,
+   "shopping": 7,
+   "transport": 5,
+   "services": 5,
+   "feelings": 5,
+   "work": 4,
    "health": 4,
+   "people": 3,
    "family": 3,
-   "work": 2,
+   "education": 2,
    "travel": 2,
    "weather": 2,
-   "services": 2,
    "food": 1,
    "fashion": 1,
    "sports": 1,
-   "social": 1,
-   "feelings": 1,
-   "tech": 1
+   "daily": 1,
+   "home": 1,
+   "business": 1
+  },
+  "fn": {
+   "describe": 51,
+   "ask_info": 34,
+   "narrate": 21,
+   "explain": 19,
+   "request": 17,
+   "instruct": 12,
+   "agree_disagree": 9,
+   "plan": 9,
+   "present": 9,
+   "introduce": 8,
+   "opinion": 8,
+   "thank_praise": 7,
+   "transact": 7,
+   "apologize_complain": 7,
+   "offer_invite": 7,
+   "compare": 6,
+   "greet": 4,
+   "hypothesize": 2
+  },
+  "qt": {
+   "choice": 132,
+   "fill": 106,
+   "translate": 96,
+   "qa": 77,
+   "order": 65,
+   "transform": 31,
+   "meaning": 17,
+   "correct": 16,
+   "read": 7,
+   "produce": 2
+  },
+  "gm": {
+   "exact": 351,
+   "multi": 190,
+   "free": 8
+  },
+  "al": {
+   "sentence": 275,
+   "word": 203,
+   "phrase": 67,
+   "multi": 4
+  },
+  "ql": {
+   "target": 451,
+   "mixed": 98
+  },
+  "qf": {
+   "ok": 548,
+   "context": 1
+  },
+  "d": {
+   "2": 220,
+   "1": 213,
+   "3": 116
+  },
+  "vo": {
+   "1": 287,
+   "0": 262
+  },
+  "opt": {
+   "0": 366,
+   "1": 183
   },
   "bd": {
-   "office": 1,
-   "hr": 1
+   "office": 3,
+   "hr": 1,
+   "reports": 1
   }
  },
  "coach-toeic-speaking": {
@@ -4048,18 +4218,16 @@
    "B2": 16
   },
   "sk": {
-   "grammar": 36,
-   "vocab": 32,
-   "expression": 24,
-   "exam": 14,
-   "pronunciation": 11,
-   "reading": 1
+   "grammar": 47,
+   "vocab": 36,
+   "expression": 15,
+   "pronunciation": 12,
+   "exam": 8
   },
   "reg": {
-   "neutral": 98,
-   "polite": 16,
-   "casual": 2,
-   "formal": 2
+   "neutral": 113,
+   "formal": 3,
+   "polite": 2
   },
   "free": {
    "0": 83,
@@ -4069,141 +4237,139 @@
    "0": 118
   },
   "wk": {
-   "prepositions": 23,
-   "vocab_choice": 21,
+   "vocab_choice": 44,
+   "prepositions": 33,
    "collocation": 16,
-   "modality": 9,
-   "connectors": 9,
-   "conjugation": 7,
-   "word_order": 6,
-   "pronunciation": 5,
-   "numbers_counters": 4,
-   "aspect": 4,
+   "modality": 12,
+   "numbers_counters": 11,
+   "pronunciation": 11,
+   "connectors": 11,
+   "conjugation": 10,
+   "passive_causative": 9,
+   "tense": 7,
+   "word_order": 5,
    "negation": 4,
-   "tense": 4,
-   "passive_causative": 4,
+   "clauses": 4,
+   "pronouns": 4,
+   "spelling_script": 3,
    "agreement": 3,
-   "pronouns": 3,
    "conditionals": 3,
-   "spelling_script": 2,
-   "clauses": 2,
-   "questions": 2,
+   "aspect": 2,
    "comparison": 2,
-   "idiom": 2,
    "articles": 1,
-   "case_particles": 1,
-   "register": 1
+   "reported_speech": 1,
+   "questions": 1,
+   "idiom": 1
   },
   "qt": {
-   "choice": 93,
-   "qa": 55,
+   "choice": 83,
+   "qa": 70,
    "correct": 52,
-   "produce": 44,
-   "fill": 38,
+   "produce": 41,
+   "fill": 30,
    "order": 21,
-   "transform": 14,
-   "translate": 6,
-   "read": 4,
-   "meaning": 3
+   "meaning": 18,
+   "read": 8,
+   "transform": 7
   },
   "gm": {
-   "exact": 200,
-   "multi": 68,
-   "free": 62
+   "exact": 214,
+   "multi": 64,
+   "free": 52
   },
   "al": {
-   "sentence": 157,
-   "word": 94,
-   "multi": 44,
-   "phrase": 35
+   "sentence": 147,
+   "word": 92,
+   "multi": 61,
+   "phrase": 30
   },
   "ql": {
-   "en": 328,
-   "mixed": 2
+   "en": 330
   },
   "qf": {
-   "ok": 320,
-   "context": 10
+   "ok": 330
   },
   "d": {
-   "1": 226,
-   "2": 104
+   "2": 155,
+   "1": 127,
+   "3": 48
   },
   "vo": {
-   "1": 192,
-   "0": 138
+   "1": 191,
+   "0": 139
   },
   "opt": {
-   "0": 228,
-   "1": 102
+   "0": 226,
+   "1": 104
   },
   "fn": {
-   "describe": 35,
-   "ask_info": 32,
-   "opinion": 21,
-   "explain": 6,
-   "present": 3,
+   "describe": 34,
+   "opinion": 20,
+   "explain": 18,
+   "offer_invite": 4,
    "hypothesize": 3,
-   "transact": 2,
+   "instruct": 3,
    "compare": 2,
-   "instruct": 2,
-   "plan": 1,
-   "narrate": 1,
-   "apologize_complain": 1,
+   "agree_disagree": 1,
    "introduce": 1,
-   "offer_invite": 1
+   "ask_info": 1,
+   "narrate": 1
   },
   "tp": {
-   "work": 12,
-   "travel": 7,
-   "shopping": 6,
-   "time": 5,
-   "transport": 5,
+   "work": 14,
+   "shopping": 9,
+   "transport": 8,
+   "travel": 8,
+   "time": 7,
+   "people": 6,
+   "business": 6,
+   "daily": 4,
+   "education": 4,
+   "food": 3,
+   "tech": 3,
+   "services": 3,
    "fashion": 2,
    "weather": 2,
-   "people": 2,
-   "business": 2,
    "movies": 2,
-   "tech": 2,
-   "daily": 1,
-   "home": 1,
-   "food": 1,
-   "education": 1,
-   "services": 1,
+   "home": 2,
+   "social": 1,
    "outdoor": 1
   },
   "bd": {
-   "hr": 4,
-   "management": 3,
+   "meetings": 6,
+   "management": 6,
+   "hr": 5,
+   "phone": 2,
    "supply": 2,
-   "meetings": 2,
+   "presentation": 2,
+   "sales_service": 2,
+   "scheduling": 1,
    "finance": 1,
    "office": 1,
-   "reports": 1,
-   "scheduling": 1
+   "networking": 1
   }
  },
  "coach-toeic": {
   "lang": "en",
   "units": 317,
   "items": 891,
-  "clusters": 314,
+  "clusters": 295,
   "lv": {
    "B1": 196,
    "B2": 73,
    "A2": 48
   },
   "sk": {
-   "grammar": 154,
-   "vocab": 66,
-   "expression": 35,
-   "exam": 34,
-   "reading": 28
+   "grammar": 146,
+   "vocab": 82,
+   "exam": 62,
+   "expression": 21,
+   "reading": 6
   },
   "reg": {
-   "neutral": 246,
-   "formal": 54,
-   "polite": 17
+   "neutral": 277,
+   "formal": 28,
+   "polite": 12
   },
   "free": {
    "0": 270,
@@ -4214,124 +4380,129 @@
    "1": 1
   },
   "wk": {
-   "vocab_choice": 78,
-   "collocation": 52,
-   "prepositions": 38,
-   "questions": 24,
-   "clauses": 22,
-   "connectors": 19,
-   "tense": 19,
-   "conjugation": 17,
-   "passive_causative": 16,
-   "aspect": 10,
-   "word_order": 10,
+   "vocab_choice": 96,
+   "prepositions": 55,
+   "conjugation": 52,
+   "collocation": 38,
+   "clauses": 31,
+   "questions": 28,
+   "idiom": 27,
+   "connectors": 26,
+   "passive_causative": 25,
+   "tense": 23,
+   "word_order": 17,
+   "numbers_counters": 16,
+   "register": 11,
    "modality": 10,
    "agreement": 10,
-   "comparison": 8,
-   "pronouns": 5,
-   "numbers_counters": 5,
-   "register": 5,
-   "conditionals": 4,
-   "articles": 3,
-   "negation": 2,
-   "reported_speech": 2
+   "pronouns": 9,
+   "comparison": 9,
+   "aspect": 8,
+   "conditionals": 6,
+   "negation": 5,
+   "articles": 4
   },
   "fn": {
-   "ask_info": 55,
-   "describe": 33,
-   "explain": 16,
-   "offer_invite": 11,
-   "request": 10,
-   "instruct": 9,
-   "apologize_complain": 7,
-   "opinion": 6,
-   "plan": 6,
+   "describe": 25,
+   "ask_info": 20,
+   "explain": 19,
+   "instruct": 16,
+   "offer_invite": 12,
+   "apologize_complain": 10,
+   "request": 8,
+   "compare": 8,
+   "plan": 8,
+   "opinion": 5,
    "narrate": 5,
-   "transact": 3,
-   "agree_disagree": 3,
-   "compare": 3,
    "thank_praise": 3,
-   "introduce": 2,
-   "hypothesize": 2,
-   "present": 1
+   "introduce": 3,
+   "hypothesize": 3,
+   "agree_disagree": 2,
+   "present": 2,
+   "greet": 1
   },
   "qt": {
-   "choice": 420,
-   "fill": 172,
+   "choice": 364,
+   "fill": 176,
+   "read": 103,
    "correct": 70,
-   "read": 68,
-   "transform": 54,
-   "produce": 28,
-   "qa": 27,
-   "translate": 24,
+   "transform": 46,
+   "qa": 43,
+   "translate": 32,
+   "meaning": 31,
    "order": 18,
-   "meaning": 10
+   "produce": 8
   },
   "gm": {
-   "exact": 735,
-   "multi": 129,
-   "free": 27
+   "exact": 806,
+   "multi": 83,
+   "free": 2
   },
   "al": {
-   "word": 418,
-   "sentence": 279,
-   "phrase": 193,
-   "multi": 1
+   "sentence": 350,
+   "word": 329,
+   "phrase": 206,
+   "multi": 6
   },
   "ql": {
-   "en": 888,
-   "mixed": 3
+   "en": 891
   },
   "qf": {
-   "ok": 875,
-   "context": 16
+   "ok": 891
   },
   "d": {
-   "1": 487,
-   "2": 395,
-   "3": 9
+   "1": 556,
+   "2": 298,
+   "3": 37
   },
   "vo": {
-   "0": 670,
-   "1": 221
+   "0": 674,
+   "1": 217
   },
   "opt": {
-   "1": 478,
-   "0": 413
+   "1": 499,
+   "0": 392
   },
   "tp": {
-   "work": 13,
-   "time": 9,
-   "shopping": 8,
-   "business": 8,
-   "services": 5,
-   "transport": 4,
+   "business": 55,
+   "work": 41,
+   "time": 26,
+   "shopping": 14,
+   "services": 14,
+   "transport": 8,
+   "travel": 5,
    "outdoor": 3,
-   "fashion": 1,
-   "books": 1,
+   "feelings": 3,
+   "fashion": 2,
+   "health": 2,
    "home": 1,
-   "travel": 1,
-   "health": 1
+   "people": 1,
+   "cars": 1,
+   "social": 1
   },
   "bd": {
-   "scheduling": 5,
-   "office": 5,
-   "hr": 4,
-   "reports": 3,
-   "legal": 2,
-   "meetings": 1,
-   "supply": 1,
-   "management": 1,
-   "sales_service": 1,
-   "email": 1,
-   "networking": 1
+   "office": 25,
+   "hr": 17,
+   "scheduling": 9,
+   "management": 9,
+   "reports": 8,
+   "sales_service": 8,
+   "email": 8,
+   "marketing": 7,
+   "finance": 6,
+   "trip": 5,
+   "supply": 5,
+   "legal": 4,
+   "meetings": 3,
+   "it_product": 3,
+   "networking": 3
   }
  },
  "coach-tr-book": {
   "lang": "tr",
   "units": 399,
   "items": 1197,
-  "clusters": 386,
+  "clusters": 368,
   "lv": {
    "B1": 152,
    "A2": 130,
@@ -4339,142 +4510,143 @@
    "A1": 55
   },
   "sk": {
-   "grammar": 273,
-   "vocab": 63,
-   "expression": 57,
-   "pronunciation": 3,
+   "grammar": 259,
+   "expression": 79,
+   "vocab": 56,
    "culture": 2,
-   "reading": 1
+   "pronunciation": 2,
+   "script": 1
   },
   "reg": {
-   "neutral": 348,
-   "polite": 39,
-   "casual": 7,
-   "formal": 5
+   "neutral": 350,
+   "polite": 33,
+   "formal": 9,
+   "casual": 7
   },
   "free": {
-   "0": 221,
-   "1": 178
+   "0": 232,
+   "1": 167
   },
   "sens": {
    "0": 396,
    "1": 3
   },
   "wk": {
-   "case_particles": 73,
-   "vocab_choice": 67,
-   "conjugation": 49,
-   "tense": 29,
-   "clauses": 27,
-   "connectors": 26,
-   "modality": 23,
-   "negation": 22,
-   "pronouns": 21,
-   "numbers_counters": 19,
-   "questions": 19,
-   "collocation": 16,
-   "conditionals": 15,
-   "aspect": 13,
-   "register": 12,
-   "prepositions": 8,
-   "spelling_script": 7,
-   "idiom": 7,
-   "passive_causative": 6,
-   "agreement": 5,
+   "case_particles": 74,
+   "vocab_choice": 73,
+   "clauses": 63,
+   "idiom": 43,
+   "conjugation": 41,
+   "modality": 40,
+   "pronouns": 38,
+   "tense": 37,
+   "questions": 36,
+   "numbers_counters": 32,
+   "connectors": 32,
+   "negation": 28,
+   "collocation": 26,
+   "prepositions": 20,
+   "agreement": 19,
+   "register": 15,
+   "aspect": 15,
+   "spelling_script": 12,
+   "conditionals": 12,
+   "comparison": 11,
+   "reported_speech": 10,
+   "passive_causative": 8,
    "word_order": 5,
-   "reported_speech": 5,
-   "pronunciation": 4,
-   "comparison": 4,
-   "articles": 1
+   "pronunciation": 3
   },
   "fn": {
-   "describe": 44,
-   "ask_info": 41,
-   "narrate": 26,
-   "explain": 22,
-   "instruct": 17,
-   "request": 16,
-   "opinion": 16,
-   "transact": 13,
-   "offer_invite": 13,
-   "greet": 11,
-   "plan": 10,
-   "hypothesize": 10,
-   "thank_praise": 8,
-   "introduce": 5,
-   "apologize_complain": 5,
-   "compare": 5,
-   "agree_disagree": 2,
-   "present": 2
+   "describe": 75,
+   "narrate": 51,
+   "ask_info": 37,
+   "explain": 35,
+   "plan": 24,
+   "hypothesize": 23,
+   "request": 20,
+   "instruct": 20,
+   "opinion": 19,
+   "transact": 16,
+   "compare": 16,
+   "offer_invite": 15,
+   "thank_praise": 14,
+   "greet": 9,
+   "present": 8,
+   "introduce": 7,
+   "agree_disagree": 7,
+   "apologize_complain": 5
   },
   "qt": {
-   "fill": 354,
-   "choice": 264,
-   "translate": 245,
-   "transform": 105,
+   "fill": 358,
+   "translate": 238,
+   "choice": 227,
+   "qa": 107,
+   "transform": 103,
    "correct": 67,
-   "produce": 59,
-   "qa": 52,
    "order": 47,
-   "read": 2,
-   "meaning": 2
+   "meaning": 33,
+   "produce": 10,
+   "read": 7
   },
   "gm": {
-   "exact": 774,
-   "multi": 382,
-   "free": 41
+   "exact": 857,
+   "multi": 314,
+   "free": 26
   },
   "al": {
-   "word": 549,
-   "sentence": 533,
-   "phrase": 107,
-   "multi": 8
+   "sentence": 562,
+   "word": 474,
+   "phrase": 129,
+   "multi": 32
   },
   "ql": {
-   "target": 730,
-   "mixed": 327,
-   "en": 140
+   "target": 934,
+   "mixed": 226,
+   "en": 37
   },
   "qf": {
-   "ok": 1191,
-   "context": 4,
-   "doubt": 2
+   "ok": 1197
   },
   "d": {
-   "1": 670,
-   "2": 513,
-   "3": 14
+   "1": 531,
+   "2": 519,
+   "3": 147
   },
   "vo": {
-   "0": 622,
-   "1": 575
+   "0": 625,
+   "1": 572
   },
   "opt": {
-   "0": 919,
-   "1": 278
+   "0": 902,
+   "1": 295
   },
   "tp": {
-   "time": 17,
-   "food": 10,
+   "time": 25,
+   "food": 13,
+   "feelings": 11,
+   "social": 9,
    "shopping": 8,
-   "health": 7,
-   "transport": 6,
-   "travel": 5,
+   "health": 8,
+   "transport": 7,
+   "people": 5,
+   "home": 4,
    "daily": 4,
+   "travel": 4,
    "work": 3,
    "family": 2,
-   "people": 2,
-   "home": 2,
-   "feelings": 2,
-   "history": 2,
-   "weather": 1,
-   "fashion": 1,
+   "fashion": 2,
+   "weather": 2,
+   "school": 1,
+   "education": 1,
+   "history": 1,
+   "services": 1,
    "tech": 1,
    "sports": 1
   },
   "bd": {
-   "hr": 2,
-   "networking": 1
+   "office": 2,
+   "hr": 1
   }
  },
  "coach-travel": {
@@ -4489,119 +4661,124 @@
    "B2": 10
   },
   "sk": {
-   "expression": 95,
-   "vocab": 52,
-   "grammar": 51,
-   "reading": 2
+   "expression": 98,
+   "grammar": 56,
+   "vocab": 45,
+   "reading": 1
   },
   "reg": {
-   "polite": 141,
-   "neutral": 50,
-   "casual": 8,
-   "formal": 1
+   "neutral": 149,
+   "polite": 47,
+   "casual": 2,
+   "formal": 2
   },
   "free": {
    "1": 108,
    "0": 92
   },
   "sens": {
-   "0": 199,
-   "1": 1
+   "0": 198,
+   "1": 2
   },
   "wk": {
-   "vocab_choice": 61,
-   "prepositions": 25,
-   "questions": 21,
-   "collocation": 19,
-   "register": 13,
-   "word_order": 11,
-   "modality": 9,
+   "vocab_choice": 92,
+   "idiom": 42,
+   "register": 37,
+   "questions": 37,
+   "prepositions": 34,
+   "conjugation": 20,
+   "numbers_counters": 12,
+   "word_order": 10,
+   "comparison": 9,
    "tense": 7,
-   "comparison": 6,
-   "numbers_counters": 6,
-   "conjugation": 5,
-   "passive_causative": 5,
+   "aspect": 6,
+   "passive_causative": 6,
+   "modality": 5,
    "conditionals": 5,
-   "agreement": 4,
-   "negation": 4,
-   "articles": 3,
-   "idiom": 3,
-   "aspect": 3,
-   "pronouns": 2,
-   "connectors": 1
+   "connectors": 3,
+   "articles": 2,
+   "negation": 2,
+   "agreement": 1,
+   "collocation": 1,
+   "pronouns": 1,
+   "clauses": 1
   },
   "tp": {
-   "travel": 66,
-   "transport": 27,
-   "food": 25,
-   "shopping": 24,
+   "travel": 52,
+   "transport": 29,
+   "food": 27,
+   "shopping": 25,
+   "services": 9,
    "health": 8,
-   "services": 6,
-   "time": 4,
+   "time": 6,
+   "cars": 4,
+   "fashion": 3,
+   "social": 3,
    "photo": 2,
-   "fashion": 2,
-   "cars": 2,
-   "outdoor": 1,
-   "tech": 1
+   "tech": 2,
+   "home": 2,
+   "education": 1,
+   "history": 1,
+   "feelings": 1
   },
   "fn": {
-   "ask_info": 66,
-   "request": 64,
-   "transact": 38,
-   "apologize_complain": 14,
-   "describe": 7,
-   "offer_invite": 6,
+   "request": 52,
+   "ask_info": 51,
+   "transact": 24,
+   "apologize_complain": 13,
+   "describe": 8,
+   "explain": 7,
+   "instruct": 6,
    "opinion": 6,
-   "instruct": 5,
+   "offer_invite": 5,
    "greet": 4,
-   "compare": 4,
-   "thank_praise": 3,
-   "narrate": 3,
-   "plan": 2,
-   "agree_disagree": 1,
-   "explain": 1
+   "compare": 3,
+   "thank_praise": 2,
+   "agree_disagree": 2,
+   "plan": 1,
+   "narrate": 1,
+   "hypothesize": 1
   },
   "qt": {
-   "fill": 149,
-   "produce": 128,
-   "choice": 122,
+   "fill": 153,
+   "qa": 108,
+   "choice": 83,
+   "translate": 79,
    "correct": 49,
-   "qa": 46,
    "order": 43,
-   "read": 21,
-   "translate": 13,
-   "transform": 6,
-   "meaning": 1
+   "meaning": 29,
+   "read": 28,
+   "transform": 6
   },
   "gm": {
-   "exact": 367,
-   "multi": 155,
-   "free": 56
+   "exact": 460,
+   "multi": 118
   },
   "al": {
-   "sentence": 317,
-   "word": 182,
-   "phrase": 74,
-   "multi": 5
+   "sentence": 304,
+   "word": 158,
+   "multi": 64,
+   "phrase": 52
   },
   "ql": {
-   "en": 577,
-   "mixed": 1
+   "en": 578
   },
   "qf": {
-   "ok": 578
+   "ok": 576,
+   "doubt": 2
   },
   "d": {
-   "1": 449,
-   "2": 129
+   "1": 255,
+   "2": 219,
+   "3": 104
   },
   "vo": {
    "0": 293,
    "1": 285
   },
   "opt": {
-   "0": 435,
-   "1": 143
+   "0": 431,
+   "1": 147
   }
  },
  "coach-ur-book": {
@@ -4616,14 +4793,14 @@
    "B2": 3
   },
   "sk": {
-   "grammar": 79,
-   "vocab": 11,
-   "expression": 7,
+   "grammar": 76,
+   "expression": 13,
+   "vocab": 8,
    "script": 3
   },
   "reg": {
-   "neutral": 85,
-   "polite": 13,
+   "neutral": 86,
+   "polite": 12,
    "casual": 2
   },
   "free": {
@@ -4634,110 +4811,118 @@
    "0": 100
   },
   "wk": {
-   "agreement": 23,
-   "case_particles": 19,
-   "conjugation": 15,
+   "agreement": 30,
+   "conjugation": 22,
+   "prepositions": 15,
+   "case_particles": 15,
+   "vocab_choice": 12,
+   "questions": 10,
+   "collocation": 10,
    "pronouns": 9,
-   "vocab_choice": 8,
-   "questions": 6,
-   "word_order": 6,
+   "aspect": 8,
+   "word_order": 7,
+   "tense": 7,
    "connectors": 6,
-   "aspect": 6,
    "negation": 5,
-   "tense": 5,
-   "collocation": 5,
-   "prepositions": 5,
+   "register": 5,
+   "numbers_counters": 5,
    "modality": 4,
-   "register": 3,
+   "clauses": 4,
    "spelling_script": 3,
-   "numbers_counters": 3,
-   "comparison": 2,
+   "comparison": 3,
+   "idiom": 2,
+   "pronunciation": 2,
    "conditionals": 2,
-   "articles": 1
+   "articles": 1,
+   "passive_causative": 1
+  },
+  "tp": {
+   "time": 7,
+   "daily": 6,
+   "people": 4,
+   "transport": 3,
+   "health": 3,
+   "feelings": 3,
+   "work": 2,
+   "shopping": 2,
+   "fashion": 2,
+   "travel": 2,
+   "social": 1,
+   "family": 1,
+   "food": 1,
+   "weather": 1,
+   "services": 1
   },
   "fn": {
-   "ask_info": 20,
-   "describe": 19,
-   "narrate": 7,
-   "explain": 5,
-   "plan": 4,
+   "describe": 39,
+   "ask_info": 25,
+   "narrate": 14,
+   "introduce": 9,
+   "plan": 9,
+   "opinion": 7,
+   "explain": 6,
    "request": 4,
+   "instruct": 4,
+   "compare": 4,
+   "agree_disagree": 3,
    "transact": 3,
-   "introduce": 2,
-   "opinion": 2,
-   "instruct": 2,
-   "compare": 2,
+   "greet": 2,
+   "offer_invite": 2,
+   "thank_praise": 2,
    "hypothesize": 2,
-   "greet": 1,
-   "offer_invite": 1,
-   "agree_disagree": 1
+   "apologize_complain": 1
   },
   "qt": {
    "fill": 83,
-   "choice": 68,
+   "choice": 70,
    "translate": 56,
+   "qa": 28,
+   "transform": 23,
    "correct": 23,
-   "transform": 21,
-   "qa": 15,
-   "produce": 15,
-   "order": 13,
-   "meaning": 3,
+   "order": 12,
+   "produce": 2,
    "read": 1
   },
   "gm": {
-   "exact": 206,
-   "multi": 72,
-   "free": 20
+   "exact": 209,
+   "multi": 81,
+   "free": 8
   },
   "al": {
-   "word": 146,
-   "sentence": 134,
-   "phrase": 18
+   "sentence": 138,
+   "word": 126,
+   "phrase": 33,
+   "multi": 1
   },
   "ql": {
-   "target": 162,
-   "mixed": 93,
-   "en": 43
+   "target": 241,
+   "mixed": 57
   },
   "qf": {
-   "ok": 294,
-   "context": 4
+   "ok": 298
   },
   "d": {
-   "1": 179,
+   "1": 134,
    "2": 118,
-   "3": 1
+   "3": 46
   },
   "vo": {
-   "0": 155,
-   "1": 143
+   "0": 154,
+   "1": 144
   },
   "opt": {
-   "0": 225,
-   "1": 73
-  },
-  "tp": {
-   "time": 4,
-   "daily": 3,
-   "health": 3,
-   "family": 2,
-   "work": 2,
-   "shopping": 2,
-   "transport": 2,
-   "fashion": 2,
-   "home": 1,
-   "weather": 1
+   "0": 218,
+   "1": 80
   },
   "bd": {
-   "networking": 1,
-   "hr": 1
+   "office": 2
   }
  },
  "coach-vi-book": {
   "lang": "vi",
   "units": 315,
   "items": 924,
-  "clusters": 314,
+  "clusters": 279,
   "lv": {
    "B1": 134,
    "A2": 101,
@@ -4745,145 +4930,142 @@
    "B2": 38
   },
   "sk": {
-   "grammar": 188,
-   "vocab": 65,
-   "expression": 57,
-   "script": 3,
+   "grammar": 212,
+   "expression": 56,
+   "vocab": 43,
+   "script": 2,
    "reading": 1,
    "culture": 1
   },
   "reg": {
-   "neutral": 238,
-   "polite": 49,
-   "casual": 23,
-   "formal": 5
+   "neutral": 274,
+   "polite": 16,
+   "casual": 14,
+   "formal": 11
   },
   "free": {
-   "0": 172,
-   "1": 143
+   "0": 189,
+   "1": 126
   },
   "sens": {
-   "0": 314,
-   "1": 1
+   "0": 312,
+   "1": 3
   },
   "wk": {
-   "vocab_choice": 83,
-   "connectors": 51,
-   "word_order": 39,
-   "collocation": 26,
-   "questions": 23,
-   "numbers_counters": 22,
-   "modality": 22,
-   "negation": 18,
-   "prepositions": 16,
-   "register": 11,
-   "pronouns": 11,
-   "comparison": 11,
-   "aspect": 11,
-   "idiom": 10,
-   "tense": 6,
-   "conditionals": 5,
-   "articles": 4,
-   "passive_causative": 4,
-   "spelling_script": 3,
-   "case_particles": 3,
-   "conjugation": 2,
-   "reported_speech": 2,
-   "agreement": 1,
-   "clauses": 1
+   "vocab_choice": 72,
+   "connectors": 63,
+   "word_order": 52,
+   "questions": 42,
+   "numbers_counters": 40,
+   "collocation": 39,
+   "aspect": 36,
+   "modality": 33,
+   "idiom": 25,
+   "negation": 21,
+   "pronouns": 20,
+   "prepositions": 19,
+   "register": 17,
+   "comparison": 16,
+   "conditionals": 15,
+   "clauses": 12,
+   "passive_causative": 8,
+   "tense": 4,
+   "reported_speech": 3,
+   "spelling_script": 2,
+   "pronunciation": 2,
+   "articles": 2
+  },
+  "tp": {
+   "time": 17,
+   "social": 9,
+   "people": 9,
+   "shopping": 7,
+   "transport": 7,
+   "food": 7,
+   "services": 6,
+   "travel": 5,
+   "feelings": 5,
+   "work": 4,
+   "health": 4,
+   "home": 3,
+   "family": 3,
+   "daily": 3,
+   "business": 3,
+   "education": 2,
+   "weather": 2,
+   "fashion": 2,
+   "history": 1
   },
   "fn": {
-   "ask_info": 54,
-   "describe": 51,
-   "explain": 33,
-   "narrate": 22,
-   "transact": 17,
-   "instruct": 16,
-   "request": 14,
-   "opinion": 13,
+   "describe": 88,
+   "ask_info": 53,
+   "narrate": 31,
+   "explain": 27,
+   "instruct": 22,
+   "apologize_complain": 21,
+   "transact": 19,
+   "agree_disagree": 19,
+   "plan": 18,
+   "compare": 18,
+   "request": 18,
+   "opinion": 17,
+   "hypothesize": 17,
+   "introduce": 13,
    "offer_invite": 12,
-   "apologize_complain": 10,
-   "agree_disagree": 9,
-   "hypothesize": 7,
-   "plan": 7,
-   "greet": 6,
-   "introduce": 5,
-   "compare": 5,
-   "thank_praise": 4,
-   "present": 2
+   "present": 10,
+   "greet": 8,
+   "thank_praise": 6
   },
   "qt": {
-   "choice": 201,
-   "fill": 182,
-   "produce": 130,
-   "translate": 128,
+   "choice": 200,
+   "fill": 196,
+   "qa": 183,
+   "translate": 122,
    "order": 100,
-   "transform": 83,
-   "qa": 55,
+   "transform": 74,
    "correct": 29,
-   "read": 14,
+   "read": 16,
+   "produce": 2,
    "meaning": 2
   },
   "gm": {
-   "exact": 502,
-   "multi": 315,
-   "free": 107
+   "exact": 573,
+   "multi": 286,
+   "free": 65
   },
   "al": {
-   "sentence": 548,
-   "word": 275,
-   "phrase": 90,
-   "multi": 11
+   "sentence": 567,
+   "word": 189,
+   "phrase": 146,
+   "multi": 22
   },
   "ql": {
-   "target": 581,
-   "mixed": 244,
-   "en": 99
+   "target": 797,
+   "mixed": 127
   },
   "qf": {
-   "ok": 920,
-   "context": 2,
-   "doubt": 2
+   "ok": 922,
+   "context": 2
   },
   "d": {
-   "1": 518,
-   "2": 403,
-   "3": 3
+   "1": 383,
+   "2": 355,
+   "3": 186
   },
   "vo": {
-   "1": 525,
-   "0": 399
+   "1": 510,
+   "0": 414
   },
   "opt": {
-   "0": 713,
-   "1": 211
-  },
-  "tp": {
-   "time": 10,
-   "shopping": 8,
-   "food": 6,
-   "travel": 6,
-   "work": 4,
-   "transport": 4,
-   "health": 4,
-   "services": 4,
-   "family": 3,
-   "daily": 3,
-   "weather": 2,
-   "people": 2,
-   "home": 2,
-   "business": 2,
-   "social": 1,
-   "fashion": 1,
-   "feelings": 1,
-   "tech": 1
+   "0": 700,
+   "1": 224
   },
   "bd": {
-   "hr": 2,
-   "networking": 1,
-   "finance": 1,
-   "office": 1,
-   "reports": 1
+   "office": 3,
+   "reports": 2,
+   "sales_service": 2,
+   "hr": 1,
+   "marketing": 1
   }
  },
  "coach-vi-opi": {
@@ -4896,8 +5078,7 @@
    "B1": 8
   },
   "sk": {
-   "expression": 13,
-   "grammar": 3
+   "exam": 16
   },
   "reg": {
    "polite": 16
@@ -4910,20 +5091,31 @@
    "0": 16
   },
   "wk": {
-   "connectors": 8,
-   "vocab_choice": 2,
+   "vocab_choice": 11,
+   "connectors": 9,
+   "prepositions": 6,
+   "collocation": 2,
    "tense": 2,
    "word_order": 1,
-   "pronouns": 1,
-   "numbers_counters": 1,
-   "aspect": 1,
-   "collocation": 1
+   "numbers_counters": 1
+  },
+  "tp": {
+   "people": 2,
+   "family": 2,
+   "home": 2,
+   "work": 2,
+   "education": 2,
+   "movies": 2,
+   "sports": 2,
+   "health": 2,
+   "travel": 2
   },
   "fn": {
+   "present": 10,
    "describe": 9,
-   "explain": 3,
-   "introduce": 2,
-   "opinion": 2,
+   "introduce": 4,
+   "explain": 4,
+   "opinion": 3,
    "narrate": 2
   },
   "qt": {
@@ -4931,50 +5123,41 @@
    "produce": 16
   },
   "gm": {
-   "multi": 69,
-   "free": 16
+   "free": 85
   },
   "al": {
-   "phrase": 69,
+   "sentence": 69,
    "multi": 16
   },
   "ql": {
-   "target": 64,
-   "mixed": 21
+   "target": 85
   },
   "qf": {
-   "ok": 85
+   "ok": 81,
+   "doubt": 4
   },
   "d": {
-   "1": 43,
-   "2": 42
+   "1": 41,
+   "2": 28,
+   "3": 16
   },
   "vo": {
    "0": 69,
    "1": 16
   },
   "opt": {
-   "1": 52,
-   "0": 33
-  },
-  "tp": {
-   "family": 2,
-   "home": 2,
-   "work": 2,
-   "school": 2,
-   "movies": 2,
-   "sports": 2,
-   "travel": 2
+   "1": 67,
+   "0": 18
   },
   "bd": {
-   "networking": 2
+   "hr": 2
   }
  },
  "coach-zh-book": {
   "lang": "zh",
   "units": 316,
   "items": 947,
-  "clusters": 312,
+  "clusters": 288,
   "lv": {
    "B1": 134,
    "A2": 114,
@@ -4982,149 +5165,153 @@
    "B2": 30
   },
   "sk": {
-   "grammar": 200,
-   "vocab": 60,
-   "expression": 49,
-   "pronunciation": 3,
-   "culture": 2,
-   "reading": 1,
-   "script": 1
+   "grammar": 217,
+   "vocab": 48,
+   "expression": 42,
+   "culture": 4,
+   "script": 3,
+   "pronunciation": 1,
+   "reading": 1
   },
   "reg": {
-   "neutral": 261,
-   "polite": 29,
-   "casual": 25,
-   "formal": 1
+   "neutral": 269,
+   "casual": 30,
+   "polite": 15,
+   "formal": 2
   },
   "free": {
-   "0": 165,
-   "1": 151
+   "0": 176,
+   "1": 140
   },
   "sens": {
-   "0": 316
+   "0": 308,
+   "1": 8
   },
   "wk": {
-   "vocab_choice": 76,
-   "word_order": 48,
+   "vocab_choice": 55,
+   "word_order": 40,
+   "numbers_counters": 34,
    "connectors": 34,
-   "numbers_counters": 31,
-   "negation": 22,
-   "collocation": 19,
-   "idiom": 16,
-   "modality": 15,
-   "questions": 14,
-   "case_particles": 14,
-   "aspect": 14,
-   "comparison": 12,
-   "prepositions": 10,
-   "conjugation": 8,
-   "pronouns": 5,
-   "register": 4,
-   "conditionals": 4,
-   "pronunciation": 3,
-   "tense": 2,
+   "aspect": 33,
+   "questions": 30,
+   "negation": 29,
+   "collocation": 27,
+   "modality": 25,
+   "comparison": 18,
+   "idiom": 18,
+   "prepositions": 17,
+   "register": 9,
+   "clauses": 9,
+   "pronouns": 8,
+   "pronunciation": 7,
+   "conditionals": 7,
+   "passive_causative": 4,
+   "case_particles": 2,
    "reported_speech": 2,
-   "clauses": 2,
-   "passive_causative": 2,
-   "articles": 1,
-   "spelling_script": 1
+   "conjugation": 2,
+   "spelling_script": 2,
+   "tense": 1
+  },
+  "tp": {
+   "time": 25,
+   "social": 15,
+   "people": 14,
+   "shopping": 11,
+   "transport": 10,
+   "food": 8,
+   "work": 8,
+   "home": 8,
+   "feelings": 8,
+   "health": 5,
+   "daily": 4,
+   "family": 4,
+   "travel": 4,
+   "tech": 4,
+   "services": 4,
+   "history": 4,
+   "sports": 2,
+   "weather": 2,
+   "education": 2,
+   "school": 2,
+   "fashion": 1
   },
   "fn": {
-   "describe": 50,
-   "ask_info": 40,
-   "narrate": 28,
-   "explain": 18,
-   "request": 13,
-   "opinion": 11,
-   "transact": 11,
-   "apologize_complain": 10,
+   "describe": 81,
+   "ask_info": 54,
+   "narrate": 45,
+   "request": 21,
+   "explain": 21,
+   "instruct": 17,
+   "plan": 15,
+   "transact": 15,
+   "apologize_complain": 14,
+   "opinion": 14,
+   "offer_invite": 12,
+   "compare": 11,
+   "introduce": 9,
+   "agree_disagree": 9,
    "thank_praise": 7,
-   "instruct": 7,
-   "compare": 6,
-   "agree_disagree": 6,
-   "offer_invite": 5,
-   "plan": 5,
-   "introduce": 3,
-   "greet": 3,
-   "hypothesize": 2
+   "hypothesize": 7,
+   "greet": 4
   },
   "qt": {
-   "choice": 218,
-   "fill": 180,
-   "translate": 143,
+   "choice": 215,
+   "fill": 183,
+   "qa": 144,
+   "translate": 141,
    "order": 119,
    "correct": 89,
-   "produce": 81,
-   "qa": 60,
-   "transform": 32,
-   "meaning": 18,
-   "read": 7
+   "transform": 37,
+   "read": 11,
+   "meaning": 8
   },
   "gm": {
-   "exact": 618,
-   "multi": 264,
-   "free": 65
+   "exact": 608,
+   "multi": 288,
+   "free": 51
   },
   "al": {
-   "sentence": 526,
-   "word": 309,
-   "phrase": 107,
-   "multi": 5
+   "sentence": 566,
+   "word": 340,
+   "phrase": 32,
+   "multi": 9
   },
   "ql": {
-   "target": 559,
-   "mixed": 341,
-   "en": 47
+   "target": 807,
+   "mixed": 140
   },
   "qf": {
    "ok": 944,
-   "context": 3
+   "doubt": 2,
+   "context": 1
   },
   "d": {
-   "1": 569,
-   "2": 374,
-   "3": 4
+   "1": 407,
+   "2": 369,
+   "3": 171
   },
   "vo": {
-   "1": 524,
-   "0": 423
+   "1": 530,
+   "0": 417
   },
   "opt": {
-   "0": 709,
-   "1": 238
-  },
-  "tp": {
-   "shopping": 9,
-   "time": 8,
-   "food": 7,
-   "transport": 7,
-   "work": 4,
-   "health": 4,
-   "weather": 2,
-   "family": 2,
-   "people": 2,
-   "tech": 2,
-   "travel": 2,
-   "services": 2,
-   "history": 2,
-   "home": 1,
-   "sports": 1,
-   "daily": 1,
-   "social": 1,
-   "feelings": 1
+   "0": 695,
+   "1": 252
   },
   "bd": {
+   "office": 3,
    "hr": 2,
    "networking": 1,
    "phone": 1,
-   "office": 1
+   "management": 1,
+   "meetings": 1
   }
  },
  "coach-zh-hsk": {
   "lang": "zh",
   "units": 160,
   "items": 480,
-  "clusters": 159,
+  "clusters": 155,
   "lv": {
    "B2": 79,
    "B1": 44,
@@ -5132,422 +5319,444 @@
    "A1": 12
   },
   "sk": {
-   "grammar": 95,
-   "vocab": 50,
-   "expression": 9,
-   "reading": 5,
+   "grammar": 99,
+   "vocab": 40,
+   "exam": 13,
+   "expression": 7,
    "script": 1
   },
   "reg": {
-   "neutral": 140,
-   "formal": 10,
-   "casual": 7,
-   "polite": 3
+   "neutral": 139,
+   "formal": 13,
+   "casual": 6,
+   "polite": 2
   },
   "free": {
    "0": 123,
    "1": 37
   },
   "sens": {
-   "0": 160
+   "0": 159,
+   "1": 1
   },
   "wk": {
-   "vocab_choice": 56,
-   "connectors": 30,
-   "word_order": 20,
-   "collocation": 11,
-   "aspect": 7,
-   "numbers_counters": 6,
-   "idiom": 6,
-   "questions": 5,
-   "modality": 5,
-   "prepositions": 5,
-   "negation": 4,
-   "comparison": 4,
-   "case_particles": 3,
-   "conjugation": 3,
-   "passive_causative": 3,
-   "conditionals": 2,
-   "tense": 1,
-   "pronunciation": 1,
-   "spelling_script": 1,
-   "pronouns": 1,
-   "register": 1
+   "vocab_choice": 50,
+   "connectors": 29,
+   "collocation": 23,
+   "word_order": 23,
+   "modality": 15,
+   "questions": 12,
+   "aspect": 11,
+   "idiom": 9,
+   "numbers_counters": 8,
+   "comparison": 8,
+   "negation": 6,
+   "prepositions": 6,
+   "conditionals": 6,
+   "spelling_script": 4,
+   "passive_causative": 4,
+   "pronouns": 3,
+   "reported_speech": 3,
+   "register": 3,
+   "case_particles": 2,
+   "clauses": 2,
+   "pronunciation": 1
+  },
+  "tp": {
+   "time": 8,
+   "feelings": 7,
+   "people": 4,
+   "work": 3,
+   "transport": 2,
+   "shopping": 2,
+   "health": 2,
+   "daily": 1,
+   "family": 1,
+   "home": 1,
+   "food": 1,
+   "books": 1,
+   "science": 1,
+   "social": 1
+  },
+  "fn": {
+   "describe": 33,
+   "narrate": 31,
+   "explain": 25,
+   "ask_info": 13,
+   "instruct": 10,
+   "hypothesize": 10,
+   "request": 8,
+   "opinion": 8,
+   "present": 8,
+   "agree_disagree": 6,
+   "offer_invite": 5,
+   "plan": 5,
+   "compare": 5,
+   "apologize_complain": 3,
+   "introduce": 1,
+   "thank_praise": 1
   },
   "ex": {
-   "HSK5": 67,
-   "HSK4": 39,
+   "HSK5": 72,
+   "HSK4": 38,
    "HSK3": 28,
-   "HSK2": 19,
+   "HSK2": 14,
    "HSK1": 5,
-   "HSK6": 2
+   "HSK6": 3
   },
   "qt": {
-   "choice": 147,
-   "fill": 91,
-   "translate": 66,
+   "choice": 137,
+   "fill": 87,
+   "translate": 65,
    "order": 60,
    "correct": 55,
-   "produce": 17,
-   "read": 17,
-   "transform": 15,
-   "qa": 10,
-   "meaning": 2
+   "read": 26,
+   "qa": 24,
+   "transform": 17,
+   "produce": 6,
+   "meaning": 3
   },
   "gm": {
-   "exact": 346,
-   "multi": 107,
-   "free": 27
+   "exact": 347,
+   "multi": 109,
+   "free": 24
   },
   "al": {
-   "sentence": 222,
-   "word": 203,
-   "phrase": 50,
+   "sentence": 239,
+   "word": 209,
+   "phrase": 27,
    "multi": 5
   },
   "ql": {
-   "target": 312,
-   "mixed": 151,
-   "en": 17
+   "target": 415,
+   "mixed": 65
   },
   "qf": {
    "ok": 479,
-   "context": 1
+   "doubt": 1
   },
   "d": {
-   "2": 275,
-   "1": 197,
-   "3": 8
+   "2": 200,
+   "1": 195,
+   "3": 85
   },
   "vo": {
-   "0": 257,
-   "1": 223
+   "0": 253,
+   "1": 227
   },
   "opt": {
-   "0": 299,
-   "1": 181
+   "0": 295,
+   "1": 185
   },
-  "fn": {
-   "describe": 20,
-   "explain": 14,
-   "ask_info": 8,
-   "narrate": 8,
-   "agree_disagree": 6,
-   "offer_invite": 5,
-   "request": 4,
-   "plan": 4,
-   "compare": 4,
-   "opinion": 4,
-   "instruct": 3,
-   "introduce": 1,
-   "hypothesize": 1,
-   "thank_praise": 1
-  },
-  "tp": {
-   "feelings": 3,
-   "people": 2,
-   "family": 1,
-   "time": 1,
-   "transport": 1,
-   "shopping": 1
+  "bd": {
+   "management": 2,
+   "supply": 1,
+   "email": 1
   }
  },
  "level-a1": {
   "lang": "en",
   "units": 514,
   "items": 1522,
-  "clusters": 247,
+  "clusters": 231,
   "lv": {
    "A1": 514
   },
   "sk": {
    "expression": 316,
-   "grammar": 151,
-   "vocab": 35,
-   "script": 8,
-   "pronunciation": 4
+   "grammar": 146,
+   "vocab": 45,
+   "pronunciation": 4,
+   "script": 3
   },
   "reg": {
-   "neutral": 478,
-   "polite": 31,
-   "casual": 5
+   "neutral": 484,
+   "polite": 27,
+   "casual": 3
   },
   "free": {
-   "0": 267,
-   "1": 247
+   "0": 283,
+   "1": 231
   },
   "sens": {
    "0": 514
   },
   "wk": {
-   "vocab_choice": 292,
-   "questions": 46,
-   "collocation": 42,
-   "prepositions": 36,
-   "conjugation": 25,
-   "word_order": 24,
-   "tense": 21,
-   "agreement": 21,
-   "negation": 14,
-   "pronouns": 11,
-   "spelling_script": 10,
-   "modality": 10,
-   "numbers_counters": 8,
-   "articles": 8,
-   "register": 7,
-   "comparison": 4,
-   "aspect": 4,
-   "pronunciation": 4,
-   "connectors": 3,
-   "idiom": 3
+   "vocab_choice": 298,
+   "questions": 60,
+   "idiom": 46,
+   "prepositions": 46,
+   "conjugation": 42,
+   "word_order": 30,
+   "agreement": 27,
+   "tense": 23,
+   "collocation": 17,
+   "numbers_counters": 16,
+   "articles": 16,
+   "pronouns": 13,
+   "modality": 12,
+   "negation": 12,
+   "spelling_script": 11,
+   "register": 10,
+   "aspect": 7,
+   "comparison": 5,
+   "pronunciation": 5,
+   "connectors": 4,
+   "clauses": 1,
+   "passive_causative": 1
   },
   "tp": {
-   "time": 9,
-   "shopping": 7,
-   "transport": 7,
-   "daily": 7,
-   "food": 7,
-   "social": 5,
-   "people": 5,
-   "health": 4,
-   "home": 4,
+   "daily": 30,
+   "time": 18,
+   "people": 15,
+   "shopping": 13,
+   "food": 10,
+   "transport": 9,
+   "home": 9,
+   "services": 8,
+   "health": 7,
+   "social": 7,
+   "fashion": 6,
+   "feelings": 4,
    "work": 4,
-   "services": 3,
+   "movies": 3,
+   "family": 3,
+   "education": 3,
+   "music": 3,
+   "books": 2,
    "school": 2,
-   "feelings": 2,
    "travel": 2,
    "sports": 2,
    "tech": 1,
-   "movies": 1,
-   "family": 1,
-   "fashion": 1,
+   "science": 1,
    "animals": 1
   },
   "fn": {
-   "ask_info": 71,
-   "describe": 33,
-   "request": 18,
+   "ask_info": 79,
+   "describe": 36,
    "narrate": 14,
-   "offer_invite": 13,
-   "transact": 10,
-   "introduce": 8,
-   "greet": 7,
+   "introduce": 13,
+   "request": 13,
+   "offer_invite": 12,
+   "greet": 8,
+   "opinion": 8,
+   "transact": 7,
+   "agree_disagree": 7,
+   "instruct": 7,
+   "explain": 6,
    "thank_praise": 6,
-   "opinion": 5,
-   "instruct": 5,
-   "agree_disagree": 3,
-   "explain": 2,
-   "apologize_complain": 2,
-   "compare": 1
+   "compare": 3,
+   "apologize_complain": 3,
+   "plan": 2
   },
   "qt": {
-   "transform": 799,
+   "transform": 802,
    "fill": 194,
-   "choice": 146,
-   "correct": 104,
-   "produce": 93,
-   "order": 88,
-   "qa": 73,
-   "translate": 20,
-   "meaning": 4,
-   "read": 1
+   "qa": 176,
+   "choice": 145,
+   "correct": 103,
+   "order": 87,
+   "translate": 15
   },
   "gm": {
-   "multi": 923,
-   "exact": 550,
-   "free": 49
+   "multi": 909,
+   "exact": 587,
+   "free": 26
   },
   "al": {
-   "sentence": 1180,
-   "word": 225,
-   "phrase": 107,
-   "multi": 10
+   "sentence": 1195,
+   "word": 184,
+   "phrase": 122,
+   "multi": 21
   },
   "ql": {
-   "en": 1521,
-   "mixed": 1
+   "en": 1522
   },
   "qf": {
-   "ok": 1519,
-   "context": 3
+   "ok": 1520,
+   "context": 1,
+   "doubt": 1
   },
   "d": {
-   "2": 823,
-   "1": 699
+   "2": 1116,
+   "1": 312,
+   "3": 94
   },
   "vo": {
-   "1": 1177,
-   "0": 345
+   "1": 1183,
+   "0": 339
   },
   "opt": {
-   "0": 1371,
-   "1": 151
+   "0": 1320,
+   "1": 202
   },
   "bd": {
-   "hr": 4
+   "office": 4
   }
  },
  "level-a2": {
   "lang": "en",
   "units": 762,
   "items": 2219,
-  "clusters": 362,
+  "clusters": 333,
   "lv": {
    "A2": 762
   },
   "sk": {
-   "expression": 464,
-   "grammar": 223,
-   "vocab": 64,
+   "expression": 444,
+   "grammar": 229,
+   "vocab": 80,
    "pronunciation": 7,
-   "script": 4
+   "script": 2
   },
   "reg": {
-   "neutral": 683,
-   "polite": 41,
-   "casual": 38
+   "neutral": 716,
+   "polite": 28,
+   "casual": 18
   },
   "free": {
-   "0": 400,
-   "1": 362
+   "0": 429,
+   "1": 333
   },
   "sens": {
    "0": 762
   },
   "wk": {
-   "vocab_choice": 432,
-   "collocation": 70,
-   "word_order": 39,
-   "prepositions": 38,
+   "vocab_choice": 449,
+   "idiom": 68,
+   "prepositions": 59,
+   "conjugation": 53,
+   "word_order": 43,
+   "questions": 38,
+   "tense": 31,
+   "pronouns": 29,
    "modality": 29,
-   "questions": 24,
-   "tense": 21,
-   "articles": 21,
-   "conjugation": 21,
-   "pronouns": 18,
-   "aspect": 18,
-   "comparison": 18,
-   "agreement": 13,
-   "idiom": 13,
-   "connectors": 12,
-   "negation": 11,
-   "clauses": 8,
-   "register": 7,
-   "numbers_counters": 6,
+   "numbers_counters": 26,
+   "collocation": 22,
+   "aspect": 21,
+   "comparison": 19,
+   "clauses": 19,
+   "negation": 16,
+   "articles": 14,
+   "connectors": 14,
+   "register": 12,
+   "agreement": 8,
+   "conditionals": 7,
+   "pronunciation": 6,
    "spelling_script": 5,
-   "pronunciation": 5,
-   "conditionals": 4,
-   "case_particles": 2,
-   "reported_speech": 1
+   "reported_speech": 4
   },
   "tp": {
-   "social": 10,
-   "shopping": 9,
-   "transport": 7,
-   "food": 6,
-   "feelings": 6,
-   "time": 6,
-   "travel": 6,
-   "services": 5,
-   "daily": 5,
-   "home": 4,
-   "movies": 3,
-   "tech": 3,
-   "people": 3,
-   "fashion": 2,
+   "home": 20,
+   "time": 19,
+   "shopping": 16,
+   "transport": 14,
+   "food": 13,
+   "travel": 12,
+   "social": 12,
+   "feelings": 12,
+   "people": 10,
+   "tech": 7,
+   "services": 7,
+   "movies": 5,
+   "fashion": 5,
+   "daily": 4,
+   "education": 3,
+   "health": 3,
    "work": 2,
-   "cars": 2,
-   "school": 2,
-   "health": 2,
+   "photo": 1,
    "history": 1,
-   "family": 1
+   "outdoor": 1,
+   "art": 1,
+   "school": 1,
+   "family": 1,
+   "books": 1,
+   "cars": 1
   },
   "fn": {
-   "ask_info": 37,
-   "describe": 34,
-   "request": 28,
-   "offer_invite": 28,
-   "plan": 20,
-   "transact": 19,
-   "instruct": 18,
-   "opinion": 17,
-   "explain": 16,
-   "narrate": 13,
-   "compare": 12,
-   "agree_disagree": 10,
-   "apologize_complain": 8,
-   "thank_praise": 8,
-   "greet": 5,
-   "introduce": 1,
-   "hypothesize": 1
+   "ask_info": 51,
+   "describe": 47,
+   "explain": 36,
+   "offer_invite": 34,
+   "opinion": 24,
+   "request": 24,
+   "plan": 24,
+   "compare": 19,
+   "narrate": 19,
+   "instruct": 16,
+   "transact": 14,
+   "apologize_complain": 13,
+   "agree_disagree": 9,
+   "hypothesize": 4,
+   "greet": 3,
+   "introduce": 2,
+   "thank_praise": 1
   },
   "qt": {
-   "transform": 1213,
-   "fill": 275,
-   "choice": 221,
+   "transform": 1208,
+   "fill": 277,
+   "qa": 219,
+   "choice": 219,
    "correct": 176,
-   "produce": 145,
    "order": 78,
-   "qa": 73,
-   "translate": 29,
-   "meaning": 6,
-   "read": 3
+   "translate": 37,
+   "produce": 5
   },
   "gm": {
-   "multi": 1390,
-   "exact": 771,
-   "free": 58
+   "multi": 1355,
+   "exact": 837,
+   "free": 27
   },
   "al": {
-   "sentence": 1739,
-   "word": 264,
-   "phrase": 196,
-   "multi": 20
+   "sentence": 1762,
+   "word": 262,
+   "phrase": 150,
+   "multi": 45
   },
   "ql": {
    "en": 2219
   },
   "qf": {
-   "ok": 2212,
-   "context": 7
+   "ok": 2217,
+   "doubt": 2
   },
   "d": {
-   "2": 1345,
-   "1": 873,
-   "3": 1
+   "2": 1657,
+   "1": 411,
+   "3": 151
   },
   "vo": {
-   "1": 1714,
-   "0": 505
+   "1": 1723,
+   "0": 496
   },
   "opt": {
-   "0": 1985,
-   "1": 234
+   "0": 1923,
+   "1": 296
   },
   "bd": {
-   "hr": 2
+   "hr": 1,
+   "office": 1
   }
  },
  "level-b1": {
   "lang": "en",
   "units": 846,
   "items": 2475,
-  "clusters": 446,
+  "clusters": 427,
   "lv": {
    "B1": 846
   },
   "sk": {
-   "expression": 506,
-   "grammar": 229,
-   "vocab": 91,
-   "pronunciation": 15,
-   "script": 5
+   "expression": 476,
+   "grammar": 259,
+   "vocab": 95,
+   "pronunciation": 8,
+   "script": 8
   },
   "reg": {
-   "neutral": 759,
-   "casual": 65,
-   "polite": 21,
-   "formal": 1
+   "neutral": 809,
+   "casual": 24,
+   "polite": 13
   },
   "free": {
    "0": 846
@@ -5557,252 +5766,271 @@
    "1": 2
   },
   "wk": {
-   "vocab_choice": 453,
-   "collocation": 80,
-   "idiom": 38,
-   "modality": 35,
-   "word_order": 32,
-   "prepositions": 31,
-   "tense": 26,
-   "connectors": 24,
-   "aspect": 20,
-   "conjugation": 20,
-   "articles": 18,
-   "clauses": 17,
-   "questions": 16,
-   "spelling_script": 14,
-   "comparison": 12,
-   "register": 11,
-   "pronouns": 10,
-   "passive_causative": 10,
-   "negation": 8,
-   "pronunciation": 7,
-   "agreement": 7,
-   "conditionals": 7,
-   "reported_speech": 5,
-   "numbers_counters": 2,
-   "case_particles": 1
+   "vocab_choice": 457,
+   "idiom": 124,
+   "conjugation": 70,
+   "prepositions": 57,
+   "clauses": 52,
+   "modality": 40,
+   "aspect": 31,
+   "connectors": 26,
+   "word_order": 26,
+   "questions": 23,
+   "collocation": 23,
+   "pronouns": 21,
+   "tense": 19,
+   "register": 18,
+   "comparison": 16,
+   "spelling_script": 15,
+   "passive_causative": 14,
+   "numbers_counters": 14,
+   "negation": 10,
+   "reported_speech": 8,
+   "pronunciation": 8,
+   "articles": 8,
+   "conditionals": 8,
+   "agreement": 3
+  },
+  "fn": {
+   "describe": 81,
+   "explain": 70,
+   "opinion": 70,
+   "narrate": 35,
+   "offer_invite": 32,
+   "hypothesize": 29,
+   "ask_info": 21,
+   "apologize_complain": 20,
+   "agree_disagree": 20,
+   "plan": 18,
+   "compare": 15,
+   "request": 14,
+   "thank_praise": 7,
+   "instruct": 4,
+   "greet": 2,
+   "transact": 1,
+   "introduce": 1
   },
   "qt": {
-   "transform": 1292,
-   "fill": 341,
-   "choice": 302,
-   "produce": 193,
-   "correct": 191,
-   "qa": 61,
+   "transform": 1289,
+   "fill": 348,
+   "choice": 291,
+   "qa": 260,
+   "correct": 189,
    "order": 48,
-   "translate": 32,
-   "meaning": 14,
-   "read": 1
+   "translate": 41,
+   "produce": 5,
+   "meaning": 4
   },
   "gm": {
-   "multi": 1500,
-   "exact": 868,
-   "free": 107
+   "multi": 1423,
+   "exact": 1010,
+   "free": 42
   },
   "al": {
-   "sentence": 1848,
-   "word": 375,
-   "phrase": 234,
-   "multi": 18
+   "sentence": 1876,
+   "word": 351,
+   "phrase": 175,
+   "multi": 73
   },
   "ql": {
    "en": 2475
   },
   "qf": {
-   "ok": 2474,
-   "context": 1
+   "ok": 2475
   },
   "d": {
-   "2": 1597,
-   "1": 876,
-   "3": 2
+   "2": 1797,
+   "1": 527,
+   "3": 151
   },
   "vo": {
-   "1": 1817,
-   "0": 658
+   "1": 1832,
+   "0": 643
   },
   "opt": {
-   "0": 2162,
-   "1": 313
-  },
-  "fn": {
-   "describe": 51,
-   "explain": 32,
-   "opinion": 31,
-   "ask_info": 28,
-   "narrate": 25,
-   "offer_invite": 23,
-   "apologize_complain": 21,
-   "agree_disagree": 18,
-   "request": 14,
-   "thank_praise": 13,
-   "hypothesize": 10,
-   "instruct": 9,
-   "plan": 9,
-   "compare": 5,
-   "transact": 5,
-   "greet": 2,
-   "introduce": 1,
-   "present": 1
+   "0": 2099,
+   "1": 376
   },
   "tp": {
-   "feelings": 9,
+   "time": 23,
+   "people": 22,
+   "feelings": 20,
+   "work": 13,
+   "tech": 7,
    "social": 7,
-   "health": 4,
-   "shopping": 4,
-   "family": 3,
-   "work": 3,
-   "food": 3,
-   "school": 3,
-   "home": 2,
-   "services": 2,
-   "travel": 2,
-   "fashion": 2,
-   "sports": 1,
-   "time": 1,
+   "home": 7,
+   "shopping": 7,
+   "sports": 6,
+   "health": 6,
+   "services": 5,
+   "family": 4,
+   "fashion": 4,
+   "food": 4,
+   "travel": 3,
+   "daily": 3,
+   "science": 2,
+   "business": 2,
+   "school": 2,
    "weather": 1,
-   "science": 1,
-   "transport": 1,
+   "cars": 1,
+   "art": 1,
    "books": 1,
-   "tech": 1,
-   "animals": 1
+   "photo": 1,
+   "transport": 1,
+   "animals": 1,
+   "education": 1
   },
   "bd": {
-   "hr": 3,
-   "management": 2
+   "office": 8,
+   "scheduling": 2,
+   "reports": 2,
+   "hr": 1,
+   "meetings": 1,
+   "presentation": 1,
+   "phone": 1
   }
  },
  "level-b2": {
   "lang": "en",
   "units": 652,
   "items": 1918,
-  "clusters": 319,
+  "clusters": 301,
   "lv": {
    "B2": 652
   },
   "sk": {
-   "expression": 452,
-   "vocab": 104,
-   "grammar": 88,
-   "pronunciation": 8
+   "expression": 334,
+   "vocab": 205,
+   "grammar": 98,
+   "pronunciation": 9,
+   "culture": 6
   },
   "reg": {
-   "neutral": 575,
-   "casual": 63,
-   "formal": 7,
-   "polite": 7
+   "neutral": 638,
+   "formal": 5,
+   "casual": 5,
+   "polite": 4
   },
   "free": {
    "0": 652
   },
   "sens": {
-   "0": 649,
-   "1": 3
+   "0": 651,
+   "1": 1
   },
   "wk": {
-   "vocab_choice": 403,
-   "idiom": 114,
-   "collocation": 61,
-   "modality": 15,
-   "clauses": 14,
-   "tense": 12,
-   "prepositions": 12,
-   "conditionals": 11,
-   "conjugation": 11,
-   "aspect": 9,
-   "pronunciation": 8,
-   "connectors": 8,
-   "passive_causative": 7,
-   "pronouns": 3,
-   "word_order": 2,
-   "register": 2,
-   "comparison": 2,
-   "agreement": 2,
+   "vocab_choice": 377,
+   "idiom": 172,
+   "conjugation": 29,
+   "prepositions": 22,
+   "aspect": 21,
+   "clauses": 20,
+   "modality": 19,
+   "tense": 14,
+   "connectors": 12,
+   "passive_causative": 12,
+   "conditionals": 10,
+   "pronunciation": 9,
+   "collocation": 8,
+   "register": 7,
+   "pronouns": 4,
+   "comparison": 3,
+   "spelling_script": 3,
+   "agreement": 3,
+   "negation": 2,
    "articles": 2,
-   "spelling_script": 1
+   "word_order": 1,
+   "numbers_counters": 1
+  },
+  "tp": {
+   "people": 47,
+   "work": 27,
+   "feelings": 27,
+   "shopping": 13,
+   "health": 10,
+   "business": 8,
+   "social": 7,
+   "time": 6,
+   "education": 3,
+   "food": 2,
+   "family": 2,
+   "home": 2,
+   "tech": 1,
+   "transport": 1,
+   "school": 1,
+   "weather": 1,
+   "animals": 1,
+   "cars": 1,
+   "science": 1,
+   "travel": 1,
+   "services": 1
   },
   "fn": {
-   "describe": 56,
+   "describe": 84,
+   "opinion": 57,
    "explain": 35,
-   "opinion": 22,
-   "thank_praise": 15,
-   "offer_invite": 12,
-   "hypothesize": 12,
-   "apologize_complain": 12,
-   "narrate": 11,
-   "instruct": 8,
-   "plan": 8,
-   "agree_disagree": 7,
-   "request": 4,
-   "ask_info": 3,
-   "transact": 2,
-   "present": 2,
-   "compare": 1
+   "narrate": 32,
+   "offer_invite": 25,
+   "hypothesize": 20,
+   "apologize_complain": 16,
+   "plan": 12,
+   "request": 10,
+   "thank_praise": 8,
+   "compare": 5,
+   "ask_info": 2,
+   "agree_disagree": 1
   },
   "qt": {
-   "transform": 1072,
+   "transform": 1066,
    "fill": 297,
-   "choice": 280,
-   "produce": 165,
-   "correct": 49,
-   "translate": 17,
-   "qa": 16,
-   "meaning": 15,
-   "read": 4,
+   "choice": 279,
+   "qa": 180,
+   "correct": 48,
+   "translate": 25,
+   "meaning": 12,
+   "produce": 8,
    "order": 3
   },
   "gm": {
-   "multi": 1172,
-   "exact": 625,
-   "free": 121
+   "multi": 1150,
+   "exact": 737,
+   "free": 31
   },
   "al": {
-   "sentence": 1336,
-   "word": 335,
-   "phrase": 230,
-   "multi": 17
+   "sentence": 1349,
+   "phrase": 255,
+   "word": 243,
+   "multi": 71
   },
   "ql": {
    "en": 1918
   },
   "qf": {
-   "ok": 1913,
-   "context": 5
+   "ok": 1918
   },
   "d": {
-   "2": 1379,
-   "1": 528,
-   "3": 11
+   "2": 1269,
+   "1": 484,
+   "3": 165
   },
   "vo": {
-   "1": 1322,
-   "0": 596
+   "1": 1330,
+   "0": 588
   },
   "opt": {
-   "0": 1623,
-   "1": 295
-  },
-  "tp": {
-   "health": 8,
-   "work": 8,
-   "feelings": 6,
-   "shopping": 5,
-   "business": 4,
-   "people": 3,
-   "social": 2,
-   "transport": 1,
-   "food": 1,
-   "weather": 1,
-   "cars": 1,
-   "school": 1
+   "0": 1621,
+   "1": 297
   },
   "bd": {
+   "office": 17,
+   "management": 8,
    "finance": 5,
-   "office": 3,
-   "management": 3,
-   "hr": 3,
-   "scheduling": 1
+   "meetings": 3,
+   "scheduling": 2,
+   "negotiation": 2,
+   "hr": 2,
+   "legal": 1,
+   "sales_service": 1
   }
  }
 }

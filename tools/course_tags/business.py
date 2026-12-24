@@ -1,4 +1,7 @@
-"""비즈니스 단원에만 세부 도메인(bd) 붙이기 (2026-12-24 사용자 "비지니스 부분은 세부도메인이 필요하긴해").
+"""[2026-12-24 사용자 "하이쿠 쓰지마" · "태그는 opus 5.6 난이도배정은 fable"] 이 파일의 API 호출 경로(Haiku)는 더 쓰지 않는다.
+태그 = agent_prep.py → Opus 하위 작업 → agent_merge.py --apply → build.py --write-only → derive.py (난이도·수준 lvx 는 Fable 하위 작업).
+
+비즈니스 단원에만 세부 도메인(bd) 붙이기 (2026-12-24 사용자 "비지니스 부분은 세부도메인이 필요하긴해").
 대상 = 비즈니스 코치 3개의 모든 단원 + 다른 코치에서 주제(tp)가 business·work 인 단원. build.py 를 먼저 돌린 뒤 실행.
 결과는 cache_bd.json 과 server/course_tags/<코치>.jsonl 의 bd 칸.
 실행: ~/chatlish-data/tagger_venv/bin/python tools/course_tags/business.py
