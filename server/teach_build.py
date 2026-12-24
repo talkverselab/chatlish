@@ -75,6 +75,9 @@ RULES = [("JLPT", "coach-ja-jlpt"), ("비지니스일본어", "coach-ja-business
          ("힌디어", "coach-hi-book"), ("우루두어", "coach-ur-book"), ("아랍어", "coach-ar-eg-book"), ("터키어", "coach-tr-book"),
          ("이란어", "coach-fa-book"), ("페르시아어", "coach-fa-book"), ("히브리어", "coach-he-book")]
 SKIP_STATUS = ("제외", "중복본", "정오표")
+KEY_COACH = {"B1281": "coach-hu-book", "B1282": "coach-hu-book", "B1283": "coach-hu-book", "B1280": "coach-fi-book",
+             "B0940": "coach-sk-book", "B1275": "coach-sr-book",
+             "B1284": "coach-sw-ke-book", "B1285": "coach-sw-ke-book", "B1286": "coach-sw-ke-book", "B1287": "coach-sw-ke-book"}
 if os.path.exists(CSV):
     for x in csv.DictReader(open(CSV, encoding="utf-8-sig")):
         if x["언어"].startswith("01.01") or x["상태"].startswith(SKIP_STATUS):
@@ -84,6 +87,8 @@ if os.path.exists(CSV):
         coach = next((c for k, c in RULES if k in x["원본 PDF(PC E:)"] or k in x["언어"]), None)
         if coach:
             BOOKS["coaches"].setdefault(coach, []).append(x["key"]); BOOKS["titles"][x["key"]] = x["제목"]
+        if x["key"] in KEY_COACH:   # 새 언어(2026-12-24): 폴더 이름으로는 못 가르는 책을 번호로 묶는다(예전 묶음에도 그대로 남겨 겹침 대조는 유지)
+            BOOKS["coaches"].setdefault(KEY_COACH[x["key"]], []).append(x["key"]); BOOKS["titles"][x["key"]] = x["제목"]
 
 # ---- 문장 쌍(9~10월 jsonl: {"ko":…, "<언어>":…, "usage":…, "book":…, "page":…}) → "원문 = 뜻" 줄 묶음 ----
 PAIR_DIR = {"일본어": "coach-ja-book", "중국어": "coach-zh-book", "베트남어": "coach-vi-book", "태국어": "coach-th-book",

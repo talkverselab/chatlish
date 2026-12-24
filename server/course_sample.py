@@ -39,6 +39,9 @@ LANG = {  # 언어별 코스 튜터(coach-<언어>-book)
  "he": "Modern Hebrew, in Hebrew script without vowel points (add points only where a point needs them)",
  "vi": "Vietnamese (with full diacritics)", "fr-fr": "French (France)", "nl": "Dutch", "de": "German", "ro": "Romanian (with diacritics)", "sv": "Swedish",
  "es-mx": "Spanish (Latin American / Mexican usage: ustedes, no vosotros)", "it": "Italian", "id": "Indonesian (Bahasa Indonesia)",
+ "hu": "Hungarian", "fi": "Finnish", "sk": "Slovak (write everything in Slovak, not Czech)",
+ "sr": "Serbian, in Cyrillic script (standard Serbian, ekavian). The sample book may show Latin script or Croatian/Bosnian variants — write in Serbian Cyrillic",
+ "sw-ke": "Swahili (standard Kiswahili as used in Kenya and Tanzania)",
  "th": "Thai, in Thai script (no romanization unless a point needs it)", "pt-br": "Portuguese (Brazilian usage and spelling)",
 }
 
