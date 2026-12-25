@@ -574,6 +574,25 @@ def sonnet_report(prompt, images=None):
     return json.loads(text[a:b + 1]), d.get("model", REPORT_TEACHER_MODEL), d.get("usage") or {}
 
 
+# 모국어 글자 종류를 알아내는 본보기 한 낱말(일기 설명이 모국어로 왔는지 확인용 — 글자가 다른 언어 쌍만).
+NATIVE_SAMPLE = {"ko": "한국어", "ja": "にほんご", "zh": "中文", "tw": "中文", "zh-tw": "中文", "ru": "русский", "uk": "українська", "ar": "العربية", "fa": "فارسی",
+                 "he": "עברית", "th": "ไทย", "hi": "हिन्दी", "el": "ελληνικά", "kk": "қазақ", "mn": "монгол",
+                 **{c: "latin" for c in ("en", "es", "fr", "de", "it", "pt", "id", "vi", "tr", "pl", "hu", "fil", "ms", "nl", "uz")}}
+
+
+def _unquoted(s):
+    """설명 안에 따옴표·낫표로 인용한 학습 언어 예문은 빼고 본다."""
+    return re.sub(r'「[^」]*」|『[^』]*』|"[^"]*"|“[^”]*”|\'[^\']*\'|‘[^’]*’', " ", s)
+
+
+def _share(s, script):
+    """글자 가운데 그 글자 종류가 차지하는 몫(한자는 일본어·중국어 쪽에 같이 센다)."""
+    ks = [text_script(ch) for ch in s]
+    ks = [k for k in ks if k]
+    same = {script} | ({"han"} if script == "kana" else set())
+    return sum(1 for k in ks if k in same) / len(ks) if ks else 1.0
+
+
 def diary_correct(body):
     """일기 교정: 고친 곳마다 약점 코드·오류 모양·심각도. 글은 어디에도 저장하지 않는다."""
     if body.get("_who"):
@@ -586,14 +605,35 @@ def diary_correct(body):
     level = str(body.get("level") or "A2")[:2]
     p = next((x for x in diary.bank() if x.get("id") == body.get("prompt")), None) if body.get("prompt") else None
     t0 = time.time()
-    d = anthropic_call({"model": REPORT_TEACHER_MODEL, "max_tokens": 6000, "output_config": {"effort": "low"},
-                        "messages": [{"role": "user", "content": diary.correct_prompt(text, target, native, level, p) + "\n\nReturn only the JSON object, no other text."}]}, 120, "diary")
-    if d.get("stop_reason") == "max_tokens":
-        raise RuntimeError("cut off")
-    out = "".join(x.get("text", "") for x in d.get("content") or [] if x.get("type") == "text")
-    a, z = out.find("{"), out.rfind("}")
-    if a < 0 or z <= a:
-        raise RuntimeError("no json")
+    msgs = [{"role": "user", "content": diary.correct_prompt(text, target, native, level, p) + "\n\nReturn only the JSON object, no other text."}]
+
+    def ask():
+        d = anthropic_call({"model": REPORT_TEACHER_MODEL, "max_tokens": 6000, "output_config": {"effort": "low"}, "messages": msgs}, 120, "diary")
+        if d.get("stop_reason") == "max_tokens":
+            raise RuntimeError("cut off")
+        out = "".join(x.get("text", "") for x in d.get("content") or [] if x.get("type") == "text")
+        a, z = out.find("{"), out.rfind("}")
+        if a < 0 or z <= a:
+            raise RuntimeError("no json")
+        return d, out, a, z
+
+    d, out, a, z = ask()
+    # 설명(why·note·summary)이 학습 언어로 나오는 일이 있다(글자가 다른 언어 쌍만 가려낼 수 있음) → 한 번 다시 쓰게 한다.
+    try:
+        j = json.loads(out[a:z + 1])
+        notes = [str(e.get("why") or "") for e in j.get("edits") or []] + [str(g.get("note") or "") for g in j.get("good") or []] \
+            + [str(j.get("summary") or ""), str((j.get("upgrade") or {}).get("note") or "")]
+        ts, ns = text_script(text), text_script(NATIVE_SAMPLE.get(ncode, ""))
+        bad = [n for n in notes if n and ns and ts != ns and _share(_unquoted(n), ns) < 0.5]
+        if bad:
+            msgs += [{"role": "assistant", "content": out[a:z + 1]},
+                     {"role": "user", "content": f"{len(bad)} of the explanations (why / note / summary) are not written in {native}. Return the same JSON again with every \"why\", \"note\" and \"summary\" rewritten in {native} only. Change nothing else. JSON only."}]
+            try:
+                d, out, a, z = ask()
+            except Exception:
+                pass
+    except Exception:
+        pass
     res = diary.clean(json.loads(out[a:z + 1]), text)
     if not res.get("error"):
         res["drill"] = units.drill(tcode, level, res["codes"], 5, hashlib.sha256(text.encode()).hexdigest()[:12])["items"] if res["codes"] else []
