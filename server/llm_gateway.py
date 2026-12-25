@@ -601,7 +601,7 @@ def diary_correct(body):
     if len(text) < 8:
         raise ValueError("too short")
     tcode, ncode = str(body.get("lang") or "en")[:8], str(body.get("native") or "ko")[:8]
-    target, native = LANG.get(tcode) or ALL_LANG.get(tcode) or "English", LANG.get(ncode) or ALL_LANG.get(ncode) or "Korean"
+    target, native = LANG.get(tcode) or ALL_LANG.get(tcode) or "English", LANG.get(ncode) or ALL_LANG.get(ncode) or ALL_LANG.get(ncode.split("-")[0]) or "English"
     level = str(body.get("level") or "A2")[:2]
     p = next((x for x in diary.bank() if x.get("id") == body.get("prompt")), None) if body.get("prompt") else None
     t0 = time.time()
@@ -1041,6 +1041,10 @@ try:   # 앱 언어 55개의 영어 이름(build_personas.py 가 만든 표) —
     ALL_LANG = {x["code"]: x["en"] for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "data", "persona_langs.json"), encoding="utf-8"))}
 except Exception:
     ALL_LANG = {}
+# 화면 언어로만 있는 코드(학습 언어 표에 없음) — 빠지면 설명이 기본값 언어로 나온다(2026-12-26 일기 앱 세션 보고).
+for _c, _n in {"kk": "Kazakh", "km": "Khmer", "lo": "Lao", "mn": "Mongolian", "ms": "Malay", "my": "Burmese", "uz": "Uzbek",
+               "nl": "Dutch", "fa": "Persian", "fil": "Filipino", "ar": "Arabic", "es": "Spanish", "pt": "Portuguese", "fr": "French"}.items():
+    ALL_LANG.setdefault(_c, _n)
 
 
 def presuggest(system, messages, reply, lang, native):
