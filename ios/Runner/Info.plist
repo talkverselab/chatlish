@@ -70,6 +70,8 @@
 	<string>The camera is used to take selfies for photo verification.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your approximate location (about a 1 km area) is used to show how many language partners are in each area on the language exchange map.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Your approximate location (about a 1 km area) is used to show how many language partners are in each area on the language exchange map.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The microphone is used to record your voice for speaking practice.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
