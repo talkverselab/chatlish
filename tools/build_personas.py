@@ -201,6 +201,10 @@ for i, bid in enumerate(KR_POLITE):
     b = _byid[bid]
     b["opener"] = _KR_OPEN[i % 3](b["name"], b["city"], b["hobbies"][0])
     b["style"] = "Speaks polite 해요-style Korean (존댓말) with the learner, friendly but respectful. Keeps 존댓말 unless the learner clearly asks to speak casually."
+# 반말 상대(원래 32명 중 나머지): 학습자가 해요체로 써도 따라가지 않게 말 단계를 고정한다(2026-12-26 — 반말 상대가 해요체를 섞어 썼다).
+for b in bots:
+    if b["id"].startswith("kr-") and not b["id"].startswith("kr-d") and b["id"] not in KR_POLITE and not b.get("style"):
+        b["style"] = "Speaks casual 반말 Korean with the learner like a close friend, in EVERY sentence (endings like -어/-아, -야, -지, -네, -자). Never switches to 해요체 or 합쇼체 endings (-요, -습니다), even when the learner writes politely. Switches to 존댓말 only if the learner clearly asks for it."
 # ---- 적극성(drive) 1~3: 1 차분(상대가 이끌게 둠) · 2 보통 · 3 적극(먼저 화제를 꺼내고 이끎). MBTI 와 독립된 축 —
 # 같은 언어·같은 MBTI 의 남녀는 서로 다른 단계가 되고, 언어가 바뀌면 조합이 돌아가서 전체로는 MBTI×성별×3단계가 고르게 나온다.
 ORDER = list(COUNTRY) + [RENAME.get(c, c) for c in LOCALES if c not in ("kr", "jp", "cn", "tw")]
