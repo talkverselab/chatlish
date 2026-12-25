@@ -173,9 +173,9 @@ class _DiaryScreenState extends State<DiaryScreen> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.line)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${p['title'] ?? ''}', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text('${p['title'] ?? ''}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 const SizedBox(height: 4),
-                Text('${p['prompt'] ?? ''}', style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
+                Text('${p['prompt'] ?? ''}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
               ]),
             ),
           ),
@@ -247,13 +247,13 @@ class _DiaryScreenState extends State<DiaryScreen> {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
         if (p != null) ...[
-          Text('${p['title'] ?? ''}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
+          Text('${p['title'] ?? ''}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
           const SizedBox(height: 6),
-          Text('${p['prompt'] ?? ''}', style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.inkSoft)),
+          Text('${p['prompt'] ?? ''}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.inkSoft)),
           for (final a in asks)
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Text('· $a', style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
+              child: Text('· $a', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
             ),
           if (pats.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -261,7 +261,7 @@ class _DiaryScreenState extends State<DiaryScreen> {
             for (final u in pats.take(2))
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text('${u['pt'] ?? ''}', style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.ink)),
+                child: Text('${u['pt'] ?? ''}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.ink)),
               ),
           ],
           const SizedBox(height: 14),

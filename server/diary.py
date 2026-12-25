@@ -118,6 +118,19 @@ def correct_prompt(text, target, native, level, p=None):
                                  codes=", ".join(WK), shapes="; ".join(f"{k} = {v}" for k, v in SHAPES.items()))
 
 
+def _apply(span, text, edits):
+    """원문의 한 문장(span)에 그 안에서 고친 곳을 반영한다 — '한 단계 올린 문장' 의 출발 문장이 틀린 채로 보이지 않게."""
+    a = text.find(span)
+    if a < 0:
+        return span
+    out, end = span, a + len(span)
+    for e in sorted(edits, key=lambda x: -x["at"]):
+        i = e["at"] - a
+        if a <= e["at"] and e["at"] + len(e["orig"]) <= end and out[i:i + len(e["orig"])] == e["orig"]:
+            out = out[:i] + e["fixed"] + out[i + len(e["orig"]):]
+    return out
+
+
 def clean(raw, text):
     """모델 답을 정해진 형식으로. orig 가 원문에 없으면 그 줄은 버린다. codes = 많이 걸린 약점 코드(심각도 가중)."""
     if not isinstance(raw, dict):
@@ -147,7 +160,7 @@ def clean(raw, text):
     out = {"fixed": s(raw.get("fixed"), 6000), "edits": edits,
            "good": [{"quote": s(g.get("quote"), 300), "note": s(g.get("note"), 240)} for g in (raw.get("good") or [])[:2] if isinstance(g, dict) and s(g.get("quote"), 300)],
            "level": s(raw.get("level"), 2), "summary": s(raw.get("summary"), 400),
-           "upgrade": {"orig": s(up.get("orig"), 300), "better": s(up.get("better"), 300), "note": s(up.get("note"), 240)} if up and s(up.get("better"), 300) else None,
+           "upgrade": {"orig": _apply(s(up.get("orig"), 300), text, edits), "better": s(up.get("better"), 300), "note": s(up.get("note"), 240)} if up and s(up.get("better"), 300) else None,
            "codes": [c for c, _ in sorted(score.items(), key=lambda x: -x[1])][:3],
            "sev": {str(i): sum(1 for e in edits if e["sev"] == i) for i in (1, 2, 3)},
            "words": len(text.split())}

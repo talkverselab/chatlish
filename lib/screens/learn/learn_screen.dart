@@ -314,7 +314,7 @@ Future<bool> showBotPreview(BuildContext context, Bot bot) async {
               ]),
             ],
             const SizedBox(height: 10),
-            Text('"${bot.opener}"', style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.inkSoft)),
+            Text('"${bot.opener}"', textDirection: const {'ar-eg', 'ar-sa', 'fa', 'he', 'ur'}.contains(bot.lang) ? TextDirection.rtl : TextDirection.ltr, style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.inkSoft)),
             if (!bot.isCoach) PrepCard(botId: bot.id, lang: bot.lang, level: appState.level),
             const SizedBox(height: 10),
             Text(tr('AI 가 대화 상대가 되어 줘요. 실제 사람이 아니에요.', 'You\'ll be chatting with an AI, not a real person.',

@@ -107,7 +107,7 @@ class _DrillScreenState extends State<DrillScreen> {
             ),
         ]),
         const SizedBox(height: 18),
-        Text('${x['pt'] ?? ''}', style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.inkFaint)),
+        Text('${x['pt'] ?? ''}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.inkFaint)),
         const SizedBox(height: 10),
         Directionality(
           textDirection: _dir,
@@ -157,13 +157,13 @@ class _DrillScreenState extends State<DrillScreen> {
               ),
               if ('${x['why'] ?? ''}'.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text('${x['why']}', style: const TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.inkSoft)),
+                Text('${x['why']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.inkSoft)),
               ],
             ]),
           ),
           if ('${x['tip'] ?? ''}'.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text('${x['tip']}', style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkFaint)),
+            Text('${x['tip']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkFaint)),
           ],
           const SizedBox(height: 16),
           Row(children: [

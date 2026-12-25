@@ -44,7 +44,7 @@ class _PrepCardState extends State<PrepCard> {
           Text(sl('prep_title'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.tealDeep)),
         ]),
         const SizedBox(height: 6),
-        Text('${d['pt']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, height: 1.4, fontWeight: FontWeight.w700, color: AppColors.ink)),
+        Text('${d['pt']}', textDirection: TextDirection.ltr, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, height: 1.4, fontWeight: FontWeight.w700, color: AppColors.ink)),
         if (say.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(sl('prep_try'), style: const TextStyle(fontSize: 12, color: AppColors.inkSoft)),
@@ -62,7 +62,7 @@ class _PrepCardState extends State<PrepCard> {
             ),
         ] else if ('${d['tip'] ?? ''}'.isNotEmpty) ...[
           const SizedBox(height: 6),
-          Text('${d['tip']}', maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
+          Text('${d['tip']}', textDirection: TextDirection.ltr, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
         ],
       ]),
     );
