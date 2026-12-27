@@ -1,3 +1,4 @@
+import '../../widgets/two_pane.dart';
 import 'package:flutter/material.dart';
 
 import '../../state/app_state.dart';
@@ -40,7 +41,8 @@ class _PeopleScreenState extends State<PeopleScreen> {
     super.initState();
     people.addListener(_changed);
     progress.addListener(_changed);
-    mapAiOn.addListener(_changed); // 지도의 "AI 포함" 스위치는 목록의 AI 구획에도 같이 적용된다
+    mapAiOn.addListener(_changed);
+    findDetail.value = _findMap; // 지도의 "AI 포함" 스위치는 목록의 AI 구획에도 같이 적용된다
     if (people.hasProfile) _loadDeck();
   }
 
@@ -258,20 +260,16 @@ class _PeopleScreenState extends State<PeopleScreen> {
               zh: '创建个人资料',
               tw: '建立個人檔案',
             ),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const ProfileEditScreen()),
-            ),
+            onTap: () => openScreen(context, (_) => const ProfileEditScreen()),
           ),
         const SizedBox(height: 10),
         // 프로필 없이도 지도는 본다(2026-12-19 사용자 "프로필안만들어도 지도는 보이게").
         GhostButton(
           label: tr('지도 먼저 보기', 'Look at the map first', ja: '先に地図を見る', zh: '先看看地图', tw: '先看看地圖'),
           height: 48,
-          onTap: () => Navigator.push(
+          onTap: () => openScreen(
             context,
-            MaterialPageRoute(
-              builder: (_) => Scaffold(
+            (_) => Scaffold(
                 backgroundColor: AppColors.bg,
                 appBar: AppBar(
                   backgroundColor: AppColors.bg,
@@ -280,16 +278,12 @@ class _PeopleScreenState extends State<PeopleScreen> {
                 ),
                 body: const PeopleMapView(),
               ),
-            ),
           ),
         ),
         const SizedBox(height: 10),
         Center(
           child: TextButton(
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const SafetyScreen()),
-            ),
+            onPressed: () => openScreen(context, (_) => const SafetyScreen()),
             child: Text(
               tr(
                 '이용 규칙 보기',
@@ -359,10 +353,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
                   ),
                 ),
               IconButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const ProfileEditScreen()),
-                ),
+                onPressed: () => openScreen(context, (_) => const ProfileEditScreen()),
                 icon: const Icon(
                   Icons.person_outline_rounded,
                   color: AppColors.ink,
@@ -370,10 +361,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const SafetyScreen()),
-                ),
+                onPressed: () => openScreen(context, (_) => const SafetyScreen()),
                 icon: const Icon(
                   Icons.shield_outlined,
                   color: AppColors.ink,
@@ -421,6 +409,10 @@ class _PeopleScreenState extends State<PeopleScreen> {
           ),
         _pairBar(me),
         // 2026-12-27 구조 개편: 지도와 목록이 한 화면. 지도 위로 목록 시트를 끌어올린다(전에는 찾기·지도·받은 인사 칩).
+        // 펼친 접는 폰·태블릿: 왼쪽 칸은 목록만, 지도는 오른쪽 칸(two_pane 의 findDetail)에 그린다.
+        if (isTwoPane(context) && !me.minor)
+          Expanded(child: _findList(null))
+        else
         Expanded(
           child: Stack(children: [
             Positioned.fill(
@@ -477,7 +469,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
     );
     return Tappable(
       scale: 0.99,
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileEditScreen())),
+      onTap: () => openScreen(context, (_) => const ProfileEditScreen()),
       child: Container(
         key: const ValueKey('people_pair_bar'),
         margin: const EdgeInsets.fromLTRB(20, 4, 20, 6),
@@ -578,8 +570,13 @@ class _PeopleScreenState extends State<PeopleScreen> {
       );
 
   // ---- 찾기(목록) -------------------------------------------------------------
+  // 오른쪽 칸의 지도(두 칸일 때). 프로필이 없어도 지도는 볼 수 있고, 청소년 구역에는 지도가 없다.
+  static Widget _findMap(BuildContext context) => (people.me?.minor ?? false)
+      ? const SizedBox.expand()
+      : const PeopleMapView();
+
   /// 지도 위로 끌어올리는 목록 — 사람이 먼저, 그 아래 "AI 연습 상대" 구획(AI 는 사람 목록에 섞지 않는다).
-  Widget _findList(ScrollController scroll) {
+  Widget _findList(ScrollController? scroll) {
     final me = people.me!;
     final needPhoto = !me.minor && me.photos.isEmpty;
     final deck = _deck;
@@ -590,6 +587,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
         controller: scroll,
         padding: const EdgeInsets.only(bottom: 24),
         children: [
+          if (scroll != null)
           Center(
             child: Container(
               width: 38,
@@ -664,12 +662,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
                   (people.verifyRequired && !me.minor && !me.verified))
                 Flexible(
                   child: Tappable(
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const ProfileEditScreen(),
-                      ),
-                    ),
+                    onTap: () => openScreen(context, (_) => const ProfileEditScreen()),
                     child: Text(
                       needPhoto
                           ? tr(

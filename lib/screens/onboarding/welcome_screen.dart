@@ -84,9 +84,12 @@ class WelcomeScreen extends StatelessWidget {
                   GradientButton(
                     label: tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始'),
                     icon: Icons.arrow_forward_rounded,
-                    onTap: () => Navigator.of(context).push(
-                      _fade(const HeroSplit(child: OnboardingFlow())),
-                    ),
+                    // HeroSplit 은 너비·방향과 상관없이 같은 모양이고, 온보딩에는 열쇠를 줘서
+                    // 접고 펴거나 돌려도 단계와 입력이 남는다(열쇠는 열 때마다 새로 — 겹치지 않게).
+                    onTap: () {
+                      final flowKey = GlobalKey();
+                      Navigator.of(context).push(_fade(HeroSplit(child: OnboardingFlow(key: flowKey))));
+                    },
                   ),
                   const SizedBox(height: 14),
                   Center(

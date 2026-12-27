@@ -45,6 +45,7 @@ class _MainShellState extends State<MainShell> {
     people.addListener(_onPeople);
     account.addListener(_onPeople);
     shellTab.addListener(_onShellTab);
+    _syncTab();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 기능 소개(튜토리얼)를 아직 안 본 사람에게 전부 보여 준다 — 새로 가입한 사람은 온보딩 직후,
       // 이미 쓰던 사람은 업데이트 뒤 처음 열 때 한 번(2026-12-13). 그 뒤 새 가입자는 대화방을 연다.
@@ -56,7 +57,20 @@ class _MainShellState extends State<MainShell> {
   }
 
   void _onPeople() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    _syncTab();
+  }
+
+  // 화면 순서(뜻 번호). 언어 교환(사람)은 서버 스위치가 켜져 있을 때만 탭으로 보인다.
+  // 2026-12-27 구조 개편(듀엣 리뷰, 사용자 결정): 찾기(지도와 목록) · 채팅 · 연습 · 나.
+  List<int> get _order => account.peopleEnabled ? const [2, 1, 0, 3] : const [0, 1, 3];
+
+  /// 지금 탭(뜻 번호)을 [currentTab] 에 알린다 — 오른쪽 칸의 빈 안내 글이 탭에 따라 바뀐다. build 밖에서만 부른다.
+  void _syncTab() {
+    final order = _order;
+    final t = _tab ?? order.first;
+    currentTab.value = order.contains(t) ? t : order.first;
   }
 
   void _onShellTab() {
@@ -64,6 +78,7 @@ class _MainShellState extends State<MainShell> {
     if (t == null || !mounted) return;
     shellTab.value = null;
     setState(() => _tab = t);
+    _syncTab();
   }
 
   @override
@@ -97,10 +112,9 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    // 언어 교환(사람)은 서버 스위치가 켜져 있을 때만 탭으로 보인다.
     final withPeople = account.peopleEnabled;
-    // 2026-12-27 구조 개편(듀엣 리뷰, 사용자 결정): 찾기(지도와 목록) · 채팅 · 연습 · 나. 채팅이 둘째 탭이고 받은 인사도 거기로 옮겼다.
-    final order = withPeople ? [2, 1, 0, 3] : [0, 1, 3];
+    // 채팅이 둘째 탭이고 받은 인사도 거기로 옮겼다.
+    final order = _order;
     const screens = <Widget>[LearnScreen(), ChatsScreen(), PeopleScreen(), ProfileScreen()];
     final pages = [for (final t in order) screens[t]];
     final tabs = [for (final t in order) _tabs[t]];
@@ -108,6 +122,8 @@ class _MainShellState extends State<MainShell> {
     final index = at < 0 ? 0 : at;
     return TwoPane(master: Scaffold(
       backgroundColor: AppColors.bg,
+      // 두 화면일 때는 오른쪽 칸의 키보드가 왼쪽 탭 화면을 줄이지 않게 한다(오른쪽 칸은 스스로 키보드를 피한다).
+      resizeToAvoidBottomInset: !isTwoPane(context),
       // 화면 언어(한국어 ↔ 영어)가 바뀌면 탭 화면을 새로 만든다 — 탭들이 const 라 그대로 두면 글자가 안 바뀐다.
       body: ListenableBuilder(
         listenable: appState,
@@ -122,7 +138,10 @@ class _MainShellState extends State<MainShell> {
         unread: withPeople ? people.unread + people.likesMe : 0, // 안 읽은 메시지 + 답을 기다리는 받은 인사
         likesAt: -1,
         unreadAt: order.indexOf(1),
-        onTap: (i) => setState(() => _tab = order[i]),
+        onTap: (i) {
+          setState(() => _tab = order[i]);
+          _syncTab();
+        },
       ),
     ));
   }

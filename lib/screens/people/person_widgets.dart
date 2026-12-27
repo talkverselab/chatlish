@@ -1,3 +1,4 @@
+import '../../widgets/two_pane.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/persona_tags.dart';
@@ -82,14 +83,14 @@ class LangPair extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       LangFlag(lang: person.native, size: size, ring: false),
       const SizedBox(width: 4),
-      Text(Language.byCode(person.native).native, style: style),
+      Flexible(child: Text(Language.byCode(person.native).native, maxLines: 1, overflow: TextOverflow.ellipsis, style: style)),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 5),
         child: Icon(Icons.arrow_forward_rounded, size: size * 0.8, color: onDark ? Colors.white70 : AppColors.inkFaint),
       ),
       LangFlag(lang: person.learning, size: size, ring: false),
       const SizedBox(width: 4),
-      Text('${Language.byCode(person.learning).native}${person.level.isEmpty ? '' : ' ${person.level}'}', style: style),
+      Flexible(child: Text('${Language.byCode(person.learning).native}${person.level.isEmpty ? '' : ' ${person.level}'}', maxLines: 1, overflow: TextOverflow.ellipsis, style: style)),
       if (person.learningMore.isNotEmpty) Text(' +${person.learningMore.length}', style: style),
     ]);
   }
@@ -223,7 +224,7 @@ Future<String?> _composeHello(BuildContext context, Person p) {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, set) => Padding(
         padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + MediaQuery.of(ctx).viewInsets.bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             PersonPhoto(person: p, size: 44),
             const SizedBox(width: 12),
@@ -297,7 +298,7 @@ Future<String?> _composeHello(BuildContext context, Person p) {
               },
             ),
           ),
-        ]),
+        ])),
       ),
     ),
   );
@@ -327,7 +328,7 @@ Future<bool> _verifiedToGreet(BuildContext context, {bool force = false}) async 
           onTap: () {
             final nav = Navigator.of(ctx);
             nav.pop();
-            nav.push(MaterialPageRoute(builder: (_) => const ProfileEditScreen()));
+            openDetail((_) => const ProfileEditScreen());
           },
         ),
       ]),
@@ -359,7 +360,7 @@ Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) asyn
       return true;
     }
     final m = people.matchById(matchId);
-    if (m != null) nav.push(MaterialPageRoute(builder: (_) => PeopleChatScreen(match: m)));
+    if (m != null) openDetail((_) => PeopleChatScreen(match: m)); // 오른쪽 칸(폰에서는 전체 화면)에 연다 — 접고 펴도 남는다
     return true;
   } on PeopleError catch (e) {
     if (!context.mounted) return false;
@@ -512,14 +513,18 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         children: [
           if (p.photos.isNotEmpty && !p.minor)
-            SizedBox(
-              height: 340,
+            Center(
+              child: SizedBox(
+              // 낮은 화면(폰 가로·접는 폰 바깥 화면)에서 사진만 보이지 않게, 넓은 시트에서 얼굴이 잘리지 않게
+              height: (MediaQuery.of(context).size.height * 0.45).clamp(180.0, 340.0),
+              width: 400,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: PageView(children: [
                   for (var i = 0; i < p.photos.length; i++) PersonPhoto(person: p, index: i, square: true),
                 ]),
               ),
+            ),
             )
           else
             Center(child: AvatarBadge(index: p.avatar, size: 120)),

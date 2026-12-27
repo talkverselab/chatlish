@@ -1,3 +1,4 @@
+import '../../widgets/two_pane.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -50,6 +51,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
   @override
   void initState() {
     super.initState();
+    openRoomId.value = widget.match.id; // 목록의 열린 방 표시
     _input.addListener(() {
       if (mounted) setState(() {}); // 글이 있으면 보내기, 없으면 마이크
     });
@@ -59,6 +61,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
 
   @override
   void dispose() {
+    if (openRoomId.value == widget.match.id) openRoomId.value = null;
     _timer?.cancel();
     _recTimer?.cancel();
     _rec.dispose();
@@ -250,7 +253,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(EX.fixTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
           const SizedBox(height: 4),
           Text(EX.fixSub, style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),
@@ -279,7 +282,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
             height: 48,
             onTap: () => Navigator.pop(ctx, c.text.trim()),
           ),
-        ]),
+        ])),
       ),
     );
     if (out == null || !mounted) return;
@@ -436,11 +439,11 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
     return Container(
       color: AppColors.bg,
       padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-      child: Row(children: [
+      child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
         chip(null, EX.toolAi, _aiHelp, strong: true, key: const ValueKey('tool_ai')),
         chip(Icons.edit_note_rounded, EX.toolFix, () => lastPeer == null ? toast(context, EX.hintFix) : _fix(lastPeer), key: const ValueKey('tool_fix')),
         chip(Icons.translate_rounded, EX.toolTranslate, () => lastPeer == null ? toast(context, EX.hintTranslate) : _translate(lastPeer), key: const ValueKey('tool_tr')),
-      ]),
+      ])),
     );
   }
 
@@ -585,7 +588,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 6),
                 padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-                constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.72),
+                constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width * 0.72).clamp(0.0, 520.0)), // 태블릿 가로에서 한 줄이 너무 길어지지 않게
                 decoration: BoxDecoration(
                   color: m.mine ? AppColors.teal : AppColors.surface,
                   borderRadius: BorderRadius.circular(18),
@@ -687,7 +690,17 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
       padding: EdgeInsets.fromLTRB(14, 8, 8, 8 + MediaQuery.of(context).padding.bottom),
       child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Expanded(
-          child: TextField(
+          child: Focus(
+            // 키보드를 단 태블릿·접는 폰: Enter = 보내기, Shift+Enter = 줄바꿈(한글·일본어 조합 중에는 건드리지 않는다). 화면 키보드의 줄바꿈은 그대로.
+            onKeyEvent: (node, e) {
+              if (e is KeyDownEvent && (e.logicalKey == LogicalKeyboardKey.enter || e.logicalKey == LogicalKeyboardKey.numpadEnter) &&
+                  !HardwareKeyboard.instance.isShiftPressed && !_input.value.composing.isValid) {
+                _send();
+                return KeyEventResult.handled;
+              }
+              return KeyEventResult.ignored;
+            },
+            child: TextField(
             controller: _input,
             minLines: 1,
             maxLines: 5,
@@ -702,6 +715,7 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: BorderSide.none),
             ),
+          ),
           ),
         ),
         if (_voiceSending)
