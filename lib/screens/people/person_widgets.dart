@@ -11,6 +11,7 @@ import '../../widgets/ui_kit.dart';
 import '../paywall/upgrade_sheet.dart';
 import 'people_chat_screen.dart';
 import 'exchange_strings.dart';
+import 'profile_edit_screen.dart';
 
 /// 아바타 24개 — 미성년 구역은 얼굴 사진 대신 이것만 쓴다. 성인도 사진이 없으면 이것.
 const avatarIcons = <IconData>[
@@ -151,7 +152,11 @@ class PersonRow extends StatelessWidget {
                   Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.inkFaint))),
                 ]),
               ],
-              if (person.interests.isNotEmpty) ...[
+              if (person.hello.isNotEmpty || (person.greetedMe && person.helloAt > 0)) ...[
+                const SizedBox(height: 5),
+                Text(person.hello.isEmpty ? EX.noLine : '“${person.hello}”',
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, height: 1.35, color: AppColors.ink)),
+              ] else if (person.interests.isNotEmpty) ...[
                 const SizedBox(height: 5),
                 Text(person.interests.take(3).map((t) => '#${PersonaTags.label(t)}').join('  '),
                     maxLines: 1,
@@ -172,7 +177,7 @@ class PersonRow extends StatelessWidget {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(Icons.waving_hand_rounded, size: 14, color: Colors.white),
                   const SizedBox(width: 5),
-                  Text(EX.hello, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                  Text(person.greetedMe ? EX.reply : EX.hello, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Colors.white)),
                 ]),
               ),
             ),
@@ -201,6 +206,137 @@ String personTitle(Person p) {
 
 final _helloBusy = <String>{};
 
+/// 인사에 붙일 첫 문장을 받는다(취소 = null). 상대가 먼저 인사한 사람이면 그 글을 보여 주고 "답하기"가 된다.
+Future<String?> _composeHello(BuildContext context, Person p) {
+  final me = people.me;
+  final reply = p.greetedMe;
+  final c = TextEditingController();
+  final starters = <String>[
+    if (me != null && !reply) EX.starterLearn(Language.byCode(p.native).native),
+    if (me != null && !reply && (p.learning == me.native || p.learningMore.contains(me.native))) EX.starterTeach(Language.byCode(me.native).native),
+  ];
+  return showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => Padding(
+        padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            PersonPhoto(person: p, size: 44),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(reply ? EX.replyTo(p.name) : EX.helloTo(p.name),
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                const SizedBox(height: 2),
+                LangPair(person: p, size: 13),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 10),
+          if (reply)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+              decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(14)),
+              child: Text(p.hello.isEmpty ? EX.noLine : p.hello, style: const TextStyle(fontSize: 14.5, height: 1.4, color: AppColors.ink)),
+            ),
+          Text(reply ? EX.replySub : EX.helloSub, style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.inkSoft)),
+          const SizedBox(height: 10),
+          TextField(
+            key: const ValueKey('hello_line'),
+            controller: c,
+            autofocus: true,
+            maxLength: 200,
+            minLines: 2,
+            maxLines: 4,
+            textInputAction: TextInputAction.newline,
+            onChanged: (_) => set(() {}),
+            decoration: InputDecoration(
+              hintText: EX.helloHint,
+              counterText: '',
+              filled: true,
+              fillColor: AppColors.surfaceAlt,
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+            ),
+          ),
+          if (starters.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            for (final t in starters)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Tappable(
+                  scale: 0.99,
+                  onTap: () => set(() {
+                    c.text = t;
+                    c.selection = TextSelection.collapsed(offset: t.length);
+                  }),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.line)),
+                    child: Text(t, style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                  ),
+                ),
+              ),
+          ],
+          const SizedBox(height: 8),
+          Opacity(
+            opacity: c.text.trim().length >= 2 ? 1 : 0.45,
+            child: GradientButton(
+              key: const ValueKey('hello_send'),
+              label: reply ? EX.replySend : EX.helloSend,
+              icon: Icons.waving_hand_rounded,
+              height: 48,
+              onTap: () {
+                if (c.text.trim().length >= 2) Navigator.pop(ctx, c.text.trim());
+              },
+            ),
+          ),
+        ]),
+      ),
+    ),
+  );
+}
+
+/// 사진인증을 해야 남에게 보이는 동안(서버 verifyRequired)에는 첫 인사 전에 사진·인증을 받는다 — 안 하면 보낸 인사가 상대에게 보이지 않는다.
+Future<bool> _verifiedToGreet(BuildContext context) async {
+  final me = people.me;
+  if (me == null || me.minor || !people.verifyRequired || me.verified) return true;
+  await showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    builder: (ctx) => Padding(
+      padding: const EdgeInsets.fromLTRB(22, 22, 22, 22),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Icon(Icons.verified_user_outlined, size: 30, color: AppColors.teal),
+        const SizedBox(height: 10),
+        Text(EX.verifyFirstTitle, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
+        const SizedBox(height: 6),
+        Text(EX.verifyFirstSub, style: const TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.inkSoft)),
+        const SizedBox(height: 16),
+        GradientButton(
+          label: EX.verifyFirstGo,
+          height: 48,
+          onTap: () {
+            final nav = Navigator.of(ctx);
+            nav.pop();
+            nav.push(MaterialPageRoute(builder: (_) => const ProfileEditScreen()));
+          },
+        ),
+      ]),
+    ),
+  );
+  return false;
+}
+
+/// 인사하기 — 첫 문장 한 줄을 붙여 보낸다. 상대가 답하면 방이 열린다(2026-12-27, 전에는 글 없이 서로 인사해야 열렸다).
+/// 상대가 먼저 인사한 사람이면 답하기가 되고, 보내면 바로 방이 열려 그 방으로 간다. 반환 = 인사가 접수됐는지.
 Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) async {
   // 시트 안쪽 context 는 기다리는 동안 떨어질 수 있어(대화방이 안 열리던 원인) 내비게이터를 먼저 잡아 둔다.
   final nav = Navigator.of(from);
@@ -210,46 +346,19 @@ Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) asyn
   if (!_helloBusy.add(p.id)) return false;
   final sheet = popFirst ? ModalRoute.of(from) : null;
   try {
-    final matchId = await people.hello(p);
+    if (!await _verifiedToGreet(context)) return false;
+    if (!nav.mounted) return false;
+    final line = await _composeHello(context, p);
+    if (line == null || !nav.mounted) return false;
+    final matchId = await people.hello(p, text: line);
     if (!nav.mounted) return true;
     if (sheet != null && sheet.isActive) nav.removeRoute(sheet); // 프로필 시트를 먼저 닫는다 — 뒤에 닫으면 방금 연 대화방이 닫힌다
     if (matchId == null) {
-      toast(
-          context,
-          tr('${p.name}님에게 인사했어요 — 상대도 인사하면 대화방이 열려요', 'You said hello to ${p.name} — a chat opens if they say hello back',
-              ja: '${p.name}さんにあいさつしました — 相手もあいさつするとチャットが開きます',
-              zh: '已向 ${p.name} 打招呼 — 对方也打招呼后就会开启聊天',
-              tw: '已向 ${p.name} 打招呼 — 對方也打招呼後就會開啟聊天', /*L10N*/ x: {'ar': 'ألقيتَ التحية على ${p.name} — تُفتح المحادثة إذا ردّ التحية', 'de': 'Du hast ${p.name} Hallo gesagt — kommt ein Hallo zurück, öffnet sich ein Chat', 'el': 'Είπες γεια σε: ${p.name} — η συνομιλία ανοίγει αν σου απαντήσει με γεια', 'es': 'Saludaste a ${p.name} — se abrirá un chat si te devuelve el saludo', 'fa': 'به ${p.name} سلام کردید — اگر جواب سلام بدهد گفت‌وگو باز می‌شود', 'fil': 'Nag-hello ka kay ${p.name} — magbubukas ang chat kapag nag-hello rin siya', 'fr': 'Tu as dit bonjour à ${p.name} — une discussion s’ouvre si tu reçois un bonjour en retour', 'hi': 'आपने ${p.name} को हेलो कहा — वे भी हेलो कहें तो चैट खुलेगी', 'hu': 'Köszöntél neki: ${p.name} — ha visszaköszön, megnyílik a beszélgetés', 'id': 'Kamu menyapa ${p.name} — obrolan terbuka kalau dia menyapa balik', 'it': 'Hai salutato ${p.name} — la chat si apre se ricambia il saluto', 'kk': 'Сәлем жіберілді: ${p.name} — ол да сәлемдессе, чат ашылады', 'km': 'អ្នកបានសួស្ដី ${p.name} — ការជជែកនឹងបើក បើគេសួស្ដីតបវិញ', 'lo': 'ທ່ານທັກທາຍ ${p.name} ແລ້ວ — ແຊັດຈະເປີດເມື່ອອີກຝ່າຍທັກທາຍກັບ', 'mn': 'Мэндчилгээ илгээлээ: ${p.name} — хариу мэндэлбэл чат нээгдэнэ', 'ms': 'Anda menyapa ${p.name} — sembang dibuka jika mereka menyapa kembali', 'my': '${p.name} ကို နှုတ်ဆက်ပြီးပါပြီ — သူကလည်း ပြန်နှုတ်ဆက်ရင် ချတ်ပွင့်ပါမယ်', 'nl': 'Je hebt hallo gezegd tegen ${p.name} — er opent een chat als ze hallo terugzeggen', 'pl': 'Powitanie wysłane: ${p.name} — rozmowa otworzy się, gdy ta osoba też się przywita', 'pt': 'Você disse oi para ${p.name} — a conversa abre se a pessoa responder com um oi', 'ru': 'Привет для ${p.name} отправлен — чат откроется, если тебе ответят приветом', 'th': 'คุณทักทาย ${p.name} แล้ว — แชตจะเปิดเมื่ออีกฝ่ายทักทายกลับ', 'tr': '${p.name} adlı kişiye selam verdin — o da selam verirse sohbet açılır', 'uz': '${p.name} ga salom berdingiz — u ham salom bersa, suhbat ochiladi', 'vi': 'Bạn đã chào ${p.name} — cuộc trò chuyện sẽ mở nếu họ chào lại'} /*END*/));
+      toast(context, EX.helloWaiting(p.name));
       return true;
     }
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-        title: Text(
-            tr('${p.name}님과 언어 친구가 됐어요', 'You and ${p.name} are now language partners',
-                ja: '${p.name}さんと言語パートナーになりました', zh: '你和 ${p.name} 成为语伴了', tw: '你和 ${p.name} 成為語言夥伴了', /*L10N*/ x: {'ar': 'أنت و${p.name} الآن شريكا لغة', 'de': 'Du und ${p.name} seid jetzt Sprachpartner', 'el': 'Εσύ και ${p.name} είστε πλέον γλωσσικοί συνομιλητές', 'es': '${p.name} y tú ya son compañeros de idioma', 'fa': 'شما و ${p.name} حالا هم‌صحبت زبان هستید', 'fil': 'Language partner na kayo ni ${p.name}', 'fr': '${p.name} et toi êtes maintenant partenaires linguistiques', 'hi': 'आप और ${p.name} अब लैंग्वेज पार्टनर हैं', 'hu': 'Mostantól nyelvpartnerek vagytok: ${p.name}', 'id': 'Kamu dan ${p.name} sekarang partner bahasa', 'it': 'Tu e ${p.name} ora siete partner linguistici', 'kk': '${p.name} енді сіздің тіл серіктесіңіз', 'km': 'អ្នក និង ${p.name} ជាដៃគូភាសាហើយ', 'lo': 'ທ່ານກັບ ${p.name} ເປັນໝູ່ແລກປ່ຽນພາສາກັນແລ້ວ', 'mn': 'Та ${p.name} хоёр одоо хэлний найзууд боллоо', 'ms': 'Anda dan ${p.name} kini rakan bahasa', 'my': 'သင်နဲ့ ${p.name} ဘာသာစကားဖော် ဖြစ်သွားပါပြီ', 'nl': 'Jij en ${p.name} zijn nu taalpartners', 'pl': 'Ty i ${p.name} — jesteście teraz partnerami językowymi', 'pt': 'Você e ${p.name} agora são parceiros de idioma', 'ru': 'Ты и ${p.name} теперь языковые партнёры', 'th': 'คุณกับ ${p.name} เป็นเพื่อนแลกเปลี่ยนภาษากันแล้ว', 'tr': '${p.name} ile artık dil arkadaşısınız', 'uz': '${p.name} bilan endi til sheriklarisiz', 'vi': 'Bạn và ${p.name} giờ là bạn trao đổi ngôn ngữ'} /*END*/),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-        content: Text(
-            tr('서로 인사했어요. 대화방이 열렸습니다.\n처음 3일 동안은 전화번호·링크·메신저 아이디가 가려져요.',
-                'You both said hello. Your chat is now open.\nFor the first 3 days, phone numbers, links, and messenger IDs are hidden.',
-                ja: 'お互いにあいさつしました。チャットが開きました。\n最初の3日間は、電話番号・リンク・メッセンジャーIDが伏せられます。',
-                zh: '你们互相打了招呼，聊天已开启。\n最初 3 天内，电话号码、链接和聊天软件账号会被隐藏。',
-                tw: '你們互相打了招呼，聊天已開啟。\n最初 3 天內，電話號碼、連結和通訊軟體帳號會被隱藏。'),
-            style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('나중에', 'Later', ja: 'あとで', zh: '稍后', tw: '稍後'))),
-          FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(tr('대화 시작', 'Start chatting', ja: 'チャットを始める', zh: '开始聊天', tw: '開始聊天'))),
-        ],
-      ),
-    );
-    if (go == true && nav.mounted) {
-      final m = people.matchById(matchId);
-      if (m != null) nav.push(MaterialPageRoute(builder: (_) => PeopleChatScreen(match: m)));
-    }
+    final m = people.matchById(matchId);
+    if (m != null) nav.push(MaterialPageRoute(builder: (_) => PeopleChatScreen(match: m)));
     return true;
   } on PeopleError catch (e) {
     if (!context.mounted) return false;

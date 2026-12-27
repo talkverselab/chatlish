@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../state/app_state.dart';
-import '../../widgets/two_pane.dart';
 import 'package:flutter/services.dart';
 import '../home/main_shell.dart' show shellTab;
 import 'exchange_strings.dart';
@@ -13,6 +12,10 @@ import '../../theme/app_colors.dart';
 import '../../widgets/lang_flag.dart';
 import '../../widgets/ui_kit.dart';
 import '../paywall/upgrade_sheet.dart';
+import '../../data/bot_places.dart';
+import '../../data/bot_repository.dart';
+import '../../data/persona_tags.dart';
+import 'ai_partner_row.dart';
 import 'people_map_view.dart';
 import 'person_widgets.dart';
 import 'profile_edit_screen.dart';
@@ -29,16 +32,15 @@ class PeopleScreen extends StatefulWidget {
 
 class _PeopleScreenState extends State<PeopleScreen> {
   bool _mapNeedsLoc = false; // 서버가 "위치를 켜야 한다"고 답했을 때만 위치 안내를 보인다(지도 전체 공개 중에는 위치 없이도 본다)
-  String _mode = 'find';
   List<Person>? _deck;
   bool _deckBusy = false;
-  (int, List<Person>?)? _likes;
 
   @override
   void initState() {
     super.initState();
     people.addListener(_changed);
     progress.addListener(_changed);
+    mapAiOn.addListener(_changed); // 지도의 "AI 포함" 스위치는 목록의 AI 구획에도 같이 적용된다
     if (people.hasProfile) _loadDeck();
   }
 
@@ -54,6 +56,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
   void dispose() {
     people.removeListener(_changed);
     progress.removeListener(_changed);
+    mapAiOn.removeListener(_changed);
     super.dispose();
   }
 
@@ -73,21 +76,6 @@ class _PeopleScreenState extends State<PeopleScreen> {
     } finally {
       _deckBusy = false;
     }
-  }
-
-  Future<void> _loadLikes() async {
-    try {
-      final r = await people.likesMeList();
-      if (mounted) setState(() => _likes = r);
-    } on PeopleError catch (e) {
-      if (mounted) toast(context, e.message);
-    }
-  }
-
-  void _setMode(String m) {
-    setState(() => _mode = m);
-    if (m == 'likes') _loadLikes();
-    if (m == 'find' && (_deck == null || _deck!.isEmpty)) _loadDeck();
   }
 
   @override
@@ -321,21 +309,6 @@ class _PeopleScreenState extends State<PeopleScreen> {
   // ---- 프로필이 있을 때 ------------------------------------------------------
   Widget _hub() {
     final me = people.me!;
-    final modes = <(String, String)>[
-      ('find', tr('찾기', 'Find', ja: '探す', zh: '查找', tw: '尋找')),
-      if (!me.minor) ('map', tr('지도', 'Map', ja: '地図', zh: '地图', tw: '地圖')),
-      (
-        'likes',
-        people.likesMe > 0
-            ? tr(
-                '받은 인사 ${people.likesMe}',
-                'Hellos ${people.likesMe}',
-                ja: 'もらったあいさつ ${people.likesMe}',
-                zh: '收到的招呼 ${people.likesMe}',
-                tw: '收到的招呼 ${people.likesMe}', /*L10N*/ x: {'ar': 'التحيات ${people.likesMe}', 'de': 'Grüße ${people.likesMe}', 'el': 'Χαιρετισμοί ${people.likesMe}', 'es': 'Saludos ${people.likesMe}', 'fa': 'سلام‌ها ${people.likesMe}', 'fil': 'Mga hi ${people.likesMe}', 'fr': 'Bonjours ${people.likesMe}', 'hi': 'मिले हेलो ${people.likesMe}', 'hu': 'Köszönések: ${people.likesMe}', 'id': 'Sapaan ${people.likesMe}', 'it': 'Saluti ${people.likesMe}', 'kk': 'Сәлемдер ${people.likesMe}', 'km': 'ការសួស្ដី ${people.likesMe}', 'lo': 'ຄຳທັກທາຍ ${people.likesMe}', 'mn': 'Мэндчилгээ ${people.likesMe}', 'ms': 'Sapaan ${people.likesMe}', 'my': 'နှုတ်ဆက်မှုများ ${people.likesMe}', 'nl': 'Groeten ${people.likesMe}', 'pl': 'Powitania ${people.likesMe}', 'pt': 'Ois recebidos ${people.likesMe}', 'ru': 'Приветы ${people.likesMe}', 'th': 'คำทักทายที่ได้รับ ${people.likesMe}', 'tr': 'Selamlar ${people.likesMe}', 'uz': 'Salomlar ${people.likesMe}', 'vi': 'Lời chào ${people.likesMe}'} /*END*/)
-            : tr('받은 인사', 'Hellos', ja: 'もらったあいさつ', zh: '收到的招呼', tw: '收到的招呼'),
-      ),
-    ];
     return Column(
       children: [
         Padding(
@@ -375,11 +348,11 @@ class _PeopleScreenState extends State<PeopleScreen> {
                   padding: const EdgeInsets.only(right: 2),
                   child: Tag(
                     text: tr(
-                      '오늘 인사 ${people.hellosLeft}/${people.hellosPerDay}',
-                      'Hellos today ${people.hellosLeft}/${people.hellosPerDay}',
-                      ja: '今日のあいさつ ${people.hellosLeft}/${people.hellosPerDay}',
-                      zh: '今日招呼 ${people.hellosLeft}/${people.hellosPerDay}',
-                      tw: '今日招呼 ${people.hellosLeft}/${people.hellosPerDay}', /*L10N*/ x: {'ar': 'تحيات اليوم ${people.hellosLeft}/${people.hellosPerDay}', 'de': 'Grüße heute ${people.hellosLeft}/${people.hellosPerDay}', 'el': 'Χαιρετισμοί σήμερα ${people.hellosLeft}/${people.hellosPerDay}', 'es': 'Saludos de hoy ${people.hellosLeft}/${people.hellosPerDay}', 'fa': 'سلام‌های امروز ${people.hellosLeft}/${people.hellosPerDay}', 'fil': 'Mga hi ngayong araw ${people.hellosLeft}/${people.hellosPerDay}', 'fr': 'Bonjours aujourd’hui ${people.hellosLeft}/${people.hellosPerDay}', 'hi': 'आज के हेलो ${people.hellosLeft}/${people.hellosPerDay}', 'hu': 'Mai köszönések: ${people.hellosLeft}/${people.hellosPerDay}', 'id': 'Sapaan hari ini ${people.hellosLeft}/${people.hellosPerDay}', 'it': 'Saluti di oggi ${people.hellosLeft}/${people.hellosPerDay}', 'kk': 'Бүгінгі сәлемдер ${people.hellosLeft}/${people.hellosPerDay}', 'km': 'សួស្ដីថ្ងៃនេះ ${people.hellosLeft}/${people.hellosPerDay}', 'lo': 'ທັກທາຍມື້ນີ້ ${people.hellosLeft}/${people.hellosPerDay}', 'mn': 'Өнөөдрийн мэндчилгээ ${people.hellosLeft}/${people.hellosPerDay}', 'ms': 'Sapaan hari ini ${people.hellosLeft}/${people.hellosPerDay}', 'my': 'ဒီနေ့ နှုတ်ဆက်မှု ${people.hellosLeft}/${people.hellosPerDay}', 'nl': 'Groeten vandaag ${people.hellosLeft}/${people.hellosPerDay}', 'pl': 'Powitania dzisiaj ${people.hellosLeft}/${people.hellosPerDay}', 'pt': 'Ois de hoje ${people.hellosLeft}/${people.hellosPerDay}', 'ru': 'Приветы сегодня ${people.hellosLeft}/${people.hellosPerDay}', 'th': 'ทักทายวันนี้ ${people.hellosLeft}/${people.hellosPerDay}', 'tr': 'Bugünkü selamlar ${people.hellosLeft}/${people.hellosPerDay}', 'uz': 'Bugungi salomlar ${people.hellosLeft}/${people.hellosPerDay}', 'vi': 'Lời chào hôm nay ${people.hellosLeft}/${people.hellosPerDay}'} /*END*/),
+                      '오늘 인사 ${people.hellosLeft}번 남음',
+                      '${people.hellosLeft} hellos left today',
+                      ja: '今日のあいさつ 残り${people.hellosLeft}回',
+                      zh: '今日还可打招呼 ${people.hellosLeft} 次',
+                      tw: '今日還可打招呼 ${people.hellosLeft} 次'),
                     color: people.hellosLeft == 0
                         ? AppColors.coral
                         : AppColors.inkSoft,
@@ -447,33 +420,31 @@ class _PeopleScreenState extends State<PeopleScreen> {
             ),
           ),
         _pairBar(me),
-        SizedBox(
-          height: 46,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
-            children: [
-              for (final m in modes)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: PillChip(
-                    label: m.$2,
-                    selected: _mode == m.$1,
-                    dense: true,
-                    accent: AppColors.ink,
-                    onTap: () => _setMode(m.$1),
-                  ),
-                ),
-            ],
-          ),
-        ),
+        // 2026-12-27 구조 개편: 지도와 목록이 한 화면. 지도 위로 목록 시트를 끌어올린다(전에는 찾기·지도·받은 인사 칩).
         Expanded(
-          child: switch (_mode) {
-            'map' =>
-              (me.hasLoc && me.showMap) || !_mapNeedsLoc ? PeopleMapView(onNeedsLocation: () => setState(() => _mapNeedsLoc = true)) : _locationOff(),
-            'likes' => _likesView(),
-            _ => _findView(),
-          },
+          child: Stack(children: [
+            Positioned.fill(
+              child: me.minor
+                  ? const SizedBox.shrink()
+                  : ((me.hasLoc && me.showMap) || !_mapNeedsLoc ? PeopleMapView(onNeedsLocation: () => setState(() => _mapNeedsLoc = true)) : _locationOff()),
+            ),
+            DraggableScrollableSheet(
+              initialChildSize: me.minor ? 1 : 0.4,
+              minChildSize: me.minor ? 1 : 0.13,
+              maxChildSize: 1,
+              snap: true,
+              snapSizes: me.minor ? null : const [0.13, 0.4, 1],
+              builder: (ctx, scroll) => Container(
+                key: const ValueKey('find_sheet'),
+                decoration: const BoxDecoration(
+                  color: AppColors.bg,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                  boxShadow: [BoxShadow(color: Color(0x1F000000), blurRadius: 14, offset: Offset(0, -3))],
+                ),
+                child: _findList(scroll),
+              ),
+            ),
+          ]),
         ),
       ],
     );
@@ -559,14 +530,6 @@ class _PeopleScreenState extends State<PeopleScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkSoft)),
           const SizedBox(height: 14),
-          if (!me.minor)
-            GradientButton(
-              label: EX.coldMap,
-              icon: Icons.public_rounded,
-              height: 46,
-              onTap: () => _setMode('map'),
-            ),
-          const SizedBox(height: 8),
           GhostButton(label: EX.coldAi, height: 44, onTap: () => shellTab.value = 0),
           TextButton(
             onPressed: () async {
@@ -615,11 +578,26 @@ class _PeopleScreenState extends State<PeopleScreen> {
       );
 
   // ---- 찾기(목록) -------------------------------------------------------------
-  Widget _findView() {
+  /// 지도 위로 끌어올리는 목록 — 사람이 먼저, 그 아래 "AI 연습 상대" 구획(AI 는 사람 목록에 섞지 않는다).
+  Widget _findList(ScrollController scroll) {
     final me = people.me!;
     final needPhoto = !me.minor && me.photos.isEmpty;
-    return Column(
-      children: [
+    final deck = _deck;
+    final bots = mapAiOn.value ? _aiPartners() : const <Bot>[];
+    return RefreshIndicator(
+      onRefresh: _loadDeck,
+      child: ListView(
+        controller: scroll,
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          Center(
+            child: Container(
+              width: 38,
+              height: 4,
+              margin: const EdgeInsets.only(top: 8, bottom: 8),
+              decoration: BoxDecoration(color: AppColors.line, borderRadius: BorderRadius.circular(2)),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
           child: Row(
@@ -720,20 +698,16 @@ class _PeopleScreenState extends State<PeopleScreen> {
             ],
           ),
         ),
-        Expanded(
-          child: _deck == null
-              ? const Center(
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.4,
-                    color: AppColors.teal,
-                  ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 2, 20, 0),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (deck == null)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 26),
+                  child: Center(child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.teal)),
                 )
-              : RefreshIndicator(
-                  onRefresh: _loadDeck,
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 2, 20, 24),
-                    children: [
-                      if (_deck!.isEmpty && people.filters.any)
+              else ...[
+                      if (deck.isEmpty && people.filters.any)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 22),
                           child: Column(
@@ -789,18 +763,41 @@ class _PeopleScreenState extends State<PeopleScreen> {
                             ],
                           ),
                         ),
-                      for (var i = 0; i < _deck!.length; i++) ...[
-                        if (i > 0)
-                          Divider(height: 1, color: AppColors.lineSoft),
-                        PersonRow(person: _deck![i], onChanged: _loadDeck),
-                      ],
-                      if (!people.filters.any && _deck!.length < 4) _coldStart(),
-                    ],
-                  ),
-                ),
-        ),
-      ],
+                for (var i = 0; i < deck.length; i++) ...[
+                  if (i > 0) Divider(height: 1, color: AppColors.lineSoft),
+                  PersonRow(person: deck[i], onChanged: _loadDeck),
+                ],
+                if (!people.filters.any && deck.length < 4) _coldStart(),
+              ],
+              if (bots.isNotEmpty) ...[
+                const SizedBox(height: 22),
+                Row(children: [
+                  const AiMark(),
+                  const SizedBox(width: 8),
+                  Text(EX.aiSection, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                ]),
+                const SizedBox(height: 3),
+                Text(EX.aiSectionSub, style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+                const SizedBox(height: 4),
+                for (final b in bots) AiPartnerRow(bot: b),
+              ],
+            ]),
+          ),
+        ],
+      ),
     );
+  }
+
+  /// 목록 아래에 보일 AI 연습 상대 — 배우는 언어의 AI 친구 가운데 내 관심사와 겹치는 순, 그다음 정해진 순서(매번 바뀌지 않게).
+  List<Bot> _aiPartners() {
+    final mine = people.me?.interests.toSet() ?? const <String>{};
+    final list = BotRepository.all.where((b) => !b.isCoach && b.lang == appState.targetLang).toList();
+    int shared(Bot b) => PersonaTags.of(b.id).where(mine.contains).length;
+    list.sort((a, b) {
+      final d = shared(b) - shared(a);
+      return d != 0 ? d : (a.id.hashCode & 0xffff) - (b.id.hashCode & 0xffff);
+    });
+    return list.take(6).toList();
   }
 
   // ---- 필터 -----------------------------------------------------------------
@@ -1150,88 +1147,4 @@ class _PeopleScreenState extends State<PeopleScreen> {
   );
 
   // ---- 받은 인사 -------------------------------------------------------------
-  Widget _likesView() {
-    final l = _likes;
-    if (l == null)
-      return const Center(
-        child: CircularProgressIndicator(
-          strokeWidth: 2.4,
-          color: AppColors.teal,
-        ),
-      );
-    if (l.$1 == 0) {
-      return _empty(
-        Icons.waving_hand_outlined,
-        tr(
-          '아직 받은 인사가 없어요',
-          'No hellos yet',
-          ja: 'まだあいさつは届いていません',
-          zh: '还没有收到招呼',
-          tw: '還沒有收到招呼',
-        ),
-        tr(
-          '프로필을 채우고 먼저 인사해 보세요.',
-          'Fill in your profile and say hi first.',
-          ja: 'プロフィールを充実させて、先にあいさつしてみましょう。',
-          zh: '完善个人资料，先主动打个招呼吧。',
-          tw: '完善個人檔案，先主動打個招呼吧。',
-        ),
-      );
-    }
-    if (l.$2 == null) {
-      return _empty(
-        Icons.waving_hand_rounded,
-        tr(
-          '${l.$1}명이 나에게 인사했어요',
-          '${l.$1 == 1 ? '1 person' : '${l.$1} people'} said hi to you',
-          ja: '${l.$1}人があなたにあいさつしました',
-          zh: '有${l.$1}人向你打了招呼',
-          tw: '有${l.$1}人向你打了招呼',
-        ),
-        people.me!.minor
-            ? tr(
-                '찾기에서 만나 서로 인사하면 대화방이 열려요.',
-                'When you meet in Find and both say hi, a chat opens.',
-                ja: '「探す」で出会ってお互いにあいさつするとチャットが開きます。',
-                zh: '在“查找”中遇到并互相打招呼后，就会开启聊天。',
-                tw: '在「尋找」中遇到並互相打招呼後，就會開啟聊天。',
-              )
-            : tr(
-                '누가 인사했는지 보는 것은 chatlish+ 기능이에요.\n찾기에서 만나 서로 인사하면 대화방이 열려요.',
-                'Seeing who said hi is a chatlish+ feature.\nWhen you meet in Find and both say hi, a chat opens.',
-                ja: '誰があいさつしたかを見るのはchatlish+機能です。\n「探す」で出会ってお互いにあいさつするとチャットが開きます。',
-                zh: '查看是谁打了招呼是 chatlish+ 功能。\n在“查找”中遇到并互相打招呼后，就会开启聊天。',
-                tw: '查看是誰打了招呼是 chatlish+ 功能。\n在「尋找」中遇到並互相打招呼後，就會開啟聊天。',
-              ),
-        action: people.me!.minor
-            ? null
-            : GradientButton(
-                label: tr(
-                  'chatlish+ 로 모두 보기',
-                  'See all with chatlish+',
-                  ja: 'chatlish+ですべて見る',
-                  zh: '用 chatlish+ 查看全部',
-                  tw: '用 chatlish+ 查看全部',
-                ),
-                height: 46,
-                onTap: () => showUpgradeSheet(
-                  context,
-                  trigger: tr(
-                    '나에게 인사한 사람 보기는 chatlish+ 기능이에요',
-                    'Seeing who said hi to you is a chatlish+ feature',
-                    ja: '自分にあいさつした人を見るのはchatlish+機能です',
-                    zh: '查看向你打招呼的人是 chatlish+ 功能',
-                    tw: '查看向你打招呼的人是 chatlish+ 功能',
-                  ),
-                ),
-              ),
-      );
-    }
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
-      itemCount: l.$2!.length,
-      separatorBuilder: (_, _) => Divider(height: 1, color: AppColors.lineSoft),
-      itemBuilder: (_, i) => PersonRow(person: l.$2![i], onChanged: _loadLikes),
-    );
-  }
 }

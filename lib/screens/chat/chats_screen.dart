@@ -1,3 +1,4 @@
+import '../people/hello_requests.dart';
 import 'package:flutter/material.dart';
 
 import '../../widgets/bot_avatar.dart';
@@ -31,7 +32,7 @@ class ChatsScreen extends StatefulWidget {
 }
 
 class _ChatsScreenState extends State<ChatsScreen> {
-  int _seg = 0; // 0 전체, 1 안읽음
+  int _seg = 0; // 0 전체, 1 사람, 2 AI (2026-12-27 — 전에는 전체·안 읽음)
 
   @override
   void initState() {
@@ -198,9 +199,10 @@ class _ChatsScreenState extends State<ChatsScreen> {
         ),
     ];
     final all = [...botThreads, personaThread];
-    final threads = _seg == 1 ? all.where((t) => t.unread > 0).toList() : all;
+    final threads = _seg == 1 ? <ChatThread>[] : all;
     // 사람 방(언어 친구)은 목록 맨 위에. AI 방과 구분해 '사람' 표시를 붙인다.
-    final humans = _seg == 1 ? people.matches.where((m) => m.unread > 0).toList() : people.matches;
+    final humans = _seg == 2 ? <PeopleMatch>[] : people.matches;
+    final head = _seg == 2 ? 0 : 1; // 받은 인사(대화 요청함)는 목록 맨 위에
     return SafeArea(
       bottom: false,
       child: Column(
@@ -233,13 +235,18 @@ class _ChatsScreenState extends State<ChatsScreen> {
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
-              itemCount: humans.length + threads.length,
-              separatorBuilder: (_, __) => Padding(
-                padding: const EdgeInsets.only(left: 70),
-                child: Divider(height: 1, color: AppColors.lineSoft),
-              ),
-              itemBuilder: (context, i) =>
-                  i < humans.length ? _HumanRow(match: humans[i]) : _ThreadRow(thread: threads[i - humans.length]),
+              itemCount: head + humans.length + threads.length,
+              separatorBuilder: (_, i) => i < head
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.only(left: 70),
+                      child: Divider(height: 1, color: AppColors.lineSoft),
+                    ),
+              itemBuilder: (context, j) {
+                if (j < head) return const HelloRequests();
+                final i = j - head;
+                return i < humans.length ? _HumanRow(match: humans[i]) : _ThreadRow(thread: threads[i - humans.length]);
+              },
             ),
           ),
         ],
@@ -274,7 +281,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
-        children: [seg(tr('전체', 'All', ja: 'すべて', zh: '全部', tw: '全部'), 0), const SizedBox(width: 18), seg(tr('안 읽음', 'Unread', ja: '未読', zh: '未读', tw: '未讀'), 1)],
+        children: [seg(tr('전체', 'All', ja: 'すべて', zh: '全部', tw: '全部'), 0), const SizedBox(width: 18), seg(tr('사람', 'People', ja: '人', zh: '真人', tw: '真人'), 1), const SizedBox(width: 18), seg('AI', 2)],
       ),
     );
   }

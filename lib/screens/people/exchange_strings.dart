@@ -52,4 +52,50 @@ class EX {
       ja: '文をタップすると入力欄に入ります。直してから送りましょう。', zh: '点击句子放入输入框，修改后再发送。', tw: '點擊句子放入輸入框，修改後再傳送。');
   static String get aiFail => tr('추천을 만들지 못했어요', "Couldn't make suggestions", ja: 'おすすめを作れませんでした', zh: '无法生成推荐', tw: '無法產生推薦');
   static String get aiLocked => tr('chatlish+ 에서 열려요', 'Opens with chatlish+', ja: 'chatlish+ で開きます', zh: 'chatlish+ 可用', tw: 'chatlish+ 可用');
+
+  // 인사(첫 문장) — 2026-12-27: 인사에 한 줄을 붙여 보내고, 상대가 답하면 방이 열린다.
+  static String helloTo(String n) => tr('$n님에게 인사하기', 'Say hello to $n', ja: '$nさんにあいさつ', zh: '向 $n 打招呼', tw: '向 $n 打招呼');
+  static String replyTo(String n) => tr('$n님에게 답하기', 'Reply to $n', ja: '$nさんに返事', zh: '回复 $n', tw: '回覆 $n');
+  static String get helloSub => tr('첫 문장 한 줄을 붙여 보내요. 상대가 답하면 대화방이 열립니다.', 'Send one opening line. A chat opens when they reply.',
+      ja: '最初のひとことを添えて送ります。相手が返事をするとチャットが開きます。', zh: '附上一句开场白。对方回复后就会开启聊天。', tw: '附上一句開場白。對方回覆後就會開啟聊天。');
+  static String get replySub => tr('답하면 바로 대화방이 열려요.', 'Reply and your chat opens right away.',
+      ja: '返事をするとすぐにチャットが開きます。', zh: '回复后立即开启聊天。', tw: '回覆後立即開啟聊天。');
+  static String get helloHint => tr('예: 안녕하세요! 같이 연습해요', "e.g. Hi! Let's practice together", ja: '例：こんにちは！一緒に練習しましょう', zh: '例如：你好！一起练习吧', tw: '例如：你好！一起練習吧');
+  static String get helloSend => tr('인사 보내기', 'Send hello', ja: 'あいさつを送る', zh: '发送招呼', tw: '傳送招呼');
+  static String get replySend => tr('답하고 대화 시작', 'Reply and start chatting', ja: '返事してチャット開始', zh: '回复并开始聊天', tw: '回覆並開始聊天');
+  static String helloWaiting(String n) => tr('$n님에게 인사를 보냈어요 — 답이 오면 대화방이 열려요', 'Hello sent to $n — a chat opens when they reply',
+      ja: '$nさんにあいさつを送りました — 返事が来るとチャットが開きます', zh: '已向 $n 打招呼 — 对方回复后开启聊天', tw: '已向 $n 打招呼 — 對方回覆後開啟聊天');
+  static String starterLearn(String lang) => tr('안녕하세요! $lang 배우고 있어요. 같이 연습할래요?', "Hi! I'm learning $lang. Want to practice together?",
+      ja: 'こんにちは！$langを勉強しています。一緒に練習しませんか？', zh: '你好！我在学$lang，要不要一起练习？', tw: '你好！我在學$lang，要不要一起練習？');
+  static String starterTeach(String lang) => tr('안녕하세요! $lang 연습 도와줄 수 있어요 🙂', 'Hi! I can help you practice $lang 🙂',
+      ja: 'こんにちは！$langの練習、手伝えます 🙂', zh: '你好！我可以帮你练习$lang 🙂', tw: '你好！我可以幫你練習$lang 🙂');
+  static String hellosLeft(int n) => tr('오늘 인사 $n번 남음', '$n hellos left today', ja: '今日のあいさつ 残り$n回', zh: '今日还可打招呼 $n 次', tw: '今日還可打招呼 $n 次');
+  static String get verifyFirstTitle => tr('첫 인사 전에 사진인증이 필요해요', 'Verify your photo before your first hello',
+      ja: '最初のあいさつの前に写真認証が必要です', zh: '第一次打招呼前需要照片认证', tw: '第一次打招呼前需要照片認證');
+  static String get verifyFirstSub => tr('서로 안심하고 만나도록, 사진인증을 마친 사람만 다른 사람에게 보여요. 프로필 사진을 올리고 셀카로 본인임을 확인해 주세요.',
+      'To keep everyone safe, only photo-verified people are shown to others. Add a profile photo and confirm it is you with a selfie.',
+      ja: '安心して出会えるよう、写真認証を終えた人だけが他の人に表示されます。プロフィール写真を載せて、セルフィーで本人確認をしてください。',
+      zh: '为了让大家安心交流，只有完成照片认证的人才会显示给他人。请上传头像并用自拍确认是本人。',
+      tw: '為了讓大家安心交流，只有完成照片認證的人才會顯示給他人。請上傳大頭照並用自拍確認是本人。');
+  static String get verifyFirstGo => tr('사진 올리고 인증하기', 'Add photo and verify', ja: '写真を載せて認証する', zh: '上传照片并认证', tw: '上傳照片並認證');
+
+  // 받은 인사(채팅 탭 맨 위)
+  static String requests(int n) => tr('받은 인사 $n', 'Hellos $n', ja: 'もらったあいさつ $n', zh: '收到的招呼 $n', tw: '收到的招呼 $n');
+  static String get requestsSub => tr('답하면 바로 대화방이 열려요', 'Reply to open a chat', ja: '返事をするとチャットが開きます', zh: '回复即可开启聊天', tw: '回覆即可開啟聊天');
+  static String get reply => tr('답하기', 'Reply', ja: '返事', zh: '回复', tw: '回覆');
+  static String get noLine => tr('인사를 보냈어요 👋', 'Said hello 👋', ja: 'あいさつしました 👋', zh: '向你打了招呼 👋', tw: '向你打了招呼 👋');
+  static String get sentTitle => tr('답을 기다리는 인사', 'Waiting for a reply', ja: '返事待ちのあいさつ', zh: '等待回复的招呼', tw: '等待回覆的招呼');
+
+  // 탭(2026-12-27 구조 개편: 찾기 · 채팅 · 연습 · 나)
+  static String get tabFind => tr('찾기', 'Find', ja: '探す', zh: '查找', tw: '尋找');
+  static String get tabPractice => tr('연습', 'Practice', ja: '練習', zh: '练习', tw: '練習');
+
+  // 찾기 화면의 AI 구획 — AI 는 어디서나 AI 로 읽히게
+  static String get aiSection => tr('AI 연습 상대', 'AI practice partners', ja: 'AI練習相手', zh: 'AI 练习对象', tw: 'AI 練習對象');
+  static String get aiSectionSub => tr('실제 사람이 아니에요. 답을 기다리는 동안 연습해 보세요.', 'Not real people. Practice while you wait for a reply.',
+      ja: '実在の人ではありません。返事を待つ間に練習しましょう。', zh: '不是真人。等待回复时先练习吧。', tw: '不是真人。等待回覆時先練習吧。');
+  static String get aiChatNow => tr('바로 대화', 'Chat now', ja: 'すぐ話す', zh: '马上聊', tw: '馬上聊');
+  static String aiSetIn(String city) => city.isEmpty ? 'AI' : tr('AI · $city 설정', 'AI · set in $city', ja: 'AI · $city設定', zh: 'AI · 设定在$city', tw: 'AI · 設定在$city');
+  static String get peopleSection => tr('언어 친구', 'Language partners', ja: '言語パートナー', zh: '语伴', tw: '語伴');
+  static String get waitPractice => tr('답을 기다리는 동안 AI와 연습하기', 'Practice with AI while you wait', ja: '返事を待つ間にAIと練習', zh: '等待回复时和 AI 练习', tw: '等待回覆時和 AI 練習');
 }

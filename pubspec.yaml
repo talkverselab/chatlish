@@ -107,6 +107,7 @@ flutter:
     - assets/data/personas.json
     - assets/data/persona_tags.json
     - assets/data/cities.json
+    - assets/data/bot_places.json
     - assets/data/pron_starters.json
     - assets/data/testprep/
     - assets/images/

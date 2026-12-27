@@ -1,18 +1,23 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../../data/mock_data.dart';
+import '../../data/persona_tags.dart';
 import '../../l10n/multi_lang_strings.dart';
 import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
 import '../search/seg_sheet.dart';
 import '../../models/models.dart';
 import '../../services/account_service.dart';
+import '../../services/people_service.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/lang_flag.dart';
 import '../../widgets/ui_kit.dart';
 import '../home/main_shell.dart';
+import '../people/person_widgets.dart' show avatarIcons, toast;
 
 class OnboardingFlow extends StatefulWidget {
   const OnboardingFlow({super.key});
@@ -24,27 +29,156 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   final _controller = PageController();
   int _step = 0;
-  // AI 친구 고르기 단계도 뺐다(2026-12-19 사용자 "ai 친구 첨부터 만드는거 없애고") — 끝나면 홈(언어 친구 또는 학습 탭)으로.
-  static const _steps = 4; // MBTI 단계는 뺐다(2026-12-13) — 프로필 > 학습 설정 > 내 MBTI 에서 정한다
+
+  // 언어 교환이 열려 있으면 온보딩이 곧 "언어 친구 프로필 만들기"다(2026-12-27 사용자 결정):
+  // 모국어 → 배우는 언어 → 수준 → 이름·생년월 → 관심사·규칙 동의. 끝나면 프로필이 만들어진 채 홈(찾기·지도)으로 간다.
+  // 꺼져 있으면 예전 네 단계(모국어·배우는 언어·목표·수준) 그대로.
+  // AI 친구 고르기·MBTI 단계는 예전에 뺐다(2026-12-19·12-13).
+  bool _profileMode = account.peopleEnabled && !people.hasProfile;
+  int get _steps => _profileMode ? 5 : 4;
+
+  final _name = TextEditingController();
+  final Set<String> _tags = {};
+  int? _year, _month; // 기본값 없음 — 본인이 골라야 한다
+  bool _agreed = false, _busy = false, _ageNotice = false;
+  String? _nameError;
+
+  @override
+  void initState() {
+    super.initState();
+    _name.addListener(_nameChanged);
+    account.addListener(_accountChanged);
+  }
+
+  void _nameChanged() {
+    if (mounted) setState(() => _nameError = null);
+  }
+
+  /// 첫 실행에서는 서버 스위치(/api/me)가 온보딩 도중에 도착할 수 있다.
+  /// 두 흐름의 앞 두 단계는 같으므로 그 안에서만 흐름을 바꾼다(뒤에서는 단계가 뒤섞이지 않게 고정).
+  void _accountChanged() {
+    if (!mounted || _step > 1 || _busy) return;
+    final m = account.peopleEnabled && !people.hasProfile;
+    if (m != _profileMode) setState(() => _profileMode = m);
+  }
+
+  bool get _nameOk {
+    final n = _name.text.trim().characters.length;
+    return n >= 2 && n <= 24;
+  }
+
+  /// 고른 생년월로 본 만 나이가 18세 미만인지(프로필 고치기 화면과 같은 셈법 — 최종 판단은 서버).
+  bool get _localMinor {
+    if (_year == null || _month == null) return false;
+    final now = DateTime.now();
+    var age = now.year - _year!;
+    if (now.month <= _month!) age -= 1;
+    return age < 18;
+  }
 
   void _next() {
-    if (_step == _steps - 1) {
-      appState.completeOnboarding(); // 다음 실행부터 메인 셸 직행
-      account.refresh(); // 고른 언어를 계정에 알린다(언어 통계)
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder(
-          transitionDuration: const Duration(milliseconds: 480),
-          pageBuilder: (_, __, ___) => const MainShell(),
-          transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
-        ),
-      );
+    if (_busy) return;
+    FocusScope.of(context).unfocus();
+    if (_profileMode) {
+      // 18세 미만이면 언어 교환 규칙 동의를 묻지 않고 바로 서버에 알린다(서버가 메뉴를 숨긴다).
+      if (_step == 3 && _localMinor) {
+        _finish(agreed: false);
+        return;
+      }
+      if (_step == _steps - 1) {
+        _finish(agreed: true);
+        return;
+      }
+    } else if (_step == _steps - 1) {
+      _enterApp();
       return;
     }
     _controller.nextPage(
         duration: const Duration(milliseconds: 360), curve: Curves.easeOutCubic);
   }
 
+  /// 온보딩을 마치고 홈으로. 언어 교환이 열려 있으면 첫 탭이 찾기·지도다(AI 방을 자동으로 열지 않는다).
+  void _enterApp() {
+    if (_profileMode && _nameOk) appState.displayName = _name.text.trim(); // 폰의 내 이름(프로필 탭)
+    appState.completeOnboarding(); // 다음 실행부터 메인 셸 직행
+    account.refresh(); // 고른 언어를 계정에 알린다(언어 통계)
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 480),
+        pageBuilder: (_, __, ___) => const MainShell(),
+        transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
+      ),
+    );
+  }
+
+  /// 언어 친구 프로필을 만들고 홈으로. 사진·사진인증·도시·소개·성별은 여기서 묻지 않는다(첫 인사 전에 받는다).
+  Future<void> _finish({required bool agreed}) async {
+    if (_busy || !_nameOk || _year == null || _month == null) return;
+    setState(() => _busy = true);
+    try {
+      await people
+          .saveProfile(
+            name: _name.text.trim(),
+            birthYm: _year! * 100 + _month!,
+            native: appState.nativeLang,
+            learning: appState.targetLang,
+            learningMore: appState.targetLangs.where((c) => c != appState.targetLang && c != appState.nativeLang).take(4).toList(),
+            level: appState.level,
+            bio: '',
+            interests: _tags.take(8).toList(),
+            fluent: const [],
+            country: '',
+            city: '',
+            avatar: Random().nextInt(avatarIcons.length),
+            showMap: true,
+            agreed: agreed,
+          )
+          .timeout(const Duration(seconds: 25));
+    } on PeopleError catch (e) {
+      if (!mounted) return;
+      if (e.limit == 'age') {
+        // 만 18세 미만 → 서버가 이 계정의 언어 교환 메뉴를 숨긴다. 오류가 아니라 안내로 보여 주고 AI 연습으로 이어 간다.
+        try {
+          await account.refresh().timeout(const Duration(seconds: 8));
+        } catch (_) {}
+        if (!mounted) return;
+        setState(() {
+          _busy = false;
+          _ageNotice = true;
+        });
+        return;
+      }
+      if (e.limit == 'blocked') {
+        // 이름에 쓸 수 없는 표현 → 넘어가지 않고 이름을 고치게 한다.
+        final msg = tr('이 이름은 쓸 수 없어요. 다른 이름으로 바꿔 주세요.', 'This name can\'t be used. Please choose another one.',
+            ja: 'この名前は使えません。別の名前にしてください。', zh: '这个名字无法使用，请换一个。', tw: '這個名字無法使用，請換一個。');
+        setState(() {
+          _busy = false;
+          _nameError = msg;
+        });
+        toast(context, msg);
+        if (_step != 3) {
+          _controller.animateToPage(3, duration: const Duration(milliseconds: 300), curve: Curves.easeOutCubic);
+        }
+        return;
+      }
+      if (!agreed && e.limit != 'offline') {
+        // 폰과 서버의 나이 셈이 달라진 경계(생일 달): 성인으로 판정됐으니 남은 단계(관심사·동의)를 마저 받는다.
+        setState(() => _busy = false);
+        _controller.nextPage(duration: const Duration(milliseconds: 360), curve: Curves.easeOutCubic);
+        return;
+      }
+      // 연결 실패 등: 그대로 앱으로 — 언어 친구 탭이 프로필 만들기를 다시 권한다.
+    } catch (_) {
+      // 시간 초과 등도 같다.
+    }
+    if (!mounted) return;
+    _enterApp();
+  }
+
   void _back() {
+    if (_busy) return;
+    FocusScope.of(context).unfocus();
     if (_step == 0) {
       Navigator.of(context).pop();
       return;
@@ -54,18 +188,18 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   }
 
   bool get _canProceed {
-    switch (_step) {
-      case 1:
-        return appState.targetLang != appState.nativeLang;
-      case 2:
-        return appState.goals.isNotEmpty;
-      default:
-        return true;
-    }
+    if (_busy) return false;
+    if (_step == 1) return appState.targetLang != appState.nativeLang;
+    if (!_profileMode) return _step != 2 || appState.goals.isNotEmpty;
+    if (_step == 3) return _nameOk && _year != null && _month != null;
+    if (_step == 4) return _agreed;
+    return true;
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_ageNotice) return _AgeNotice(onContinue: _enterApp);
+    final last = _step == _steps - 1;
     return Scaffold(
       backgroundColor: AppColors.bg,
       body: SafeArea(
@@ -73,18 +207,50 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           children: [
             _Header(step: _step, total: _steps, onBack: _back),
             Expanded(
-              child: AnimatedBuilder(
-                animation: appState,
-                builder: (context, _) => PageView(
-                  controller: _controller,
-                  physics: const NeverScrollableScrollPhysics(),
-                  onPageChanged: (i) => setState(() => _step = i),
-                  children: [
-                    _LanguageStep(isNative: true),
-                    _LanguageStep(isNative: false),
-                    _GoalsStep(),
-                    _LevelStep(),
-                  ],
+              child: AbsorbPointer(
+                absorbing: _busy,
+                child: AnimatedBuilder(
+                  animation: appState,
+                  builder: (context, _) => PageView(
+                    controller: _controller,
+                    physics: const NeverScrollableScrollPhysics(),
+                    onPageChanged: (i) => setState(() => _step = i),
+                    children: _profileMode
+                        ? [
+                            // const 를 붙이지 말 것 — 같은 인스턴스면 appState 가 바뀌어도 다시 그리지 않는다.
+                            _LanguageStep(isNative: true),
+                            _LanguageStep(isNative: false),
+                            _LevelStep(),
+                            _AboutStep(
+                              name: _name,
+                              nameError: _nameError,
+                              year: _year,
+                              month: _month,
+                              onYear: (v) => setState(() => _year = v),
+                              onMonth: (v) => setState(() => _month = v),
+                            ),
+                            _InterestsStep(
+                              tags: _tags,
+                              agreed: _agreed,
+                              onTag: (k) => setState(() {
+                                if (_tags.contains(k)) {
+                                  _tags.remove(k);
+                                } else if (_tags.length < 8) {
+                                  _tags.add(k);
+                                } else {
+                                  toast(context, tr('8개까지 고를 수 있어요', 'You can choose up to 8', ja: '8個まで選べます', zh: '最多可选 8 个', tw: '最多可選 8 個'));
+                                }
+                              }),
+                              onAgree: (v) => setState(() => _agreed = v),
+                            ),
+                          ]
+                        : [
+                            _LanguageStep(isNative: true),
+                            _LanguageStep(isNative: false),
+                            _GoalsStep(),
+                            _LevelStep(),
+                          ],
+                  ),
                 ),
               ),
             ),
@@ -93,8 +259,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
               child: AnimatedBuilder(
                 animation: appState,
                 builder: (context, _) => GradientButton(
-                  label: _step == _steps - 1 ? tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始') : tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'),
-                  icon: _step == _steps - 1 ? Icons.celebration_rounded : null,
+                  key: last ? const ValueKey('onb_finish') : null,
+                  label: _busy
+                      ? tr('처리 중…', 'Working…', ja: '処理中…', zh: '处理中…', tw: '處理中…')
+                      : last
+                          ? tr('시작하기', 'Get started', ja: 'はじめる', zh: '开始', tw: '開始')
+                          : tr('계속', 'Continue', ja: '次へ', zh: '继续', tw: '繼續'),
+                  icon: last && !_busy ? Icons.celebration_rounded : null,
                   enabled: _canProceed,
                   onTap: _next,
                 ),
@@ -108,8 +279,64 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   @override
   void dispose() {
+    account.removeListener(_accountChanged);
+    _name.dispose();
     _controller.dispose();
     super.dispose();
+  }
+}
+
+/// 만 18세 미만에게 보여 주는 안내(오류가 아님): 언어 교환은 18세부터, 지금은 AI 연습으로 시작.
+class _AgeNotice extends StatelessWidget {
+  const _AgeNotice({required this.onContinue});
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              Container(
+                key: const ValueKey('onb_age_notice'),
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(color: AppColors.tealSoft, borderRadius: BorderRadius.circular(kRadiusLg)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.auto_awesome_rounded, color: AppColors.tealDeep, size: 28),
+                    const SizedBox(height: 14),
+                    Text(
+                        tr('AI 연습부터 시작해요', 'Let\'s start with AI practice',
+                            ja: 'まずはAI練習から始めましょう', zh: '先从 AI 练习开始吧', tw: '先從 AI 練習開始吧'),
+                        style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 10),
+                    Text(
+                        tr('사람과의 언어 교환은 만 18세부터 쓸 수 있어요. 그때까지는 AI 친구·코치와 마음껏 대화하며 연습할 수 있어요.',
+                            'Language exchange with people opens at 18. Until then, you can chat and practice as much as you like with AI friends and coaches.',
+                            ja: '人との言語交換は18歳からご利用いただけます。それまではAIフレンド・コーチと好きなだけ会話して練習できます。',
+                            zh: '与真人的语言交换需年满 18 岁才能使用。在那之前，你可以尽情和 AI 朋友、教练聊天练习。',
+                            tw: '與真人的語言交換需年滿 18 歲才能使用。在那之前，你可以盡情和 AI 朋友、教練聊天練習。'),
+                        style: const TextStyle(fontSize: 15, height: 1.55, color: AppColors.ink)),
+                  ],
+                ),
+              ),
+              const Spacer(flex: 2),
+              GradientButton(
+                key: const ValueKey('onb_age_continue'),
+                label: tr('AI 연습 시작하기', 'Start AI practice', ja: 'AI練習を始める', zh: '开始 AI 练习', tw: '開始 AI 練習'),
+                onTap: onContinue,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -446,6 +673,182 @@ class _LevelStep extends StatelessWidget {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+const _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// 나에 대해: 상대에게 보일 이름 + 태어난 해와 달(기본값 없음).
+class _AboutStep extends StatelessWidget {
+  const _AboutStep({required this.name, required this.nameError, required this.year, required this.month, required this.onYear, required this.onMonth});
+  final TextEditingController name;
+  final String? nameError;
+  final int? year, month;
+  final ValueChanged<int?> onYear, onMonth;
+
+  @override
+  Widget build(BuildContext context) {
+    return _StepShell(
+      title: tr('나를 소개해 주세요', 'Tell us about you', ja: 'あなたのことを教えてください', zh: '介绍一下你自己', tw: '介紹一下你自己'),
+      subtitle: tr('언어 친구에게 보일 프로필이에요. 사진과 소개는 나중에 더할 수 있어요.',
+          'This is the profile your language partners will see. You can add a photo and a bio later.',
+          ja: '言語交換の相手に表示されるプロフィールです。写真や自己紹介はあとで追加できます。',
+          zh: '这是语伴会看到的个人资料。照片和自我介绍可以之后再添加。',
+          tw: '這是語伴會看到的個人檔案。照片和自我介紹可以之後再新增。'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _label(tr('이름(언어 친구에게 보이는 이름)', 'Name (what your partners will see)', ja: '名前（相手に表示されます）', zh: '名字（语伴会看到）', tw: '名字（語伴會看到）')),
+          TextField(
+            key: const ValueKey('onb_name'),
+            controller: name,
+            maxLength: 24,
+            textInputAction: TextInputAction.done,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(
+              hintText: tr('예: 민수', 'e.g. Alex', ja: '例: ゆうき', zh: '例如：小明', tw: '例如：小明'),
+              helperText: tr('2~24자', '2–24 characters', ja: '2〜24文字', zh: '2～24 个字符', tw: '2～24 個字元'),
+              errorText: nameError,
+              errorMaxLines: 2,
+              counterText: '',
+              isDense: true,
+              filled: true,
+              fillColor: AppColors.surface,
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.line)),
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.line)),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _label(tr('태어난 해와 달', 'Birth year and month', ja: '生まれた年と月', zh: '出生年月', tw: '出生年月')),
+          Row(children: [
+            Expanded(
+              child: _drop<int>(
+                const ValueKey('onb_birth_year'),
+                year,
+                tr('해', 'Year', ja: '年', zh: '年', tw: '年'),
+                [for (var y = DateTime.now().year - 13; y >= 1930; y--) (y, tr('$y년', '$y', ja: '$y年', zh: '$y年', tw: '$y年'), 'onb_year_$y')],
+                onYear,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _drop<int>(
+                const ValueKey('onb_birth_month'),
+                month,
+                tr('달', 'Month', ja: '月', zh: '月', tw: '月'),
+                [for (var m = 1; m <= 12; m++) (m, tr('$m월', _monthsEn[m - 1], ja: '$m月', zh: '$m月', tw: '$m月'), 'onb_month_$m')],
+                onMonth,
+              ),
+            ),
+          ]),
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(
+                tr('나이는 나이대로만 보이고, 언어 교환은 만 18세 이상만 할 수 있어요.',
+                    'Others only see your age range, and language exchange is for ages 18 and up.',
+                    ja: '年齢は年代でのみ表示され、言語交換は18歳以上の方のみご利用いただけます。',
+                    zh: '他人只能看到你的年龄段，语言交换仅限年满 18 岁的用户使用。',
+                    tw: '他人只會看到你的年齡層，語言交換僅限年滿 18 歲的使用者使用。'),
+                style: const TextStyle(fontSize: 12.5, height: 1.5, color: AppColors.inkSoft)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget _label(String t) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.inkSoft)),
+      );
+
+  static Widget _drop<T>(Key key, T? value, String hint, List<(T, String, String)> items, ValueChanged<T?> onChanged) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.line)),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<T>(
+            key: key,
+            value: value,
+            isExpanded: true,
+            hint: Text(hint),
+            items: [for (final i in items) DropdownMenuItem(value: i.$1, child: Text(i.$2, key: ValueKey(i.$3)))],
+            onChanged: onChanged,
+          ),
+        ),
+      );
+}
+
+/// 관심사(0~8개) + 이용 규칙 동의(끝내려면 필요 — 서버가 agreed 를 요구한다).
+class _InterestsStep extends StatelessWidget {
+  const _InterestsStep({required this.tags, required this.agreed, required this.onTag, required this.onAgree});
+  final Set<String> tags;
+  final bool agreed;
+  final ValueChanged<String> onTag;
+  final ValueChanged<bool> onAgree;
+
+  @override
+  Widget build(BuildContext context) {
+    return _StepShell(
+      title: tr('무엇에 관심이 있나요?', 'What are you into?', ja: '何に興味がありますか？', zh: '你对什么感兴趣？', tw: '你對什麼感興趣？'),
+      subtitle: tr('관심사가 같은 언어 친구를 찾기 쉬워져요. 8개까지 고를 수 있고, 하나 이상 고르는 걸 추천해요.',
+          'Shared interests make it easier to find partners. Choose up to 8 — we recommend at least one.',
+          ja: '同じ興味を持つ相手が見つけやすくなります。8個まで選べます。1つ以上選ぶのがおすすめです。',
+          zh: '有共同兴趣更容易找到语伴。最多可选 8 个，建议至少选 1 个。',
+          tw: '有共同興趣更容易找到語伴。最多可選 8 個，建議至少選 1 個。'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final k in PersonaTags.labels.keys)
+              PillChip(
+                key: ValueKey('onb_tag_$k'),
+                label: PersonaTags.label(k),
+                selected: tags.contains(k),
+                dense: true,
+                accent: AppColors.teal,
+                onTap: () => onTag(k),
+              ),
+          ]),
+          const SizedBox(height: 22),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(12)),
+            child: Text(
+              // 프로필 고치기 화면(profile_edit_screen.dart)의 이용 규칙과 같은 글.
+              tr(
+                '이용 규칙\n· 언어 교환을 위한 곳입니다. 데이트·만남 요구, 성적인 내용, 돈 요구, 광고는 금지입니다.\n'
+                    '· 사람과의 대화는 신고 확인을 위해 서버에 마지막 메시지 후 30일 동안 보관됩니다(AI 대화는 폰에만 있습니다).\n'
+                    '· 처음 3일은 전화번호·링크·메신저 아이디가 가려집니다.\n· 규칙을 어기면 경고·기간 정지·영구 정지됩니다.',
+                'Rules\n· This is a place for language exchange. Asking for dates or meetups, sexual content, asking for money, and ads are not allowed.\n'
+                    '· Chats with people are kept on our server for 30 days after the last message so reports can be reviewed (AI chats stay only on your phone).\n'
+                    '· For the first 3 days, phone numbers, links, and messenger IDs are hidden.\n· Breaking the rules leads to a warning, a temporary suspension, or a permanent ban.',
+                ja: '利用ルール\n· ここは言語交換のための場所です。デートや会うことの要求、性的な内容、金銭の要求、広告は禁止です。\n'
+                    '· 人との会話は、通報内容の確認のため、最後のメッセージから30日間サーバーに保管されます（AIとの会話は端末にのみ保存されます）。\n'
+                    '· 最初の3日間は、電話番号・リンク・メッセンジャーIDが伏せられます。\n· ルールに違反すると、警告・一時停止・永久停止となります。',
+                zh: '使用规则\n· 这里是进行语言交换的地方。禁止要求约会或见面、色情内容、索要钱财和广告。\n'
+                    '· 为核实举报，与真人的聊天记录会在最后一条消息后在服务器上保存 30 天（AI 聊天只保存在手机上）。\n'
+                    '· 最初 3 天内，电话号码、链接和聊天软件账号会被隐藏。\n· 违反规则将受到警告、限期封禁或永久封禁。',
+                tw: '使用規則\n· 這裡是進行語言交換的地方。禁止要求約會或見面、色情內容、索要金錢和廣告。\n'
+                    '· 為查證檢舉，與真人的聊天紀錄會在最後一則訊息後於伺服器上保存 30 天（AI 聊天只保存在手機上）。\n'
+                    '· 最初 3 天內，電話號碼、連結和通訊軟體帳號會被隱藏。\n· 違反規則將受到警告、限期停權或永久停權。',
+              ),
+              style: const TextStyle(fontSize: 12.5, height: 1.55, color: AppColors.inkSoft),
+            ),
+          ),
+          CheckboxListTile(
+            key: const ValueKey('onb_agree'),
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            activeColor: AppColors.teal,
+            title: Text(
+                tr('이용 규칙과 대화 보관에 동의합니다', 'I agree to the rules and to chats being stored',
+                    ja: '利用ルールと会話の保管に同意します', zh: '我同意使用规则和聊天记录的保存', tw: '我同意使用規則和聊天紀錄的保存'),
+                style: const TextStyle(fontSize: 14)),
+            value: agreed,
+            onChanged: (v) => onAgree(v == true),
+          ),
         ],
       ),
     );

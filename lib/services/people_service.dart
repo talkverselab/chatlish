@@ -19,6 +19,8 @@ import 'photo_verify_service.dart';
 /// 본인확인(휴대전화)은 아직 없어 생년월은 자기 신고다.
 class Person {
   final String id, name, zone, native, learning, level, bio, country, city, active, sex;
+  final String hello; // 인사에 붙여 온(보낸) 첫 문장 — 받은 인사·보낸 인사 목록에서만
+  final int helloAt;
   final int? age;
   final List<String> fluent, interests, photos, learningMore;
   final int avatar;
@@ -38,6 +40,8 @@ class Person {
         city = '${m['city'] ?? ''}',
         active = '${m['active'] ?? ''}',
         sex = '${m['sex'] ?? ''}',
+        hello = '${m['hello'] ?? ''}',
+        helloAt = (m['helloAt'] as num?)?.toInt() ?? 0,
         age = (m['age'] as num?)?.toInt(),
         learningMore = ((m['learningMore'] as List?) ?? const []).map((e) => '$e').toList(),
         fluent = ((m['fluent'] as List?) ?? const []).map((e) => '$e').toList(),
@@ -368,10 +372,10 @@ class PeopleService extends ChangeNotifier {
     return ((r['cards'] as List?) ?? const []).map((e) => Person.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  /// 인사하기. 서로 인사했으면 방 번호가 돌아온다.
-  Future<String?> hello(Person p) async {
-    final r = await _post('hello', {'to': p.id});
-    hellosToday++;
+  /// 인사하기 — 첫 문장 한 줄을 붙여 보낸다. 상대가 먼저 인사한 사람이면(= 답하기) 방이 바로 열리고 방 번호가 돌아온다.
+  Future<String?> hello(Person p, {String text = ''}) async {
+    final r = await _post('hello', {'to': p.id, if (text.trim().isNotEmpty) 'text': text.trim()});
+    if (!p.greetedMe) hellosToday++; // 받은 인사에 답하는 것은 하루 인사 수에 넣지 않는다(서버와 같은 규칙)
     notifyListeners();
     if (r['matched'] == true) {
       await refreshMatches();
@@ -394,13 +398,19 @@ class PeopleService extends ChangeNotifier {
     return p is Map<String, dynamic> ? Person.fromJson(p) : null;
   }
 
-  /// (받은 인사 수, chatlish+ 면 사람들).
+  /// 내가 보내고 아직 답을 못 받은 인사.
+  Future<List<Person>> sentHellos() async {
+    final r = await _post('hellos/sent');
+    return ((r['people'] as List?) ?? const []).map((e) => Person.fromJson({...(e as Map<String, dynamic>), 'greeted': true})).toList();
+  }
+
+  /// (받은 인사 수, 사람들 — 첫 문장 포함). 2026-12-27 부터 누구에게나 보인다(옛 서버는 무료에게 null).
   Future<(int, List<Person>?)> likesMeList() async {
     final r = await _post('likesme');
     final l = r['people'] as List?;
     likesMe = (r['count'] as num?)?.toInt() ?? 0;
     notifyListeners();
-    return (likesMe, l?.map((e) => Person.fromJson(e as Map<String, dynamic>)).toList());
+    return (likesMe, l?.map((e) => Person.fromJson({...(e as Map<String, dynamic>), 'greetedMe': true})).toList());
   }
 
   Future<void> boost() async {

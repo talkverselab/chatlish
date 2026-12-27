@@ -89,9 +89,9 @@ class _MainShellState extends State<MainShell> {
   }
 
   static const _tabs = [
-    _TabDef(Icons.school_rounded, Icons.school_outlined, 1),
+    _TabDef(Icons.fitness_center_rounded, Icons.fitness_center_outlined, 1),
     _TabDef(Icons.mode_comment_rounded, Icons.mode_comment_outlined, 2),
-    _TabDef(Icons.people_alt_rounded, Icons.people_alt_outlined, 0),
+    _TabDef(Icons.travel_explore_rounded, Icons.travel_explore_outlined, 0),
     _TabDef(Icons.person_rounded, Icons.person_outline_rounded, 3),
   ];
 
@@ -99,7 +99,8 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     // 언어 교환(사람)은 서버 스위치가 켜져 있을 때만 탭으로 보인다.
     final withPeople = account.peopleEnabled;
-    final order = [if (withPeople) 2, 0, 1, 3]; // 언어 친구가 열려 있으면 그 탭이 홈
+    // 2026-12-27 구조 개편(듀엣 리뷰, 사용자 결정): 찾기(지도와 목록) · 채팅 · 연습 · 나. 채팅이 둘째 탭이고 받은 인사도 거기로 옮겼다.
+    final order = withPeople ? [2, 1, 0, 3] : [0, 1, 3];
     const screens = <Widget>[LearnScreen(), ChatsScreen(), PeopleScreen(), ProfileScreen()];
     final pages = [for (final t in order) screens[t]];
     final tabs = [for (final t in order) _tabs[t]];
@@ -118,9 +119,8 @@ class _MainShellState extends State<MainShell> {
       bottomNavigationBar: _BottomNav(
         index: index,
         tabs: tabs,
-        unread: withPeople ? people.unread : 0,
-        likes: withPeople ? people.likesMe : 0,
-        likesAt: withPeople ? 0 : -1,
+        unread: withPeople ? people.unread + people.likesMe : 0, // 안 읽은 메시지 + 답을 기다리는 받은 인사
+        likesAt: -1,
         unreadAt: order.indexOf(1),
         onTap: (i) => setState(() => _tab = order[i]),
       ),
@@ -133,7 +133,7 @@ class _TabDef {
   final IconData inactive;
   final int name;
   const _TabDef(this.active, this.inactive, this.name);
-  String get label => [EX.tabPartners, EX.tabLearn, EX.tabChats, EX.tabMe][name];
+  String get label => [EX.tabFind, EX.tabPractice, EX.tabChats, EX.tabMe][name];
 }
 
 class _BottomNav extends StatelessWidget {
