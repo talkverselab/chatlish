@@ -111,6 +111,17 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     );
   }
 
+  int _saveFails = 0;
+
+  /// 프로필 저장이 연결 문제로 실패했다. 처음이면 안내하고 그 단계에 머문다(true), 두 번째부터는 그냥 들어간다(false).
+  bool _saveFailed() {
+    if (++_saveFails > 1) return false;
+    setState(() => _busy = false);
+    toast(context, tr('연결하지 못했어요 — 한 번 더 눌러 주세요', 'Couldn’t connect — please tap once more',
+        ja: '接続できませんでした — もう一度押してください', zh: '连接失败 — 请再点一次', tw: '連線失敗 — 請再點一次'));
+    return true;
+  }
+
   /// 언어 친구 프로필을 만들고 홈으로. 사진·사진인증·도시·소개·성별은 여기서 묻지 않는다(첫 인사 전에 받는다).
   Future<void> _finish({required bool agreed}) async {
     if (_busy || !_nameOk || _year == null || _month == null) return;
@@ -168,9 +179,12 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         _controller.nextPage(duration: const Duration(milliseconds: 360), curve: Curves.easeOutCubic);
         return;
       }
-      // 연결 실패 등: 그대로 앱으로 — 언어 친구 탭이 프로필 만들기를 다시 권한다.
+      // 연결 실패 등: 한 번은 이 자리에 머물러 다시 누르게 한다(입력이 버려지지 않게). 두 번째도 실패하면 앱으로 —
+      // 언어 친구 탭이 프로필 만들기를 다시 권한다.
+      if (_saveFailed()) return;
     } catch (_) {
-      // 시간 초과 등도 같다.
+      if (!mounted) return;
+      if (_saveFailed()) return; // 시간 초과 등도 같다.
     }
     if (!mounted) return;
     _enterApp();

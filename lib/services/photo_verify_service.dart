@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -66,6 +67,8 @@ class PhotoVerifyService extends ChangeNotifier {
         state = result;
         await _prefs?.setString(_stateKey, result);
       }
+      // 통과하면 창립 멤버 혜택이 서버에서 열린다 — 앱을 다시 켜지 않아도 바로 등급을 읽는다.
+      if (result == 'pass') unawaited(account.refresh());
       return (result, _message(result, '${r['reason']}'));
     } catch (e) {
       final code = RegExp(r'chatlish \S+ (\d{3})').firstMatch('$e')?.group(1);

@@ -255,7 +255,7 @@ class _TwoPaneState extends State<TwoPane> {
   void dispose() {
     if (_shellRoute == _route) _shellRoute = null;
     _observer.dispose();
-    _depth.value = 0;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _depth.value = 0);
     super.dispose();
   }
 

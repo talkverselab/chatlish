@@ -132,18 +132,18 @@ class _PeopleScreenState extends State<PeopleScreen> {
           (
             Icons.waving_hand_rounded,
             tr(
-              '서로 인사하면 대화방이 열려요',
-              'A chat opens when you both say hi',
-              ja: 'お互いにあいさつするとチャットが開きます',
-              zh: '互相打招呼后才会开启聊天',
-              tw: '互相打招呼後才會開啟聊天',
+              '첫 문장을 보내고, 답이 오면 대화방이 열려요',
+              'Send a first line — the chat opens when they reply',
+              ja: '最初のひとことを送り、返事が来たらチャットが開きます',
+              zh: '发送第一句话，对方回复后聊天就会开启',
+              tw: '傳送第一句話，對方回覆後聊天就會開啟',
             ),
             tr(
-              '한쪽만 인사해서는 메시지를 보낼 수 없어요',
-              "You can't send messages if only one of you has said hi",
-              ja: '片方だけのあいさつではメッセージを送れません',
-              zh: '只有一方打招呼时无法发送消息',
-              tw: '只有一方打招呼時無法傳送訊息',
+              '상대가 답하기 전에는 더 보낼 수 없어요',
+              "You can't send more until they reply",
+              ja: '相手が返事するまで、続けて送ることはできません',
+              zh: '对方回复之前无法继续发送',
+              tw: '對方回覆之前無法繼續傳送',
             ),
           ),
           (
@@ -842,11 +842,11 @@ class _PeopleScreenState extends State<PeopleScreen> {
                   onTap: () => showUpgradeSheet(
                     ctx,
                     trigger: tr(
-                      '도시·나이·원어민만·인증된 사람만 필터는 chatlish+ 기능이에요',
-                      'City, age, native-speakers-only and verified-only filters are chatlish+ features',
-                      ja: '都市・年齢・ネイティブのみ・認証済みのみのフィルターはchatlish+機能です',
-                      zh: '城市、年龄、仅母语者、仅已认证用户的筛选是 chatlish+ 功能',
-                      tw: '城市、年齡、僅母語者、僅已認證使用者的篩選是 chatlish+ 功能',
+                      '도시·나이대·원어민만·지금 활동 중 필터는 chatlish+ 기능이에요',
+                      'City, age range, native-speakers-only and active-now filters are chatlish+ features',
+                      ja: '都市・年代・ネイティブのみ・今アクティブのフィルターはchatlish+機能です',
+                      zh: '城市、年龄段、仅母语者、当前在线的筛选是 chatlish+ 功能',
+                      tw: '城市、年齡層、僅母語者、目前在線的篩選是 chatlish+ 功能',
                     ),
                   ),
                   child: AbsorbPointer(

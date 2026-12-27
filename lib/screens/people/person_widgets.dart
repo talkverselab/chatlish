@@ -207,8 +207,13 @@ String personTitle(Person p) {
 
 final _helloBusy = <String>{};
 
-/// 인사에 붙일 첫 문장을 받는다(취소 = null). 상대가 먼저 인사한 사람이면 그 글을 보여 주고 "답하기"가 된다.
-Future<String?> _composeHello(BuildContext context, Person p) {
+/// 인사에 붙일 첫 문장을 받아 그 자리에서 보낸다. 보내기가 실패하면 시트를 닫지 않고 오류 한 줄을 보여 쓴 글이 남는다
+/// (2026-12-27 듀엣 코드 리뷰 — 전에는 시트를 닫은 뒤에 보내서 실패하면 글이 사라졌다).
+/// 반환: null = 취소, 그 밖에는 [send] 가 돌려준 것. [send] 가 PeopleError 를 던지면: 시트 안에서 풀 수 있는 것은 글로 보이고,
+/// 한도·인증처럼 다른 안내가 필요한 것은 시트를 닫고 그 오류를 돌려준다.
+Future<Object?> _composeHello(BuildContext context, Person p, Future<Object> Function(String line) send) {
+  var busy = false;
+  String? error;
   final me = people.me;
   final reply = p.greetedMe;
   final c = TextEditingController();
@@ -216,7 +221,7 @@ Future<String?> _composeHello(BuildContext context, Person p) {
     if (me != null && !reply) EX.starterLearn(Language.byCode(p.native).native),
     if (me != null && !reply && (p.learning == me.native || p.learningMore.contains(me.native))) EX.starterTeach(Language.byCode(me.native).native),
   ];
-  return showModalBottomSheet<String>(
+  return showModalBottomSheet<Object>(
     context: context,
     isScrollControlled: true,
     backgroundColor: AppColors.surface,
@@ -285,16 +290,41 @@ Future<String?> _composeHello(BuildContext context, Person p) {
                 ),
               ),
           ],
+          if (error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(error!, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.coral)),
+            ),
           const SizedBox(height: 8),
           Opacity(
-            opacity: c.text.trim().length >= 2 ? 1 : 0.45,
+            opacity: c.text.trim().length >= 2 && !busy ? 1 : 0.45,
             child: GradientButton(
               key: const ValueKey('hello_send'),
-              label: reply ? EX.replySend : EX.helloSend,
+              label: busy ? tr('보내는 중…', 'Sending…', ja: '送信中…', zh: '发送中…', tw: '傳送中…') : (reply ? EX.replySend : EX.helloSend),
               icon: Icons.waving_hand_rounded,
               height: 48,
-              onTap: () {
-                if (c.text.trim().length >= 2) Navigator.pop(ctx, c.text.trim());
+              onTap: () async {
+                final line = c.text.trim();
+                if (line.length < 2 || busy) return;
+                set(() {
+                  busy = true;
+                  error = null;
+                });
+                final nav = Navigator.of(ctx);
+                try {
+                  final r = await send(line);
+                  if (nav.mounted) nav.pop(r);
+                } on PeopleError catch (e) {
+                  if (!ctx.mounted) return;
+                  if (e.limit == 'hello' || e.limit == 'full' || e.limit == 'verify') {
+                    nav.pop(e); // 한도·인증은 시트 밖에서 안내한다
+                  } else {
+                    set(() {
+                      busy = false;
+                      error = e.message; // 연결 실패·금지 표현: 글은 그대로 두고 다시 보낼 수 있다
+                    });
+                  }
+                }
               },
             ),
           ),
@@ -305,7 +335,7 @@ Future<String?> _composeHello(BuildContext context, Person p) {
 }
 
 /// 사진인증을 해야 남에게 보이는 동안(서버 verifyRequired)에는 첫 인사 전에 사진·인증을 받는다 — 안 하면 보낸 인사가 상대에게 보이지 않는다.
-Future<bool> _verifiedToGreet(BuildContext context, {bool force = false}) async {
+Future<bool> _verifiedToGreet(BuildContext context, {bool force = false, Route<dynamic>? sheet}) async {
   final me = people.me;
   // force = 서버가 인증을 요구했다(상대가 '사진인증한 사람만 나에게 인사'를 켜 둠).
   if (me == null || me.minor || me.verified || (!force && !people.verifyRequired)) return true;
@@ -328,6 +358,8 @@ Future<bool> _verifiedToGreet(BuildContext context, {bool force = false}) async 
           onTap: () {
             final nav = Navigator.of(ctx);
             nav.pop();
+            // 프로필 시트가 떠 있으면 먼저 닫는다 — 안 닫으면 프로필 고치기가 그 시트 아래에 열려 아무 일도 없는 것처럼 보인다.
+            if (sheet != null && sheet.isActive) nav.removeRoute(sheet);
             openDetail((_) => const ProfileEditScreen());
           },
         ),
@@ -348,19 +380,26 @@ Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) asyn
   if (!_helloBusy.add(p.id)) return false;
   final sheet = popFirst ? ModalRoute.of(from) : null;
   try {
-    if (!await _verifiedToGreet(context)) return false;
+    if (!await _verifiedToGreet(context, sheet: sheet)) return false;
     if (!nav.mounted) return false;
-    final line = await _composeHello(context, p);
-    if (line == null || !nav.mounted) return false;
-    final matchId = await people.hello(p, text: line);
-    if (!nav.mounted) return true;
+    // 새 인사 한도를 다 썼으면 글을 쓰기 전에 알린다(받은 인사에 답하는 것은 한도와 무관).
+    if (!p.greetedMe && people.hellosLeft == 0) throw PeopleError(402, 'hello', '');
+    final r = await _composeHello(context, p, (line) async => (await people.hello(p, text: line)) ?? '');
+    if (r == null || !nav.mounted) return false;
+    if (r is PeopleError) throw r;
+    final matchId = r as String;
     if (sheet != null && sheet.isActive) nav.removeRoute(sheet); // 프로필 시트를 먼저 닫는다 — 뒤에 닫으면 방금 연 대화방이 닫힌다
-    if (matchId == null) {
+    if (matchId.isEmpty) {
       toast(context, EX.helloWaiting(p.name));
       return true;
     }
     final m = people.matchById(matchId);
-    if (m != null) openDetail((_) => PeopleChatScreen(match: m)); // 오른쪽 칸(폰에서는 전체 화면)에 연다 — 접고 펴도 남는다
+    if (m != null) {
+      openDetail((_) => PeopleChatScreen(match: m)); // 오른쪽 칸(폰에서는 전체 화면)에 연다 — 접고 펴도 남는다
+    } else {
+      // 방은 열렸는데 목록을 못 읽었다 — 채팅 탭에서 찾게 알린다.
+      toast(context, tr('대화방이 열렸어요 — 채팅 탭에서 확인해 주세요', 'The chat is open — find it in the Chats tab', ja: 'チャットが開きました — チャットタブで確認してください', zh: '聊天已开启 — 请到聊天页查看', tw: '聊天已開啟 — 請到聊天頁查看'));
+    }
     return true;
   } on PeopleError catch (e) {
     if (!context.mounted) return false;
@@ -373,7 +412,7 @@ if (people.isPro) {
     } else if (e.limit == 'full') {
       toast(context, EX.inboxFull(p.name));
     } else if (e.limit == 'verify') {
-      await _verifiedToGreet(context, force: true);
+      await _verifiedToGreet(context, force: true, sheet: sheet);
     } else {
       toast(context, e.message);
     }
@@ -516,7 +555,7 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
             Center(
               child: SizedBox(
               // 낮은 화면(폰 가로·접는 폰 바깥 화면)에서 사진만 보이지 않게, 넓은 시트에서 얼굴이 잘리지 않게
-              height: (MediaQuery.of(context).size.height * 0.45).clamp(180.0, 340.0),
+              height: (MediaQuery.sizeOf(ctx).height * 0.45).clamp(180.0, 340.0),
               width: 400,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
@@ -575,7 +614,7 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
           const SizedBox(height: 20),
           if (canHello && !p.greeted)
             GradientButton(
-              label: tr('인사하기', 'Say hello', ja: 'あいさつする', zh: '打招呼', tw: '打招呼'),
+              label: p.greetedMe ? EX.replySend : tr('인사하기', 'Say hello', ja: 'あいさつする', zh: '打招呼', tw: '打招呼'),
               icon: Icons.waving_hand_rounded,
               onTap: () async {
                 await sayHello(ctx, p, popFirst: true);
@@ -584,8 +623,8 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
           else if (p.greeted)
             Center(
                 child: Text(
-                    tr('이미 인사했어요 — 상대의 인사를 기다리는 중', 'You already said hello — waiting for them to say hello back',
-                        ja: 'あいさつ済みです — 相手のあいさつを待っています', zh: '已打过招呼 — 正在等待对方回应', tw: '已打過招呼 — 正在等待對方回應'),
+                    tr('인사를 보냈어요 — 답을 기다리는 중', 'Hello sent — waiting for a reply',
+                        ja: 'あいさつを送りました — 返事を待っています', zh: '已打招呼 — 正在等待回复', tw: '已打招呼 — 正在等待回覆'),
                     style: const TextStyle(fontSize: 13, color: AppColors.inkFaint))),
         ],
       ),

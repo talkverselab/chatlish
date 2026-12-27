@@ -160,7 +160,7 @@ class PeopleService extends ChangeNotifier {
   bool get hasProfile => me != null;
   bool get isPro => progress.tier.atLeast(Tier.pro) && !(me?.minor ?? false);
   int get unread => matches.fold(0, (a, m) => a + m.unread);
-  int get hellosLeft => isPro ? -1 : (hellosPerDay - hellosToday).clamp(0, hellosPerDay);
+  int get hellosLeft => (hellosPerDay - hellosToday).clamp(0, hellosPerDay); // 유료도 하루 30명이라 남은 수를 보여 준다
 
   /// 스토어 화면 찍기 전용(integration_test 가 넣는다): 서버 대신 견본 응답을 돌려준다. 앱에서는 늘 null.
   static Map<String, dynamic>? Function(String path, Map<String, dynamic> body)? demo;
@@ -183,6 +183,8 @@ class PeopleService extends ChangeNotifier {
         'no profile' => 'profile',
         'under 14' || 'under 18' => 'age',
         'daily limit' => 'hello',
+        'inbox full' => 'full',
+        'verify first' => 'verify',
         'pro only' => 'pro',
         'location off' => 'location',
         'not available' || 'avatars only' => 'zone',

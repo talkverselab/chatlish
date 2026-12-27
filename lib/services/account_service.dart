@@ -118,11 +118,14 @@ class AccountService extends ChangeNotifier {
       }
       final pro = m['tier'] == 'pro';
       founder = pro && m['founder'] == true;
+      // 창립 멤버 혜택으로 열렸던 계정은 서버 등급을 그대로 따른다 — 혜택이 끝나면 구독 확인(enforced)이 꺼져 있어도 무료로 내린다.
+      final wasFounder = _prefs?.getBool('founder_was_v1') ?? false;
+      if (founder && !wasFounder) await _prefs?.setBool('founder_was_v1', true);
       final exp = (m['expires'] as num?)?.toInt();
       proUntil = exp == null ? null : DateTime.fromMillisecondsSinceEpoch(exp);
       if (pro && !progress.tier.atLeast(Tier.pro)) {
         progress.upgrade(Tier.pro);
-      } else if (!pro && enforced && progress.tier != Tier.free) {
+      } else if (!pro && (enforced || wasFounder) && progress.tier != Tier.free) {
         progress.upgrade(Tier.free); // 구독이 끝났다
       }
       notifyListeners();

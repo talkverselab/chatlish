@@ -51,7 +51,11 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
   @override
   void initState() {
     super.initState();
-    openRoomId.value = widget.match.id; // 목록의 열린 방 표시
+    // 목록의 열린 방 표시 — 그리는 도중에 값을 바꾸면 디버그에서 오류가 나므로 프레임 뒤에.
+    final id = widget.match.id;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) openRoomId.value = id;
+    });
     _input.addListener(() {
       if (mounted) setState(() {}); // 글이 있으면 보내기, 없으면 마이크
     });
@@ -61,7 +65,10 @@ class _PeopleChatScreenState extends State<PeopleChatScreen> {
 
   @override
   void dispose() {
-    if (openRoomId.value == widget.match.id) openRoomId.value = null;
+    final id = widget.match.id;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (openRoomId.value == id) openRoomId.value = null;
+    });
     _timer?.cancel();
     _recTimer?.cancel();
     _rec.dispose();

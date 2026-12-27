@@ -662,11 +662,11 @@ class _HumanRow extends StatelessWidget {
                           child: Text(
                             match.lastText.isEmpty
                                 ? tr(
-                                    '서로 인사했어요 — 첫 메시지를 보내 보세요',
-                                    'You both said hi — send the first message',
-                                    ja: 'お互いにあいさつしました — 最初のメッセージを送ってみましょう',
-                                    zh: '你们互相打了招呼 — 发送第一条消息吧',
-                                    tw: '你們互相打了招呼 — 傳送第一則訊息吧',
+                                    '대화방이 열렸어요 — 이어서 이야기해 보세요',
+                                    'The chat is open — keep the conversation going',
+                                    ja: 'チャットが開きました — 続けて話してみましょう',
+                                    zh: '聊天已开启 — 继续聊下去吧',
+                                    tw: '聊天已開啟 — 繼續聊下去吧',
                                   )
                                 : '${match.lastMine ? tr('나: ', 'You: ', ja: '自分: ', zh: '我: ', tw: '我: ') : ''}${match.lastText}',
                             maxLines: 1,

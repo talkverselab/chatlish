@@ -31,6 +31,9 @@ class _AiSpot {
 
 /// 지도에서 위치별 사람 보기(성인 구역). 사람마다 핀을 찍지 않고 칸마다 사람 수를 원으로 보여 준다.
 /// AI 친구·코치는 얼굴이 든 보라 점선 원 + "AI" 표시로 따로 그린다(사람 = 청록 실선 원 + 숫자) — 둘이 헷갈리지 않게.
+/// 접고 펴면 지도가 다른 자리에 새로 만들어진다 — 마지막으로 보던 위치·확대 단계를 여기 두었다가 이어 간다.
+CameraPosition? _lastCam;
+
 /// 지도 그림 = 우리 서버의 오픈스트리트맵 타일(회색 톤 고정 스타일). "© OpenStreetMap" 표시는 의무.
 class PeopleMapView extends StatefulWidget {
   const PeopleMapView({super.key, this.onNeedsLocation});
@@ -180,6 +183,8 @@ class _PeopleMapViewState extends State<PeopleMapView> {
   }
 
   void _idle() {
+    final cam = _c?.cameraPosition;
+    if (cam != null) _lastCam = cam;
     _refreshAi(); // AI 는 서버에 묻지 않으니 바로
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 450), _load);
@@ -626,7 +631,7 @@ class _PeopleMapViewState extends State<PeopleMapView> {
     return Stack(children: [
       MapLibreMap(
         styleString: _style,
-        initialCameraPosition: CameraPosition(target: _home, zoom: 10.5),
+        initialCameraPosition: _lastCam ?? CameraPosition(target: _home, zoom: 10.5),
         minMaxZoomPreference: const MinMaxZoomPreference(2, 14),
         trackCameraPosition: true,
         rotateGesturesEnabled: false,
@@ -639,15 +644,6 @@ class _PeopleMapViewState extends State<PeopleMapView> {
         onMapClick: _tap,
       ),
       Positioned(
-        right: 8,
-        bottom: 6,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(color: Colors.white70, borderRadius: BorderRadius.circular(6)),
-          child: const Text('© OpenStreetMap', style: TextStyle(fontSize: 10.5, color: AppColors.inkSoft)),
-        ),
-      ),
-      Positioned(
         left: 12,
         right: 12,
         top: 10,
@@ -658,26 +654,21 @@ class _PeopleMapViewState extends State<PeopleMapView> {
             _aiSwitch(),
           ]),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 6, children: [
+          Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
             _chip(Icons.my_location_rounded, tr('내 주변', 'Near me', ja: '自分の周辺', zh: '我附近', tw: '我附近'),
                 () => _c?.animateCamera(CameraUpdate.newLatLngZoom(_home, 10.5))),
             if (mapAiOn.value)
               _chip(Icons.public_rounded,
                   tr('$langName 쓰는 곳', 'Where $langName is spoken', ja: '$langNameを使う地域', zh: '说$langName的地方', tw: '說$langName的地方'), _goToAi,
                   color: AppColors.purple),
+            // 저작권 표시(의무) — 아래에 두면 목록 시트에 가려져서 위쪽 칩 줄에 둔다.
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(color: Colors.white70, borderRadius: BorderRadius.circular(6)),
+              child: const Text('© OpenStreetMap', style: TextStyle(fontSize: 10.5, color: AppColors.inkSoft)),
+            ),
           ]),
         ]),
-      ),
-      Positioned(
-        right: 12,
-        bottom: 34,
-        child: FloatingActionButton.small(
-          heroTag: 'people_map_home',
-          backgroundColor: Colors.white,
-          foregroundColor: AppColors.ink,
-          onPressed: () => _c?.animateCamera(CameraUpdate.newLatLngZoom(_home, 10.5)),
-          child: const Icon(Icons.my_location_rounded, size: 20),
-        ),
       ),
     ]);
   }
