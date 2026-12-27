@@ -1,3 +1,4 @@
+import 'exchange_strings.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -517,6 +518,23 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 value: _showMap,
                 onChanged: (v) => setState(() => _showMap = v),
               ),
+              if (!_isNew)
+                SwitchListTile(
+                  key: const ValueKey('recv_verified'),
+                  contentPadding: EdgeInsets.zero,
+                  activeThumbColor: AppColors.teal,
+                  title: Text(EX.recvVerified, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  subtitle: Text(EX.recvVerifiedSub, style: const TextStyle(fontSize: 12)),
+                  value: me.recvVerified,
+                  onChanged: (v) async {
+                    try {
+                      await people.setRecvVerified(v);
+                    } on PeopleError catch (e) {
+                      if (context.mounted) toast(context, e.message);
+                    }
+                    if (mounted) setState(() {});
+                  },
+                ),
             ],
             if (_isNew) ...[
               const SizedBox(height: 10),

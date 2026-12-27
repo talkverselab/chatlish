@@ -26,6 +26,8 @@ class AccountService extends ChangeNotifier {
 
   /// 서버가 구독을 실제로 확인하는 중인가. false 면(스토어 확인 설정 전) 서버 등급으로 폰 등급을 내리지 않는다.
   bool enforced = false;
+  bool founder = false; // 창립 멤버 혜택으로 chatlish+ 가 열려 있다(스토어 구독 아님)
+  DateTime? proUntil;
   int reportsToday = 0;
 
   /// 사람 언어 교환이 열려 있는가(서버 스위치). 꺼져 있으면 탭·메뉴를 숨긴다 — AI 학습만으로 먼저 출시(2026-11-28).
@@ -115,6 +117,9 @@ class AccountService extends ChangeNotifier {
         await _prefs?.setBool(_peopleKey, pe);
       }
       final pro = m['tier'] == 'pro';
+      founder = pro && m['founder'] == true;
+      final exp = (m['expires'] as num?)?.toInt();
+      proUntil = exp == null ? null : DateTime.fromMillisecondsSinceEpoch(exp);
       if (pro && !progress.tier.atLeast(Tier.pro)) {
         progress.upgrade(Tier.pro);
       } else if (!pro && enforced && progress.tier != Tier.free) {

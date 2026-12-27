@@ -304,9 +304,10 @@ Future<String?> _composeHello(BuildContext context, Person p) {
 }
 
 /// 사진인증을 해야 남에게 보이는 동안(서버 verifyRequired)에는 첫 인사 전에 사진·인증을 받는다 — 안 하면 보낸 인사가 상대에게 보이지 않는다.
-Future<bool> _verifiedToGreet(BuildContext context) async {
+Future<bool> _verifiedToGreet(BuildContext context, {bool force = false}) async {
   final me = people.me;
-  if (me == null || me.minor || !people.verifyRequired || me.verified) return true;
+  // force = 서버가 인증을 요구했다(상대가 '사진인증한 사람만 나에게 인사'를 켜 둠).
+  if (me == null || me.minor || me.verified || (!force && !people.verifyRequired)) return true;
   await showModalBottomSheet<void>(
     context: context,
     backgroundColor: AppColors.surface,
@@ -363,11 +364,15 @@ Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) asyn
   } on PeopleError catch (e) {
     if (!context.mounted) return false;
     if (e.limit == 'hello') {
-      showUpgradeSheet(context, trigger: tr('무료는 하루 ${people.hellosPerDay}명에게 인사할 수 있어요 — chatlish+ 는 무제한이에요',
-              'Free accounts can say hello to ${people.hellosPerDay} people a day — chatlish+ is unlimited',
-              ja: '無料では1日${people.hellosPerDay}人まであいさつできます — chatlish+ は無制限です',
-              zh: '免费版每天可以向 ${people.hellosPerDay} 人打招呼 — chatlish+ 不限次数',
-              tw: '免費版每天可以向 ${people.hellosPerDay} 人打招呼 — chatlish+ 不限次數', /*L10N*/ x: {'ar': 'الحسابات المجانية تحيّي ${people.hellosPerDay} أشخاص يوميًا — chatlish+ غير محدود', 'de': 'Mit kostenlosem Konto kannst du ${people.hellosPerDay} Personen pro Tag Hallo sagen — mit chatlish+ unbegrenzt', 'el': 'Οι δωρεάν λογαριασμοί μπορούν να πουν γεια σε ${people.hellosPerDay} άτομα την ημέρα — στο chatlish+ απεριόριστα', 'es': 'Las cuentas gratis pueden saludar a ${people.hellosPerDay} personas al día — con chatlish+ es ilimitado', 'fa': 'حساب‌های رایگان روزی به ${people.hellosPerDay} نفر می‌توانند سلام کنند — در chatlish+ نامحدود است', 'fil': 'Sa free account, makakapag-hello ka sa ${people.hellosPerDay} tao kada araw — unlimited sa chatlish+', 'fr': 'Les comptes gratuits peuvent dire bonjour à ${people.hellosPerDay} personnes par jour — illimité avec chatlish+', 'hi': 'फ़्री अकाउंट दिन में ${people.hellosPerDay} लोगों को हेलो कह सकते हैं — chatlish+ में अनलिमिटेड', 'hu': 'Ingyenes fiókkal naponta ${people.hellosPerDay} embernek köszönhetsz — chatlish+ csomaggal korlátlanul', 'id': 'Akun gratis bisa menyapa ${people.hellosPerDay} orang per hari — chatlish+ tanpa batas', 'it': 'Con l\'account gratuito puoi salutare ${people.hellosPerDay} persone al giorno — con chatlish+ è illimitato', 'kk': 'Тегін аккаунтпен күніне ${people.hellosPerDay} адамға сәлем жолдауға болады — chatlish+ арқылы шектеусіз', 'km': 'គណនីឥតគិតថ្លៃអាចសួស្ដីបាន ${people.hellosPerDay} នាក់ក្នុងមួយថ្ងៃ — chatlish+ គ្មានដែនកំណត់', 'lo': 'ບັນຊີຟຣີທັກທາຍໄດ້ມື້ລະ ${people.hellosPerDay} ຄົນ — chatlish+ ບໍ່ຈຳກັດ', 'mn': 'Үнэгүй бүртгэлээр өдөрт ${people.hellosPerDay} хүнд мэндлэх боломжтой — chatlish+-д хязгааргүй', 'ms': 'Akaun percuma boleh menyapa ${people.hellosPerDay} orang sehari — chatlish+ tanpa had', 'my': 'အခမဲ့အကောင့်က တစ်ရက် ${people.hellosPerDay} ဦးကို နှုတ်ဆက်နိုင်ပါတယ် — chatlish+ က အကန့်အသတ်မရှိ', 'nl': 'Met een gratis account kun je ${people.hellosPerDay} mensen per dag hallo zeggen — met chatlish+ onbeperkt', 'pl': 'Na darmowym koncie możesz przywitać się z ${people.hellosPerDay} osobami dziennie — w chatlish+ bez limitu', 'pt': 'Contas grátis podem dizer oi para ${people.hellosPerDay} pessoas por dia — no chatlish+ é ilimitado', 'ru': 'В бесплатном аккаунте можно здороваться с ${people.hellosPerDay} людьми в день — с chatlish+ без ограничений', 'th': 'บัญชีฟรีทักทายได้วันละ ${people.hellosPerDay} คน — chatlish+ ไม่จำกัด', 'tr': 'Ücretsiz hesaplar günde ${people.hellosPerDay} kişiye selam verebilir — chatlish+\'da sınırsız', 'uz': 'Bepul hisobda kuniga ${people.hellosPerDay} kishiga salom berish mumkin — chatlish+ da cheksiz', 'vi': 'Tài khoản miễn phí có thể chào ${people.hellosPerDay} người mỗi ngày — chatlish+ không giới hạn'} /*END*/));
+if (people.isPro) {
+        toast(context, EX.helloLimitPro(people.hellosPerDay));
+      } else {
+        showUpgradeSheet(context, trigger: EX.helloLimitFree(people.hellosPerDay));
+      }
+    } else if (e.limit == 'full') {
+      toast(context, EX.inboxFull(p.name));
+    } else if (e.limit == 'verify') {
+      await _verifiedToGreet(context, force: true);
     } else {
       toast(context, e.message);
     }

@@ -98,4 +98,31 @@ class EX {
   static String aiSetIn(String city) => city.isEmpty ? 'AI' : tr('AI · $city 설정', 'AI · set in $city', ja: 'AI · $city設定', zh: 'AI · 设定在$city', tw: 'AI · 設定在$city');
   static String get peopleSection => tr('언어 친구', 'Language partners', ja: '言語パートナー', zh: '语伴', tw: '語伴');
   static String get waitPractice => tr('답을 기다리는 동안 AI와 연습하기', 'Practice with AI while you wait', ja: '返事を待つ間にAIと練習', zh: '等待回复时和 AI 练习', tw: '等待回覆時和 AI 練習');
+
+  // ---- 2026-12-27 상품 구성(사용자 결정): 무료 인사 하루 10명·chatlish+ 30명, 안전 설정은 누구에게나 무료, 창립 멤버 혜택 ----
+  static String helloLimitFree(int n) => tr('오늘은 새 인사 $n번을 다 썼어요. 받은 인사에는 계속 답할 수 있어요 — chatlish+ 는 하루 30명이에요',
+      "You've used today's $n new hellos. You can still reply to hellos you received — chatlish+ gives you 30 a day",
+      ja: '今日の新しいあいさつ$n回を使い切りました。届いたあいさつにはいつでも返事できます — chatlish+ なら1日30人です',
+      zh: '今天的 $n 次新招呼已用完。收到的招呼仍可随时回复 — chatlish+ 每天 30 人',
+      tw: '今天的 $n 次新招呼已用完。收到的招呼仍可隨時回覆 — chatlish+ 每天 30 人');
+  static String helloLimitPro(int n) => tr('오늘은 새 인사 $n번을 다 썼어요. 내일 다시 할 수 있어요', "You've used today's $n new hellos. Try again tomorrow",
+      ja: '今日の新しいあいさつ$n回を使い切りました。また明日どうぞ', zh: '今天的 $n 次新招呼已用完，明天再来吧', tw: '今天的 $n 次新招呼已用完，明天再來吧');
+  static String inboxFull(String n) => tr('$n님은 오늘 인사를 많이 받았어요. 내일 다시 해 보세요', '$n has received a lot of hellos today. Try again tomorrow',
+      ja: '$nさんは今日たくさんのあいさつを受け取りました。また明日どうぞ', zh: '$n 今天收到的招呼已经很多了，明天再试试吧', tw: '$n 今天收到的招呼已經很多了，明天再試試吧');
+  static String get recvVerified => tr('사진인증한 사람만 나에게 인사', 'Only photo-verified people can say hello to me',
+      ja: '写真認証済みの人だけが自分にあいさつできる', zh: '只有通过照片认证的人可以向我打招呼', tw: '只有通過照片認證的人可以向我打招呼');
+  static String get recvVerifiedSub => tr('누구에게나 무료인 안전 설정이에요.', 'A safety setting that is free for everyone.',
+      ja: '誰でも無料で使える安全設定です。', zh: '人人免费的安全设置。', tw: '人人免費的安全設定。');
+  static String get activeNow => tr('지금 활동 중인 사람만', 'Active now only', ja: '今アクティブな人のみ', zh: '仅限当前在线的人', tw: '僅限目前上線的人');
+  static String get founderTitle => tr('창립 멤버 혜택', 'Founding member benefit', ja: '創設メンバー特典', zh: '创始成员礼遇', tw: '創始成員禮遇');
+  static String founderUntil(String d) => tr('사진인증을 마친 초기 멤버라서 chatlish+ 가 $d까지 열려 있어요. 결제는 없고, 끝나면 무료로 돌아가요.',
+      "You verified your photo as an early member, so chatlish+ is on until $d. There's no charge, and it returns to free afterwards.",
+      ja: '写真認証を済ませた初期メンバーのため、chatlish+ が$dまで使えます。請求はなく、終了後は無料に戻ります。',
+      zh: '你是完成照片认证的早期成员，chatlish+ 已开放至 $d。不会扣费，到期后恢复免费。',
+      tw: '你是完成照片認證的早期成員，chatlish+ 已開放至 $d。不會扣款，到期後恢復免費。');
+  static String get exchangeFree => tr('언어 교환은 계속 무료예요 — 인사 하루 10명, 받은 인사, 전 세계 지도, 번역, 서로 고쳐 주기',
+      'Language exchange stays free — 10 hellos a day, hellos you receive, the world map, translation, correcting each other',
+      ja: '言語交換はずっと無料 — あいさつ1日10人、届いたあいさつ、世界地図、翻訳、添削し合い',
+      zh: '语言交换始终免费 — 每天 10 次招呼、收到的招呼、世界地图、翻译、互相纠正',
+      tw: '語言交換始終免費 — 每天 10 次招呼、收到的招呼、世界地圖、翻譯、互相糾正');
 }

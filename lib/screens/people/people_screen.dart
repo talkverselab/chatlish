@@ -953,6 +953,24 @@ class _PeopleScreenState extends State<PeopleScreen> {
                     ],
                     onChanged: (v) => set(() => f.country = v ?? ''),
                   ),
+                  // 인증된 사람만 보기는 누구에게나 무료(2026-12-27 — 안전 기능은 팔지 않는다).
+                  if (!minor)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              activeThumbColor: AppColors.teal,
+              title: Text(
+                tr(
+                  '사진인증된 사람만',
+                  'Photo-verified people only',
+                  ja: '写真認証済みの人のみ',
+                  zh: '仅限已通过照片认证的人',
+                  tw: '僅限已通過照片認證的人',
+                ),
+              ),
+              value: f.verifiedOnly,
+              onChanged: (v) => set(() => f.verifiedOnly = v),
+            ),
                   if (!minor) ...[
                     const SizedBox(height: 14),
                     Row(
@@ -1051,17 +1069,9 @@ class _PeopleScreenState extends State<PeopleScreen> {
                             contentPadding: EdgeInsets.zero,
                             dense: true,
                             activeThumbColor: AppColors.teal,
-                            title: Text(
-                              tr(
-                                '사진인증된 사람만',
-                                'Photo-verified people only',
-                                ja: '写真認証済みの人のみ',
-                                zh: '仅限已通过照片认证的人',
-                                tw: '僅限已通過照片認證的人',
-                              ),
-                            ),
-                            value: f.verifiedOnly,
-                            onChanged: (v) => set(() => f.verifiedOnly = v),
+                            title: Text(EX.activeNow),
+                            value: f.activeNow,
+                            onChanged: (v) => set(() => f.activeNow = v),
                           ),
                         ],
                       ),

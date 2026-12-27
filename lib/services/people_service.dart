@@ -62,12 +62,13 @@ class Person {
 
 class MyProfile extends Person {
   final int birthYm;
-  final bool showMap, hasLoc;
+  final bool showMap, hasLoc, recvVerified;
   final String status;
   MyProfile.fromJson(super.m)
       : birthYm = (m['birthYm'] as num?)?.toInt() ?? 0,
         showMap = m['showMap'] != false,
         hasLoc = m['hasLoc'] == true,
+        recvVerified = m['recvVerified'] == true,
         status = '${m['status'] ?? 'active'}',
         super.fromJson();
 }
@@ -119,9 +120,9 @@ class MapCell {
 class DeckFilters {
   String native = '', learning = '', level = '', country = '', city = '';
   int ageMin = 18, ageMax = 99;
-  bool nativeOnly = false, verifiedOnly = false;
+  bool nativeOnly = false, verifiedOnly = false, activeNow = false;
   bool get any => native.isNotEmpty || learning.isNotEmpty || level.isNotEmpty || country.isNotEmpty || proAny;
-  bool get proAny => city.isNotEmpty || ageMin > 18 || ageMax < 99 || nativeOnly || verifiedOnly;
+  bool get proAny => city.isNotEmpty || ageMin > 18 || ageMax < 99 || nativeOnly || activeNow; // 인증된 사람만은 2026-12-27 무료로
   Map<String, dynamic> toJson() => {
         if (native.isNotEmpty) 'native': native,
         if (learning.isNotEmpty) 'learning': learning,
@@ -132,6 +133,7 @@ class DeckFilters {
         'ageMax': ageMax,
         'nativeOnly': nativeOnly,
         'verifiedOnly': verifiedOnly,
+        'activeNow': activeNow,
       };
 }
 
@@ -502,6 +504,12 @@ class PeopleService extends ChangeNotifier {
   }
 
   Future<void> unblock(String id) async => _post('unblock', {'target': id});
+
+  /// 받기 설정 — 사진인증한 사람만 나에게 먼저 인사(누구에게나 무료).
+  Future<void> setRecvVerified(bool on) async {
+    await _post('settings', {'recvVerified': on});
+    _apply(await _post('profile/get'));
+  }
 
   Future<List<Map<String, dynamic>>> blocks() async =>
       (((await _post('blocks'))['blocks'] as List?) ?? const []).cast<Map<String, dynamic>>();

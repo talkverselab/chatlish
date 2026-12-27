@@ -1,3 +1,5 @@
+import '../people/exchange_strings.dart';
+import '../../services/account_service.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
@@ -59,19 +61,18 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
               zh: '闪卡无限用',
               tw: '單字卡無限用'),
         ],
+        // 2026-12-27 구성(사용자 결정 — 듀엣 비교표): 대화를 만드는 행동은 무료, chatlish+ 는 더 잘 찾고 더 깊이 배우는 도구.
         Tier.pro: [
+          tr('하루 30명에게 새로 인사 (무료 10명)', 'Say hello to 30 new people a day (free: 10)',
+              ja: '1日30人に新しくあいさつ（無料は10人）', zh: '每天向 30 位新朋友打招呼（免费 10 位）', tw: '每天向 30 位新朋友打招呼（免費 10 位）'),
+          tr('고급 필터 — 도시, 나이대, 원어민만, 지금 활동 중', 'Advanced filters — city, age range, native speakers only, active now',
+              ja: '詳細フィルター — 都市、年代、ネイティブのみ、今アクティブ', zh: '高级筛选 — 城市、年龄段、仅母语者、当前在线', tw: '進階篩選 — 城市、年齡層、僅母語者、目前上線'),
           tr('AI 추천 문장 B2 열기', 'Unlock AI suggested sentences at B2',
-              ja: 'AIおすすめ文のB2を解放',
-              zh: '解锁 B2 AI推荐句子',
-              tw: '解鎖 B2 AI 推薦句子'),
+              ja: 'AIおすすめ文のB2を解放', zh: '解锁 B2 AI推荐句子', tw: '解鎖 B2 AI 推薦句子'),
           tr('대화 리포트 무제한 · 약점 전체 공개', 'Unlimited conversation reports · every weak point shown',
-              ja: '会話レポート無制限 · 弱点をすべて表示',
-              zh: '对话报告无限次 · 显示全部弱点',
-              tw: '對話報告無限次 · 顯示全部弱點'),
-          tr('무료 기능(대화·번역·음성 메시지·코치)은 그대로', 'Free features (chat, translation, voice messages, coaches) stay free',
-              ja: '無料機能（会話・翻訳・音声メッセージ・コーチ）はそのまま',
-              zh: '免费功能（对话、翻译、语音消息、教练）照常免费',
-              tw: '免費功能（對話、翻譯、語音訊息、教練）照常免費'),
+              ja: '会話レポート無制限 · 弱点をすべて表示', zh: '对话报告无限次 · 显示全部弱点', tw: '對話報告無限次 · 顯示全部弱點'),
+          tr('외국어 일기 교정 하루 10편 (무료 1편)', 'Diary corrections: 10 a day (free: 1)',
+              ja: '外国語日記の添削 1日10本（無料は1本）', zh: '外语日记批改每天 10 篇（免费 1 篇）', tw: '外語日記批改每天 10 篇（免費 1 篇）'),
         ],
         Tier.master: [
           tr('Opus 기반 심층 분석', 'Opus-powered deep analysis',
@@ -124,12 +125,13 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (trigger != null) _triggerBanner(trigger!),
+                  if (account.founder && account.proUntil != null) _triggerBanner('${EX.founderTitle} — ${EX.founderUntil('${account.proUntil!.year}-${account.proUntil!.month.toString().padLeft(2, '0')}-${account.proUntil!.day.toString().padLeft(2, '0')}')}'),
                   Text('chatlish+', style: AppType.serif(24)),
                   const SizedBox(height: 4),
                   // 가격은 스토어가 준 그 나라 값으로만 적는다(2026-12-13 — 달러 고정 문구가 버튼의 현지 통화와 어긋났다). 못 받았으면 적지 않는다.
                   if (purchases.price(PurchaseService.yearly) != null && purchases.price(PurchaseService.monthly) != null)
                     Text(
-                        '${tr('연간 {y} · 월간 {m}', 'Yearly {y} · Monthly {m}', ja: '年額 {y} · 月額 {m}', zh: '年付 {y} · 月付 {m}', tw: '年繳 {y} · 月繳 {m}').replaceAll('{y}', purchases.price(PurchaseService.yearly)!).replaceAll('{m}', purchases.price(PurchaseService.monthly)!)}\n${tr('처음 구독하면 연간은 3일 무료 체험', '3-day free trial on yearly for new subscribers', ja: '初めての購読なら年額プランは3日間無料体験', zh: '首次订阅年付方案可免费试用 3 天', tw: '首次訂閱年繳方案可免費試用 3 天')}',
+                        '${tr('연간 {y} · 월간 {m}', 'Yearly {y} · Monthly {m}', ja: '年額 {y} · 月額 {m}', zh: '年付 {y} · 月付 {m}', tw: '年繳 {y} · 月繳 {m}').replaceAll('{y}', purchases.price(PurchaseService.yearly)!).replaceAll('{m}', purchases.price(PurchaseService.monthly)!)}\n${tr('처음 구독하면 연간은 7일 무료 체험', '7-day free trial on yearly for new subscribers', ja: '初めての購読なら年額プランは7日間無料体験', zh: '首次订阅年付方案可免费试用 7 天', tw: '首次訂閱年繳方案可免費試用 7 天')}',
                         style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
@@ -137,7 +139,7 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
             // 무료로 되는 범위를 먼저 적는다 — '무제한'·'B2 열기'의 기준이 보이게(2026-12-13).
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 6, 22, 0),
-              child: Align(alignment: AlignmentDirectional.centerStart, child: Text(tr('무료: 추천 문장 A2·B1, 대화 리포트 하루 1장', 'Free: A2 and B1 suggested replies, one conversation report a day', ja: '無料：おすすめ文 A2·B1、会話レポート 1日1枚', zh: '免费：推荐句 A2·B1，对话报告每天1份', tw: '免費：推薦句 A2·B1，對話報告每天1份'), style: AppType.micro)),
+              child: Align(alignment: AlignmentDirectional.centerStart, child: Text(account.peopleEnabled ? EX.exchangeFree : tr('무료: 추천 문장 A2·B1, 대화 리포트 하루 1장', 'Free: A2 and B1 suggested replies, one conversation report a day', ja: '無料：おすすめ文 A2·B1、会話レポート 1日1枚', zh: '免费：推荐句 A2·B1，对话报告每天1份', tw: '免費：推薦句 A2·B1，對話報告每天1份'), style: AppType.micro)),
             ),
             const SizedBox(height: 14),
             Flexible(
@@ -404,10 +406,10 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
             if (yearly != null)
               GradientButton(
                 label: purchases.hasTrial(PurchaseService.yearly)
-                    ? tr('연간 · 3일 무료로 시작', 'Yearly · start 3 days free',
-                        ja: '年額 · 3日間無料で始める',
-                        zh: '年付 · 免费试用 3 天',
-                        tw: '年繳 · 免費試用 3 天')
+                    ? tr('연간 · 7일 무료로 시작', 'Yearly · start 7 days free',
+                        ja: '年額 · 7日間無料で始める',
+                        zh: '年付 · 免费试用 7 天',
+                        tw: '年繳 · 免費試用 7 天')
                     : tr('연간 ${purchases.price(PurchaseService.yearly)}', 'Yearly ${purchases.price(PurchaseService.yearly)}',
                         ja: '年額 ${purchases.price(PurchaseService.yearly)}',
                         zh: '年付 ${purchases.price(PurchaseService.yearly)}',
