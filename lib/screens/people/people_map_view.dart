@@ -19,7 +19,6 @@ import '../../widgets/bot_avatar.dart';
 import '../../widgets/two_pane.dart';
 import '../../widgets/ui_kit.dart' show Tag;
 import '../discover/discover_screen.dart' show botChatRoom;
-import '../paywall/upgrade_sheet.dart';
 import 'person_widgets.dart';
 
 /// 지도에 올린 AI 한 명(좌표 = 설정상 도시, 실제 위치가 아니다).
@@ -52,7 +51,7 @@ class _PeopleMapViewState extends State<PeopleMapView> {
   static final Map<String, Uint8List> _faceCache = {};
 
   MapLibreMapController? _c;
-  bool _styleReady = false, _proWall = false;
+  bool _styleReady = false;
   List<MapCell> _cells = [];
   Timer? _debounce;
   late final LatLng _home = people.lastFix == null ? const LatLng(37.5665, 126.9780) : LatLng(people.lastFix!.lat, people.lastFix!.lng);
@@ -198,17 +197,11 @@ class _PeopleMapViewState extends State<PeopleMapView> {
     try {
       final cells = await people.mapCells(t.latitude, t.longitude, cam?.zoom ?? 11);
       if (!mounted) return;
-      setState(() {
-        _cells = cells;
-        _proWall = false;
-      });
+      setState(() => _cells = cells);
     } on PeopleError catch (e) {
       if (!mounted) return;
       if (e.limit == 'location') return widget.onNeedsLocation?.call();
-      setState(() {
-        _cells = [];
-        _proWall = e.limit == 'pro'; // 무료는 내 주변만
-      });
+      setState(() => _cells = []);
     }
     await c.setGeoJsonSource('people', _geo());
     _refreshAi();
@@ -535,12 +528,7 @@ class _PeopleMapViewState extends State<PeopleMapView> {
       );
     } on PeopleError catch (e) {
       if (!mounted) return;
-      if (e.limit == 'pro') {
-        showUpgradeSheet(context, trigger: tr('다른 지역의 사람은 chatlish+ 에서 볼 수 있어요', 'People in other areas are available with chatlish+',
-                ja: '他の地域の人はchatlish+で見られます', zh: '其他地区的人需 chatlish+ 才能查看', tw: '其他地區的人需 chatlish+ 才能查看'));
-      } else {
-        toast(context, e.message);
-      }
+      toast(context, e.message);
     }
   }
 
@@ -568,16 +556,8 @@ class _PeopleMapViewState extends State<PeopleMapView> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.94), borderRadius: BorderRadius.circular(12)),
-      child: _proWall
-          ? GestureDetector(
-              onTap: () => showUpgradeSheet(context, trigger: tr('지도를 옮겨 다른 지역을 보는 것은 chatlish+ 기능이에요', 'Moving the map to see other areas is a chatlish+ feature',
-                      ja: '地図を動かして他の地域を見るのはchatlish+機能です', zh: '移动地图查看其他地区是 chatlish+ 功能', tw: '移動地圖查看其他地區是 chatlish+ 功能')),
-              child: Text(
-                  tr('무료는 내 주변만 볼 수 있어요 — chatlish+ 는 어느 지역이든', 'Free shows only your area — chatlish+ shows anywhere',
-                      ja: '無料は自分の周辺のみ — chatlish+ならどの地域でも', zh: '免费版只能看你附近 — chatlish+ 可看任何地区', tw: '免費版只能看你附近 — chatlish+ 可看任何地區'),
-                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.coral)),
-            )
-          : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      // 전 세계 지도는 누구에게나 무료(2026-12-27 사용자 확정) — 예전의 "무료는 내 주변만" 벽은 없앴다.
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text.rich(
                 TextSpan(children: [
                   TextSpan(

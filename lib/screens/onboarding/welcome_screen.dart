@@ -97,11 +97,11 @@ class WelcomeScreen extends StatelessWidget {
                       onTap: () => launchUrl(Uri.parse('https://talkverse.uk/chatlish/terms/'),
                           mode: LaunchMode.externalApplication),
                       child: Text(
-                        tr('시작하면 이용약관·개인정보처리방침에 동의하고\n만 14세 이상임을 확인하는 것으로 봅니다. 약관 보기 ›',
-                            'By starting, you agree to the Terms and Privacy Policy\nand confirm you are 14 or older. View terms ›',
-                            ja: '始めると、利用規約・プライバシーポリシーに同意し、\n14歳以上であることを確認したものとみなされます。規約を見る ›',
-                            zh: '开始即表示你同意服务条款和隐私政策，\n并确认已年满 14 岁。查看条款 ›',
-                            tw: '開始即表示你同意服務條款和隱私權政策，\n並確認已年滿 14 歲。查看條款 ›'),
+                        tr('시작하면 이용약관·개인정보처리방침에 동의하고 만 14세 이상임을 확인하는 것으로 봅니다.\n언어 교환(사람과 대화)은 만 18세 이상만 쓸 수 있어요. 약관 보기 ›',
+                            'By starting, you agree to the Terms and Privacy Policy and confirm you are 14 or older.\nLanguage exchange with other people is for ages 18 and up. View terms ›',
+                            ja: '始めると、利用規約・プライバシーポリシーに同意し、14歳以上であることを確認したものとみなされます。\n言語交換（人との会話）は18歳以上の方のみご利用いただけます。規約を見る ›',
+                            zh: '开始即表示你同意服务条款和隐私政策，并确认已年满 14 岁。\n语言交换（与真人对话）仅限年满 18 岁的用户。查看条款 ›',
+                            tw: '開始即表示你同意服務條款和隱私權政策，並確認已年滿 14 歲。\n語言交換（與真人對話）僅限年滿 18 歲的使用者。查看條款 ›'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: AppColors.inkFaint, fontSize: 11.5, height: 1.5, fontWeight: FontWeight.w500),

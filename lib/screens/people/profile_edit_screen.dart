@@ -452,6 +452,28 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                     ja: 'どんな言語パートナーを探しているか、何を話したいか', zh: '想找什么样的语伴，想聊些什么', tw: '想找什麼樣的語言夥伴，想聊些什麼'),
                 max: 300,
                 lines: 3),
+            if (!_isNew) ...[
+              _label(EX.talkLabel),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final k in const ['text', 'voice', 'fix'])
+                  PillChip(
+                      key: ValueKey('talk_$k'),
+                      label: EX.talkName(k),
+                      selected: (people.me?.talk ?? const []).contains(k),
+                      dense: true,
+                      accent: AppColors.teal,
+                      onTap: () async {
+                        final next = [...?people.me?.talk];
+                        next.contains(k) ? next.remove(k) : next.add(k);
+                        try {
+                          await people.setTalk(next);
+                        } on PeopleError catch (e) {
+                          if (context.mounted) toast(context, e.message);
+                        }
+                        if (mounted) setState(() {});
+                      }),
+              ]),
+            ],
             _label(tr('관심사(8개까지 고르기)', 'Interests (choose up to 8)', ja: '興味・関心（8個まで選択）', zh: '兴趣（最多选 8 个）', tw: '興趣（最多選 8 個）')),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final k in [...PersonaTags.labels.keys, ..._tags.where((t) => !PersonaTags.labels.containsKey(t))])

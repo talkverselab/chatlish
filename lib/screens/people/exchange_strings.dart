@@ -125,4 +125,42 @@ class EX {
       ja: '言語交換はずっと無料 — あいさつ1日10人、届いたあいさつ、世界地図、翻訳、添削し合い',
       zh: '语言交换始终免费 — 每天 10 次招呼、收到的招呼、世界地图、翻译、互相纠正',
       tw: '語言交換始終免費 — 每天 10 次招呼、收到的招呼、世界地圖、翻譯、互相糾正');
+
+  // ---- 2026-12-27 듀엣 리뷰 뒤: 첫 질문 카드·대화 방식·초대·교정 복습 카드 ----
+  static String get askTitle => tr('이런 걸 물어보세요', 'Try asking', ja: 'こんなことを聞いてみましょう', zh: '可以这样问', tw: '可以這樣問');
+  static String get askSub => tr('누르면 상대의 언어로 바꿔 입력칸에 넣어요', 'Tap to put it in the box in their language',
+      ja: 'タップすると相手の言語に直して入力欄に入れます', zh: '点一下会翻成对方的语言并放进输入框', tw: '點一下會翻成對方的語言並放進輸入框');
+  static String askShared(String tag) => tr('저도 $tag 좋아해요! 어떻게 시작하게 됐어요?', 'I like $tag too! How did you get into it?',
+      ja: '私も$tagが好きです！始めたきっかけは何ですか？', zh: '我也喜欢$tag！你是怎么开始的？', tw: '我也喜歡$tag！你是怎麼開始的？');
+  static String askTheir(String tag) => tr('$tag 좋아하신다고요? 요즘은 어떤 걸 즐기세요?', 'You’re into $tag? What have you been enjoying lately?',
+      ja: '$tagがお好きなんですね。最近は何を楽しんでいますか？', zh: '你喜欢$tag？最近在享受什么？', tw: '你喜歡$tag？最近在享受什麼？');
+  static String askWhy(String lang) => tr('$lang는 왜 배우게 됐어요?', 'What made you start learning $lang?',
+      ja: 'どうして$langを学び始めたんですか？', zh: '你为什么开始学$lang？', tw: '你為什麼開始學$lang？');
+  static String get askDay => tr('오늘 하루는 어땠어요?', 'How was your day today?', ja: '今日はどんな一日でしたか？', zh: '你今天过得怎么样？', tw: '你今天過得怎麼樣？');
+  static String askCity(String city) => tr('$city는 어떤 곳이에요? 가 보면 뭘 해 보면 좋을까요?', 'What is $city like? What should I do if I visit?',
+      ja: '$cityはどんな所ですか？行ったら何をするのがおすすめですか？', zh: '$city是个什么样的地方？去了应该做什么？', tw: '$city是個什麼樣的地方？去了應該做什麼？');
+  static String get askHow => tr('우리 어떻게 연습할까요? 반은 제 언어로, 반은 당신 언어로 해 볼까요?', 'How should we practise? Half in my language, half in yours?',
+      ja: 'どうやって練習しましょうか？半分は私の言語、半分はあなたの言語でどうですか？', zh: '我们怎么练习？一半用我的语言，一半用你的语言？', tw: '我們怎麼練習？一半用我的語言，一半用你的語言？');
+
+  static String get talkLabel => tr('원하는 대화 방식', 'How I like to chat', ja: '希望する会話スタイル', zh: '我喜欢的聊天方式', tw: '我喜歡的聊天方式');
+  static String talkName(String k) => switch (k) {
+        'text' => tr('글로 대화', 'Text chat', ja: '文字で会話', zh: '文字聊天', tw: '文字聊天'),
+        'voice' => tr('음성 메시지', 'Voice messages', ja: 'ボイスメッセージ', zh: '语音消息', tw: '語音訊息'),
+        _ => tr('틀리면 고쳐 주세요', 'Please correct me', ja: '間違いは直してください', zh: '请纠正我的错误', tw: '請糾正我的錯誤'),
+      };
+  static String get fillTitle => tr('프로필을 조금 더 채워 볼까요?', 'Add a little more to your profile?', ja: 'プロフィールをもう少し書きませんか？', zh: '再完善一下个人资料？', tw: '再完善一下個人檔案？');
+  static String get fillSub => tr('한 줄 소개와 원하는 대화 방식이 있으면 답을 받기 쉬워요.', 'A one-line intro and how you like to chat make people more likely to reply.',
+      ja: 'ひとこと紹介と希望する会話スタイルがあると、返事をもらいやすくなります。', zh: '有一句简介和喜欢的聊天方式，更容易收到回复。', tw: '有一句簡介和喜歡的聊天方式，更容易收到回覆。');
+  static String get fillGo => tr('프로필 채우기', 'Edit profile', ja: 'プロフィールを書く', zh: '完善资料', tw: '完善檔案');
+
+  static String inviteText(String mine, String learning) => tr(
+      '챗리쉬에서 같이 언어 교환해요! 저는 $mine를 쓰고 $learning를 배워요. https://chatlish.talkverse.uk',
+      'Join me on Chatlish for language exchange! I speak $mine and I’m learning $learning. https://chatlish.talkverse.uk',
+      ja: 'Chatlishで一緒に言語交換しませんか？私は$mineを話し、$learningを学んでいます。https://chatlish.talkverse.uk',
+      zh: '来 Chatlish 一起语言交换吧！我说$mine，正在学$learning。https://chatlish.talkverse.uk',
+      tw: '來 Chatlish 一起語言交換吧！我說$mine，正在學$learning。https://chatlish.talkverse.uk');
+
+  static String get fixSave => tr('복습 카드에 담기', 'Save to review cards', ja: '復習カードに入れる', zh: '加入复习卡', tw: '加入複習卡');
+  static String get fixSaved => tr('복습 카드에 담았어요', 'Saved to your review cards', ja: '復習カードに入れました', zh: '已加入复习卡', tw: '已加入複習卡');
+  static String get fixSavedAlready => tr('이미 담은 카드예요', 'Already in your review cards', ja: 'すでに入っています', zh: '已经在复习卡里了', tw: '已經在複習卡裡了');
 }

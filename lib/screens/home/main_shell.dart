@@ -49,10 +49,12 @@ class _MainShellState extends State<MainShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 기능 소개(튜토리얼)를 아직 안 본 사람에게 전부 보여 준다 — 새로 가입한 사람은 온보딩 직후,
       // 이미 쓰던 사람은 업데이트 뒤 처음 열 때 한 번(2026-12-13). 그 뒤 새 가입자는 대화방을 연다.
-      if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context);
+      // 2026-12-27(듀엣 리뷰 뒤 사용자 선택): 처음에는 첫 장만 — 새 가입자가 찾기 화면에 바로 닿게. 전체는 프로필 > 사용 방법.
+      if (!await TutorialScreen.seen() && mounted) await TutorialScreen.open(context, firstOnly: true);
       if (widget.openPersonaChat && mounted) _openPersonaChat();
-      // 알림 권한은 처음 한 번만 묻는다(화면 찍기 시험에서는 시스템 창이 뜨지 않게 건너뜀).
-      if (!push.asked && const String.fromEnvironment('SHOT_REQ').isEmpty) push.enable();
+      // 알림 권한: 언어 교환이 켜져 있으면 첫 인사를 보낸 직후에 묻는다(person_widgets `askPushAfterHello`).
+      // 언어 교환이 없는 계정(만 18세 미만 등)은 예전처럼 처음 한 번.
+      if (!account.peopleEnabled && !push.asked && const String.fromEnvironment('SHOT_REQ').isEmpty) push.enable();
     });
   }
 

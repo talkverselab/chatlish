@@ -1,5 +1,6 @@
 import '../../widgets/two_pane.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../state/app_state.dart';
 import 'package:flutter/services.dart';
@@ -525,8 +526,14 @@ class _PeopleScreenState extends State<PeopleScreen> {
           GhostButton(label: EX.coldAi, height: 44, onTap: () => shellTab.value = 0),
           TextButton(
             onPressed: () async {
-              await Clipboard.setData(const ClipboardData(text: 'https://chatlish.talkverse.uk'));
-              if (mounted) toast(context, EX.inviteCopied);
+              // 내 언어 짝을 적은 초대 글을 공유 시트로 — 공유가 안 되는 기기에서는 복사.
+              final text = EX.inviteText(Language.byCode(appState.nativeLang).native, Language.byCode(appState.targetLang).native);
+              try {
+                await SharePlus.instance.share(ShareParams(text: text));
+              } catch (_) {
+                await Clipboard.setData(ClipboardData(text: text));
+                if (mounted) toast(context, EX.inviteCopied);
+              }
             },
             child: Text(EX.coldInvite, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.inkSoft)),
           ),

@@ -1,11 +1,14 @@
+import 'dart:async';
 import '../../widgets/two_pane.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/persona_tags.dart';
 import '../../l10n/find_strings.dart';
 import '../../l10n/tr.dart';
 import '../../models/models.dart';
 import '../../services/people_service.dart';
+import '../../services/push_service.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/lang_flag.dart';
 import '../../widgets/ui_kit.dart';
@@ -207,6 +210,53 @@ String personTitle(Person p) {
 
 final _helloBusy = <String>{};
 
+/// 첫 인사를 보낸 뒤: 알림 권한을 묻고, 소개·대화 방식이 비어 있으면 한 번 프로필 채우기를 권한다.
+Future<void> _afterFirstHello(BuildContext context) async {
+  await askPushAfterHello(context);
+  final me = people.me;
+  if (me == null || !context.mounted || (me.bio.isNotEmpty && me.talk.isNotEmpty)) return;
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('fill_profile_asked_v1') ?? false) return;
+  await prefs.setBool('fill_profile_asked_v1', true);
+  if (!context.mounted) return;
+  final go = await showModalBottomSheet<bool>(
+    context: context,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(EX.fillTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+          const SizedBox(height: 6),
+          Text(EX.fillSub, style: const TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.inkSoft)),
+          const SizedBox(height: 16),
+          GradientButton(key: const ValueKey('fill_go'), label: EX.fillGo, height: 48, onTap: () => Navigator.pop(ctx, true)),
+        ]),
+      ),
+    ),
+  );
+  if (go == true) openDetail((_) => const ProfileEditScreen());
+}
+
+/// 첫 인사를 보낸 직후 한 번: "답이 오면 알려 드릴까요?" → 알림 권한(2026-12-27 — 전에는 앱에 처음 들어오자마자 물었다).
+Future<void> askPushAfterHello(BuildContext context) async {
+  if (push.asked || const String.fromEnvironment('SHOT_REQ').isNotEmpty) return;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(tr('답이 오면 알려 드릴까요?', 'Want to know when they reply?', ja: '返事が来たらお知らせしますか？', zh: '对方回复时通知你吗？', tw: '對方回覆時通知你嗎？')),
+      content: Text(tr('상대가 답하면 대화방이 열려요. 알림을 켜 두면 놓치지 않아요.', 'The chat opens when they reply. Turn on notifications so you don’t miss it.',
+          ja: '相手が返事するとチャットが開きます。通知をオンにしておくと見逃しません。', zh: '对方回复后聊天就会开启。打开通知就不会错过。', tw: '對方回覆後聊天就會開啟。開啟通知就不會錯過。')),
+      actions: [
+        TextButton(key: const ValueKey('push_later'), onPressed: () => Navigator.pop(ctx, false), child: Text(tr('나중에', 'Not now', ja: 'あとで', zh: '以后再说', tw: '稍後再說'))),
+        TextButton(key: const ValueKey('push_ok'), onPressed: () => Navigator.pop(ctx, true), child: Text(tr('알림 켜기', 'Turn on', ja: '通知をオン', zh: '打开通知', tw: '開啟通知'))),
+      ],
+    ),
+  );
+  if (ok == true) await push.enable();
+}
+
 /// 인사에 붙일 첫 문장을 받아 그 자리에서 보낸다. 보내기가 실패하면 시트를 닫지 않고 오류 한 줄을 보여 쓴 글이 남는다
 /// (2026-12-27 듀엣 코드 리뷰 — 전에는 시트를 닫은 뒤에 보내서 실패하면 글이 사라졌다).
 /// 반환: null = 취소, 그 밖에는 [send] 가 돌려준 것. [send] 가 PeopleError 를 던지면: 시트 안에서 풀 수 있는 것은 글로 보이고,
@@ -391,6 +441,7 @@ Future<bool> sayHello(BuildContext from, Person p, {bool popFirst = false}) asyn
     if (sheet != null && sheet.isActive) nav.removeRoute(sheet); // 프로필 시트를 먼저 닫는다 — 뒤에 닫으면 방금 연 대화방이 닫힌다
     if (matchId.isEmpty) {
       toast(context, EX.helloWaiting(p.name));
+      unawaited(_afterFirstHello(context));
       return true;
     }
     final m = people.matchById(matchId);
@@ -603,6 +654,10 @@ Future<String?> showPersonSheet(BuildContext context, Person p, {bool canHello =
                       ja: '${Language.byCode(f).native} 流暢', zh: '${Language.byCode(f).native} 流利', tw: '${Language.byCode(f).native} 流利', /*L10N*/ x: {'ar': 'طليق في ${Language.byCode(f).native}', 'de': 'Fließend in ${Language.byCode(f).native}', 'el': 'Άπταιστα: ${Language.byCode(f).native}', 'es': 'Fluido en ${Language.byCode(f).native}', 'fa': 'مسلط به ${Language.byCode(f).native}', 'fil': 'Fluent sa ${Language.byCode(f).native}', 'fr': 'Parle couramment ${Language.byCode(f).native}', 'hi': '${Language.byCode(f).native} में धाराप्रवाह', 'hu': 'Folyékonyan beszéli: ${Language.byCode(f).native}', 'id': 'Fasih ${Language.byCode(f).native}', 'it': 'Fluente in ${Language.byCode(f).native}', 'kk': 'Еркін сөйлейді: ${Language.byCode(f).native}', 'km': 'ស្ទាត់ ${Language.byCode(f).native}', 'lo': 'ເວົ້າ ${Language.byCode(f).native} ໄດ້ຄ່ອງ', 'mn': 'Чөлөөтэй: ${Language.byCode(f).native}', 'ms': 'Fasih dalam ${Language.byCode(f).native}', 'my': '${Language.byCode(f).native} ကျွမ်းကျင်', 'nl': 'Vloeiend in ${Language.byCode(f).native}', 'pl': 'Mówi płynnie: ${Language.byCode(f).native}', 'pt': 'Fluente em ${Language.byCode(f).native}', 'ru': 'Свободно: ${Language.byCode(f).native}', 'th': 'พูด${Language.byCode(f).native}ได้คล่อง', 'tr': '${Language.byCode(f).native} dilinde akıcı', 'uz': '${Language.byCode(f).native} tilida ravon', 'vi': 'Thành thạo ${Language.byCode(f).native}'} /*END*/),
                   color: AppColors.inkSoft),
           ]),
+          if (p.talk.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(spacing: 6, runSpacing: 6, children: [for (final k in p.talk) Tag(text: EX.talkName(k), color: AppColors.teal)]),
+          ],
           if (p.bio.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(p.bio, style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.ink)),

@@ -23,6 +23,7 @@ class Person {
   final int helloAt;
   final int? age;
   final List<String> fluent, interests, photos, learningMore;
+  final List<String> talk; // 원하는 대화 방식: text·voice·fix
   final int avatar;
   final bool verified, boosted, greeted, greetedMe;
   final int? km; // 거리 구간(1·3·5·10·30·100, 0 = 그 이상). 가까운 사람에서만.
@@ -44,6 +45,7 @@ class Person {
         helloAt = (m['helloAt'] as num?)?.toInt() ?? 0,
         age = (m['age'] as num?)?.toInt(),
         learningMore = ((m['learningMore'] as List?) ?? const []).map((e) => '$e').toList(),
+        talk = ((m['talk'] as List?) ?? const []).map((e) => '$e').toList(),
         fluent = ((m['fluent'] as List?) ?? const []).map((e) => '$e').toList(),
         interests = ((m['interests'] as List?) ?? const []).map((e) => '$e').toList(),
         photos = ((m['photos'] as List?) ?? const []).map((e) => '$e').toList(),
@@ -508,6 +510,12 @@ class PeopleService extends ChangeNotifier {
   Future<void> unblock(String id) async => _post('unblock', {'target': id});
 
   /// 받기 설정 — 사진인증한 사람만 나에게 먼저 인사(누구에게나 무료).
+  /// 원하는 대화 방식(text·voice·fix) — 프로필에 보인다.
+  Future<void> setTalk(List<String> talk) async {
+    await _post('settings', {'talk': talk});
+    _apply(await _post('profile/get'));
+  }
+
   Future<void> setRecvVerified(bool on) async {
     await _post('settings', {'recvVerified': on});
     _apply(await _post('profile/get'));
